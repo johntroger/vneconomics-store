@@ -4,7 +4,7 @@ import { guides } from '../data/guides';
 
 export const GuidesPage: React.FC = () => {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-10">
       
       {/* Header */}
       <div className="mb-10 max-w-2xl">
@@ -20,7 +20,7 @@ export const GuidesPage: React.FC = () => {
       </div>
 
       {/* Guides List */}
-      <div className="space-y-8 max-w-4xl">
+      <div className="space-y-8 w-full">
         {guides.map((guide, idx) => (
           <article
             key={guide.id}

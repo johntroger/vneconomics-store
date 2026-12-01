@@ -237,7 +237,7 @@ export const CatalogPage: React.FC = () => {
 
   return (
     <div className="bg-surface-100 min-h-screen py-5 text-ink-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
         
         {/* Breadcrumbs */}
         <div className="text-xs text-ink-500 mb-4 flex items-center gap-1.5">

@@ -91,7 +91,7 @@ export const HomePage: React.FC = () => {
       
       {/* 1. Top Banners Section (Calm, Eye-Friendly Palette) */}
       <section className="bg-white pb-6 shadow-xs border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             
             {/* Big Main Banner (2 cols) - Deep elegant slate/graphite, comfortable to read */}
@@ -180,7 +180,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-6">
+      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6 pt-6">
         
         {/* 2. "DANH MỤC" Category Grid */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5">

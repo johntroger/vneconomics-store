@@ -3,7 +3,7 @@ import { CheckCircle2, AlertTriangle, FileSearch } from 'lucide-react';
 
 export const CriteriaPage: React.FC = () => {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-12">
       
       {/* Header */}
       <div className="mb-10 text-center max-w-2xl mx-auto">

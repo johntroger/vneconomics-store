@@ -40,7 +40,7 @@ export const ResourceDetailPage: React.FC = () => {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-10">
       
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-xs text-ink-500 mb-6">

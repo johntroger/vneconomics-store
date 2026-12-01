@@ -185,7 +185,7 @@ export const ProductDetailPage: React.FC = () => {
 
   return (
     <div className="bg-surface-100 min-h-screen py-5 text-ink-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-4">
         
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-2 text-xs text-ink-500">

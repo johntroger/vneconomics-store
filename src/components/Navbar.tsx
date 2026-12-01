@@ -96,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       
       {/* Top Utility Bar */}
       <div className="bg-slate-50/80 border-b border-slate-200/70 text-[11px] font-medium hidden md:block text-ink-500">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-1.5 flex items-center justify-between">
           
           <div className="flex items-center gap-4">
             <span className="hover:text-ink-800 transition-colors cursor-pointer">Kênh Tác Giả & Nhà Phát Triển</span>
@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
       </div>
 
       {/* Main Search & Logo Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-2.5">
+      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 pb-2.5">
         <div className="flex items-center justify-between gap-3 sm:gap-8">
           
           {/* Brand Logo */}
@@ -468,7 +468,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
       {/* Category Navigation Ribbon */}
       <div className="bg-slate-50/70 border-t border-slate-200/80 text-xs hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between overflow-x-auto whitespace-nowrap text-ink-600">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex items-center justify-between overflow-x-auto whitespace-nowrap text-ink-600">
           <div className="flex items-center gap-6">
             <Link to="/" className="font-bold text-ink-900 hover:text-brand-600 transition-colors">TRANG CHỦ</Link>
             <Link to="/tai-nguyen" className="font-bold text-brand-600 hover:underline">SÀN CÔNG CỤ ({resources.length}+)</Link>

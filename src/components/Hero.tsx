@@ -46,12 +46,12 @@ export const Hero: React.FC<HeroProps> = ({ resources, onSelectResource }) => {
     <section className="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-200/60 bg-gradient-to-b from-white via-slate-50/50 to-surface-100">
       
       {/* Background glow effects */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 pointer-events-none overflow-hidden opacity-40">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-96 pointer-events-none overflow-hidden opacity-40">
         <div className="absolute -top-24 left-1/4 w-96 h-96 bg-brand-400/20 rounded-full blur-3xl"></div>
         <div className="absolute top-10 right-1/4 w-80 h-80 bg-cyan-400/20 rounded-full blur-3xl"></div>
       </div>
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative w-full px-4 sm:px-6 lg:px-8 xl:px-10 text-center">
         
         {/* Kicker badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200/80 text-brand-700 text-xs font-semibold mb-6 shadow-xs">
