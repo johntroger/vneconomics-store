@@ -18,8 +18,24 @@ import {
   Clock,
   CheckCircle2,
   TrendingUp,
+  Globe,
+  GraduationCap,
+  ClipboardCheck,
+  Sprout,
+  Languages,
+  BookMarked,
+  ExternalLink,
   Bookmark
 } from 'lucide-react';
+
+const ecosystemSites = [
+  { name: 'VNEconomics.com', tag: 'Trang mẹ', desc: 'Chuyên trang Kinh tế số, Tài sản số, AI, Digital Marketing và Nghiên cứu khoa học tại Việt Nam.', url: 'https://vneconomics.com/', icon: Globe, color: 'text-brand-600 bg-brand-50 border-brand-200' },
+  { name: 'Marketing2Student', tag: 'Học tập', desc: 'Thư viện kiến thức Digital Marketing, AI Marketing và Phòng Lab dự án sinh viên thực chiến.', url: 'https://marketing2student.com/', icon: GraduationCap, color: 'text-indigo-600 bg-indigo-50 border-indigo-200' },
+  { name: 'VNEconomics Testing', tag: 'Khảo thí', desc: 'Hệ thống khảo thí trực tuyến mobile-first, tối ưu cho kiểm tra đánh giá học phần.', url: 'https://staging-store.vneconomics.com/', icon: ClipboardCheck, color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
+  { name: 'Yêu Trồng Cây', tag: 'Đời sống', desc: 'Cẩm nang cây bản địa Việt Nam, tủ thuốc xanh gia đình và chẩn đoán bệnh lá bằng AI.', url: 'https://yeutrongcay.com/', icon: Sprout, color: 'text-lime-700 bg-lime-50 border-lime-200' },
+  { name: 'IELTS Practice Vietnamese', tag: 'Ngoại ngữ', desc: 'Luyện IELTS bằng tiếng Việt với bộ máy AI đa mô hình, luyện tập cục bộ.', url: 'https://ielts-practice-vietnamese.vercel.app/', icon: Languages, color: 'text-rose-600 bg-rose-50 border-rose-200' },
+  { name: 'Từ điển Phương pháp Nghiên cứu', tag: 'Nghiên cứu', desc: 'Từ điển học thuật song ngữ Anh–Việt: thuật ngữ nghiên cứu, trích dẫn APA, chỉ số thực nghiệm.', url: 'https://vnresearch-dictionary.vercel.app/', icon: BookMarked, color: 'text-amber-700 bg-amber-50 border-amber-200' },
+];
 
 export const HomePage: React.FC = () => {
   // Products subsets
@@ -288,6 +304,45 @@ export const HomePage: React.FC = () => {
               </button>
             </div>
           )}
+        </section>
+
+        {/* Hệ sinh thái VNEconomics */}
+        <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4 flex-wrap gap-2">
+            <div>
+              <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-800">HỆ SINH THÁI VNECONOMICS</h2>
+              <p className="text-[11px] text-ink-500 mt-0.5">Các website cùng hệ thống do VNEconomics xây dựng và vận hành</p>
+            </div>
+            <a href="https://vneconomics.com/" className="text-xs text-brand-600 font-bold hover:underline flex items-center gap-1">
+              <span>Về trang mẹ</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {ecosystemSites.map((site) => {
+              const Icon = site.icon;
+              return (
+                <a
+                  key={site.url}
+                  href={site.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group p-4 rounded-lg border border-slate-200/80 hover:border-brand-500 hover:shadow-card transition-all bg-slate-50/40 hover:bg-white flex gap-3"
+                >
+                  <div className={`w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 ${site.color}`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-sm font-bold text-ink-900 group-hover:text-brand-600 transition-colors">{site.name}</h3>
+                      <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-ink-600 border border-slate-200">{site.tag}</span>
+                    </div>
+                    <p className="text-xs text-ink-500 mt-1 leading-snug line-clamp-3">{site.desc}</p>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </section>
 
         {/* 6. Hướng dẫn & Tiêu Chuẩn Thẩm Định EEAT */}
