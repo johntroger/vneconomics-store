@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Github, ShieldCheck, Heart } from 'lucide-react';
+import { Github, ShieldCheck, Heart, UserCheck } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -16,6 +16,15 @@ export const Footer: React.FC = () => {
               </div>
               <span className="text-lg font-bold tracking-tight text-ink-900">VibeLab Việt</span>
             </Link>
+            <div className="pt-0.5">
+              <Link
+                to="/founder"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 hover:text-brand-700 transition-colors"
+              >
+                <UserCheck className="w-4 h-4" />
+                <span>Admin / Founder: ThS. Trần Thanh Tùng</span>
+              </Link>
+            </div>
             <p className="text-sm text-ink-500 max-w-md leading-relaxed">
               Thư viện công cụ số có biên tập dành cho người Việt. Giải thích công dụng, dẫn về nguồn gốc tác giả và nói rõ điều kiện thực thi trước khi dùng. Không quảng cáo, không gắn nhãn ảo.
             </p>

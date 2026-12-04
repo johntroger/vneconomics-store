@@ -10,6 +10,7 @@ import { ProductDetailPage } from './pages/ProductDetailPage';
 import { GuidesPage } from './pages/GuidesPage';
 import { GuideDetailPage } from './pages/GuideDetailPage';
 import { CriteriaPage } from './pages/CriteriaPage';
+import { FounderPage } from './pages/FounderPage';
 import { Search, X, Star } from 'lucide-react';
 import { resources } from './data/resources';
 import { searchResources } from './utils/search';
@@ -161,6 +162,9 @@ export function App() {
               {/* Tiêu chí tuyển chọn */}
               <Route path="/tieu-chi" element={<CriteriaPage />} />
               
+              {/* Admin / Founder */}
+              <Route path="/founder" element={<FounderPage />} />
+
               <Route path="*" element={<HomePage />} />
             </Routes>
           </main>

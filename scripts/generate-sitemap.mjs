@@ -66,6 +66,7 @@ Sitemap: ${BASE_URL}/sitemap.xml
     { loc: `${BASE_URL}/tai-nguyen`, priority: '0.9', changefreq: 'daily' },
     { loc: `${BASE_URL}/huong-dan`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${BASE_URL}/tieu-chi`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${BASE_URL}/founder`, priority: '0.8', changefreq: 'monthly' },
   ];
 
   // Category pages
