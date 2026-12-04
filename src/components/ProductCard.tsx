@@ -1,15 +1,24 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Star, ShieldCheck, Heart, GitBranch, ArrowUpRight } from 'lucide-react';
+import { Star, ShieldCheck, Heart, GitBranch, ArrowUpRight, Eye, Scale } from 'lucide-react';
 import { Resource } from '../types';
 import { getProductCover } from '../utils/imageGenerator';
 
 interface ProductCardProps {
   product: Resource;
   onSelect?: (product: Resource) => void;
+  onQuickView?: (product: Resource) => void;
+  onToggleCompare?: (id: number) => void;
+  isCompared?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({
+  product,
+  onSelect,
+  onQuickView,
+  onToggleCompare,
+  isCompared = false,
+}) => {
   const formatStars = (stars: number | null) => {
     if (!stars) return 'Mới';
     if (stars >= 1000) return `${(stars / 1000).toFixed(1)}k★`;
@@ -57,6 +66,44 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect }) =
             <span>Tuyển chọn</span>
           </span>
         </div>
+
+        {/* Top-Right Quick Actions (QuickView & Compare) */}
+        {(onQuickView || onToggleCompare) && (
+          <div className="absolute top-2 right-2 z-10 flex items-center gap-1">
+            {onToggleCompare && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onToggleCompare(product.id);
+                }}
+                title={isCompared ? 'Bỏ khỏi so sánh' : 'Thêm vào so sánh'}
+                className={`p-1.5 rounded-md shadow-xs backdrop-blur-2xs transition-colors ${
+                  isCompared
+                    ? 'bg-brand-600 text-white'
+                    : 'bg-white/90 text-ink-700 hover:bg-brand-600 hover:text-white'
+                }`}
+              >
+                <Scale className="w-3.5 h-3.5" />
+              </button>
+            )}
+            {onQuickView && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onQuickView(product);
+                }}
+                title="Xem nhanh"
+                className="p-1.5 rounded-md bg-white/90 text-ink-700 hover:bg-ink-900 hover:text-white shadow-xs backdrop-blur-2xs transition-colors"
+              >
+                <Eye className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Bottom Tag: EEAT Verified */}
         <div className="absolute bottom-2 left-2">

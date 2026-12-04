@@ -1,4 +1,5 @@
 import { Resource } from '../types';
+import { EnrichedResource } from './facetExtractor';
 
 /**
  * Remove Vietnamese accents and normalize for flexible search
@@ -12,6 +13,110 @@ export function normalizeVietnamese(str: string): string {
     .replace(/đ/g, 'd')
     .replace(/Đ/g, 'd')
     .trim();
+}
+
+/**
+ * Domain-specific Vietnamese <-> English synonyms for technical & office tools
+ */
+const SYNONYM_GROUPS: string[][] = [
+  ['tts', 'speech', 'voice', 'doc van ban', 'giong noi'],
+  ['asr', 'whisper', 'chep loi', 'chuyen giong noi thanh van ban', 'subtitles', 'phu de'],
+  ['ocr', 'nhan dien chu', 'scan', 'anh sang chu'],
+  ['offline', 'local', 'cuc bo', 'tren may', 'khong can mang', 'rieng tu', 'self-host'],
+  ['academic', 'hoc thuat', 'nghien cuu', 'luan van', 'trich dan', 'zotero', 'latex', 'apa'],
+  ['pdf', 'tai lieu', 'van ban', 'word', 'docx', 'markdown'],
+  ['diagram', 'so do', 'bieu do', 'erd', 'mindmap', 'luu do', 've so do'],
+  ['video', 'cat ghep video', 'quay man hinh', 'screen recorder'],
+  ['database', 'co so du lieu', 'sql', 'postgres', 'sqlite'],
+  ['automation', 'tu dong hoa', 'workflow', 'ket noi api'],
+  ['password', 'mat khau', 'bao mat', 'ma hoa', 'encrypted'],
+  ['note', 'ghi chu', 'second brain', 'pkm', 'tri thuc'],
+];
+
+/**
+ * Expand query tokens with domain synonyms (normalized)
+ */
+export function expandQueryWithSynonyms(normQuery: string): string[] {
+  const expanded = new Set<string>([normQuery]);
+  for (const group of SYNONYM_GROUPS) {
+    if (group.some((term) => normQuery.includes(term))) {
+      for (const term of group) {
+        expanded.add(term);
+      }
+    }
+  }
+  return Array.from(expanded);
+}
+
+/**
+ * Score a single enriched resource against a search query.
+ * Returns 0 if no match, or positive relevance score (> 0) if matched.
+ */
+export function scoreEnrichedResource(enriched: EnrichedResource, query: string): number {
+  if (!query || !query.trim()) return 1;
+
+  const item = enriched.resource;
+  const normQuery = normalizeVietnamese(query);
+  if (!normQuery) return 1;
+
+  const normTitle = normalizeVietnamese(item.title);
+  const normExcerpt = normalizeVietnamese(item.excerpt);
+  const normCategory = normalizeVietnamese(item.category);
+  const normNeed = normalizeVietnamese(item.need);
+  const normReq = normalizeVietnamese(item.requirements);
+  const normRepo = normalizeVietnamese(item.repo_id);
+  const normSlug = normalizeVietnamese(item.slug);
+  const normMeta = `${normTitle} ${normExcerpt} ${normCategory} ${normNeed} ${normReq} ${normRepo} ${normSlug} ${enriched.subTags.join(' ')} ${enriched.platforms.join(' ')} ${enriched.languages.join(' ')} ${enriched.licenseShort.toLowerCase()}`;
+
+  let score = 0;
+
+  if (normTitle === normQuery) {
+    score += 120;
+  } else if (normTitle.startsWith(normQuery)) {
+    score += 75;
+  } else if (normTitle.includes(normQuery)) {
+    score += 50;
+  }
+
+  if (normSlug.includes(normQuery) || normRepo.includes(normQuery)) {
+    score += 35;
+  }
+  if (normCategory.includes(normQuery) || normNeed.includes(normQuery)) {
+    score += 25;
+  }
+  if (normExcerpt.includes(normQuery)) {
+    score += 20;
+  }
+  if (normReq.includes(normQuery)) {
+    score += 12;
+  }
+
+  const queryTokens = normQuery.split(/\s+/).filter(Boolean);
+  if (score === 0 && queryTokens.length > 1) {
+    const allTokensMatch = queryTokens.every((token) => normMeta.includes(token));
+    if (allTokensMatch) {
+      score += 22;
+    }
+  }
+
+  // Synonym fallback boost when direct match is weak or missing
+  if (score === 0) {
+    const variants = expandQueryWithSynonyms(normQuery);
+    for (const variant of variants) {
+      if (variant !== normQuery && normMeta.includes(variant)) {
+        score += 14;
+        break;
+      }
+    }
+  }
+
+  if (score > 0) {
+    const stars = item.stars || 0;
+    const starBonus = Math.min(18, Math.log10(stars + 1) * 2.8);
+    return score + starBonus;
+  }
+
+  return 0;
 }
 
 /**
