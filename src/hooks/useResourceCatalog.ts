@@ -353,6 +353,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       'du-lieu-phan-tich': 0,
       'y-te-suc-khoe': 0,
       'lap-trinh-ai-it': 0,
+      'logistics-chuoi-cung-ung-xnk': 0,
     };
     const categoryCounts: Record<string, number> = {};
     const platformCounts: Record<PlatformKey, number> = { web: 0, desktop: 0, docker: 0, cli: 0, mobile: 0 };

@@ -35,6 +35,10 @@ const DOMAIN_SLUG_ALIASES: Record<string, DomainKey> = {
   'du-lieu': 'du-lieu-phan-tich',
   'y-te': 'y-te-suc-khoe',
   'lap-trinh': 'lap-trinh-ai-it',
+  logistics: 'logistics-chuoi-cung-ung-xnk',
+  'chuoi-cung-ung': 'logistics-chuoi-cung-ung-xnk',
+  'xuat-nhap-khau': 'logistics-chuoi-cung-ung-xnk',
+  xnk: 'logistics-chuoi-cung-ung-xnk',
 };
 
 export const DomainPage: React.FC = () => {

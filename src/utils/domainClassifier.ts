@@ -9,7 +9,8 @@ export type DomainKey =
   | 'quan-tri-nhan-su-phap-ly'
   | 'du-lieu-phan-tich'
   | 'y-te-suc-khoe'
-  | 'lap-trinh-ai-it';
+  | 'lap-trinh-ai-it'
+  | 'logistics-chuoi-cung-ung-xnk';
 
 export interface DomainInfo {
   key: DomainKey;
@@ -26,7 +27,8 @@ export interface DomainInfo {
     | 'Briefcase'
     | 'BarChart3'
     | 'HeartPulse'
-    | 'Code2';
+    | 'Code2'
+    | 'Truck';
 }
 
 export const DOMAIN_OPTIONS: DomainInfo[] = [
@@ -110,6 +112,15 @@ export const DOMAIN_OPTIONS: DomainInfo[] = [
     description:
       'Coding Agents, trợ lý lập trình, DevOps, Docker/Kubernetes, an ninh mạng, RAG/LLM cục bộ và công cụ kỹ thuật phần mềm.',
     iconName: 'Code2',
+  },
+  {
+    key: 'logistics-chuoi-cung-ung-xnk',
+    slug: 'logistics-chuoi-cung-ung-xnk',
+    name: 'Logistics, Chuỗi cung ứng & Xuất nhập khẩu',
+    shortLabel: 'Logistics & XNK',
+    description:
+      'Hệ thống quản lý kho vận (WMS), điều phối vận tải (TMS), giám sát đội xe GPS, tối ưu lộ trình giao hàng (VRP), xếp hàng container và chứng từ điện tử EDI/xuất nhập khẩu.',
+    iconName: 'Truck',
   },
 ];
 
@@ -348,6 +359,44 @@ const CORE_EDUCATION_SLUGS = new Set([
   'wxmaxima',
 ]);
 
+const CORE_LOGISTICS_SLUGS = new Set([
+  'osrm',
+  'inventree',
+  'odoo',
+  'erpnext',
+  'dolibarr',
+  'openboxes',
+  'modernwms',
+  'openwms',
+  'part-db',
+  'sentry-wms',
+  'frepple',
+  'or-tools',
+  'fleetbase',
+  'traccar',
+  'openremote',
+  'karrio',
+  'vroom',
+  'graphhopper',
+  'jsprit',
+  'valhalla',
+  'pyvrp',
+  '3d-bin-container-packing',
+  'apache-camel',
+  'tradetrust',
+  'open-attestation',
+  'bots-edi',
+  'smooks',
+  'pelias',
+  'loadpartner-tms',
+  'neozhu-tms',
+  'routingpy',
+  'bwip-js',
+  'zxing',
+  'open-supply-hub',
+  'openstreetmap-website',
+]);
+
 export function classifyResourceDomains(item: Resource): DomainClassification {
   const slug = (item.slug || '').toLowerCase();
   const title = item.title || '';
@@ -459,7 +508,8 @@ export function classifyResourceDomains(item: Resource): DomainClassification {
   if (
     (category === 'Dữ liệu và giao diện ứng dụng' &&
       !CORE_FINANCE_SLUGS.has(slug) &&
-      !CORE_MEDICAL_SLUGS.has(slug)) ||
+      !CORE_MEDICAL_SLUGS.has(slug) &&
+      !CORE_LOGISTICS_SLUGS.has(slug)) ||
     /(business intelligence|\bbi\b|dashboard|trực quan hóa dữ liệu|phân tích dữ liệu|sql|duckdb|clickhouse|superset|metabase|pandas|polars|jupyter|etl|biểu đồ)/i.test(
       title + ' ' + excerpt
     )
@@ -495,6 +545,21 @@ export function classifyResourceDomains(item: Resource): DomainClassification {
     domains.add('lap-trinh-ai-it');
     if (category === 'Coding agent và cách làm dự án' || category === 'AI trên máy và không gian trò chuyện') {
       coreDomains.add('lap-trinh-ai-it');
+    }
+  }
+
+  // 10. Logistics, Chuỗi cung ứng & Xuất nhập khẩu
+  if (CORE_LOGISTICS_SLUGS.has(slug)) {
+    domains.add('logistics-chuoi-cung-ung-xnk');
+    coreDomains.add('logistics-chuoi-cung-ung-xnk');
+  } else if (
+    /(logistics|chuỗi cung ứng|supply chain|kho vận|xuất nhập khẩu|vận tải|giao nhận|\bwms\b|\btms\b|vận đơn|hải quan|container|định tuyến xe|\bvrp\b|\bedi\b|mã vạch)/i.test(
+      briefAndAud
+    )
+  ) {
+    domains.add('logistics-chuoi-cung-ung-xnk');
+    if (/(logistics|chuỗi cung ứng|kho vận|xuất nhập khẩu|\bwms\b|\btms\b|vận tải)/i.test(title + ' ' + excerpt)) {
+      coreDomains.add('logistics-chuoi-cung-ung-xnk');
     }
   }
 

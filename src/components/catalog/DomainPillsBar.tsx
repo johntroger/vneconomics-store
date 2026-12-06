@@ -9,6 +9,7 @@ import {
   BarChart3,
   HeartPulse,
   Code2,
+  Truck,
   Layers,
 } from 'lucide-react';
 import { DOMAIN_OPTIONS, DomainInfo, DomainKey } from '../../utils/domainClassifier';
@@ -41,6 +42,8 @@ function renderDomainIcon(iconName: DomainInfo['iconName'], active: boolean) {
       return <HeartPulse className={cls} />;
     case 'Code2':
       return <Code2 className={cls} />;
+    case 'Truck':
+      return <Truck className={cls} />;
   }
 }
 
