@@ -31,7 +31,16 @@ Sitemap: ${BASE_URL}/sitemap.xml
   // We can extract slugs directly or parse the TypeScript data files
   const resourcesContent = fs.readFileSync(path.resolve('src/data/resources.ts'), 'utf8');
   const categoriesContent = fs.readFileSync(path.resolve('src/data/categories.ts'), 'utf8');
-  const guidesContent = fs.readFileSync(path.resolve('src/data/guides.ts'), 'utf8');
+  const guidesDir = path.resolve('src/data/guides');
+  const guideFilesContent = [fs.readFileSync(path.resolve('src/data/guides.ts'), 'utf8')];
+  if (fs.existsSync(guidesDir)) {
+    for (const fileName of fs.readdirSync(guidesDir)) {
+      if (fileName.endsWith('.ts')) {
+        guideFilesContent.push(fs.readFileSync(path.join(guidesDir, fileName), 'utf8'));
+      }
+    }
+  }
+  const guidesContent = guideFilesContent.join('\n');
 
   // Extract slugs
   const resourceSlugs = [];

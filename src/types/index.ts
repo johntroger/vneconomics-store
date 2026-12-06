@@ -15,6 +15,46 @@ export interface Resource {
   tags?: string[];
 }
 
+export interface GuideTroubleItem {
+  id?: string;
+  stepLabel?: string;
+  symptom: string;
+  cause: string;
+  fix: string;
+  fixPrompt?: string;
+}
+
+export interface GuideStepDetail {
+  stepNumber: string;
+  title: string;
+  phase: string;
+  targetInput: 'agent-chat' | 'powershell' | 'browser-agent' | 'manual';
+  promptTitle?: string;
+  promptTemplate?: string;
+  formulaTags?: string[];
+  inputSummary: string;
+  agentActions: string;
+  humanActions: string;
+  doneSignal: string;
+  commandsSeen?: string[];
+  safetyAlert?: string;
+  troubleshooting?: GuideTroubleItem[];
+  fallbackRoute?: {
+    action: string;
+    tradeoff: string;
+    prompt?: string;
+  };
+}
+
+export interface GuideSlide {
+  number: number;
+  chapter: string;
+  title: string;
+  subtitle?: string;
+  bullets: { label: string; detail: string; tone?: 'navy' | 'teal' | 'amber' | 'coral' }[];
+  callout?: string;
+}
+
 export interface Guide {
   id: string;
   slug: string;
@@ -27,6 +67,70 @@ export interface Guide {
     description: string;
   }[];
   content?: string;
+  // Extended structured fields for Interactive Practice Hub v2
+  track?: 'project' | 'starter' | 'safety';
+  level?: string;
+  version?: string;
+  updatedAt?: string;
+  author?: {
+    name: string;
+    role: string;
+    profileUrl: string;
+  };
+  tools?: string[];
+  relatedResourceSlugs?: string[];
+  isFlagship?: boolean;
+  supportsClassroomMode?: boolean;
+  projectPrefix?: string;
+  goldenRules?: { title: string; detail: string }[];
+  homeChecklist?: string[];
+  selfCheckPrompt?: {
+    badge: string;
+    template: string;
+    doneSignal: string;
+  };
+  stepDetails?: GuideStepDetail[];
+  slides?: GuideSlide[];
+  rescuePrompts?: {
+    id: string;
+    title: string;
+    when: string;
+    template: string;
+  }[];
+  optionalModules?: {
+    id: string;
+    title: string;
+    subtitle: string;
+    cards: {
+      title: string;
+      badge?: string;
+      description: string;
+      prompts?: { label: string; text: string }[];
+      caution?: string;
+    }[];
+    troubleshooting?: GuideTroubleItem[];
+  }[];
+  productionBridge?: {
+    title: string;
+    items: { label: string; detail: string }[];
+    note: string;
+  };
+  cleanupChecklist?: {
+    timing: string;
+    tasks: string[];
+  }[];
+  glossary?: {
+    term: string;
+    meaning: string;
+    step: string;
+  }[];
+  classroomSupport?: {
+    syncMilestones: string[];
+    tableSignals: { signal: string; meaning: string }[];
+    threeTiers: { tier: string; limit: string; action: string }[];
+    submissionChecklist: string[];
+  };
+  validationNote?: string;
 }
 
 export interface CategoryInfo {

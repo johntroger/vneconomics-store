@@ -17,6 +17,7 @@ import {
   MessageCircle
 } from 'lucide-react';
 import { resources } from '../data/resources';
+import { guides } from '../data/guides';
 import { categories } from '../data/categories';
 import { getProductCover } from '../utils/imageGenerator';
 import { ProductCard } from '../components/ProductCard';
@@ -43,6 +44,8 @@ export const ProductDetailPage: React.FC = () => {
       .filter((r) => r.category === product.category && r.id !== product.id)
       .slice(0, 5);
   }, [product]);
+
+  const relatedGuides = useMemo(() => (product ? guides.filter((g) => g.relatedResourceSlugs?.includes(product.slug)) : []), [product]);
 
   const coverUrl = product ? getProductCover({
     title: product.title,
@@ -557,6 +560,26 @@ export const ProductDetailPage: React.FC = () => {
               className="article-prose text-xs sm:text-sm text-ink-700 leading-relaxed pt-2"
               dangerouslySetInnerHTML={{ __html: product.content }}
             />
+            {relatedGuides.length > 0 && (
+              <div className="mt-6 p-4 rounded-xl bg-brand-50/70 border border-brand-200 space-y-2.5">
+                <div className="flex items-center gap-2 text-xs font-bold text-brand-800">
+                  <Bookmark className="w-4 h-4 text-brand-600" />
+                  <span>Bài hướng dẫn thực hành từng bước có dùng công cụ này</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {relatedGuides.map((g) => (
+                    <Link
+                      key={g.id}
+                      to={`/huong-dan/${g.slug}`}
+                      className="p-3 rounded-lg bg-white border border-brand-200/80 hover:border-brand-500 transition-colors"
+                    >
+                      <p className="text-xs font-bold text-ink-900 line-clamp-1">{g.title}</p>
+                      <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{g.readTime}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* BÁO CÁO THẨM ĐỊNH EEAT & AEO/GEO FAQ */}

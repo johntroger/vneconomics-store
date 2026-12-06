@@ -11,8 +11,9 @@ import { GuidesPage } from './pages/GuidesPage';
 import { GuideDetailPage } from './pages/GuideDetailPage';
 import { CriteriaPage } from './pages/CriteriaPage';
 import { FounderPage } from './pages/FounderPage';
-import { Search, X, Star } from 'lucide-react';
+import { Search, X, Star, BookOpen } from 'lucide-react';
 import { resources } from './data/resources';
+import { guides } from './data/guides';
 import { searchResources } from './utils/search';
 
 // Scroll to top on route change & track page view in Google Analytics
@@ -65,6 +66,15 @@ function QuickSearchDialog({
   if (!isOpen) return null;
 
   const filtered = query.trim() ? searchResources(resources, query, 8) : [];
+  const filteredGuides = query.trim()
+    ? guides
+        .filter((g) =>
+          `${g.title} ${g.excerpt} ${(g.tools || []).join(' ')}`
+            .toLowerCase()
+            .includes(query.trim().toLowerCase())
+        )
+        .slice(0, 3)
+    : [];
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-ink-950/60 backdrop-blur-sm animate-in fade-in duration-200">
@@ -92,8 +102,32 @@ function QuickSearchDialog({
           )}
         </div>
 
-        {filtered.length > 0 ? (
+        {filtered.length > 0 || filteredGuides.length > 0 ? (
           <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
+            {filteredGuides.map((g) => (
+              <div
+                key={g.id}
+                onClick={() => {
+                  navigate(`/huong-dan/${g.slug}`);
+                  onClose();
+                }}
+                className="p-3.5 bg-brand-50/30 hover:bg-brand-50/70 cursor-pointer flex items-center justify-between transition-colors"
+              >
+                <div>
+                  <div className="flex items-center gap-1.5 mb-0.5">
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-700 bg-brand-100 px-1.5 py-0.5 rounded">
+                      <BookOpen className="w-3 h-3" />
+                      Hướng dẫn thực hành
+                    </span>
+                    {g.version && (
+                      <span className="text-[10px] font-mono text-ink-500">{g.version}</span>
+                    )}
+                  </div>
+                  <h4 className="text-xs font-bold text-ink-900 line-clamp-1">{g.title}</h4>
+                  <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{g.excerpt}</p>
+                </div>
+              </div>
+            ))}
             {filtered.map((r) => (
               <div
                 key={r.id}
@@ -128,7 +162,7 @@ function QuickSearchDialog({
           </div>
         ) : (
           <div className="p-4 bg-slate-50 text-[11px] text-ink-400 flex items-center justify-between">
-            <span>Gõ từ khóa để tìm trong hơn 100 sản phẩm</span>
+            <span>Gõ từ khóa để tìm trong hơn 830 công cụ và bài hướng dẫn</span>
             <span className="font-mono">ESC để đóng</span>
           </div>
         )}

@@ -363,18 +363,27 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {guides.map((g) => (
+            {guides.slice(0, 3).map((g) => (
               <Link
                 key={g.id}
                 to={`/huong-dan/${g.slug}`}
                 className="group border border-slate-200 rounded-lg overflow-hidden hover:border-brand-500 transition-all bg-slate-50/40 hover:bg-white"
               >
                 <div className="p-4 space-y-2">
-                  <div className="flex items-center gap-2 text-[11px] text-ink-400">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{g.readTime} đọc</span>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-400">
+                    {g.isFlagship && (
+                      <span className="px-1.5 py-0.5 rounded bg-brand-600 text-white text-[10px] font-bold">
+                        MỚI {g.version || ''}
+                      </span>
+                    )}
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="w-3.5 h-3.5" />
+                      {g.readTime}
+                    </span>
                     <span>•</span>
-                    <span className="text-brand-600 font-medium">{g.steps.length} bước</span>
+                    <span className="text-brand-600 font-medium">
+                      {g.stepDetails?.length || g.steps.length} bước
+                    </span>
                   </div>
                   <h3 className="text-xs sm:text-sm font-bold text-ink-900 group-hover:text-brand-600 transition-colors line-clamp-2">
                     {g.title}
