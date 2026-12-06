@@ -4,6 +4,7 @@ import { Search, ChevronRight, SlidersHorizontal, X } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
 import { ResourceDetailModal } from '../components/ResourceDetailModal';
 import { FilterSidebar } from '../components/catalog/FilterSidebar';
+import { DomainPillsBar } from '../components/catalog/DomainPillsBar';
 import { QuickPresetsBar } from '../components/catalog/QuickPresetsBar';
 import { CatalogToolbar } from '../components/catalog/CatalogToolbar';
 import { SmartPagination } from '../components/catalog/SmartPagination';
@@ -141,6 +142,14 @@ export const CatalogPage: React.FC = () => {
 
           {/* RIGHT COLUMN: CONTENT & PRODUCTS */}
           <section className="flex-1 min-w-0 w-full space-y-3">
+            {/* Phương án UX 1: Domain Filter Bar */}
+            <DomainPillsBar
+              selectedDomain={state.domain}
+              domainCounts={facetCounts.domains}
+              totalCount={facetCounts.totalDomainsAll}
+              onSelectDomain={(domain) => updateState({ domain })}
+            />
+
             {/* 1-Click Quick Presets */}
             <QuickPresetsBar state={state} onApplyPreset={applyPreset} />
 

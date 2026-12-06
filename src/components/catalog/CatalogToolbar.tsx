@@ -16,6 +16,7 @@ import {
   HARDWARE_OPTIONS,
   SUBTAG_OPTIONS,
 } from '../../utils/facetExtractor';
+import { DOMAIN_OPTIONS } from '../../utils/domainClassifier';
 
 interface CatalogToolbarProps {
   state: CatalogFilterState;
@@ -23,6 +24,7 @@ interface CatalogToolbarProps {
   totalPages: number;
   activeFilterCount: number;
   lockedCategoryName?: string;
+  lockedDomainName?: string;
   onUpdateState: (patch: Partial<CatalogFilterState>, resetPage?: boolean, replace?: boolean) => void;
   onToggleArrayItem: <K extends 'platforms' | 'languages' | 'licenses' | 'subTags'>(
     key: K,
@@ -40,6 +42,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
   totalPages,
   activeFilterCount,
   lockedCategoryName,
+  lockedDomainName,
   onUpdateState,
   onToggleArrayItem,
   onClearAll,
@@ -210,6 +213,19 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               className="inline-flex items-center gap-1 border border-slate-300 text-ink-800 bg-slate-50 hover:bg-slate-100 px-2 py-0.5 rounded"
             >
               <span>Từ khóa: "{state.q.trim()}"</span>
+              <X className="w-3 h-3" />
+            </button>
+          )}
+
+          {!lockedDomainName && state.domain && (
+            <button
+              type="button"
+              onClick={() => onUpdateState({ domain: '' })}
+              className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded font-semibold"
+            >
+              <span>
+                Lĩnh vực: {DOMAIN_OPTIONS.find((d) => d.key === state.domain)?.shortLabel || state.domain}
+              </span>
               <X className="w-3 h-3" />
             </button>
           )}

@@ -31,6 +31,7 @@ Sitemap: ${BASE_URL}/sitemap.xml
   // We can extract slugs directly or parse the TypeScript data files
   const resourcesContent = fs.readFileSync(path.resolve('src/data/resources.ts'), 'utf8');
   const categoriesContent = fs.readFileSync(path.resolve('src/data/categories.ts'), 'utf8');
+  const domainsContent = fs.readFileSync(path.resolve('src/utils/domainClassifier.ts'), 'utf8');
   const guidesDir = path.resolve('src/data/guides');
   const guideFilesContent = [fs.readFileSync(path.resolve('src/data/guides.ts'), 'utf8')];
   if (fs.existsSync(guidesDir)) {
@@ -59,6 +60,14 @@ Sitemap: ${BASE_URL}/sitemap.xml
     }
   }
 
+  const domainSlugs = [];
+  const domainMatches = domainsContent.matchAll(/slug:\s*['"]([^'"]+)['"]/g);
+  for (const match of domainMatches) {
+    if (!domainSlugs.includes(match[1])) {
+      domainSlugs.push(match[1]);
+    }
+  }
+
   const guideSlugs = [];
   const guideMatches = guidesContent.matchAll(/slug:\s*['"]([^'"]+)['"]/g);
   for (const match of guideMatches) {
@@ -83,6 +92,15 @@ Sitemap: ${BASE_URL}/sitemap.xml
     urls.push({
       loc: `${BASE_URL}/danh-muc/${slug}`,
       priority: '0.8',
+      changefreq: 'weekly'
+    });
+  }
+
+  // Domain pages
+  for (const slug of domainSlugs) {
+    urls.push({
+      loc: `${BASE_URL}/linh-vuc/${slug}`,
+      priority: '0.85',
       changefreq: 'weekly'
     });
   }

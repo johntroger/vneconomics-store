@@ -16,6 +16,7 @@ import {
   HARDWARE_OPTIONS,
   SUBTAG_OPTIONS,
 } from '../utils/facetExtractor';
+import { DomainKey, DOMAIN_OPTIONS } from '../utils/domainClassifier';
 import { scoreEnrichedResource } from '../utils/search';
 
 export type SortMode = 'relevance' | 'stars' | 'latest' | 'name';
@@ -23,6 +24,7 @@ export type ViewMode = 'grid' | 'list';
 
 export interface CatalogFilterState {
   q: string;
+  domain: DomainKey | '';
   category: string; // category name or ''
   platforms: PlatformKey[];
   languages: LanguageKey[];
@@ -106,10 +108,11 @@ function resolveCategoryName(raw: string | null): string {
 
 export interface UseResourceCatalogOptions {
   lockedCategoryName?: string;
+  lockedDomainKey?: DomainKey;
 }
 
 export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
-  const { lockedCategoryName } = options;
+  const { lockedCategoryName, lockedDomainKey } = options;
   const [searchParams, setSearchParams] = useSearchParams();
 
   const enrichedAll = useMemo(() => getEnrichedResources(resources), []);
@@ -117,6 +120,10 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
   // Parse state from URLSearchParams
   const state = useMemo<CatalogFilterState>(() => {
     const q = searchParams.get('q') || '';
+    const domainRaw = searchParams.get('domain') as DomainKey | null;
+    const domain: DomainKey | '' =
+      lockedDomainKey ||
+      (domainRaw && DOMAIN_OPTIONS.some((d) => d.key === domainRaw) ? domainRaw : '');
     const category = lockedCategoryName || resolveCategoryName(searchParams.get('cat') || searchParams.get('category'));
     const platforms = parseList<PlatformKey>(
       searchParams.get('plat'),
@@ -161,6 +168,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
 
     return {
       q,
+      domain,
       category,
       platforms,
       languages,
@@ -173,7 +181,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       perPage,
       page,
     };
-  }, [searchParams, lockedCategoryName]);
+  }, [searchParams, lockedCategoryName, lockedDomainKey]);
 
   // Helper to update URL search params cleanly
   const updateState = useCallback(
@@ -186,6 +194,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
 
       const params = new URLSearchParams();
       if (next.q.trim()) params.set('q', next.q.trim());
+      if (!lockedDomainKey && next.domain) params.set('domain', next.domain);
       if (!lockedCategoryName && next.category) {
         const catObj = categories.find((c) => c.name === next.category);
         params.set('cat', catObj ? catObj.slug : next.category);
@@ -205,7 +214,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
 
       setSearchParams(params, { replace });
     },
-    [state, lockedCategoryName, setSearchParams]
+    [state, lockedCategoryName, lockedDomainKey, setSearchParams]
   );
 
   const toggleArrayItem = useCallback(
@@ -232,6 +241,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
     (preset: QuickPreset) => {
       updateState({
         q: '',
+        domain: lockedDomainKey || preset.apply.domain || '',
         category: lockedCategoryName || preset.apply.category || '',
         platforms: preset.apply.platforms || [],
         languages: preset.apply.languages || [],
@@ -241,16 +251,27 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
         minStars: preset.apply.minStars || 0,
       });
     },
-    [lockedCategoryName, updateState]
+    [lockedCategoryName, lockedDomainKey, updateState]
   );
 
   // Core matching predicate (ignoring one optional facet key for dynamic counts)
   const matchesExcept = useCallback(
     (
       item: EnrichedResource,
-      ignore?: 'category' | 'platforms' | 'languages' | 'licenses' | 'hardware' | 'subTags' | 'minStars'
+      ignore?:
+        | 'domain'
+        | 'category'
+        | 'platforms'
+        | 'languages'
+        | 'licenses'
+        | 'hardware'
+        | 'subTags'
+        | 'minStars'
     ): boolean => {
       const r = item.resource;
+      if (ignore !== 'domain' && state.domain) {
+        if (!item.domains.includes(state.domain)) return false;
+      }
       if (ignore !== 'category' && state.category) {
         if (r.category.toLowerCase() !== state.category.toLowerCase()) return false;
       }
@@ -302,6 +323,11 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
         const diff = (queryScores.get(b.resource.id) || 0) - (queryScores.get(a.resource.id) || 0);
         if (diff !== 0) return diff;
       }
+      if (state.domain && state.sort === 'stars') {
+        const aCore = a.coreDomains.includes(state.domain) ? 1 : 0;
+        const bCore = b.coreDomains.includes(state.domain) ? 1 : 0;
+        if (aCore !== bCore) return bCore - aCore;
+      }
       if (state.sort === 'latest') {
         const dateCmp = (b.resource.observed_at || '').localeCompare(a.resource.observed_at || '');
         if (dateCmp !== 0) return dateCmp;
@@ -313,10 +339,21 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       // Default 'stars'
       return (b.resource.stars || 0) - (a.resource.stars || 0);
     });
-  }, [queryMatchedPool, matchesExcept, state.sort, state.q, queryScores]);
+  }, [queryMatchedPool, matchesExcept, state.sort, state.q, state.domain, queryScores]);
 
   // Dynamic facet counts (cross-filtered)
   const facetCounts = useMemo(() => {
+    const domainCounts: Record<DomainKey, number> = {
+      'tai-chinh-ke-toan-ngan-hang': 0,
+      'marketing-ban-hang': 0,
+      'thiet-ke-sang-tao': 0,
+      'media-video-am-thanh': 0,
+      'giao-duc-nghien-cuu': 0,
+      'quan-tri-nhan-su-phap-ly': 0,
+      'du-lieu-phan-tich': 0,
+      'y-te-suc-khoe': 0,
+      'lap-trinh-ai-it': 0,
+    };
     const categoryCounts: Record<string, number> = {};
     const platformCounts: Record<PlatformKey, number> = { web: 0, desktop: 0, docker: 0, cli: 0, mobile: 0 };
     const languageCounts: Record<LanguageKey, number> = { python: 0, nodejs: 0, rust: 0, go: 0 };
@@ -338,6 +375,9 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
     };
 
     for (const item of queryMatchedPool) {
+      if (matchesExcept(item, 'domain')) {
+        for (const d of item.domains) domainCounts[d]++;
+      }
       if (matchesExcept(item, 'category')) {
         const cat = item.resource.category;
         categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
@@ -361,6 +401,8 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
 
     return {
       totalAll: queryMatchedPool.filter((i) => matchesExcept(i, 'category')).length,
+      totalDomainsAll: queryMatchedPool.filter((i) => matchesExcept(i, 'domain')).length,
+      domains: domainCounts,
       category: categoryCounts,
       platforms: platformCounts,
       languages: languageCounts,
@@ -380,6 +422,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
 
   const activeFilterCount =
     (state.q.trim() ? 1 : 0) +
+    (!lockedDomainKey && state.domain ? 1 : 0) +
     (!lockedCategoryName && state.category ? 1 : 0) +
     state.platforms.length +
     state.languages.length +

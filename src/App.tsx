@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { CatalogPage } from './pages/CatalogPage';
 import { CategoryPage } from './pages/CategoryPage';
+import { DomainPage } from './pages/DomainPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { GuidesPage } from './pages/GuidesPage';
 import { GuideDetailPage } from './pages/GuideDetailPage';
@@ -187,6 +188,9 @@ export function App() {
               
               {/* Mỗi category có URL riêng */}
               <Route path="/danh-muc/:slug" element={<CategoryPage />} />
+
+              {/* Mỗi lĩnh vực / ngành nghề có URL riêng chuẩn SEO */}
+              <Route path="/linh-vuc/:slug" element={<DomainPage />} />
               
               {/* Mỗi sản phẩm / bài viết có URL riêng */}
               <Route path="/san-pham/:slug" element={<ProductDetailPage />} />

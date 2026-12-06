@@ -1,4 +1,5 @@
 import { Resource } from '../types';
+import { classifyResourceDomains, DomainKey } from './domainClassifier';
 
 export type PlatformKey = 'web' | 'desktop' | 'docker' | 'cli' | 'mobile';
 export type LanguageKey = 'python' | 'nodejs' | 'rust' | 'go';
@@ -67,6 +68,8 @@ export const SUBTAG_OPTIONS: FacetOption<SubTagKey>[] = [
 
 export interface EnrichedResource {
   resource: Resource;
+  domains: DomainKey[];
+  coreDomains: DomainKey[];
   platforms: PlatformKey[];
   languages: LanguageKey[];
   licenseGroup: LicenseGroupKey;
@@ -184,8 +187,11 @@ export function enrichResource(item: Resource): EnrichedResource {
   const brief = `${item.title} ${item.excerpt}`;
   const license = extractLicense(item.license || '');
   const subTags = extractSubTags(item);
+  const domainInfo = classifyResourceDomains(item);
   return {
     resource: item,
+    domains: domainInfo.domains,
+    coreDomains: domainInfo.coreDomains,
     platforms: extractPlatforms(req, brief),
     languages: extractLanguages(req),
     licenseGroup: license.group,
