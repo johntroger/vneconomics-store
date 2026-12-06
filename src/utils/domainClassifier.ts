@@ -259,6 +259,38 @@ const CORE_ADMIN_LEGAL_SLUGS = new Set([
   'erpnext',
 ]);
 
+const CORE_EDUCATION_SLUGS = new Set([
+  'zotero',
+  'anki',
+  'quarto-cli',
+  'ojs',
+  'canvas-lms',
+  'tutor-openedx',
+  'chamilo-lms',
+  'frappe-lms',
+  'oppia',
+  'safe-exam-browser',
+  'jasp',
+  'jamovi',
+  'psychopy',
+  'opensesame',
+  'praat',
+  'orange-data-mining',
+  'gephi',
+  'openrefine',
+  'geoda',
+  'dataverse',
+  'inveniordm',
+  'osf',
+  'limesurvey',
+  'kobotoolbox',
+  'marp-cli',
+  'sioyek',
+  'freeplane',
+  'sagemath',
+  'wxmaxima',
+]);
+
 export function classifyResourceDomains(item: Resource): DomainClassification {
   const slug = (item.slug || '').toLowerCase();
   const title = item.title || '';
@@ -335,7 +367,10 @@ export function classifyResourceDomains(item: Resource): DomainClassification {
   }
 
   // 5. Giáo dục & Nghiên cứu Học thuật
-  if (
+  if (CORE_EDUCATION_SLUGS.has(slug)) {
+    domains.add('giao-duc-nghien-cuu');
+    coreDomains.add('giao-duc-nghien-cuu');
+  } else if (
     /(zotero|latex|typst|quarto|anki|moodle|học thuật|nghiên cứu sinh|giảng viên|sinh viên|giáo viên|luận văn|luận án|bài báo khoa học|kinh tế lượng|trích dẫn|bibtex|tài liệu scan|ocr)/i.test(
       briefAndAud
     )
