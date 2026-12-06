@@ -1,8 +1,17 @@
 import React from 'react';
 import { Clock, ShieldCheck } from 'lucide-react';
 import { guides } from '../data/guides';
+import { useSEO } from '../utils/useSEO';
 
 export const GuidesPage: React.FC = () => {
+  useSEO({
+    title: 'Hướng Dẫn Thực Nghiệm An Toàn — VibeLab Việt',
+    description:
+      'Các bài hướng dẫn thực hành công cụ số từng bước, thiết kế trên đầu ra nhỏ có kiểm chứng và luôn giữ đường quay lại an toàn.',
+    canonicalUrl: 'https://store.vneconomics.com/huong-dan',
+    keywords: ['hướng dẫn thực hành', 'VibeLab Việt', 'công cụ số', 'EEAT'],
+  });
+
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-10">
       

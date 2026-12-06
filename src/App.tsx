@@ -21,14 +21,17 @@ function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    // Send virtual page view to GA4
-    if (typeof (window as unknown as { gtag?: Function }).gtag === 'function') {
-      (window as unknown as { gtag: Function }).gtag('event', 'page_view', {
-        page_path: pathname + search,
-        page_location: window.location.href,
-        page_title: document.title,
-      });
-    }
+    // Defer GA4 page_view until after child useSEO effects update document.title
+    const timer = window.setTimeout(() => {
+      if (typeof (window as unknown as { gtag?: Function }).gtag === 'function') {
+        (window as unknown as { gtag: Function }).gtag('event', 'page_view', {
+          page_path: pathname + search,
+          page_location: window.location.href,
+          page_title: document.title,
+        });
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [pathname, search]);
 
   return null;

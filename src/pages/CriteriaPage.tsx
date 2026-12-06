@@ -1,7 +1,16 @@
 import React from 'react';
 import { CheckCircle2, AlertTriangle, FileSearch } from 'lucide-react';
+import { useSEO } from '../utils/useSEO';
 
 export const CriteriaPage: React.FC = () => {
+  useSEO({
+    title: 'Tiêu Chí Tuyển Chọn & Biên Tập Chuẩn EEAT — VibeLab Việt',
+    description:
+      'Tiêu chí thẩm định và biên tập công cụ số tại VibeLab Việt: dẫn nguồn gốc tác giả, minh bạch điều kiện và giới hạn trước khi sử dụng.',
+    canonicalUrl: 'https://store.vneconomics.com/tieu-chi',
+    keywords: ['tiêu chí EEAT', 'thẩm định công cụ', 'VibeLab Việt', 'Vneconomics Store'],
+  });
+
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-12">
       

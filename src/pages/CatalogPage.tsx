@@ -36,7 +36,9 @@ export const CatalogPage: React.FC = () => {
 
   // SEO (canonical always points to clean /tai-nguyen to avoid faceted duplicate indexing)
   useSEO({
-    title: 'Sàn Công Cụ Số Có Biên Tập — VibeLab Việt',
+    title: state.q.trim()
+      ? `Tìm kiếm "${state.q.trim()}" — Sàn Công Cụ Số | VibeLab Việt`
+      : 'Sàn Công Cụ Số Có Biên Tập — VibeLab Việt',
     description:
       'Khám phá và tra cứu hơn 800 công cụ số, AI tools, markdown converter tuyển chọn. Lọc theo nền tảng, tác vụ, giấy phép và cấu hình máy.',
     canonicalUrl: 'https://store.vneconomics.com/tai-nguyen',
