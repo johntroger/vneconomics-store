@@ -572,7 +572,7 @@ export const ProductDetailPage: React.FC = () => {
             )}
           </div>
 
-          {/* BÁO CÁO THẨM ĐỊNH EEAT & AEO/GEO FAQ */}
+          {/* Câu hỏi thường gặp (khớp schema FAQPage) */}
           <div className="space-y-4 pt-4 border-t border-slate-100">
             <h2 className="text-sm font-bold uppercase tracking-wider bg-slate-50 p-3 rounded text-ink-900 border-l-4 border-brand-600">
               CÂU HỎI THƯỜNG GẶP

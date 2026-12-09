@@ -350,7 +350,7 @@ export const DomainPage: React.FC = () => {
               onPageChange={(page) => updateState({ page }, false)}
             />
 
-            {/* EEAT & SEO Domain Overview */}
+            {/* Tổng quan lĩnh vực */}
             <div className="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8 space-y-6 text-ink-800 shadow-soft">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">

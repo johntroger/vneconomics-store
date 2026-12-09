@@ -244,7 +244,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="text-[11px] text-ink-400">
-              * Bình luận tôn trọng cộng đồng, tuân thủ tiêu chuẩn đánh giá EEAT minh bạch.
+              * Hãy chia sẻ trải nghiệm thật khi dùng công cụ, tôn trọng cộng đồng. Bình luận quảng cáo hoặc không liên quan sẽ bị gỡ.
             </div>
 
             {user ? (
