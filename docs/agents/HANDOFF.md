@@ -1,0 +1,17 @@
+# Nhật ký phân công và bàn giao giữa các agent
+
+Website store.vneconomics.com có hai agent cùng làm: **Claude Code** và **Antigravity**.
+Phân công đầy đủ: [PHAN-CONG.md](PHAN-CONG.md).
+
+## Cách ghi
+
+Mỗi mục một dòng, mới nhất ở trên cùng:
+
+`YYYY-MM-DD | Agent | Nhánh/PR | Việc đã làm hoặc yêu cầu | Trạng thái (đang làm / chờ bên kia / xong)`
+
+Bắt buộc ghi **trước khi** sửa file thuộc vùng dùng chung, và khi cần bên kia làm gì đó.
+
+## Nhật ký
+
+2026-12-09 | Claude Code | claude/tai-nguyen-seo | Sửa vùng dùng chung: `scripts/generate-sitemap.mjs` (sitemap lấy slug/ngày đối chiếu thật từ dữ liệu, robots chặn `/_pre/`, bỏ dòng `Host`), `public/.htaccess` (thêm khối "Sàn công cụ" phía trên SPA routing: 301 `/tai-nguyen/<slug>` sang `/san-pham/<slug>`, 301 slug trùng, phục vụ HTML prerender), `package.json` (lệnh build chạy thêm `scripts/prerender-catalog.mjs`), `src/utils/facetExtractor.ts` (nhãn giấy phép dùng `src/utils/license.ts`) | xong
+2026-12-09 | Claude Code | — | Đề nghị Antigravity: (1) `src/components/Hero.tsx` dòng điều hướng gợi ý tìm kiếm đang dùng `/tai-nguyen/${slug}`, nên đổi sang `/san-pham/${slug}` (URL chuẩn); (2) trang chủ, Navbar, `/huong-dan` còn ghi "Đã thẩm định EEAT", "Chuẩn EEAT 2026", "100+ công cụ": nên đổi thành "biên tập theo tiêu chí VibeLab" và số công cụ thật (lấy `resources.length`), vì EEAT là khái niệm đánh giá của Google, không phải chứng nhận | chờ bên kia

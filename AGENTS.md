@@ -1,3 +1,10 @@
+# Phân công agent hiện hành — 09/12/2026 (ưu tiên hơn các phần lịch sử bên dưới)
+
+- Website đang chạy là SPA React + Vite (`src/`). Push/merge vào `main` là phát hành production qua `.github/workflows/deploy-plesk.yml`. Các mục R6/S00–S16 và WordPress bên dưới là lịch sử.
+- Hai agent cùng làm: **Claude Code** phụ trách toàn bộ mảng Sàn Công Cụ Số `/tai-nguyen` (kể cả SEO, sitemap, prerender của mảng này); **Antigravity** phụ trách trang chủ, `/huong-dan`, `/tieu-chi`, `/founder` và hạ tầng phát hành.
+- Ranh giới file, vùng dùng chung và quy trình: `docs/agents/PHAN-CONG.md`. Ghi việc và yêu cầu bàn giao vào `docs/agents/HANDOFF.md` trước khi sửa vùng dùng chung.
+- Không push thẳng lên `main`; làm trên nhánh riêng (`claude/*`, `antigravity/*`), `npm run typecheck` và `npm run build` đạt rồi mới mở PR.
+
 # Quyền tự động thực hiện và phát hành — chỉ đạo ngày 01/11/2026
 
 - Chủ dự án yêu cầu: “làm tự động luôn, sau này khỏi hỏi xin duyệt”. Đây là quyền thường xuyên cho các thay đổi website mà chủ dự án giao, thay yêu cầu dừng xin duyệt từng bước/merge/phát hành ở các phần lịch sử bên dưới.
