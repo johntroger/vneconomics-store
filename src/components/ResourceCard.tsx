@@ -43,7 +43,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({ resource, onSelect }
 
         {/* Title */}
         <Link
-          to={`/tai-nguyen/${resource.slug}`}
+          to={`/san-pham/${resource.slug}`}
           onClick={handleCardClick}
           className="block group-hover:text-brand-600 transition-colors"
         >
@@ -69,7 +69,7 @@ export const ResourceCard: React.FC<ResourceCardProps> = ({ resource, onSelect }
       {/* Card Actions */}
       <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
         <Link
-          to={`/tai-nguyen/${resource.slug}`}
+          to={`/san-pham/${resource.slug}`}
           onClick={handleCardClick}
           className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:text-brand-800 transition-colors"
         >

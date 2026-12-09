@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, ChevronRight, SlidersHorizontal, X } from 'lucide-react';
 import { ProductCard } from '../components/ProductCard';
@@ -13,6 +13,7 @@ import { CompareDrawer } from '../components/catalog/CompareDrawer';
 import { useResourceCatalog } from '../hooks/useResourceCatalog';
 import { Resource } from '../types';
 import { useSEO } from '../utils/useSEO';
+import { resources } from '../data/resources';
 
 export const CatalogPage: React.FC = () => {
   const [selectedProduct, setSelectedProduct] = useState<Resource | null>(null);
@@ -36,12 +37,39 @@ export const CatalogPage: React.FC = () => {
   } = useResourceCatalog();
 
   // SEO (canonical always points to clean /tai-nguyen to avoid faceted duplicate indexing)
+  const catalogSchemas = useMemo(
+    () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: 'Sàn Công Cụ Số Có Biên Tập — VibeLab Việt',
+        url: 'https://store.vneconomics.com/tai-nguyen',
+        inLanguage: 'vi-VN',
+        isPartOf: { '@type': 'WebSite', name: 'VibeLab Việt', url: 'https://store.vneconomics.com/' },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: resources.length,
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://store.vneconomics.com/' },
+          { '@type': 'ListItem', position: 2, name: 'Sàn công cụ số', item: 'https://store.vneconomics.com/tai-nguyen' },
+        ],
+      },
+    ],
+    []
+  );
+
   useSEO({
+    jsonLdSchemas: catalogSchemas,
     title: state.q.trim()
       ? `Tìm kiếm "${state.q.trim()}" — Sàn Công Cụ Số | VibeLab Việt`
       : 'Sàn Công Cụ Số Có Biên Tập — VibeLab Việt',
     description:
-      'Khám phá và tra cứu hơn 800 công cụ số, AI tools, markdown converter tuyển chọn. Lọc theo nền tảng, tác vụ, giấy phép và cấu hình máy.',
+      `Tra cứu ${resources.length.toLocaleString('vi-VN')} công cụ số, AI tools và phần mềm mã nguồn mở có biên tập tiếng Việt. Lọc theo lĩnh vực, nền tảng, tác vụ, giấy phép và cấu hình máy.`,
     canonicalUrl: 'https://store.vneconomics.com/tai-nguyen',
     keywords: [
       'vibelab việt',
@@ -81,6 +109,13 @@ export const CatalogPage: React.FC = () => {
             </>
           )}
         </div>
+
+        <h1 className="text-lg sm:text-xl font-bold text-ink-900 mb-4">
+          Sàn Công Cụ Số Có Biên Tập{' '}
+          <span className="text-sm font-medium text-ink-500">
+            · {resources.length.toLocaleString('vi-VN')} công cụ mã nguồn mở, tóm tắt bằng tiếng Việt
+          </span>
+        </h1>
 
         {/* 2-COLUMN MARKETPLACE LAYOUT */}
         <div className="flex flex-col lg:flex-row items-start gap-4 sm:gap-6">

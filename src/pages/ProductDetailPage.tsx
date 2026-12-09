@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, Navigate } from 'react-router-dom';
 import { 
   Star, 
   ExternalLink, 
@@ -23,6 +23,19 @@ import { getProductCover } from '../utils/imageGenerator';
 import { ProductCard } from '../components/ProductCard';
 import { useSEO } from '../utils/useSEO';
 import { ReviewSection } from '../components/ReviewSection';
+import { resourceSlugAliases } from '../data/resourceAliases';
+
+const SITE = 'https://store.vneconomics.com';
+
+function formatStarCount(stars: number | null): string {
+  if (!stars) return 'Chưa có số liệu';
+  return stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : String(stars);
+}
+
+function formatObservedDate(iso: string): string {
+  const [y, m, d] = (iso || '').split('-');
+  return y && m && d ? `${d}/${m}/${y}` : iso;
+}
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -55,16 +68,6 @@ export const ProductDetailPage: React.FC = () => {
     slug: product.slug,
   }) : '';
 
-  // Calculate simulated sold count & rating
-  const soldCount = useMemo(() => {
-    if (!product) return 120;
-    const base = product.stars ? Math.floor(product.stars / 80) : 450;
-    return Math.max(120, base);
-  }, [product]);
-
-  const reviewCount = useMemo(() => {
-    return Math.floor(soldCount / 6) + 18;
-  }, [soldCount]);
 
   // AEO / GEO FAQ Questions & Answers
   const faqItems = useMemo(() => {
@@ -84,19 +87,19 @@ export const ProductDetailPage: React.FC = () => {
       },
       {
         q: `Mức độ kiểm chứng và an toàn của phần mềm này ra sao?`,
-        a: `Sản phẩm đã được đối chiếu trực tiếp với kho mã nguồn tại thời điểm quan sát (${product.observed_at}), đảm bảo nguồn gốc minh bạch và không can thiệp mã độc.`
+        a: `Ban biên tập đã đối chiếu thông tin với kho mã nguồn gốc của tác giả vào ngày ${formatObservedDate(product.observed_at)}. VibeLab Việt chỉ dẫn link về kho chính thức, không phân phối lại bản cài đặt. Bạn vẫn nên đọc README, kiểm tra giấy phép và chỉ tải bản phát hành từ nguồn gốc của tác giả.`
       }
     ];
   }, [product]);
 
   // SEO, AEO & GEO Structured Data
   useSEO({
-    title: product ? `${product.title} — Đánh Giá & Hướng Dẫn Kỹ Thuật | VibeLab Việt` : 'Chi tiết công cụ',
+    title: product ? `${product.title.split(':')[0].trim()}: công dụng, cài đặt, giấy phép | VibeLab Việt` : 'Chi tiết công cụ',
     description: product?.excerpt || 'Đánh giá chi tiết, thông số kỹ thuật và hướng dẫn sử dụng công cụ.',
-    canonicalUrl: product ? `https://store.vneconomics.com/san-pham/${product.slug}` : 'https://store.vneconomics.com/tai-nguyen',
-    ogImage: coverUrl,
-    ogType: 'product',
+    canonicalUrl: product ? `${SITE}/san-pham/${product.slug}` : `${SITE}/tai-nguyen`,
+    ogType: 'article',
     publishedTime: product?.observed_at,
+    modifiedTime: product?.observed_at,
     keywords: product ? [product.title.split(':')[0], product.category, product.need, 'công cụ AI', 'mã nguồn mở', 'vibelab việt'] : [],
     jsonLdSchemas: product ? [
       {
@@ -105,9 +108,11 @@ export const ProductDetailPage: React.FC = () => {
         'name': product.title,
         'description': product.excerpt,
         'url': `https://store.vneconomics.com/san-pham/${product.slug}`,
-        'image': coverUrl,
         'applicationCategory': product.category,
-        'operatingSystem': 'Windows, macOS, Linux',
+        'operatingSystem': product.requirements || 'Windows, macOS, Linux',
+        'license': product.license,
+        'sameAs': product.source_url,
+        'dateModified': product.observed_at,
         'offers': {
           '@type': 'Offer',
           'price': '0',
@@ -116,15 +121,8 @@ export const ProductDetailPage: React.FC = () => {
         },
         'author': {
           '@type': 'Organization',
-          'name': 'Cộng đồng Nhà phát triển Mã Nguồn Mở',
+          'name': product.source_url.replace(/^https?:\/\/(www\.)?github\.com\//, '').split('/')[0] || 'Tác giả mã nguồn mở',
           'url': product.source_url
-        },
-        'aggregateRating': {
-          '@type': 'AggregateRating',
-          'ratingValue': '5.0',
-          'reviewCount': reviewCount.toString(),
-          'bestRating': '5',
-          'worstRating': '1'
         }
       },
       {
@@ -167,6 +165,8 @@ export const ProductDetailPage: React.FC = () => {
   });
 
   if (!product) {
+    const aliasTarget = slug ? resourceSlugAliases[slug] : undefined;
+    if (aliasTarget) return <Navigate to={`/san-pham/${aliasTarget}`} replace />;
     return (
       <div className="bg-surface-100 min-h-[70vh] py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -228,7 +228,7 @@ export const ProductDetailPage: React.FC = () => {
                   </span>
                   <span className="bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3" />
-                    <span>EEAT VERIFIED</span>
+                    <span>Đã biên tập</span>
                   </span>
                 </div>
               </div>
@@ -262,7 +262,7 @@ export const ProductDetailPage: React.FC = () => {
                   className="flex items-center gap-1 text-ink-600 hover:text-brand-600 transition-colors"
                 >
                   <Heart className={`w-4 h-4 ${isLiked ? 'fill-red-500 text-red-500' : ''}`} />
-                  <span>Đã thích ({isLiked ? soldCount + 1 : soldCount})</span>
+                  <span>{isLiked ? 'Đã thích' : 'Thích'}</span>
                 </button>
               </div>
 
@@ -274,7 +274,7 @@ export const ProductDetailPage: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                  <span>Chuẩn EEAT</span>
+                  <span>Có biên tập</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <Truck className="w-3.5 h-3.5 text-brand-600 shrink-0" />
@@ -297,29 +297,19 @@ export const ProductDetailPage: React.FC = () => {
                   </h1>
                 </div>
 
-                {/* Rating, Reviews & Sold counts */}
+                {/* GitHub stars & ngày đối chiếu (số liệu thật từ dữ liệu biên tập) */}
                 <div className="flex items-center gap-4 mt-2.5 text-xs text-ink-500 pb-3 border-b border-slate-100 flex-wrap">
                   <div className="flex items-center gap-1 border-r border-slate-200 pr-4">
-                    <span className="font-bold text-brand-600 underline text-sm">5.0</span>
-                    <div className="flex text-amber-500">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                      ))}
-                    </div>
+                    <Star className="w-3.5 h-3.5 fill-current text-amber-500" />
+                    <span className="font-bold text-ink-800">{formatStarCount(product.stars)}</span>
+                    <span className="text-ink-500 ml-1">sao GitHub</span>
                   </div>
-
                   <div className="border-r border-slate-200 pr-4">
-                    <span className="font-bold text-ink-800 underline">{reviewCount}</span>
-                    <span className="text-ink-500 ml-1">Đánh Giá</span>
+                    <span className="text-ink-500">Đối chiếu ngày </span>
+                    <span className="font-bold text-ink-800">{formatObservedDate(product.observed_at)}</span>
                   </div>
-
-                  <div className="border-r border-slate-200 pr-4">
-                    <span className="font-bold text-ink-800">{soldCount.toLocaleString()}</span>
-                    <span className="text-ink-500 ml-1">Lượt Dùng</span>
-                  </div>
-
                   <span className="text-ink-400 text-[11px]">
-                    Kiểm định độc lập
+                    Số sao lấy từ GitHub tại ngày đối chiếu
                   </span>
                 </div>
               </div>
@@ -339,7 +329,7 @@ export const ProductDetailPage: React.FC = () => {
                   </div>
                 </div>
                 <p className="text-xs text-ink-600 leading-relaxed">
-                  Công cụ được kiểm chứng độc lập theo chuẩn EEAT của Vneconomics, dẫn trực tiếp về kho lưu trữ tác giả trên GitHub.
+                  Ban biên tập VibeLab Việt tóm tắt công dụng, điều kiện và giới hạn bằng tiếng Việt, kèm link về kho lưu trữ gốc của tác giả.
                 </p>
               </div>
 
@@ -412,7 +402,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="pt-3 border-t border-slate-100 flex items-center gap-2 text-xs text-ink-600">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span className="font-semibold text-ink-800">Cam Kết Vneconomics:</span>
-                <span className="text-ink-500">Mã nguồn nguyên bản, không chèn link độc hại</span>
+                <span className="text-ink-500">Chỉ dẫn link về kho gốc của tác giả, không phân phối lại bản cài</span>
               </div>
 
             </div>
@@ -436,7 +426,7 @@ export const ProductDetailPage: React.FC = () => {
                 <span>Ban Biên Tập VibeLab Việt</span>
                 <CheckCircle2 className="w-3.5 h-3.5 text-brand-600 fill-brand-600" />
               </h3>
-              <p className="text-[11px] text-ink-400 mt-0.5">Thẩm định độc lập • Vneconomics</p>
+              <p className="text-[11px] text-ink-400 mt-0.5">Biên tập độc lập • Vneconomics</p>
               <div className="flex items-center gap-2 mt-2">
                 <a
                   href="https://github.com/johntroger/vneconomics-store"
@@ -460,12 +450,12 @@ export const ProductDetailPage: React.FC = () => {
 
           <div className="grid grid-cols-3 gap-6 text-xs text-ink-600 border-t md:border-t-0 md:border-l border-slate-200 pt-4 md:pt-0 md:pl-6">
             <div>
-              <span className="text-ink-400 block text-[11px]">Đánh Giá</span>
-              <span className="font-bold text-brand-600 text-sm">5.0 (Chuẩn EEAT)</span>
+              <span className="text-ink-400 block text-[11px]">Biên Tập</span>
+              <span className="font-bold text-brand-600 text-sm">Tiếng Việt</span>
             </div>
             <div>
               <span className="text-ink-400 block text-[11px]">Sản Phẩm</span>
-              <span className="font-bold text-brand-600 text-sm">100 công cụ</span>
+              <span className="font-bold text-brand-600 text-sm">{resources.length.toLocaleString('vi-VN')} công cụ</span>
             </div>
             <div>
               <span className="text-ink-400 block text-[11px]">Tỉ Lệ Minh Bạch</span>
@@ -473,7 +463,7 @@ export const ProductDetailPage: React.FC = () => {
             </div>
             <div>
               <span className="text-ink-400 block text-[11px]">Cập Nhật</span>
-              <span className="font-bold text-ink-800 text-sm">Tháng 11/2026</span>
+              <span className="font-bold text-ink-800 text-sm">{formatObservedDate(product.observed_at)}</span>
             </div>
             <div>
               <span className="text-ink-400 block text-[11px]">Chính Sách</span>
@@ -539,7 +529,7 @@ export const ProductDetailPage: React.FC = () => {
           {/* MÔ TẢ SẢN PHẨM */}
           <div className="space-y-4 pt-4 border-t border-slate-100">
             <h2 className="text-sm font-bold uppercase tracking-wider bg-slate-50 p-3 rounded text-ink-900 border-l-4 border-brand-600">
-              MÔ TẢ CHI TIẾT & HƯỚNG DẪN THỰC THI (EEAT)
+              MÔ TẢ CHI TIẾT & HƯỚNG DẪN THỰC HIỆN
             </h2>
 
             {/* Hardware warning if any */}
@@ -585,7 +575,7 @@ export const ProductDetailPage: React.FC = () => {
           {/* BÁO CÁO THẨM ĐỊNH EEAT & AEO/GEO FAQ */}
           <div className="space-y-4 pt-4 border-t border-slate-100">
             <h2 className="text-sm font-bold uppercase tracking-wider bg-slate-50 p-3 rounded text-ink-900 border-l-4 border-brand-600">
-              HỎI ĐÁP AEO / GEO & THẨM ĐỊNH EEAT
+              CÂU HỎI THƯỜNG GẶP
             </h2>
             <div className="space-y-3">
               {faqItems.map((f, fIdx) => (

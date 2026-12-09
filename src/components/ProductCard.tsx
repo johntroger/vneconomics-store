@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Star, ShieldCheck, Heart, GitBranch, ArrowUpRight, Eye, Scale } from 'lucide-react';
 import { Resource } from '../types';
 import { getProductCover } from '../utils/imageGenerator';
+import { shortLicense } from '../utils/license';
 
 interface ProductCardProps {
   product: Resource;
@@ -105,11 +106,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         )}
 
-        {/* Bottom Tag: EEAT Verified */}
+        {/* Bottom Tag: biên tập */}
         <div className="absolute bottom-2 left-2">
           <span className="bg-emerald-700/90 text-white text-[9px] font-bold px-1.5 py-0.5 rounded shadow-2xs uppercase tracking-wider flex items-center gap-1 backdrop-blur-2xs">
             <ShieldCheck className="w-3 h-3" />
-            <span>EEAT VERIFIED</span>
+            <span>Đã biên tập</span>
           </span>
         </div>
       </div>
@@ -152,7 +153,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
           <div className="flex items-center gap-1 text-[11px] font-medium text-ink-600 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded">
             <GitBranch className="w-3 h-3 text-slate-400" />
-            <span className="truncate max-w-[90px]">{product.license ? product.license.split(' ')[0] : 'Open Source'}</span>
+            <span className="truncate max-w-[90px]">{shortLicense(product.license)}</span>
           </div>
         </div>
 
