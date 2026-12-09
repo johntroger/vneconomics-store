@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { resources } from '../data/resources';
 import { Github, ShieldCheck, Heart, UserCheck } from 'lucide-react';
 
 export const Footer: React.FC = () => {
@@ -57,7 +58,7 @@ export const Footer: React.FC = () => {
                 <Link to="/" className="text-ink-600 hover:text-brand-600 transition-colors">Trang chủ</Link>
               </li>
               <li>
-                <Link to="/tai-nguyen" className="text-ink-600 hover:text-brand-600 transition-colors">Tất cả tài nguyên (100+)</Link>
+                <Link to="/tai-nguyen" className="text-ink-600 hover:text-brand-600 transition-colors">Tất cả tài nguyên ({resources.length.toLocaleString('vi-VN')})</Link>
               </li>
               <li>
                 <Link to="/huong-dan" className="text-ink-600 hover:text-brand-600 transition-colors">Hướng dẫn thực hành</Link>
