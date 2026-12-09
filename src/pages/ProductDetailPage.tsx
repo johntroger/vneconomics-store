@@ -24,6 +24,7 @@ import { ProductCard } from '../components/ProductCard';
 import { useSEO } from '../utils/useSEO';
 import { ReviewSection } from '../components/ReviewSection';
 import { resourceSlugAliases } from '../data/resourceAliases';
+import { ResourceContent } from '../components/ResourceContent';
 
 const SITE = 'https://store.vneconomics.com';
 
@@ -546,9 +547,9 @@ export const ProductDetailPage: React.FC = () => {
             )}
 
             {/* Article Content */}
-            <div 
+            <ResourceContent
+              resource={product}
               className="article-prose text-xs sm:text-sm text-ink-700 leading-relaxed pt-2"
-              dangerouslySetInnerHTML={{ __html: product.content }}
             />
             {relatedGuides.length > 0 && (
               <div className="mt-6 p-4 rounded-xl bg-brand-50/70 border border-brand-200 space-y-2.5">

@@ -11,9 +11,9 @@ Chủ dự án Tung Tran giao **Claude Code toàn quyền phụ trách mảng S�
 
 - Trang: `src/pages/CatalogPage.tsx`, `ProductDetailPage.tsx`, `ResourceDetailPage.tsx`, `CategoryPage.tsx`, `DomainPage.tsx` (URL `/tai-nguyen`, `/san-pham/:slug`, `/tai-nguyen/:slug`, `/danh-muc/:slug`, `/linh-vuc/:slug`).
 - Thành phần: `src/components/catalog/*`, `ProductCard.tsx`, `ResourceCard.tsx`, `ResourceDetailModal.tsx`, `ReviewSection.tsx`.
-- Logic: `src/hooks/useResourceCatalog.ts`, `src/utils/search.ts`, `facetExtractor.ts`, `domainClassifier.ts`, `imageGenerator.ts`, `license.ts`.
+- Logic: `src/hooks/useResourceCatalog.ts`, `src/hooks/useResourceContent.ts`, `src/components/ResourceContent.tsx`, `src/utils/search.ts`, `facetExtractor.ts`, `domainClassifier.ts`, `imageGenerator.ts`, `license.ts`.
 - Dữ liệu: `src/data/resources.ts`, `src/data/categories.ts`, `src/data/resourceAliases.ts`.
-- SEO/build của sàn: `scripts/prerender-catalog.mjs`, `scripts/lib/catalog-data.mjs`, khối "Sàn công cụ" trong `public/.htaccess`.
+- SEO/build của sàn: `scripts/prerender-catalog.mjs`, `scripts/lib/catalog-data.mjs`, `scripts/lib/vite-resource-split.mjs`, khối "Sàn công cụ" trong `public/.htaccess`.
 
 ## Antigravity sở hữu
 
@@ -24,7 +24,7 @@ Chủ dự án Tung Tran giao **Claude Code toàn quyền phụ trách mảng S�
 
 ## Vùng dùng chung (ghi vào HANDOFF trước khi sửa)
 
-`src/App.tsx`, `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/index.css`, `tailwind.config.js`, `src/types/index.ts`, `src/utils/useSEO.ts`, `src/main.tsx`, `index.html`, `scripts/generate-sitemap.mjs`, `public/*`, `package.json`, `package-lock.json`, `AGENTS.md`.
+`src/App.tsx`, `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/index.css`, `tailwind.config.js`, `src/types/index.ts`, `src/utils/useSEO.ts`, `src/main.tsx`, `index.html`, `vite.config.ts`, `scripts/generate-sitemap.mjs`, `public/*`, `package.json`, `package-lock.json`, `AGENTS.md`.
 
 - Sửa nhỏ, commit riêng; chỉ **thêm** trường vào `src/types/index.ts`, không đổi tên/xóa trường đang dùng.
 - Không format lại cả file dùng chung.
@@ -45,3 +45,4 @@ Chủ dự án Tung Tran giao **Claude Code toàn quyền phụ trách mảng S�
 - Gộp công cụ trùng: thêm slug cũ vào `src/data/resourceAliases.ts` **và** khối 301 trong `public/.htaccess`.
 - Không hiển thị hay khai báo schema điểm đánh giá, lượt dùng, lượt bán không có dữ liệu thật (chính sách spam của Google về đánh giá tự tạo).
 - `npm run build` tự sinh sitemap (lastmod = `observed_at`) và HTML prerender `dist/_pre/` cho mọi URL của sàn.
+- Dữ liệu ở trình duyệt: `resources` chỉ là chỉ mục (không có `content`). Nội dung bài tải theo yêu cầu từ `/data/content/<slug>.<hash>.json` qua `useResourceContent()` / `<ResourceContent />`. Script Node (sitemap, prerender) đọc file nguồn đầy đủ qua `scripts/lib/catalog-data.mjs`.

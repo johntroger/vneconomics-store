@@ -11,8 +11,14 @@ export interface Resource {
   requirements: string;
   license: string;
   observed_at: string;
-  content: string;
+  /** HTML bài viết. Có trong file nguồn; ở trình duyệt được tải riêng qua useResourceContent(). */
+  content?: string;
   tags?: string[];
+  /** Lĩnh vực đã phân loại sẵn lúc build (xem scripts/lib/vite-resource-split.mjs). */
+  domains?: string[];
+  coreDomains?: string[];
+  /** Mã băm nội dung, dùng cho đường dẫn /data/content/<slug>.<hash>.json. */
+  contentHash?: string;
 }
 
 export interface GuideTroubleItem {

@@ -398,6 +398,10 @@ const CORE_LOGISTICS_SLUGS = new Set([
 ]);
 
 export function classifyResourceDomains(item: Resource): DomainClassification {
+  // Ở trình duyệt, chỉ mục không có `content`: dùng kết quả đã phân loại lúc build
+  if (item.domains && item.coreDomains && !item.content) {
+    return { domains: item.domains as DomainKey[], coreDomains: item.coreDomains as DomainKey[] };
+  }
   const slug = (item.slug || '').toLowerCase();
   const title = item.title || '';
   const excerpt = item.excerpt || '';
