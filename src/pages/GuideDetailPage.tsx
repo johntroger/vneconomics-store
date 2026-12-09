@@ -88,7 +88,7 @@ export const GuideDetailPage: React.FC = () => {
   // SEO, AEO & GEO Structured Data
   useSEO({
     title: guide ? `${guide.title} — Hướng Dẫn Thực Hành | VibeLab Việt` : 'Bài viết hướng dẫn',
-    description: guide?.excerpt || 'Hướng dẫn thực hành chi tiết từng bước theo chuẩn EEAT.',
+    description: guide?.excerpt || 'Hướng dẫn thực hành chi tiết từng bước, biên tập theo tiêu chí VibeLab.',
     canonicalUrl: guide
       ? `https://store.vneconomics.com/huong-dan/${guide.slug}`
       : 'https://store.vneconomics.com/huong-dan',
@@ -746,11 +746,11 @@ export const GuideDetailPage: React.FC = () => {
               </section>
             )}
 
-            {/* EEAT Validation Guarantee */}
+            {/* Editorial Verification Note */}
             <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <p className="font-bold">Cam kết kiểm chứng thực nghiệm (EEAT)</p>
+                <p className="font-bold">Ghi chú kiểm chứng thực nghiệm</p>
                 <p className="leading-relaxed">
                   {guide.validationNote ||
                     'Bài viết đã được thực nghiệm và xác nhận khả năng khôi phục nguyên trạng trước khi phát hành.'}

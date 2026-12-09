@@ -4,11 +4,11 @@ import { useSEO } from '../utils/useSEO';
 
 export const CriteriaPage: React.FC = () => {
   useSEO({
-    title: 'Tiêu Chí Tuyển Chọn & Biên Tập Chuẩn EEAT — VibeLab Việt',
+    title: 'Tiêu Chí Tuyển Chọn & Biên Tập — VibeLab Việt',
     description:
-      'Tiêu chí thẩm định và biên tập công cụ số tại VibeLab Việt: dẫn nguồn gốc tác giả, minh bạch điều kiện và giới hạn trước khi sử dụng.',
+      'Tiêu chí tuyển chọn và biên tập công cụ số tại VibeLab Việt (tham khảo nguyên tắc E-E-A-T của Google): dẫn nguồn gốc tác giả, minh bạch điều kiện và giới hạn trước khi sử dụng.',
     canonicalUrl: 'https://store.vneconomics.com/tieu-chi',
-    keywords: ['tiêu chí EEAT', 'thẩm định công cụ', 'VibeLab Việt', 'Vneconomics Store'],
+    keywords: ['tiêu chí VibeLab', 'nguyên tắc E-E-A-T', 'biên tập công cụ', 'VibeLab Việt', 'Vneconomics Store'],
   });
 
   return (
