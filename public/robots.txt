@@ -2,8 +2,8 @@
 User-agent: *
 Allow: /
 
-# Host
-Host: https://store.vneconomics.com
+# Bản HTML prerender nội bộ, chỉ phục vụ qua URL chuẩn
+Disallow: /_pre/
 
 # Sitemap
 Sitemap: https://store.vneconomics.com/sitemap.xml
