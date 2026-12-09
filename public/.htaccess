@@ -38,6 +38,18 @@
   RewriteRule ^ index.html [L]
 </IfModule>
 
+# ===== Cache (Claude Code, 09/12/2026) =====
+# HTML (index.html và bản prerender) luôn hỏi lại máy chủ, để sau mỗi lần deploy trình duyệt
+# không giữ HTML cũ trỏ tới file JS cũ. File JS/CSS và nội dung bài có mã băm trong tên nên cache lâu.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.[0-9a-f]{10}\.json$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
 # Chặn truy cập trực tiếp file nhạy cảm
 <FilesMatch "(\.env|\.sql|\.jsonl|_store\.json|config\.php)$">
   Order allow,deny
