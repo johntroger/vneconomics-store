@@ -293,7 +293,7 @@ const CORE_ADMIN_LEGAL_SLUGS = new Set([
   'stirling-pdf',
   'ocrmypdf',
   'onlyoffice',
-  'nextcloud-server',
+  'nextcloud',
   'plane',
   'erpnext',
   'odoo',

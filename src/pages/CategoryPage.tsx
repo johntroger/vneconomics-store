@@ -70,7 +70,7 @@ export const CategoryPage: React.FC = () => {
 
   useSEO({
     title: category
-      ? `${category.name} — Tuyển Chọn Công Cụ Số Chuẩn EEAT | VibeLab Việt`
+      ? `${category.name}: ${categoryTotal} công cụ số tuyển chọn | VibeLab Việt`
       : 'Danh mục công cụ',
     description:
       category?.description ||
@@ -188,7 +188,7 @@ export const CategoryPage: React.FC = () => {
                 </span>
                 <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  Đã thẩm định EEAT
+                  Biên tập theo tiêu chí VibeLab
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink-900">
@@ -335,7 +335,7 @@ export const CategoryPage: React.FC = () => {
             <div className="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8 space-y-6 text-ink-800 shadow-soft">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">
-                  TIÊU CHUẨN EEAT & ĐÁNH GIÁ CHUYÊN MÔN
+                  TIÊU CHÍ BIÊN TẬP & ĐÁNH GIÁ CHUYÊN MÔN
                 </span>
                 <h2 className="text-lg font-bold text-ink-900 mt-2">
                   Tổng quan thẩm định & Hướng dẫn sử dụng ngành {category.name}

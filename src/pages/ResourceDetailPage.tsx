@@ -162,7 +162,7 @@ export const ResourceDetailPage: React.FC = () => {
                 {relatedResources.map((rel) => (
                   <Link
                     key={rel.id}
-                    to={`/tai-nguyen/${rel.slug}`}
+                    to={`/san-pham/${rel.slug}`}
                     className="block group"
                   >
                     <h4 className="text-xs font-bold text-ink-900 group-hover:text-brand-600 transition-colors line-clamp-2">

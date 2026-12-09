@@ -1,5 +1,6 @@
 import { Resource } from '../types';
 import { classifyResourceDomains, DomainKey } from './domainClassifier';
+import { shortLicense } from './license';
 
 export type PlatformKey = 'web' | 'desktop' | 'docker' | 'cli' | 'mobile';
 export type LanguageKey = 'python' | 'nodejs' | 'rust' | 'go';
@@ -195,7 +196,7 @@ export function enrichResource(item: Resource): EnrichedResource {
     platforms: extractPlatforms(req, brief),
     languages: extractLanguages(req),
     licenseGroup: license.group,
-    licenseShort: license.short,
+    licenseShort: shortLicense(item.license),
     hardware: extractHardware(req),
     subTags,
     hasGuide: /hướng dẫn|thực hành|claude|antigravity/i.test(brief),

@@ -72,7 +72,7 @@ export const DomainPage: React.FC = () => {
 
   useSEO({
     title: domain
-      ? `Công Cụ Mã Nguồn Mở Ngành ${domain.name} — VibeLab Việt`
+      ? `Công cụ mã nguồn mở ngành ${domain.name} | VibeLab Việt`
       : 'Lĩnh vực công cụ',
     description:
       domain?.description ||
@@ -189,7 +189,7 @@ export const DomainPage: React.FC = () => {
                 </span>
                 <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  Đã thẩm định EEAT
+                  Biên tập theo tiêu chí VibeLab
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink-900">
@@ -354,7 +354,7 @@ export const DomainPage: React.FC = () => {
             <div className="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8 space-y-6 text-ink-800 shadow-soft">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">
-                  TIÊU CHUẨN EEAT & ĐÁNH GIÁ CHUYÊN NGÀNH
+                  TIÊU CHÍ BIÊN TẬP & ĐÁNH GIÁ CHUYÊN NGÀNH
                 </span>
                 <h2 className="text-lg font-bold text-ink-900 mt-2">
                   Ứng dụng phần mềm mã nguồn mở trong lĩnh vực {domain.name}

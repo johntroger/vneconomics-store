@@ -84,7 +84,7 @@ export const ResourceDetailModal: React.FC<ResourceDetailModalProps> = ({ resour
         {/* Sticky footer actions */}
         <div className="sticky bottom-0 bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <Link
-            to={`/tai-nguyen/${resource.slug}`}
+            to={`/san-pham/${resource.slug}`}
             onClick={onClose}
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-600 hover:text-brand-800"
           >

@@ -9,6 +9,28 @@
     Header set X-XSS-Protection "1; mode=block"
   </IfModule>
 
+  # ===== Sàn công cụ /tai-nguyen (Claude Code phụ trách) =====
+  # URL chi tiết chuẩn là /san-pham/<slug>; link cũ /tai-nguyen/<slug> chuyển hướng 301
+  RewriteRule ^tai-nguyen/([^/]+)/?$ /san-pham/$1 [R=301,L]
+
+  # Slug cũ của các công cụ trùng lặp đã gộp (đồng bộ với src/data/resourceAliases.ts)
+  RewriteRule ^san-pham/tesseract\-ocr/?$ /san-pham/tesseract [R=301,L]
+  RewriteRule ^san-pham/trilium/?$ /san-pham/trilium-notes [R=301,L]
+  RewriteRule ^san-pham/lancedb/?$ /san-pham/ollama [R=301,L]
+  RewriteRule ^san-pham/anythingllm/?$ /san-pham/anything-llm [R=301,L]
+  RewriteRule ^san-pham/codex\-cli/?$ /san-pham/codex [R=301,L]
+  RewriteRule ^san-pham/quickwit/?$ /san-pham/faster-whisper [R=301,L]
+  RewriteRule ^san-pham/manim/?$ /san-pham/manim-ce [R=301,L]
+  RewriteRule ^san-pham/apache\-superset/?$ /san-pham/superset [R=301,L]
+  RewriteRule ^san-pham/apache\-echarts/?$ /san-pham/echarts [R=301,L]
+  RewriteRule ^san-pham/nextcloud\-server/?$ /san-pham/nextcloud [R=301,L]
+
+  # Phục vụ HTML prerender (scripts/prerender-catalog.mjs) cho bot không chạy JavaScript
+  RewriteCond %{REQUEST_URI} ^/(tai-nguyen|san-pham|danh-muc|linh-vuc)(/|$)
+  RewriteCond %{DOCUMENT_ROOT}/_pre%{REQUEST_URI}.html -f
+  RewriteRule ^ _pre%{REQUEST_URI}.html [L]
+  # ===== Hết phần sàn công cụ =====
+
   # SPA Routing: Route non-existing files/directories to index.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

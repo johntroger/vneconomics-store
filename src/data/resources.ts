@@ -62,21 +62,6 @@ export const resources: Resource[] = [
     "content": "<h3>Tóm tắt nhanh</h3><p>OCRmyPDF là công cụ chuyên nghiệp biến các file PDF scan dạng ảnh 'chết' thành tài liệu có thể bôi đen, sao chép chữ và tìm kiếm nhanh bằng tổ hợp phím Ctrl+F.</p><h2>OCRmyPDF giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Bạn nhận được tập tài liệu scan hoặc sách PDF dạng ảnh nhưng không thể tìm kiếm từ khóa, không thể sao chép văn bản, phải gõ lại từng từ bằng tay vô cùng mất thời gian.</li><li><strong>Giải pháp từ OCRmyPDF:</strong> OCRmyPDF tự động quét qua từng trang, nhận diện chữ bằng AI và chèn một lớp văn bản vô hình chuẩn xác ngay bên dưới ảnh scan gốc.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Tìm kiếm tức thì (Searchable PDF):</strong> Giúp bạn tìm nhanh điều khoản hợp đồng hoặc số liệu trong tài liệu scan hàng trăm trang.</li><li>✨ <strong>Tự động làm sạch trang scan:</strong> Tự xoay đúng chiều, làm thẳng trang bị nghiêng và khử nhiễu hình ảnh.</li><li>🔒 <strong>Bảo toàn tài liệu gốc:</strong> Giữ nguyên 100% hình ảnh scan nguyên bản, không làm biến dạng bố cục.</li><li>🌐 <strong>Hỗ trợ tiếng Việt:</strong> Nhận diện tốt dấu tiếng Việt khi kết hợp với bộ dữ liệu ngôn ngữ Tesseract.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Nhân viên văn phòng, lưu trữ tài liệu số hóa công văn, chứng từ.</li><li>Luật sư, nhà nghiên cứu cần đọc và tra cứu tài liệu scan cũ.</li><li>Sinh viên số hóa giáo trình, sách tham khảo để học tập.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
   },
   {
-    "id": 5,
-    "slug": "tesseract-ocr",
-    "title": "Tesseract OCR: Động cơ nhận dạng chữ từ hình ảnh mã nguồn mở hàng đầu thế giới",
-    "excerpt": "Động cơ OCR nổi tiếng được Google tài trợ, hỗ trợ nhận dạng chữ từ hình ảnh với hơn 100 ngôn ngữ, bao gồm cả tiếng Việt.",
-    "category": "Tài liệu và công việc văn phòng",
-    "need": "Chuyển đổi tài liệu",
-    "stars": 77153,
-    "source_url": "https://github.com/tesseract-ocr/tesseract",
-    "repo_id": "22887094",
-    "requirements": "Tương thích Windows, Linux, macOS. Có sẵn gói cài đặt và thư viện liên kết cho Python, C++, Java.",
-    "license": "Mã nguồn mở theo giấy phép Apache 2.0. Miễn phí cho mọi mục đích thương mại.",
-    "observed_at": "2026-10-25",
-    "content": "<h3>Tóm tắt nhanh</h3><p>Tesseract OCR là động cơ trích xuất văn bản từ hình ảnh (OCR) mạnh mẽ và phổ biến nhất trên thế giới, do Google duy trì và phát triển dựa trên mạng nơ-ron học sâu (LSTM).</p><h2>Tesseract OCR giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Bạn cần nhận diện chữ từ hóa đơn, biển hiệu, ảnh chụp màn hình hoặc giấy tờ nhưng các dịch vụ đám mây (Google Vision, AWS) tính phí đắt đỏ cho mỗi lượt gọi API.</li><li><strong>Giải pháp từ Tesseract OCR:</strong> Tesseract OCR cung cấp động cơ nhận diện chữ miễn phí 100%, chạy trực tiếp trên CPU máy tính của bạn với tốc độ cực nhanh.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hỗ trợ hơn 100 ngôn ngữ:</strong> Nhận dạng chính xác tiếng Việt, tiếng Anh, tiếng Trung, tiếng Nhật...</li><li>🧠 <strong>Mạng nơ-ron học sâu:</strong> Khả năng đọc chữ in với độ chính xác cao.</li><li>💸 <strong>Tiết kiệm hàng nghìn USD:</strong> Xử lý hàng triệu hình ảnh mà không tốn một đồng chi phí API.</li><li>🛠️ <strong>Tích hợp dễ dàng:</strong> Được hỗ trợ bởi hầu hết các ngôn ngữ lập trình phổ biến (Python pytesseract, Node.js...).</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Lập trình viên xây dựng ứng dụng đọc hóa đơn, số hóa tài liệu tự động.</li><li>Kỹ sư dữ liệu cần bóc tách văn bản từ kho ảnh số lượng lớn.</li><li>Người dùng kỹ thuật muốn tự động hóa thao tác nhập liệu.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
-  },
-  {
     "id": 6,
     "slug": "tabula",
     "title": "Tabula: Trích xuất bảng biểu dữ liệu từ file PDF sang Excel/CSV trong nháy mắt",
@@ -482,21 +467,6 @@ export const resources: Resource[] = [
     "content": "<h3>Tóm tắt nhanh</h3><p>Open WebUI là giao diện trò chuyện AI mã nguồn mở hoàn chỉnh và đẳng cấp nhất hiện nay, mang lại trải nghiệm sử dụng y hệt ChatGPT Plus nhưng chạy hoàn toàn trên máy chủ của bạn.</p><h2>Open WebUI giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Dùng Ollama bằng màn hình đen dòng lệnh (Terminal) rất đơn điệu, không thể tải ảnh, không có lịch sử trò chuyện và không thể chia sẻ cho người khác cùng dùng.</li><li><strong>Giải pháp từ Open WebUI:</strong> Open WebUI cung cấp giao diện web hiện đại, hỗ trợ nhiều người dùng, cho phép tải tài liệu PDF để hỏi đáp, tạo ảnh nghệ thuật và tìm kiếm web thông minh.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>🎨 <strong>Trải nghiệm chuẩn ChatGPT:</strong> Giao diện tối/sáng mượt mà, phân loại đoạn chat theo thư mục, gắn thẻ thông minh.</li><li>📚 <strong>Hỏi đáp tài liệu (RAG):</strong> Kéo thả file PDF, Word vào khung chat để AI tóm tắt và trích xuất câu trả lời.</li><li>👥 <strong>Phân quyền nhiều người dùng:</strong> Quản trị viên có thể quản lý tài khoản thành viên trong gia đình hoặc công ty.</li><li>🌐 <strong>Tìm kiếm Internet:</strong> Tích hợp tự động tìm kiếm Google / DuckDuckGo để cập nhật tin tức thời gian thực.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng Ollama muốn có giao diện chat đồ họa đẹp mắt và tiện nghi.</li><li>Doanh nghiệp muốn tự triển khai 'ChatGPT nội bộ' riêng cho toàn thể nhân viên.</li><li>Người thích lưu trữ lịch sử trò chuyện AI bảo mật trên máy cá nhân.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
   },
   {
-    "id": 33,
-    "slug": "anythingllm",
-    "title": "AnythingLLM: Giải pháp chạy và tương tác với mô hình AI cục bộ bảo mật",
-    "excerpt": "Trải nghiệm sức mạnh của các mô hình ngôn ngữ lớn (LLM) ngay trên máy tính của bạn mà không lo lộ lọt thông tin cá nhân.",
-    "category": "AI trên máy và không gian trò chuyện",
-    "need": "Chọn môi trường AI",
-    "stars": 67521,
-    "source_url": "https://github.com/Mintplex-Labs/anything-llm",
-    "repo_id": "649170660",
-    "requirements": "Hỗ trợ các nền tảng phổ biến (Windows, macOS, Linux hoặc Docker). Xem chi tiết tại kho mã nguồn chính thức.",
-    "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
-    "observed_at": "2026-10-25",
-    "content": "<h3>Tóm tắt nhanh</h3><p>AnythingLLM là công cụ hỗ trợ người dùng chạy, quản lý và trò chuyện với các mô hình trí tuệ nhân tạo (AI) trực tiếp trên phần cứng máy tính của mình.</p><h2>AnythingLLM giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Dùng các dịch vụ AI trực tuyến có nguy cơ bị lộ dữ liệu nhạy cảm của công ty, bị giới hạn số lượng câu hỏi mỗi ngày và phụ thuộc vào kết nối mạng.</li><li><strong>Giải pháp từ AnythingLLM:</strong> AnythingLLM đưa mô hình AI về chạy hoàn toàn offline trên máy tính, phản hồi tức thì và bảo vệ quyền riêng tư 100%.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu chọn môi trường ai, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp chọn môi trường ai an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
-  },
-  {
     "id": 34,
     "slug": "ragflow",
     "title": "RAGFlow: Giải pháp chạy và tương tác với mô hình AI cục bộ bảo mật",
@@ -600,21 +570,6 @@ export const resources: Resource[] = [
     "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
     "observed_at": "2026-10-25",
     "content": "<h3>Tóm tắt nhanh</h3><p>LiteLLM là công cụ hỗ trợ người dùng chạy, quản lý và trò chuyện với các mô hình trí tuệ nhân tạo (AI) trực tiếp trên phần cứng máy tính của mình.</p><h2>LiteLLM giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Dùng các dịch vụ AI trực tuyến có nguy cơ bị lộ dữ liệu nhạy cảm của công ty, bị giới hạn số lượng câu hỏi mỗi ngày và phụ thuộc vào kết nối mạng.</li><li><strong>Giải pháp từ LiteLLM:</strong> LiteLLM đưa mô hình AI về chạy hoàn toàn offline trên máy tính, phản hồi tức thì và bảo vệ quyền riêng tư 100%.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu chọn môi trường ai, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp chọn môi trường ai an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
-  },
-  {
-    "id": 41,
-    "slug": "codex-cli",
-    "title": "Codex CLI: Trợ lý AI thông minh hỗ trợ lập trình và phát triển phần mềm",
-    "excerpt": "Tăng tốc độ viết mã, tự động sửa lỗi và điều hướng dự án phần mềm với sự trợ giúp của AI agent thế hệ mới.",
-    "category": "Coding agent và cách làm dự án",
-    "need": "Làm việc với coding agent",
-    "stars": 130820,
-    "source_url": "https://github.com/openai/codex",
-    "repo_id": "965415649",
-    "requirements": "Hỗ trợ các nền tảng phổ biến (Windows, macOS, Linux hoặc Docker). Xem chi tiết tại kho mã nguồn chính thức.",
-    "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
-    "observed_at": "2026-10-25",
-    "content": "<h3>Tóm tắt nhanh</h3><p>Codex CLI là công cụ trợ lý lập trình thông minh (Coding Agent), có khả năng đọc hiểu toàn bộ cấu trúc dự án và trực tiếp chỉnh sửa mã nguồn theo yêu cầu của bạn.</p><h2>Codex CLI giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Lập trình viên mất quá nhiều thời gian cho các công việc lặp lại, tìm lỗi cú pháp hoặc phải tự viết các đoạn mã boilerplate tẻ nhạt.</li><li><strong>Giải pháp từ Codex CLI:</strong> Codex CLI tự động hóa việc viết mã, sinh kiểm thử và hỗ trợ gỡ lỗi ngay trong môi trường làm việc của bạn.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu làm việc với coding agent, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp làm việc với coding agent an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
   },
   {
     "id": 42,
@@ -1067,21 +1022,6 @@ export const resources: Resource[] = [
     "content": "<h3>Tóm tắt nhanh</h3><p>Whisper là mô hình AI nhận dạng tiếng nói (Speech-to-Text) do OpenAI phát triển, được huấn luyện trên hơn 680.000 giờ dữ liệu âm thanh đa ngôn ngữ trên toàn cầu.</p><h2>Whisper giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Việc chép lại biên bản cuộc họp, phỏng vấn báo chí hoặc làm phụ đề video thủ công tốn hàng giờ đồng hồ, các phần mềm thương mại thì nhận diện tiếng Việt rất kém.</li><li><strong>Giải pháp từ Whisper:</strong> Whisper tự động nghe và chuyển đổi toàn bộ âm thanh thành văn bản với độ chính xác kinh ngạc, có sẵn dấu câu chuẩn và mốc thời gian (Timestamps) khớp từng giây.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Nhận diện tiếng Việt xuất sắc:</strong> Hiểu rõ ngữ điệu, từ ngữ chuyên ngành và các dấu câu tiếng Việt.</li><li>🎬 <strong>Tạo phụ đề video tự động:</strong> Xuất thẳng ra định dạng file phụ đề `.srt`, `.vtt` chuẩn xác để dựng video.</li><li>🔒 <strong>Chạy offline an toàn:</strong> Xử lý toàn bộ ghi âm cuộc họp bí mật ngay trên máy tính của bạn.</li><li>🌐 <strong>Khả năng dịch thuật:</strong> Tự động nghe ngôn ngữ nước ngoài và dịch trực tiếp sang văn bản tiếng Anh.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Nhà báo, phóng viên, nhà nghiên cứu ghi âm phỏng vấn.</li><li>YouTuber, TikToker, nhà sáng tạo nội dung cần làm phụ đề video nhanh chóng.</li><li>Thư ký, nhân viên văn phòng cần ghi chép biên bản cuộc họp tự động.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
   },
   {
-    "id": 72,
-    "slug": "faster-whisper",
-    "title": "faster-whisper: Phần mềm biên tập và xử lý âm thanh, video chuyên nghiệp",
-    "excerpt": "Cắt ghép video, chỉnh sửa âm thanh, trích xuất phụ đề tự động bằng AI với chất lượng cao mà không bị chèn watermark.",
-    "category": "Âm thanh và video",
-    "need": "Xử lý nội dung đa phương tiện",
-    "stars": 26115,
-    "source_url": "https://github.com/SYSTRAN/faster-whisper",
-    "repo_id": "600368121",
-    "requirements": "Hỗ trợ các nền tảng phổ biến (Windows, macOS, Linux hoặc Docker). Xem chi tiết tại kho mã nguồn chính thức.",
-    "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
-    "observed_at": "2026-10-25",
-    "content": "\n      <div class=\"space-y-6 text-sm text-ink-700 leading-relaxed\">\n        <section class=\"bg-blue-50/60 border border-blue-200/80 p-4 rounded-xl\">\n          <h3 class=\"font-bold text-blue-900 text-base mb-1.5 flex items-center gap-2\">\n            <span>⚡ Tóm tắt nhanh & Giá trị cốt lõi</span>\n          </h3>\n          <p class=\"text-blue-950/90 leading-relaxed\">\n            <strong>faster-whisper</strong> là phiên bản tối ưu hóa hiệu năng cao của mô hình chuyển đổi giọng nói thành văn bản (Speech-to-Text) OpenAI Whisper. Bằng cách áp dụng động cơ suy luận CTranslate2, faster-whisper đạt tốc độ xử lý nhanh gấp 4 lần so với bản gốc của OpenAI trong khi tiêu tốn ít hơn một nửa dung lượng bộ nhớ RAM/VRAM.\n          </p>\n        </section>\n\n        <section>\n          <h3 class=\"font-bold text-ink-900 text-base mb-2\">1. Vấn đề thực tế & Giải pháp</h3>\n          <p>\n            Mô hình Whisper gốc của OpenAI viết trên PyTorch tiêu tốn nhiều tài nguyên GPU và xử lý các tệp âm thanh dài rất chậm, gây tắc nghẽn khi doanh nghiệp cần bóc băng hàng trăm giờ họp hoặc xử lý luồng âm thanh theo thời gian thực. faster-whisper giải quyết bài toán này nhờ kỹ thuật lượng tử hóa trọng số (int8/int8_float16) và tối ưu hóa bộ nhớ đệm, cho phép bóc băng tệp ghi âm 1 giờ chỉ trong vòng 1-2 phút trên GPU phổ thông.\n          </p>\n        </section>\n\n        <section>\n          <h3 class=\"font-bold text-ink-900 text-base mb-2\">2. Điểm mạnh kỹ thuật nổi bật</h3>\n          <ul class=\"list-disc pl-5 space-y-1.5\">\n            <li><strong>Nhận dạng tiếng Việt cực tốt:</strong> Kế thừa toàn bộ độ chính xác vượt trội của mô hình <code class=\"bg-slate-100 px-1 py-0.5 rounded text-ink-800\">large-v3</code> trong xử lý tiếng Việt và hơn 99 ngôn ngữ khác.</li>\n            <li><strong>Căn mốc thời gian từng từ (Word-level timestamps):</strong> Tự động tính toán mốc thời gian chính xác tới từng từ để xuất phụ đề video chuẩn định dạng SRT/VTT.</li>\n            <li><strong>Lọc khoảng lặng thông minh (VAD filter):</strong> Tích hợp bộ phát hiện hoạt động giọng nói Silero VAD, tự động bỏ qua các đoạn im lặng để không lãng phí chu kỳ tính toán.</li>\n            <li><strong>Tối ưu hóa đa nền tảng:</strong> Chạy mượt mà trên cả CPU Intel/AMD thông qua AVX và GPU Nvidia thông qua cuDNN.</li>\n          </ul>\n        </section>\n\n        <section>\n          <h3 class=\"font-bold text-ink-900 text-base mb-2\">3. Đối tượng sử dụng & Ứng dụng thực tế</h3>\n          <p>\n            Là giải pháp lý tưởng cho các nhà sáng tạo nội dung YouTube/TikTok cần làm phụ đề tự động, thư ký ghi chép biên bản cuộc họp doanh nghiệp, các trung tâm chăm sóc khách hàng (Call Center) phân tích hội thoại và kỹ sư xây dựng hệ thống trợ lý ảo tương tác bằng giọng nói.\n          </p>\n        </section>\n\n        <section class=\"bg-slate-50 p-4 rounded-xl border border-slate-200\">\n          <h3 class=\"font-bold text-ink-900 text-base mb-2\">4. Mã nguồn chính thức & Bắt đầu nhanh</h3>\n          <p class=\"mb-3\">Cài đặt gói Python và bóc băng âm thanh chỉ với 4 dòng mã:</p>\n          <div class=\"bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto space-y-1\">\n            <p class=\"text-slate-400\"># Cài đặt qua pip:</p>\n            <p>pip install faster-whisper</p>\n            <p class=\"text-slate-400 mt-2\"># Đoạn mã Python chuyển đổi:</p>\n            <p>from faster_whisper import WhisperModel</p>\n            <p>model = WhisperModel(\"large-v3\", device=\"cuda\", compute_type=\"float16\")</p>\n            <p>segments, info = model.transcribe(\"audio.mp3\", language=\"vi\")</p>\n          </div>\n        </section>\n      </div>\n"
-  },
-  {
     "id": 73,
     "slug": "whisper-cpp",
     "title": "whisper.cpp: Phần mềm biên tập và xử lý âm thanh, video chuyên nghiệp",
@@ -1187,21 +1127,6 @@ export const resources: Resource[] = [
     "content": "<h3>Tóm tắt nhanh</h3><p>Blender là công cụ đa phương tiện mã nguồn mở hàng đầu, phục vụ mọi nhu cầu từ ghi âm, biên tập video đến tự động hóa tải nội dung.</p><h2>Blender giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Các phần mềm làm video miễn phí thường xuất file có dán logo (watermark), giới hạn thời lượng hoặc bắt trả phí đăng ký đắt đỏ.</li><li><strong>Giải pháp từ Blender:</strong> Blender cung cấp đầy đủ tính năng biên tập chất lượng cao, xuất file gốc rõ nét và hoàn toàn không có bất kỳ quảng cáo nào.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu xử lý nội dung đa phương tiện, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp xử lý nội dung đa phương tiện an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
   },
   {
-    "id": 80,
-    "slug": "manim",
-    "title": "Manim: Phần mềm biên tập và xử lý âm thanh, video chuyên nghiệp",
-    "excerpt": "Cắt ghép video, chỉnh sửa âm thanh, trích xuất phụ đề tự động bằng AI với chất lượng cao mà không bị chèn watermark.",
-    "category": "Âm thanh và video",
-    "need": "Xử lý nội dung đa phương tiện",
-    "stars": 41840,
-    "source_url": "https://github.com/ManimCommunity/manim",
-    "repo_id": "265122478",
-    "requirements": "Hỗ trợ các nền tảng phổ biến (Windows, macOS, Linux hoặc Docker). Xem chi tiết tại kho mã nguồn chính thức.",
-    "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
-    "observed_at": "2026-10-25",
-    "content": "<h3>Tóm tắt nhanh</h3><p>Manim là công cụ đa phương tiện mã nguồn mở hàng đầu, phục vụ mọi nhu cầu từ ghi âm, biên tập video đến tự động hóa tải nội dung.</p><h2>Manim giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Các phần mềm làm video miễn phí thường xuất file có dán logo (watermark), giới hạn thời lượng hoặc bắt trả phí đăng ký đắt đỏ.</li><li><strong>Giải pháp từ Manim:</strong> Manim cung cấp đầy đủ tính năng biên tập chất lượng cao, xuất file gốc rõ nét và hoàn toàn không có bất kỳ quảng cáo nào.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu xử lý nội dung đa phương tiện, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp xử lý nội dung đa phương tiện an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
-  },
-  {
     "id": 81,
     "slug": "duckdb",
     "title": "DuckDB: Cơ sở dữ liệu phân tích SQL nhúng siêu tốc cho khoa học dữ liệu",
@@ -1232,21 +1157,6 @@ export const resources: Resource[] = [
     "content": "<h3>Tóm tắt nhanh</h3><p>Metabase là công cụ phân tích và trực quan hóa dữ liệu mã nguồn mở, giúp doanh nghiệp và cá nhân dễ dàng nắm bắt insight từ dữ liệu số.</p><h2>Metabase giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Dữ liệu nằm rải rác ở nhiều file Excel và cơ sở dữ liệu khác nhau, rất khó để theo dõi bức tranh tổng quan nếu không có phần mềm chuyên dụng.</li><li><strong>Giải pháp từ Metabase:</strong> Metabase kết nối đa nguồn dữ liệu và vẽ thành các biểu đồ trực quan, giúp bạn ra quyết định nhanh chóng và chính xác.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu trình bày dữ liệu, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp trình bày dữ liệu an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
   },
   {
-    "id": 83,
-    "slug": "apache-superset",
-    "title": "Apache Superset: Nền tảng phân tích và trực quan hóa dữ liệu thông minh",
-    "excerpt": "Biến các con số khô khan thành biểu đồ sống động, bảng điều khiển (Dashboard) thời gian thực và báo cáo phân tích trực quan.",
-    "category": "Dữ liệu và giao diện ứng dụng",
-    "need": "Trình bày dữ liệu",
-    "stars": 75295,
-    "source_url": "https://github.com/apache/superset",
-    "repo_id": "39464018",
-    "requirements": "Hỗ trợ các nền tảng phổ biến (Windows, macOS, Linux hoặc Docker). Xem chi tiết tại kho mã nguồn chính thức.",
-    "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
-    "observed_at": "2026-10-25",
-    "content": "<h3>Tóm tắt nhanh</h3><p>Apache Superset là công cụ phân tích và trực quan hóa dữ liệu mã nguồn mở, giúp doanh nghiệp và cá nhân dễ dàng nắm bắt insight từ dữ liệu số.</p><h2>Apache Superset giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Dữ liệu nằm rải rác ở nhiều file Excel và cơ sở dữ liệu khác nhau, rất khó để theo dõi bức tranh tổng quan nếu không có phần mềm chuyên dụng.</li><li><strong>Giải pháp từ Apache Superset:</strong> Apache Superset kết nối đa nguồn dữ liệu và vẽ thành các biểu đồ trực quan, giúp bạn ra quyết định nhanh chóng và chính xác.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu trình bày dữ liệu, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp trình bày dữ liệu an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
-  },
-  {
     "id": 84,
     "slug": "posthog",
     "title": "PostHog: Nền tảng phân tích và trực quan hóa dữ liệu thông minh",
@@ -1260,21 +1170,6 @@ export const resources: Resource[] = [
     "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
     "observed_at": "2026-10-25",
     "content": "<h3>Tóm tắt nhanh</h3><p>PostHog là công cụ phân tích và trực quan hóa dữ liệu mã nguồn mở, giúp doanh nghiệp và cá nhân dễ dàng nắm bắt insight từ dữ liệu số.</p><h2>PostHog giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Dữ liệu nằm rải rác ở nhiều file Excel và cơ sở dữ liệu khác nhau, rất khó để theo dõi bức tranh tổng quan nếu không có phần mềm chuyên dụng.</li><li><strong>Giải pháp từ PostHog:</strong> PostHog kết nối đa nguồn dữ liệu và vẽ thành các biểu đồ trực quan, giúp bạn ra quyết định nhanh chóng và chính xác.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu trình bày dữ liệu, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp trình bày dữ liệu an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
-  },
-  {
-    "id": 85,
-    "slug": "apache-echarts",
-    "title": "Apache ECharts: Nền tảng phân tích và trực quan hóa dữ liệu thông minh",
-    "excerpt": "Biến các con số khô khan thành biểu đồ sống động, bảng điều khiển (Dashboard) thời gian thực và báo cáo phân tích trực quan.",
-    "category": "Dữ liệu và giao diện ứng dụng",
-    "need": "Trình bày dữ liệu",
-    "stars": 67588,
-    "source_url": "https://github.com/apache/echarts",
-    "repo_id": "9185792",
-    "requirements": "Hỗ trợ các nền tảng phổ biến (Windows, macOS, Linux hoặc Docker). Xem chi tiết tại kho mã nguồn chính thức.",
-    "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
-    "observed_at": "2026-10-25",
-    "content": "<h3>Tóm tắt nhanh</h3><p>Apache ECharts là công cụ phân tích và trực quan hóa dữ liệu mã nguồn mở, giúp doanh nghiệp và cá nhân dễ dàng nắm bắt insight từ dữ liệu số.</p><h2>Apache ECharts giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Dữ liệu nằm rải rác ở nhiều file Excel và cơ sở dữ liệu khác nhau, rất khó để theo dõi bức tranh tổng quan nếu không có phần mềm chuyên dụng.</li><li><strong>Giải pháp từ Apache ECharts:</strong> Apache ECharts kết nối đa nguồn dữ liệu và vẽ thành các biểu đồ trực quan, giúp bạn ra quyết định nhanh chóng và chính xác.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu trình bày dữ liệu, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp trình bày dữ liệu an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
   },
   {
     "id": 86,
@@ -1410,21 +1305,6 @@ export const resources: Resource[] = [
     "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
     "observed_at": "2026-10-25",
     "content": "<h3>Tóm tắt nhanh</h3><p>restic là giải pháp quản lý tệp tin và hạ tầng cá nhân mã nguồn mở, giúp bạn xây dựng không gian lưu trữ an toàn mà không phụ thuộc vào bên thứ ba.</p><h2>restic giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Chi phí mua thêm dung lượng Google Drive / iCloud ngày càng đắt, đồng thời tiềm ẩn rủi ro khóa tài khoản hoặc mất quyền truy cập.</li><li><strong>Giải pháp từ restic:</strong> restic cho phép bạn tự đồng bộ và sao lưu dữ liệu trực tiếp giữa các thiết bị của mình, tốc độ cực nhanh trong mạng nội bộ.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu quản lý tệp và ứng dụng, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp quản lý tệp và ứng dụng an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
-  },
-  {
-    "id": 95,
-    "slug": "nextcloud-server",
-    "title": "Nextcloud Server: Tiện ích lưu trữ, đồng bộ và quản lý hệ thống cá nhân an toàn",
-    "excerpt": "Làm chủ hoàn toàn dữ liệu của bạn, đồng bộ tệp tin siêu tốc giữa các thiết bị và giám sát hệ thống với độ tin cậy cao.",
-    "category": "Lưu trữ và công cụ cá nhân",
-    "need": "Quản lý tệp và ứng dụng",
-    "stars": 37282,
-    "source_url": "https://github.com/nextcloud/server",
-    "repo_id": "60243197",
-    "requirements": "Hỗ trợ các nền tảng phổ biến (Windows, macOS, Linux hoặc Docker). Xem chi tiết tại kho mã nguồn chính thức.",
-    "license": "Mã nguồn mở miễn phí. Thoải mái sử dụng cho cá nhân và dự án của bạn.",
-    "observed_at": "2026-10-25",
-    "content": "<h3>Tóm tắt nhanh</h3><p>Nextcloud Server là giải pháp quản lý tệp tin và hạ tầng cá nhân mã nguồn mở, giúp bạn xây dựng không gian lưu trữ an toàn mà không phụ thuộc vào bên thứ ba.</p><h2>Nextcloud Server giải quyết vấn đề gì cho bạn?</h2><ul><li><strong>Nỗi đau thường gặp:</strong> Chi phí mua thêm dung lượng Google Drive / iCloud ngày càng đắt, đồng thời tiềm ẩn rủi ro khóa tài khoản hoặc mất quyền truy cập.</li><li><strong>Giải pháp từ Nextcloud Server:</strong> Nextcloud Server cho phép bạn tự đồng bộ và sao lưu dữ liệu trực tiếp giữa các thiết bị của mình, tốc độ cực nhanh trong mạng nội bộ.</li></ul><h2>Những ưu điểm đáng giá nhất</h2><ul><li>⚡ <strong>Hiệu năng mạnh mẽ:</strong> Tối ưu hóa sâu cho nhu cầu quản lý tệp và ứng dụng, thao tác mượt mà và trực quan.</li><li>🔒 <strong>Bảo mật & Tự chủ dữ liệu:</strong> Mã nguồn mở minh bạch, không gửi dữ liệu ngầm ra bên ngoài.</li><li>💸 <strong>Hoàn toàn miễn phí:</strong> Tự do sử dụng theo giấy phép mã nguồn mở được cộng đồng quốc tế công nhận.</li><li>💻 <strong>Tương thích đa nền tảng:</strong> Hỗ trợ triển khai linh hoạt trên các hệ điều hành phổ biến.</li></ul><h2>Ai là người nên sử dụng?</h2><ul><li>Người dùng tìm kiếm giải pháp quản lý tệp và ứng dụng an toàn, tiết kiệm chi phí.</li><li>Lập trình viên và chuyên viên công nghệ muốn làm chủ mã nguồn và dữ liệu riêng.</li></ul><h2>Bắt đầu sử dụng như thế nào?</h2><p>Để tải bản cài đặt hoặc xem tài liệu hướng dẫn trực tiếp từ tác giả, bạn bấm nút <strong>Xem Repo chính thức</strong> bên dưới để truy cập kho lưu trữ GitHub chính thức.</p>"
   },
   {
     "id": 96,
@@ -1833,21 +1713,6 @@ export const resources: Resource[] = [
 }
 ,
   {
-    "id": 123,
-    "title": "Ollama: Máy Chủ Chạy Mô Hình LLM Cục Bộ Tiêu Chuẩn Cho Nhà Phát Triển",
-    "slug": "lancedb",
-    "category": "AI trên máy và không gian trò chuyện",
-    "need": "Chọn môi trường AI",
-    "excerpt": "Công cụ hàng đầu thế giới để tải, cấu hình và chạy mô hình ngôn ngữ lớn cục bộ trên macOS, Windows, Linux chỉ bằng một câu lệnh, bảo toàn 100% dữ liệu bảo mật.",
-    "stars": 185733,
-    "license": "MIT",
-    "requirements": "RAM tối thiểu 8GB (mô hình 7B/8B 4-bit) hoặc 16GB-32GB (mô hình 14B-32B). Hỗ trợ tăng tốc GPU Nvidia (CUDA), AMD (ROCm), Apple Silicon (Metal).",
-    "observed_at": "2026-11-08",
-    "source_url": "https://github.com/ollama/ollama",
-    "repo_id": "ollama/ollama",
-    "content": "\n      <div class=\"space-y-6 text-sm text-ink-700 leading-relaxed\">\n        <section class=\"bg-blue-50/60 border border-blue-200/80 p-4 rounded-xl\">\n          <h3 class=\"font-bold text-blue-900 text-base mb-1.5 flex items-center gap-2\">\n            <span>⚡ Tóm tắt nhanh & Giá trị cốt lõi</span>\n          </h3>\n          <p class=\"text-blue-950/90 leading-relaxed\">\n            <strong>Ollama</strong> là giải pháp tiêu chuẩn công nghiệp hiện nay để đóng gói, chạy và phục vụ các mô hình ngôn ngữ lớn mở (Llama 3.2, Mistral, Qwen 2.5, DeepSeek, Phi-4) trực tiếp trên máy trạm cá nhân hoặc máy chủ riêng. Không cần thiết lập môi trường Python phức tạp hay biên dịch driver C++, Ollama tự động tối ưu hóa phần cứng qua Metal trên Apple Silicon, CUDA trên Nvidia và ROCm trên AMD.\n          </p>\n        </section>\n\n        <section>\n          <h3 class=\"font-bold text-ink-900 text-base mb-2\">1. Vấn đề thực tế & Giải pháp</h3>\n          <p>\n            Khi doanh nghiệp hoặc cá nhân cần bảo mật tuyệt đối mã nguồn, hồ sơ kinh doanh và dữ liệu nhạy cảm, việc gửi mọi câu lệnh prompt lên các dịch vụ AI đám mây bên thứ ba tiềm ẩn rủi ro rò rỉ và chi phí API gia tăng đột biến. Ollama biến chiếc máy tính của bạn thành một trung tâm trí tuệ nhân tạo độc lập: toàn bộ quá trình suy luận diễn ra tại chỗ qua cổng HTTP <code class=\"bg-slate-100 px-1 py-0.5 rounded text-ink-800\">http://localhost:11434</code>, hoàn toàn không cần kết nối internet sau khi tải mô hình.\n          </p>\n        </section>\n\n        <section>\n          <h3 class=\"font-bold text-ink-900 text-base mb-2\">2. Điểm mạnh kỹ thuật nổi bật</h3>\n          <ul class=\"list-disc pl-5 space-y-1.5\">\n            <li><strong>Quản lý mô hình như Docker:</strong> Tải và khởi chạy mô hình cực nhanh chỉ bằng lệnh <code class=\"bg-slate-100 px-1 py-0.5 rounded text-ink-800\">ollama run llama3.2</code> hoặc <code class=\"bg-slate-100 px-1 py-0.5 rounded text-ink-800\">ollama run deepseek-coder</code>.</li>\n            <li><strong>Chuẩn API tương thích OpenAI:</strong> Cung cấp endpoint <code class=\"bg-slate-100 px-1 py-0.5 rounded text-ink-800\">/v1/chat/completions</code> giúp tích hợp ngay lập tức vào bất kỳ ứng dụng nào hỗ trợ OpenAI SDK mà không cần viết lại mã nguồn.</li>\n            <li><strong>Modelfile linh hoạt:</strong> Tùy biến system prompt, nhiệt độ temperature và lượng tử hóa (quantization) dễ dàng thông qua cú pháp tương tự Dockerfile.</li>\n            <li><strong>Hệ sinh thái thư viện phong phú:</strong> Cung cấp SDK chính thức cho Python, JavaScript, đồng thời tích hợp sẵn vào Claude Code, Cursor, Windsurf, Continue và Open WebUI.</li>\n          </ul>\n        </section>\n\n        <section>\n          <h3 class=\"font-bold text-ink-900 text-base mb-2\">3. Đối tượng sử dụng & Phần cứng khuyến nghị</h3>\n          <p>\n            Dành cho lập trình viên phần mềm, chuyên gia bảo mật dữ liệu, nhà phân tích tài chính và người làm AI muốn thử nghiệm mô hình cục bộ mà không phụ thuộc hạ tầng đám mây. Khuyến nghị máy Mac Apple Silicon (16GB RAM trở lên) hoặc PC có card đồ họa Nvidia RTX 3060/4060 (VRAM từ 8GB trở lên) để đạt tốc độ phản hồi mượt mà trên 35 tokens/giây.\n          </p>\n        </section>\n\n        <section class=\"bg-slate-50 p-4 rounded-xl border border-slate-200\">\n          <h3 class=\"font-bold text-ink-900 text-base mb-2\">4. Mã nguồn chính thức & Bắt đầu nhanh</h3>\n          <p class=\"mb-3\">Kho mã nguồn mở được phát hành theo giấy phép MIT minh bạch tại:</p>\n          <div class=\"bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto space-y-1\">\n            <p className=\"text-slate-400\"># Cài đặt trên macOS / Linux:</p>\n            <p>curl -fsSL https://ollama.com/install.sh | sh</p>\n            <p className=\"text-slate-400 mt-2\"># Chạy thử mô hình Llama 3.2:</p>\n            <p>ollama run llama3.2</p>\n          </div>\n        </section>\n      </div>\n    "
-  },
-  {
     "id": 124,
     "title": "LanceDB: Cơ Sở Dữ Liệu Vector Đa Phương Thức Nhúng Cho Ứng Dụng AI & RAG",
     "slug": "llama-cpp",
@@ -1880,7 +1745,7 @@ export const resources: Resource[] = [
   {
     "id": 126,
     "title": "faster-whisper: Bộ Nhận Dạng & Chuyển Giọng Nói Thành Văn Bản Nhanh Gấp 4 Lần",
-    "slug": "quickwit",
+    "slug": "faster-whisper",
     "category": "Âm thanh và video",
     "need": "Xử lý nội dung đa phương tiện",
     "excerpt": "Bản hiện thực hóa mô hình OpenAI Whisper dựa trên CTranslate2, giúp tăng tốc độ xử lý âm thanh lên gấp 4 lần và giảm mức tiêu thụ VRAM tới hơn 50%.",
@@ -5311,21 +5176,6 @@ export const resources: Resource[] = [
     "license": "MIT",
     "observed_at": "2026-11-03",
     "content": "<p><strong>Tóm tắt nhanh:</strong> DSPy (Declarative Self-improving Python) là framework mã nguồn mở do nhóm Stanford NLP phát triển, thay thế cách viết prompt dài dòng dễ vỡ bằng các mô-đun Python khai báo có khả năng tự động tối ưu hóa câu lệnh và ví dụ few-shot theo thước đo chất lượng.</p>\n<h3>1. Vấn đề thực tế &amp; Giải pháp</h3>\n<p>Các hệ thống AI phức tạp (RAG nhiều bước, agent phân tích) thường phụ thuộc vào hàng loạt chuỗi prompt viết tay rất mong manh: chỉ cần đổi từ GPT sang Claude hay Llama là toàn bộ chuỗi prompt hoạt động kém đi. DSPy tách bạch logic luồng xử lý (<code>Signature</code>, <code>ChainOfThought</code>, <code>ReAct</code>) khỏi câu chữ prompt, sau đó dùng bộ tối ưu hóa (Optimizer như MIPROv2) để tự tìm ra prompt và ví dụ đạt điểm benchmark cao nhất trên tập kiểm thử của bạn.</p>\n<h3>2. Điểm mạnh kỹ thuật nổi bật</h3>\n<ul>\n  <li><strong>Lập trình thay vì \"mò\" prompt:</strong> Định nghĩa rõ kiểu đầu vào/ra bằng Pydantic/Signature, dễ dàng tái sử dụng và kiểm thử đơn vị.</li>\n  <li><strong>Tự động tối ưu hóa (Self-improving Optimizers):</strong> Tự sinh và chọn lọc ví dụ few-shot, tinh chỉnh hướng dẫn hệ thống hoặc thậm chí fine-tune trọng số cho mô hình nhỏ chạy cục bộ.</li>\n  <li><strong>Di chuyển mượt giữa các mô hình LLM:</strong> Khi chuyển sang mô hình mới rẻ hơn hoặc chạy local, chỉ cần chạy lại trình biên dịch DSPy trên tập đánh giá để khôi phục độ chính xác.</li>\n</ul>\n<h3>3. Đối tượng sử dụng</h3>\n<ul>\n  <li>Kỹ sư AI/ML xây dựng hệ thống RAG, phân loại văn bản, trích xuất thông tin có độ chính xác đo lường được.</li>\n  <li>Nhà nghiên cứu NLP muốn chuẩn hóa quy trình đánh giá và tối ưu hóa pipeline đa bước với LLM.</li>\n</ul>\n<h3>4. Mã nguồn &amp; Bắt đầu nhanh</h3>\n<p>Cài đặt DSPy qua pip và tham khảo tài liệu hướng dẫn từ Stanford tại <a href=\"https://github.com/stanfordnlp/dspy\" target=\"_blank\" rel=\"noopener noreferrer\">stanfordnlp/dspy</a>:</p>\n<pre><code>pip install -U dspy</code></pre>"
-  },
-  {
-    "id": 355,
-    "slug": "trilium",
-    "title": "Trilium Notes — Ứng dụng ghi chú phân cấp và quản lý tri thức cá nhân tự lưu trữ",
-    "excerpt": "Hệ thống ghi chú mã nguồn mở mạnh mẽ với cây ghi chú phân cấp không giới hạn, nhân bản ghi chú (cloning), sơ đồ liên kết tri thức và đồng bộ máy chủ riêng.",
-    "category": "Ghi chú và tri thức cá nhân",
-    "need": "Tổ chức ghi chú",
-    "stars": 38675,
-    "source_url": "https://github.com/TriliumNext/Trilium",
-    "repo_id": "TriliumNext/Trilium",
-    "requirements": "Windows, macOS, Linux (Desktop) hoặc Docker Server để đồng bộ đa thiết bị",
-    "license": "AGPL-3.0",
-    "observed_at": "2026-11-03",
-    "content": "<p><strong>Tóm tắt nhanh:</strong> Trilium Notes (hiện được cộng đồng phát triển tiếp tục qua nhánh TriliumNext) là ứng dụng xây dựng kho tri thức cá nhân quy mô lớn, kết hợp sự gọn gàng của cây thư mục phân cấp với khả năng liên kết đa chiều và lập trình mở rộng.</p>\n<h3>1. Vấn đề thực tế &amp; Giải pháp</h3>\n<p>Khi kho ghi chú cá nhân lên tới hàng nghìn bài viết, công cụ đơn giản thường thiếu cấu trúc sâu, còn ứng dụng lưu trữ đám mây lại khóa dữ liệu trên máy chủ hãng. Trilium lưu toàn bộ tri thức (văn bản, ảnh, mã nguồn, sơ đồ Excalidraw, ghi chú mã hóa) trong cơ sở dữ liệu SQLite cục bộ, hỗ trợ một ghi chú nằm ở nhiều nhánh cây cùng lúc và tự động đồng bộ lên server Docker của riêng bạn.</p>\n<h3>2. Điểm mạnh kỹ thuật nổi bật</h3>\n<ul>\n  <li><strong>Nhân bản ghi chú (Note Cloning) &amp; Bản đồ liên kết:</strong> Một ghi chú có thể xuất hiện ở nhiều dự án hoặc chủ đề khác nhau mà vẫn đồng bộ nội dung duy nhất, kèm đồ thị liên kết (Link Map).</li>\n  <li><strong>Tích hợp Excalidraw, Code Block &amp; Toán học KaTeX:</strong> Vẽ sơ đồ tư duy, kiến trúc hệ thống và viết ghi chú kỹ thuật ngay trong cùng ứng dụng.</li>\n  <li><strong>Bảo mật &amp; Kịch bản tự động hóa:</strong> Hỗ trợ mã hóa từng ghi chú nhạy cảm bằng mật khẩu riêng và mở rộng tính năng bằng JavaScript Backend/Frontend API.</li>\n</ul>\n<h3>3. Đối tượng sử dụng</h3>\n<ul>\n  <li>Kỹ sư phần mềm, nhà nghiên cứu và sinh viên muốn xây dựng \"bộ não thứ hai\" (Second Brain) tự chủ 100%.</li>\n  <li>Người dùng homelab muốn truy cập kho ghi chú cá nhân qua trình duyệt mọi nơi thông qua máy chủ Docker riêng.</li>\n</ul>\n<h3>4. Mã nguồn &amp; Bắt đầu nhanh</h3>\n<p>Tải bản Desktop hoặc triển khai Trilium Server qua Docker tại <a href=\"https://github.com/TriliumNext/Trilium\" target=\"_blank\" rel=\"noopener noreferrer\">TriliumNext/Trilium</a>:</p>\n<pre><code>docker run -d -p 8080:8080 -v ~/trilium-data:/home/node/trilium-data triliumnext/notes:latest</code></pre>"
   },
   {
     "id": 356,
