@@ -65,7 +65,7 @@ export const GuidesPage: React.FC = () => {
   useSEO({
     title: 'Phòng Thực Hành Số & Hướng Dẫn Từng Bước — VibeLab Việt',
     description:
-      'Kho bài thực hành công cụ số an toàn, Thư viện Phiếu Prompt (Antigravity, Claude Code, Codex) và Sổ tay Tự gỡ rối theo chuẩn EEAT.',
+      'Kho bài thực hành công cụ số an toàn, Thư viện Phiếu Prompt (Antigravity, Claude Code, Codex) và Sổ tay Tự gỡ rối biên tập theo tiêu chí VibeLab.',
     canonicalUrl: 'https://store.vneconomics.com/huong-dan',
     keywords: [
       'hướng dẫn thực hành',
@@ -210,7 +210,7 @@ export const GuidesPage: React.FC = () => {
                     3 Quy tắc An toàn Bắt buộc
                   </span>
                   <Link to="/tieu-chi" className="text-xs font-semibold text-brand-600 hover:underline">
-                    Chuẩn EEAT
+                    Tiêu chí VibeLab
                   </Link>
                 </div>
                 <ul className="space-y-2 text-xs text-ink-700 leading-relaxed">

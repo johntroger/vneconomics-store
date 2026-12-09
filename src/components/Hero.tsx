@@ -110,7 +110,7 @@ export const Hero: React.FC<HeroProps> = ({ resources, onSelectResource }) => {
                       if (onSelectResource) {
                         onSelectResource(r);
                       } else {
-                        navigate(`/tai-nguyen/${r.slug}`);
+                        navigate(`/san-pham/${r.slug}`);
                       }
                     }}
                     className="w-full px-4 py-2.5 rounded-xl hover:bg-slate-50 transition-colors flex items-center justify-between text-left group"

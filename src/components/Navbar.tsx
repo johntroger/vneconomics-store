@@ -124,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             </Link>
             <Link to="/tieu-chi" className="flex items-center gap-1 hover:text-brand-600 transition-colors">
               <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-              <span>Tiêu Chuẩn Thẩm Định EEAT</span>
+              <span>Tiêu Chí VibeLab</span>
             </Link>
             <div className="flex items-center gap-1 cursor-pointer hover:text-ink-800 transition-colors">
               <Globe className="w-3.5 h-3.5 text-slate-400" />
@@ -154,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 </span>
               </div>
               <p className="text-[10px] text-ink-500 font-medium tracking-wide mt-1 hidden sm:block">
-                bởi Vneconomics Store • Chuẩn EEAT 2026
+                bởi Vneconomics Store • Biên tập theo tiêu chí VibeLab
               </p>
             </div>
           </Link>
@@ -471,7 +471,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex items-center justify-between overflow-x-auto whitespace-nowrap text-ink-600">
           <div className="flex items-center gap-6">
             <Link to="/" className="font-bold text-ink-900 hover:text-brand-600 transition-colors">TRANG CHỦ</Link>
-            <Link to="/tai-nguyen" className="font-bold text-brand-600 hover:underline">SÀN CÔNG CỤ ({resources.length}+)</Link>
+            <Link to="/tai-nguyen" className="font-bold text-brand-600 hover:underline">SÀN CÔNG CỤ ({resources.length})</Link>
             <Link to="/danh-muc/chuyen-doi-tai-lieu" className="hover:text-brand-600 transition-colors">Chuyển đổi tài liệu</Link>
             <Link to="/danh-muc/ghi-chu-tri-thuc" className="hover:text-brand-600 transition-colors">Ghi chú tri thức</Link>
             <Link to="/danh-muc/ai-tren-may" className="hover:text-brand-600 transition-colors">AI trên máy</Link>
@@ -479,7 +479,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             <Link to="/huong-dan" className="hover:text-brand-600 transition-colors">Hướng dẫn thực hành</Link>
             <Link to="/tieu-chi" className="hover:text-brand-600 transition-colors flex items-center gap-1 text-ink-700 font-medium">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Tiêu chí EEAT</span>
+              <span>Tiêu chí VibeLab</span>
             </Link>
           </div>
           <div className="text-[11px] text-ink-400">
@@ -584,7 +584,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-ink-600 hover:text-ink-900"
           >
-            Tiêu chí thẩm định EEAT
+            Tiêu chí VibeLab
           </Link>
         </div>
       )}
