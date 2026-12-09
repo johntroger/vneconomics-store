@@ -2,6 +2,7 @@ import React from 'react';
 import { X, Star, ExternalLink, ArrowRight, ShieldAlert, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Resource } from '../types';
+import { ResourceContent } from './ResourceContent';
 
 interface ResourceDetailModalProps {
   resource: Resource | null;
@@ -74,9 +75,9 @@ export const ResourceDetailModal: React.FC<ResourceDetailModalProps> = ({ resour
           )}
 
           {/* Article HTML Content */}
-          <div 
+          <ResourceContent
+            resource={resource}
             className="article-prose pt-4 border-t border-slate-100 text-sm"
-            dangerouslySetInnerHTML={{ __html: resource.content }}
           />
 
         </div>

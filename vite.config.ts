@@ -1,9 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+// Tách nội dung bài khỏi chỉ mục sàn /tai-nguyen (Claude Code phụ trách)
+import { resourceSplitPlugin } from './scripts/lib/vite-resource-split.mjs';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [resourceSplitPlugin(), react()],
   server: {
     host: '0.0.0.0',
     port: 3000,

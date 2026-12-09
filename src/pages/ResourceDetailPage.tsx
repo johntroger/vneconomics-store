@@ -8,6 +8,7 @@ import {
   Calendar
 } from 'lucide-react';
 import { resources } from '../data/resources';
+import { ResourceContent } from '../components/ResourceContent';
 
 export const ResourceDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -90,9 +91,9 @@ export const ResourceDetailPage: React.FC = () => {
             )}
 
             {/* Full Article HTML */}
-            <div
+            <ResourceContent
+              resource={resource}
               className="article-prose mt-8 pt-8 border-t border-slate-100 text-sm leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: resource.content }}
             />
 
           </div>
