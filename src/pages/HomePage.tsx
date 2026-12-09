@@ -46,11 +46,11 @@ export const HomePage: React.FC = () => {
 
   // SEO & Schema for HomePage
   useSEO({
-    title: 'VibeLab Việt — Sàn Thư Viện Công Cụ Số Có Biên Tập Chuẩn EEAT',
-    description: 'Sàn thư viện công cụ số, AI tools, phần mềm mã nguồn mở tuyển chọn dành cho người Việt. Đã thẩm định EEAT, chuẩn SEO, AEO và GEO.',
+    title: 'VibeLab Việt — Sàn Thư Viện Công Cụ Số Có Biên Tập',
+    description: 'Sàn thư viện công cụ số, AI tools, phần mềm mã nguồn mở tuyển chọn dành cho người Việt, biên tập theo tiêu chí VibeLab.',
     canonicalUrl: 'https://store.vneconomics.com/',
     ogImage: 'https://store.vneconomics.com/logo.png',
-    keywords: ['VibeLab Việt', 'sàn công cụ số', 'vneconomics store', 'công cụ AI', 'mã nguồn mở', 'chuẩn EEAT'],
+    keywords: ['VibeLab Việt', 'sàn công cụ số', 'vneconomics store', 'công cụ AI', 'mã nguồn mở', 'tiêu chí VibeLab'],
     jsonLdSchemas: [
       {
         '@context': 'https://schema.org',
@@ -82,7 +82,7 @@ export const HomePage: React.FC = () => {
     { label: 'Toàn Bộ Thư Viện', icon: <Layers className="w-5 h-5 text-teal-700" />, link: '/tai-nguyen' },
     { label: 'AI Agents & LLM', icon: <Bot className="w-5 h-5 text-blue-600" />, link: '/danh-muc/coding-agent' },
     { label: 'Markdown & PDF', icon: <FileCode className="w-5 h-5 text-slate-700" />, link: '/danh-muc/chuyen-doi-tai-lieu' },
-    { label: 'Thẩm Định EEAT', icon: <CheckCircle2 className="w-5 h-5 text-emerald-600" />, link: '/tieu-chi' },
+    { label: 'Tiêu Chí VibeLab', icon: <CheckCircle2 className="w-5 h-5 text-emerald-600" />, link: '/tieu-chi' },
     { label: 'Top GitHub Stars', icon: <Star className="w-5 h-5 text-amber-500" />, link: '/tai-nguyen?stars=100000' },
   ];
 
@@ -106,7 +106,7 @@ export const HomePage: React.FC = () => {
                   <span className="text-slate-300">Hiểu Trước Khi Dùng.</span>
                 </h1>
                 <p className="text-xs sm:text-sm text-slate-300/90 max-w-lg leading-relaxed">
-                  100+ công cụ phần mềm tuyển chọn dành cho người Việt, thẩm định nghiêm ngặt theo tiêu chuẩn EEAT, dẫn trực tiếp về kho GitHub chính thức.
+                  {resources.length} công cụ phần mềm tuyển chọn dành cho người Việt, biên tập theo tiêu chí VibeLab, dẫn trực tiếp về kho GitHub chính thức.
                 </p>
               </div>
 
@@ -213,7 +213,7 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
                 <span className="text-[10px] text-ink-400 mt-3 font-medium block">
-                  Đã thẩm định EEAT
+                  Biên tập theo tiêu chí VibeLab
                 </span>
               </Link>
             ))}
@@ -345,7 +345,7 @@ export const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* 6. Hướng dẫn & Tiêu Chuẩn Thẩm Định EEAT */}
+        {/* 6. Hướng dẫn & Tiêu Chí VibeLab */}
         <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-6 sm:p-8 space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
             <div>
