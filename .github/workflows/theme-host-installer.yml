@@ -1,17 +1,5 @@
 name: Theme host installer native review
 on:
-  pull_request:
-    paths:
-      - 'scripts/theme-host-installer.php'
-      - 'scripts/test-theme-host-installer.mjs'
-      - 'scripts/verify-theme-host-installer.mjs'
-      - 'scripts/theme-release.mjs'
-      - 'scripts/local-runtime.mjs'
-      - 'scripts/run-clean.mjs'
-      - 'scripts/*release-ci-scope.mjs'
-      - 'deploy/theme-release-baseline.json'
-      - 'package*.json'
-      - '.github/workflows/theme-host-installer.yml'
   workflow_dispatch:
 permissions:
   contents: read

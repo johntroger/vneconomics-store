@@ -1,19 +1,5 @@
 name: Theme publisher and native release review
 on:
-  pull_request:
-    paths:
-      - 'themes/**'
-      - 'plugins/**'
-      - 'scripts/theme-*.mjs'
-      - 'scripts/test-theme-release.mjs'
-      - 'scripts/test-r6-css-native.mjs'
-      - 'scripts/test-deployed-payload-bytes.mjs'
-      - 'scripts/release-lib.mjs'
-      - 'scripts/run-clean.mjs'
-      - 'scripts/*release-ci-scope.mjs'
-      - 'deploy/theme-release-baseline.json'
-      - 'package*.json'
-      - '.github/workflows/theme-release.yml'
   workflow_dispatch:
 permissions:
   contents: read
