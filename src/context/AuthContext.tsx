@@ -1,12 +1,13 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { 
-  User, 
-  signInWithPopup, 
-  signInWithRedirect,
-  signOut, 
-  onAuthStateChanged 
-} from 'firebase/auth';
-import { auth, googleProvider } from '../services/firebase';
+import type { User } from 'firebase/auth';
+
+// Firebase (~780 KB, gzip ~190 KB) được tải bất đồng bộ sau khi trang hiển thị, không nằm trong chunk chính.
+const loadFirebase = () =>
+  Promise.all([import('firebase/auth'), import('../services/firebase')]).then(([authSdk, fb]) => ({
+    ...authSdk,
+    auth: fb.auth,
+    googleProvider: fb.googleProvider,
+  }));
 
 interface AuthContextType {
   user: User | null;
@@ -27,14 +28,28 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      setLoading(false);
-    });
-    return () => unsubscribe();
+    let unsubscribe: (() => void) | undefined;
+    let cancelled = false;
+    loadFirebase()
+      .then(({ onAuthStateChanged, auth }) => {
+        if (cancelled) return;
+        unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+          setUser(currentUser);
+          setLoading(false);
+        });
+      })
+      .catch((error) => {
+        console.warn('Không tải được Firebase Auth:', error);
+        setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+      unsubscribe?.();
+    };
   }, []);
 
   const signInWithGoogle = async () => {
+    const { signInWithPopup, signInWithRedirect, auth, googleProvider } = await loadFirebase();
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (error: any) {
@@ -50,6 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = async () => {
     try {
+      const { signOut, auth } = await loadFirebase();
       await signOut(auth);
     } catch (error) {
       console.error('Sign Out Error:', error);
