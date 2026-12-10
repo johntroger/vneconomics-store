@@ -22,6 +22,11 @@ const categoryPalettes: Record<string, { from: string; to: string; accent: strin
   'Âm thanh và video': { from: '#7c2d12', to: '#ea580c', accent: '#fb923c' },
   'Dữ liệu và giao diện ứng dụng': { from: '#134e4a', to: '#0d9488', accent: '#2dd4bf' },
   'Lưu trữ và công cụ cá nhân': { from: '#1e293b', to: '#475569', accent: '#94a3b8' },
+  'Phân tích dữ liệu và BI': { from: '#0c4a6e', to: '#0284c7', accent: '#38bdf8' },
+  'Marketing, CRM và chăm sóc khách hàng': { from: '#831843', to: '#db2777', accent: '#f9a8d4' },
+  'Quản trị doanh nghiệp và thương mại': { from: '#1e3a8a', to: '#4f46e5', accent: '#a5b4fc' },
+  'Tài chính, kế toán và đầu tư': { from: '#14532d', to: '#16a34a', accent: '#86efac' },
+  'Giáo dục và nghiên cứu khoa học': { from: '#713f12', to: '#ca8a04', accent: '#fde047' },
 };
 
 export function getProductCover({ title, category, need, stars }: CoverOptions): string {
