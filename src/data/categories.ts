@@ -61,7 +61,7 @@ export const categories: CategoryInfo[] = [
     id: 'du-lieu-va-giao-dien-ung-dung',
     slug: 'du-lieu-va-giao-dien-ung-dung',
     name: 'Dữ liệu và giao diện ứng dụng',
-    description: 'Trực quan hóa dữ liệu lớn, bảng dashboard và giao diện quản trị hiện đại.',
+    description: 'Cơ sở dữ liệu, thư viện giao diện, backend và hạ tầng cho người xây dựng ứng dụng.',
     iconName: 'LayoutGrid'
   },
   {
@@ -70,6 +70,41 @@ export const categories: CategoryInfo[] = [
     name: 'Lưu trữ và công cụ cá nhân',
     description: 'Quản trị mật khẩu, đồng bộ tệp tin đám mây và các tiện ích bảo mật hàng ngày.',
     iconName: 'FolderArchive'
+  },
+  {
+    id: 'phan-tich-du-lieu-va-bi',
+    slug: 'phan-tich-du-lieu-va-bi',
+    name: 'Phân tích dữ liệu và BI',
+    description: 'Bảng điều khiển BI, notebook, thống kê, dự báo và trực quan hóa số liệu cho người phân tích.',
+    iconName: 'BarChart3'
+  },
+  {
+    id: 'marketing-crm-va-cham-soc-khach-hang',
+    slug: 'marketing-crm-va-cham-soc-khach-hang',
+    name: 'Marketing, CRM và chăm sóc khách hàng',
+    description: 'Đo lường website, SEO, email marketing, mạng xã hội, CRM và hỗ trợ khách hàng.',
+    iconName: 'Megaphone'
+  },
+  {
+    id: 'quan-tri-doanh-nghiep-va-thuong-mai',
+    slug: 'quan-tri-doanh-nghiep-va-thuong-mai',
+    name: 'Quản trị doanh nghiệp và thương mại',
+    description: 'ERP, nhân sự, bán hàng online, kho vận, logistics và phần mềm vận hành chuyên ngành.',
+    iconName: 'Briefcase'
+  },
+  {
+    id: 'tai-chinh-ke-toan-va-dau-tu',
+    slug: 'tai-chinh-ke-toan-va-dau-tu',
+    name: 'Tài chính, kế toán và đầu tư',
+    description: 'Kế toán, hóa đơn, tài chính cá nhân, phân tích đầu tư và giao dịch định lượng.',
+    iconName: 'Wallet'
+  },
+  {
+    id: 'giao-duc-va-nghien-cuu-khoa-hoc',
+    slug: 'giao-duc-va-nghien-cuu-khoa-hoc',
+    name: 'Giáo dục và nghiên cứu khoa học',
+    description: 'Nền tảng dạy học, thống kê, khảo sát, quản lý trích dẫn và công cụ nghiên cứu.',
+    iconName: 'GraduationCap'
   }
 ];
 
@@ -82,6 +117,11 @@ export const needs: NeedInfo[] = [
   { id: 'chon-skills-va-quy-trinh', name: 'Chọn skills và quy trình', description: 'Bộ quy chuẩn prompt và agent skills' },
   { id: 'thiet-ke-noi-dung-truc-quan', name: 'Thiết kế nội dung trực quan', description: 'Tạo hình ảnh minh họa, banner và giao diện' },
   { id: 'xu-ly-noi-dung-da-phuong-tien', name: 'Xử lý nội dung đa phương tiện', description: 'Cắt ghép video, lọc ồn, phụ đề tự động' },
-  { id: 'trinh-bay-du-lieu', name: 'Trình bày dữ liệu', description: 'Biểu đồ, phân tích số liệu trực quan' },
-  { id: 'quan-ly-tep-va-ung-dung', name: 'Quản lý tệp và ứng dụng', description: 'Lưu trữ đám mây, sao lưu an toàn' }
+  { id: 'xay-dung-ung-dung-va-du-lieu', name: 'Xây dựng ứng dụng và dữ liệu', description: 'Cơ sở dữ liệu, giao diện, backend cho ứng dụng' },
+  { id: 'quan-ly-tep-va-ung-dung', name: 'Quản lý tệp và ứng dụng', description: 'Lưu trữ đám mây, sao lưu an toàn' },
+  { id: 'phan-tich-du-lieu', name: 'Phân tích dữ liệu', description: 'Dashboard, thống kê, dự báo, trực quan hóa' },
+  { id: 'tiep-thi-va-cham-soc-khach-hang', name: 'Tiếp thị và chăm sóc khách hàng', description: 'Đo lường, SEO, email, CRM, hỗ trợ khách hàng' },
+  { id: 'van-hanh-doanh-nghiep', name: 'Vận hành doanh nghiệp', description: 'ERP, nhân sự, bán hàng, kho vận' },
+  { id: 'quan-ly-tai-chinh', name: 'Quản lý tài chính', description: 'Kế toán, hóa đơn, thu chi, đầu tư' },
+  { id: 'hoc-tap-va-nghien-cuu', name: 'Học tập và nghiên cứu', description: 'Dạy học trực tuyến, thống kê, trích dẫn' }
 ];

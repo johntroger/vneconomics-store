@@ -418,7 +418,7 @@ export function classifyResourceDomains(item: Resource): DomainClassification {
   );
 
   // 1. Tài chính, Kế toán & Ngân hàng
-  if (CORE_FINANCE_SLUGS.has(slug)) {
+  if (CORE_FINANCE_SLUGS.has(slug) || category === 'Tài chính, kế toán và đầu tư') {
     domains.add('tai-chinh-ke-toan-ngan-hang');
     coreDomains.add('tai-chinh-ke-toan-ngan-hang');
   } else if (
@@ -433,7 +433,7 @@ export function classifyResourceDomains(item: Resource): DomainClassification {
   }
 
   // 2. Marketing, SEO & Thương mại
-  if (CORE_MARKETING_SLUGS.has(slug)) {
+  if (CORE_MARKETING_SLUGS.has(slug) || category === 'Marketing, CRM và chăm sóc khách hàng') {
     domains.add('marketing-ban-hang');
     coreDomains.add('marketing-ban-hang');
   } else if (
@@ -477,7 +477,7 @@ export function classifyResourceDomains(item: Resource): DomainClassification {
   }
 
   // 5. Giáo dục & Nghiên cứu Học thuật
-  if (CORE_EDUCATION_SLUGS.has(slug)) {
+  if (CORE_EDUCATION_SLUGS.has(slug) || category === 'Giáo dục và nghiên cứu khoa học') {
     domains.add('giao-duc-nghien-cuu');
     coreDomains.add('giao-duc-nghien-cuu');
   } else if (
@@ -510,6 +510,7 @@ export function classifyResourceDomains(item: Resource): DomainClassification {
 
   // 7. Phân tích Dữ liệu & BI
   if (
+    category === 'Phân tích dữ liệu và BI' ||
     (category === 'Dữ liệu và giao diện ứng dụng' &&
       !CORE_FINANCE_SLUGS.has(slug) &&
       !CORE_MEDICAL_SLUGS.has(slug) &&
@@ -519,7 +520,7 @@ export function classifyResourceDomains(item: Resource): DomainClassification {
     )
   ) {
     domains.add('du-lieu-phan-tich');
-    if (/(\bbi\b|dashboard|phân tích dữ liệu|trực quan hóa|duckdb|superset|metabase)/i.test(title + ' ' + excerpt)) {
+    if (category === 'Phân tích dữ liệu và BI' || /(\bbi\b|dashboard|phân tích dữ liệu|trực quan hóa|duckdb|superset|metabase)/i.test(title + ' ' + excerpt)) {
       coreDomains.add('du-lieu-phan-tich');
     }
   }
