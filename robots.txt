@@ -1,0 +1,9 @@
+# Robots.txt for VibeLab Store (store.vneconomics.com)
+User-agent: *
+Allow: /
+
+# Bản HTML prerender nội bộ, chỉ phục vụ qua URL chuẩn
+Disallow: /_pre/
+
+# Sitemap
+Sitemap: https://store.vneconomics.com/sitemap.xml

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Wasmer — Runtime thực thi WebAssembly (WASM/WASI) siêu nhẹ và Sandbox an toàn đa nền tảng: công dụng, cài đặt, giấy phép | VibeLab Việt</title>
+    <meta name="description" content="Động cơ chạy ứng dụng và gói phần mềm biên dịch sang WebAssembly trên máy chủ, CLI hoặc nhúng vào Rust/Python/Go/JS với hộp cát phân quyền tệp tin và mạng…" />
+    <link rel="canonical" href="https://store.vneconomics.com/san-pham/wasmer" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/san-pham/wasmer" />
+    <meta property="og:title" content="Wasmer — Runtime thực thi WebAssembly (WASM/WASI) siêu nhẹ và Sandbox an toàn đa nền tảng: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta property="og:description" content="Động cơ chạy ứng dụng và gói phần mềm biên dịch sang WebAssembly trên máy chủ, CLI hoặc nhúng vào Rust/Python/Go/JS với hộp cát phân quyền tệp tin và mạng…" />
+    <meta property="og:site_name" content="VibeLab Việt" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Wasmer — Runtime thực thi WebAssembly (WASM/WASI) siêu nhẹ và Sandbox an toàn đa nền tảng: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta name="twitter:description" content="Động cơ chạy ứng dụng và gói phần mềm biên dịch sang WebAssembly trên máy chủ, CLI hoặc nhúng vào Rust/Python/Go/JS với hộp cát phân quyền tệp tin và mạng…" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wasmer — Runtime thực thi WebAssembly (WASM/WASI) siêu nhẹ và Sandbox an toàn đa nền tảng","description":"Động cơ chạy ứng dụng và gói phần mềm biên dịch sang WebAssembly trên máy chủ, CLI hoặc nhúng vào Rust/Python/Go/JS với hộp cát phân quyền tệp tin và mạng chặt chẽ.","url":"https://store.vneconomics.com/san-pham/wasmer","applicationCategory":"Coding agent và cách làm dự án","operatingSystem":"macOS, Linux hoặc Windows (lưu ý đọc kỹ script cài đặt chính thức trước khi chạy lệnh curl | sh)","license":"MIT","sameAs":"https://github.com/wasmerio/wasmer","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"author":{"@type":"Organization","name":"wasmerio","url":"https://github.com/wasmerio/wasmer"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://store.vneconomics.com/"},{"@type":"ListItem","position":2,"name":"Coding agent và cách làm dự án","item":"https://store.vneconomics.com/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"Wasmer — Runtime thực thi WebAssembly (WASM/WASI) siêu nhẹ và Sandbox an toàn đa nền tảng","item":"https://store.vneconomics.com/san-pham/wasmer"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wasmer — Runtime thực thi WebAssembly (WASM/WASI) siêu nhẹ và Sandbox an toàn đa nền tảng dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"Động cơ chạy ứng dụng và gói phần mềm biên dịch sang WebAssembly trên máy chủ, CLI hoặc nhúng vào Rust/Python/Go/JS với hộp cát phân quyền tệp tin và mạng chặt chẽ. Mục đích chính: Làm việc với coding agent."}},{"@type":"Question","name":"Điều kiện và môi trường cài đặt như thế nào?","acceptedAnswer":{"@type":"Answer","text":"macOS, Linux hoặc Windows (lưu ý đọc kỹ script cài đặt chính thức trước khi chạy lệnh curl | sh)"}},{"@type":"Question","name":"Giấy phép và chi phí sử dụng?","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+    </script>
+
+    <!-- Google Fonts hỗ trợ 100% tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-DIDflo2V.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-5DCXOx_l.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DnDVycmh.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bxhq-yKA.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="Điều hướng"><a href="/">Trang chủ</a> · <a href="/tai-nguyen">Sàn công cụ số</a> · <a href="/huong-dan">Hướng dẫn</a> · <a href="/tieu-chi">Tiêu chí biên tập</a></nav><main><article>
+<p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a> › <a href="/danh-muc/coding-agent-va-cach-lam-du-an">Coding agent và cách làm dự án</a></p>
+<h1>Wasmer — Runtime thực thi WebAssembly (WASM/WASI) siêu nhẹ và Sandbox an toàn đa nền tảng</h1>
+<p>Động cơ chạy ứng dụng và gói phần mềm biên dịch sang WebAssembly trên máy chủ, CLI hoặc nhúng vào Rust/Python/Go/JS với hộp cát phân quyền tệp tin và mạng chặt chẽ.</p>
+<ul><li>Nhu cầu: Làm việc với coding agent</li><li>Giấy phép: MIT</li><li>21.2k sao GitHub (đối chiếu 03/11/2026)</li><li>Mã nguồn: <a href="https://github.com/wasmerio/wasmer" rel="noopener">https://github.com/wasmerio/wasmer</a></li></ul>
+<p><strong>Điều kiện cài đặt:</strong> macOS, Linux hoặc Windows (lưu ý đọc kỹ script cài đặt chính thức trước khi chạy lệnh curl | sh)</p>
+<section><p><strong>Tóm tắt nhanh:</strong> Wasmer là runtime WebAssembly (WASM) phổ quát mã nguồn mở viết bằng Rust, cho phép chạy các chương trình biên dịch từ Rust, C/C++, Python, JS hay PHP trong một môi trường hộp cát (sandbox) cô lập với tốc độ gần mã gốc và khởi động dưới một mili-giây.</p>
+<h3>1. Vấn đề thực tế &amp; Giải pháp</h3>
+<p>Khi cần thực thi plugin do người dùng bên thứ ba cung cấp, chạy đoạn mã do AI Agent sinh ra hoặc phân phối một công cụ chạy đồng nhất trên Linux, macOS, Windows lẫn trình duyệt, máy ảo nặng hàng trăm MB và container Docker vẫn có thời gian khởi động hàng trăm mili-giây đến vài giây. Wasmer cung cấp lớp hộp cát WASI/WASIX siêu nhẹ kiểm soát tường minh từng thư mục, biến môi trường và kết nối mạng được phép truy cập.</p>
+<h3>2. Điểm mạnh kỹ thuật nổi bật</h3>
+<ul>
+  <li><strong>Khả năng cô lập (Sandboxing) theo phân quyền rõ ràng:</strong> Một module WebAssembly mặc định không thể đọc ổ cứng, biến môi trường hay mở kết nối mạng nếu không được cấp quyền tường minh lúc thực thi.</li>
+  <li><strong>Đa bộ biên dịch &amp; Hỗ trợ WASIX đầy đủ:</strong> Chọn giữa Cranelift, LLVM hoặc Singlepass compiler; chạy được cả các ứng dụng POSIX thực tế (Python, Bash, Nginx, PHP) qua chuẩn mở rộng WASIX và đóng gói gọn bằng Wasmer Registry.</li>
+  <li><strong>SDK nhúng vào mọi ngôn ngữ:</strong> Dễ dàng nhúng máy ảo Wasmer làm hệ thống Plugin an toàn bên trong ứng dụng viết bằng Rust, Go, Python, C/C++ hoặc JavaScript.</li>
+</ul>
+<h3>3. Đối tượng sử dụng</h3>
+<ul>
+  <li>Kỹ sư hạ tầng AI, nền tảng Serverless/Edge Computing và nhà phát triển ứng dụng SaaS cần hệ thống plugin/sandbox an toàn chạy mã không tin cậy.</li>
+  <li>Lập trình viên C/Rust/Python muốn đóng gói công cụ chạy đa kiến trúc CPU (x86_64, ARM64) không cần biên dịch lại từng máy.</li>
+</ul>
+<h3>4. Mã nguồn &amp; Bắt đầu nhanh</h3>
+<p>Cài đặt Wasmer CLI qua Homebrew/Cargo hoặc tham khảo hướng dẫn chính thức tại <a href="https://github.com/wasmerio/wasmer" target="_blank" rel="noopener noreferrer">wasmerio/wasmer</a>:</p>
+<pre><code>brew install wasmer
+wasmer --version</code></pre></section>
+<section><h2>Câu hỏi thường gặp</h2><h3>Wasmer — Runtime thực thi WebAssembly (WASM/WASI) siêu nhẹ và Sandbox an toàn đa nền tảng dùng để làm gì?</h3><p>Động cơ chạy ứng dụng và gói phần mềm biên dịch sang WebAssembly trên máy chủ, CLI hoặc nhúng vào Rust/Python/Go/JS với hộp cát phân quyền tệp tin và mạng chặt chẽ. Mục đích chính: Làm việc với coding agent.</p><h3>Điều kiện và môi trường cài đặt như thế nào?</h3><p>macOS, Linux hoặc Windows (lưu ý đọc kỹ script cài đặt chính thức trước khi chạy lệnh curl | sh)</p><h3>Giấy phép và chi phí sử dụng?</h3><p>MIT</p></section>
+<section><h2>Công cụ cùng danh mục</h2><ul><li><a href="/san-pham/opencode">OpenCode: Trợ lý AI thông minh hỗ trợ lập trình và phát triển phần mềm</a> <small>(221.1k sao GitHub)</small></li><li><a href="/san-pham/vscode">Visual Studio Code: Trình Soạn Thảo Mã Nguồn Mã Nguồn Mở Phổ Biến Nhất Thế Giới Của Microsoft</a> <small>(194.5k sao GitHub)</small></li><li><a href="/san-pham/flutter">Flutter: Bộ Khung Đa Nền Tảng Của Google Xây Ứng Dụng Mobile, Web &amp; Desktop Từ Một Mã Nguồn</a> <small>(181.0k sao GitHub)</small></li><li><a href="/san-pham/github-gitignore">GitHub gitignore: Bộ Sưu Tập Tệp .gitignore Chuẩn Mực Cho Mọi Ngôn Ngữ Lập Trình</a> <small>(176.1k sao GitHub)</small></li><li><a href="/san-pham/hf-transformers">Hugging Face Transformers: Thư Viện Chuẩn Mực Toàn Cầu Cho Mô Hình AI &amp; LLM</a> <small>(168.5k sao GitHub)</small></li><li><a href="/san-pham/claude-code">Claude Code: Trợ lý coding agent chính thức từ Anthropic chạy trực tiếp trong terminal</a> <small>(153.3k sao GitHub)</small></li><li><a href="/san-pham/langchain">LangChain: Khung kiến trúc kết nối mô hình AI với dữ liệu ngoài và công cụ tự động</a> <small>(148.9k sao GitHub)</small></li><li><a href="/san-pham/awesome-llm-apps">Awesome LLM Apps: Kho Ứng Dụng AI, RAG &amp; Multi-Agent Thực Chiến Có Mã Nguồn</a> <small>(143.8k sao GitHub)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

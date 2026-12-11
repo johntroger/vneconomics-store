@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>just — Trình chạy tác vụ dự án (Command Runner) gọn nhẹ thay thế Make: công dụng, cài đặt, giấy phép | VibeLab Việt</title>
+    <meta name="description" content="Công cụ viết bằng Rust giúp lưu trữ và thực thi mọi lệnh build, test, deploy dự án trong tệp justfile với cú pháp sạch sẽ, hỗ trợ biến môi trường và đa nền…" />
+    <link rel="canonical" href="https://store.vneconomics.com/san-pham/just" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/san-pham/just" />
+    <meta property="og:title" content="just — Trình chạy tác vụ dự án (Command Runner) gọn nhẹ thay thế Make: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta property="og:description" content="Công cụ viết bằng Rust giúp lưu trữ và thực thi mọi lệnh build, test, deploy dự án trong tệp justfile với cú pháp sạch sẽ, hỗ trợ biến môi trường và đa nền…" />
+    <meta property="og:site_name" content="VibeLab Việt" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="just — Trình chạy tác vụ dự án (Command Runner) gọn nhẹ thay thế Make: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta name="twitter:description" content="Công cụ viết bằng Rust giúp lưu trữ và thực thi mọi lệnh build, test, deploy dự án trong tệp justfile với cú pháp sạch sẽ, hỗ trợ biến môi trường và đa nền…" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"just — Trình chạy tác vụ dự án (Command Runner) gọn nhẹ thay thế Make","description":"Công cụ viết bằng Rust giúp lưu trữ và thực thi mọi lệnh build, test, deploy dự án trong tệp justfile với cú pháp sạch sẽ, hỗ trợ biến môi trường và đa nền tảng.","url":"https://store.vneconomics.com/san-pham/just","applicationCategory":"Lưu trữ và công cụ cá nhân","operatingSystem":"Windows, macOS hoặc Linux (tệp nhị phân độc lập)","license":"CC0-1.0","sameAs":"https://github.com/casey/just","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"author":{"@type":"Organization","name":"casey","url":"https://github.com/casey/just"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://store.vneconomics.com/"},{"@type":"ListItem","position":2,"name":"Lưu trữ và công cụ cá nhân","item":"https://store.vneconomics.com/danh-muc/luu-tru-va-cong-cu-ca-nhan"},{"@type":"ListItem","position":3,"name":"just — Trình chạy tác vụ dự án (Command Runner) gọn nhẹ thay thế Make","item":"https://store.vneconomics.com/san-pham/just"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"just — Trình chạy tác vụ dự án (Command Runner) gọn nhẹ thay thế Make dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"Công cụ viết bằng Rust giúp lưu trữ và thực thi mọi lệnh build, test, deploy dự án trong tệp justfile với cú pháp sạch sẽ, hỗ trợ biến môi trường và đa nền tảng. Mục đích chính: Quản lý tệp và ứng dụng."}},{"@type":"Question","name":"Điều kiện và môi trường cài đặt như thế nào?","acceptedAnswer":{"@type":"Answer","text":"Windows, macOS hoặc Linux (tệp nhị phân độc lập)"}},{"@type":"Question","name":"Giấy phép và chi phí sử dụng?","acceptedAnswer":{"@type":"Answer","text":"CC0-1.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+    </script>
+
+    <!-- Google Fonts hỗ trợ 100% tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-DIDflo2V.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-5DCXOx_l.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DnDVycmh.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bxhq-yKA.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="Điều hướng"><a href="/">Trang chủ</a> · <a href="/tai-nguyen">Sàn công cụ số</a> · <a href="/huong-dan">Hướng dẫn</a> · <a href="/tieu-chi">Tiêu chí biên tập</a></nav><main><article>
+<p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a> › <a href="/danh-muc/luu-tru-va-cong-cu-ca-nhan">Lưu trữ và công cụ cá nhân</a></p>
+<h1>just — Trình chạy tác vụ dự án (Command Runner) gọn nhẹ thay thế Make</h1>
+<p>Công cụ viết bằng Rust giúp lưu trữ và thực thi mọi lệnh build, test, deploy dự án trong tệp justfile với cú pháp sạch sẽ, hỗ trợ biến môi trường và đa nền tảng.</p>
+<ul><li>Nhu cầu: Quản lý tệp và ứng dụng</li><li>Giấy phép: CC0-1.0</li><li>36.5k sao GitHub (đối chiếu 03/11/2026)</li><li>Mã nguồn: <a href="https://github.com/casey/just" rel="noopener">https://github.com/casey/just</a></li></ul>
+<p><strong>Điều kiện cài đặt:</strong> Windows, macOS hoặc Linux (tệp nhị phân độc lập)</p>
+<section><p><strong>Tóm tắt nhanh:</strong> <code>just</code> là công cụ chạy lệnh dự án (command runner) viết bằng Rust với cú pháp lấy cảm hứng từ <code>Makefile</code> nhưng loại bỏ hoàn toàn các bẫy lịch sử của <code>make</code> như phụ thuộc dấu Tab hay xung đột tên tệp.</p>
+<h3>1. Vấn đề thực tế &amp; Giải pháp</h3>
+<p>Trong một dự án đa ngôn ngữ (ví dụ backend Python/Go + frontend Vite + Docker Compose), lập trình viên thường phải nhớ hàng loạt lệnh dài dòng hoặc duy trì nhiều script <code>.sh</code> và <code>.ps1</code> rời rạc. Chỉ với một tệp <code>justfile</code> ở gốc dự án, mọi người có thể gõ <code>just --list</code> để xem toàn bộ tác vụ và chạy <code>just dev</code> hay <code>just test</code> thống nhất trên cả Windows, macOS và Linux.</p>
+<h3>2. Điểm mạnh kỹ thuật nổi bật</h3>
+<ul>
+  <li><strong>Không phải Build System nên không cần <code>.PHONY</code>:</strong> Mỗi công thức (recipe) luôn chạy đúng khi được gọi kể cả khi trùng tên thư mục, kèm thông báo lỗi cú pháp rõ ràng.</li>
+  <li><strong>Tự động nạp tệp <code>.env</code> &amp; Hỗ trợ shebang đa ngôn ngữ:</strong> Viết từng tác vụ trực tiếp bằng Bash, PowerShell, Python hay Node.js ngay trong cùng một <code>justfile</code>.</li>
+  <li><strong>Nhận tham số dòng lệnh tự nhiên:</strong> Hỗ trợ truyền đối số trực tiếp vào công thức như <code>just deploy production</code> kèm giá trị mặc định.</li>
+</ul>
+<h3>3. Đối tượng sử dụng</h3>
+<ul>
+  <li>Mọi nhóm phát triển phần mềm muốn chuẩn hóa tài liệu vận hành dự án thành lệnh chạy trực tiếp (executable README).</li>
+  <li>Kỹ sư DevOps và người chơi homelab muốn gom các lệnh Docker, Terraform, SSH hay sao lưu thành một menu gọn gàng.</li>
+</ul>
+<h3>4. Mã nguồn &amp; Bắt đầu nhanh</h3>
+<p>Cài đặt nhanh qua Homebrew, Cargo hoặc Winget tại <a href="https://github.com/casey/just" target="_blank" rel="noopener noreferrer">casey/just</a>:</p>
+<pre><code>brew install just
+# Hoặc trên Windows:
+winget install Casey.Just
+just --list</code></pre></section>
+<section><h2>Câu hỏi thường gặp</h2><h3>just — Trình chạy tác vụ dự án (Command Runner) gọn nhẹ thay thế Make dùng để làm gì?</h3><p>Công cụ viết bằng Rust giúp lưu trữ và thực thi mọi lệnh build, test, deploy dự án trong tệp justfile với cú pháp sạch sẽ, hỗ trợ biến môi trường và đa nền tảng. Mục đích chính: Quản lý tệp và ứng dụng.</p><h3>Điều kiện và môi trường cài đặt như thế nào?</h3><p>Windows, macOS hoặc Linux (tệp nhị phân độc lập)</p><h3>Giấy phép và chi phí sử dụng?</h3><p>CC0-1.0</p></section>
+<section><h2>Công cụ cùng danh mục</h2><ul><li><a href="/san-pham/immich">Immich: Tiện ích lưu trữ, đồng bộ và quản lý hệ thống cá nhân an toàn</a> <small>(117.1k sao GitHub)</small></li><li><a href="/san-pham/localsend">LocalSend: Chia sẻ tệp siêu tốc giữa các thiết bị qua mạng nội bộ không cần Internet</a> <small>(95.5k sao GitHub)</small></li><li><a href="/san-pham/uptime-kuma">Uptime Kuma: Công cụ tự host theo dõi trạng thái hoạt động (Uptime) của website</a> <small>(92.9k sao GitHub)</small></li><li><a href="/san-pham/home-assistant">Home Assistant — Nền tảng nhà thông minh mã nguồn mở ưu tiên cục bộ</a> <small>(91.9k sao GitHub)</small></li><li><a href="/san-pham/syncthing">Syncthing: Tiện ích lưu trữ, đồng bộ và quản lý hệ thống cá nhân an toàn</a> <small>(89.7k sao GitHub)</small></li><li><a href="/san-pham/fzf">fzf — Bộ lọc tìm kiếm mờ (Fuzzy Finder) siêu tốc cho dòng lệnh</a> <small>(84.0k sao GitHub)</small></li><li><a href="/san-pham/moby">Moby — Dự án khung kiến trúc container mã nguồn mở của Docker</a> <small>(72.2k sao GitHub)</small></li><li><a href="/san-pham/vaultwarden">Vaultwarden: Máy Chủ Quản Lý Mật Khẩu Mã Nguồn Mở Tự Host Tương Thích Hoàn Toàn Bitwarden</a> <small>(70.1k sao GitHub)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

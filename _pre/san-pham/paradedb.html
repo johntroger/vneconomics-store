@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ParadeDB — Nâng cấp PostgreSQL với tìm kiếm toàn văn BM25 và Vector tốc độ Elasticsearch: công dụng, cài đặt, giấy phép | VibeLab Việt</title>
+    <meta name="description" content="Phần mở rộng Postgres xây bằng Rust (pgrx + Tantivy + Apache DataFusion) bổ sung chỉ mục tìm kiếm BM25, tìm kiếm lai vector, lọc facet và aggregation trực…" />
+    <link rel="canonical" href="https://store.vneconomics.com/san-pham/paradedb" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/san-pham/paradedb" />
+    <meta property="og:title" content="ParadeDB — Nâng cấp PostgreSQL với tìm kiếm toàn văn BM25 và Vector tốc độ Elasticsearch: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta property="og:description" content="Phần mở rộng Postgres xây bằng Rust (pgrx + Tantivy + Apache DataFusion) bổ sung chỉ mục tìm kiếm BM25, tìm kiếm lai vector, lọc facet và aggregation trực…" />
+    <meta property="og:site_name" content="VibeLab Việt" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ParadeDB — Nâng cấp PostgreSQL với tìm kiếm toàn văn BM25 và Vector tốc độ Elasticsearch: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta name="twitter:description" content="Phần mở rộng Postgres xây bằng Rust (pgrx + Tantivy + Apache DataFusion) bổ sung chỉ mục tìm kiếm BM25, tìm kiếm lai vector, lọc facet và aggregation trực…" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ParadeDB — Nâng cấp PostgreSQL với tìm kiếm toàn văn BM25 và Vector tốc độ Elasticsearch","description":"Phần mở rộng Postgres xây bằng Rust (pgrx + Tantivy + Apache DataFusion) bổ sung chỉ mục tìm kiếm BM25, tìm kiếm lai vector, lọc facet và aggregation trực tiếp bằng SQL chuẩn.","url":"https://store.vneconomics.com/san-pham/paradedb","applicationCategory":"Dữ liệu và giao diện ứng dụng","operatingSystem":"Docker hoặc PostgreSQL 14–17 cùng phần mở rộng `pg_search` (bản Community theo giấy phép AGPL-3.0; hỗ trợ kết hợp `pgvector`)","license":"AGPL-3.0","sameAs":"https://github.com/paradedb/paradedb","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"author":{"@type":"Organization","name":"paradedb","url":"https://github.com/paradedb/paradedb"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://store.vneconomics.com/"},{"@type":"ListItem","position":2,"name":"Dữ liệu và giao diện ứng dụng","item":"https://store.vneconomics.com/danh-muc/du-lieu-va-giao-dien-ung-dung"},{"@type":"ListItem","position":3,"name":"ParadeDB — Nâng cấp PostgreSQL với tìm kiếm toàn văn BM25 và Vector tốc độ Elasticsearch","item":"https://store.vneconomics.com/san-pham/paradedb"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ParadeDB — Nâng cấp PostgreSQL với tìm kiếm toàn văn BM25 và Vector tốc độ Elasticsearch dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"Phần mở rộng Postgres xây bằng Rust (pgrx + Tantivy + Apache DataFusion) bổ sung chỉ mục tìm kiếm BM25, tìm kiếm lai vector, lọc facet và aggregation trực tiếp bằng SQL chuẩn. Mục đích chính: Xây dựng ứng dụng và dữ liệu."}},{"@type":"Question","name":"Điều kiện và môi trường cài đặt như thế nào?","acceptedAnswer":{"@type":"Answer","text":"Docker hoặc PostgreSQL 14–17 cùng phần mở rộng `pg_search` (bản Community theo giấy phép AGPL-3.0; hỗ trợ kết hợp `pgvector`)"}},{"@type":"Question","name":"Giấy phép và chi phí sử dụng?","acceptedAnswer":{"@type":"Answer","text":"AGPL-3.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+    </script>
+
+    <!-- Google Fonts hỗ trợ 100% tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-DIDflo2V.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-5DCXOx_l.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DnDVycmh.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bxhq-yKA.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="Điều hướng"><a href="/">Trang chủ</a> · <a href="/tai-nguyen">Sàn công cụ số</a> · <a href="/huong-dan">Hướng dẫn</a> · <a href="/tieu-chi">Tiêu chí biên tập</a></nav><main><article>
+<p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a> › <a href="/danh-muc/du-lieu-va-giao-dien-ung-dung">Dữ liệu và giao diện ứng dụng</a></p>
+<h1>ParadeDB — Nâng cấp PostgreSQL với tìm kiếm toàn văn BM25 và Vector tốc độ Elasticsearch</h1>
+<p>Phần mở rộng Postgres xây bằng Rust (pgrx + Tantivy + Apache DataFusion) bổ sung chỉ mục tìm kiếm BM25, tìm kiếm lai vector, lọc facet và aggregation trực tiếp bằng SQL chuẩn.</p>
+<ul><li>Nhu cầu: Xây dựng ứng dụng và dữ liệu</li><li>Giấy phép: AGPL-3.0</li><li>9.5k sao GitHub (đối chiếu 03/11/2026)</li><li>Mã nguồn: <a href="https://github.com/paradedb/paradedb" rel="noopener">https://github.com/paradedb/paradedb</a></li></ul>
+<p><strong>Điều kiện cài đặt:</strong> Docker hoặc PostgreSQL 14–17 cùng phần mở rộng `pg_search` (bản Community theo giấy phép AGPL-3.0; hỗ trợ kết hợp `pgvector`)</p>
+<section><p><strong>Tóm tắt nhanh:</strong> ParadeDB là giải pháp tìm kiếm và phân tích mã nguồn mở đặt trực tiếp trên PostgreSQL (bản Community giấy phép AGPL-3.0), tích hợp động cơ tìm kiếm Rust Tantivy và Apache DataFusion thông qua phần mở rộng <code>pg_search</code>.</p>
+<h3>1. Vấn đề thực tế &amp; Giải pháp</h3>
+<p>Tìm kiếm toàn văn mặc định của PostgreSQL (<code>tsvector/tsquery</code>) thiếu cơ chế xếp hạng độ phù hợp BM25, chậm khi đếm facet/tổng hợp trên hàng triệu bản ghi và buộc nhiều nhóm phải duy trì song song một cụm Elasticsearch riêng đầy rủi ro lệch dữ liệu đồng bộ. ParadeDB bổ sung chỉ mục đảo ngược chuyên biệt kiểu Lucene ngay bên trong Postgres, bảo toàn hoàn toàn tính nhất quán ACID và cho phép JOIN bảng giao dịch trực tiếp trong câu lệnh SQL tìm kiếm.</p>
+<h3>2. Điểm mạnh kỹ thuật nổi bật</h3>
+<ul>
+  <li><strong>Đầy đủ tính năng tìm kiếm chuẩn công nghiệp bằng SQL:</strong> Xếp hạng điểm BM25, tìm kiếm cụm từ, mờ (fuzzy), trích xuất đoạn bôi đậm (snippets), lọc facet đa chiều và kết hợp mượt mà tìm kiếm lai (Hybrid Search) cùng vector embedding <code>pgvector</code>.</li>
+  <li><strong>Xây trên nền Rust hiệu suất cao (<code>pgrx</code> &amp; Tantivy):</strong> Tránh chi phí tuần tự hóa mạng sang cụm máy chủ tìm kiếm ngoài, hỗ trợ song song đầy đủ tính năng sao lưu và nhân bản của PostgreSQL.</li>
+  <li><strong>Thân thiện với hệ thống AI RAG &amp; Ứng dụng web:</strong> Tích hợp nhanh với Docker, LangChain, LlamaIndex và các bộ ORM SQL phổ biến như SQLAlchemy hay Prisma qua truy vấn SQL tiêu chuẩn.</li>
+</ul>
+<h3>3. Đối tượng sử dụng</h3>
+<ul>
+  <li>Lập trình viên và kiến trúc sư hệ thống muốn đơn giản hóa ngăn xếp dữ liệu, dùng chung một cụm PostgreSQL cho cả dữ liệu nghiệp vụ, vector AI và thanh tìm kiếm sản phẩm.</li>
+  <li>Đội ngũ xây dựng trợ lý AI RAG cần kết hợp lọc quyền truy cập (RBAC SQL) với xếp hạng BM25 + Vector chuẩn xác.</li>
+</ul>
+<h3>4. Mã nguồn &amp; Bắt đầu nhanh</h3>
+<p>Khởi chạy thử nhanh ảnh Docker PostgreSQL tích hợp sẵn ParadeDB theo hướng dẫn cài đặt chính thức tại <a href="https://github.com/paradedb/paradedb" target="_blank" rel="noopener noreferrer">paradedb/paradedb</a>:</p>
+<pre><code>docker run -p 5432:5432 -e POSTGRES_PASSWORD=postgres paradedb/paradedb:latest</code></pre></section>
+<section><h2>Câu hỏi thường gặp</h2><h3>ParadeDB — Nâng cấp PostgreSQL với tìm kiếm toàn văn BM25 và Vector tốc độ Elasticsearch dùng để làm gì?</h3><p>Phần mở rộng Postgres xây bằng Rust (pgrx + Tantivy + Apache DataFusion) bổ sung chỉ mục tìm kiếm BM25, tìm kiếm lai vector, lọc facet và aggregation trực tiếp bằng SQL chuẩn. Mục đích chính: Xây dựng ứng dụng và dữ liệu.</p><h3>Điều kiện và môi trường cài đặt như thế nào?</h3><p>Docker hoặc PostgreSQL 14–17 cùng phần mở rộng `pg_search` (bản Community theo giấy phép AGPL-3.0; hỗ trợ kết hợp `pgvector`)</p><h3>Giấy phép và chi phí sử dụng?</h3><p>AGPL-3.0</p></section>
+<section><h2>Công cụ cùng danh mục</h2><ul><li><a href="/san-pham/firecrawl">Firecrawl: Biến toàn bộ website thành dữ liệu Markdown sạch cho AI và RAG</a> <small>(198.1k sao GitHub)</small></li><li><a href="/san-pham/supabase">Supabase: Nền tảng cơ sở dữ liệu Postgres mã nguồn mở thay thế toàn diện Firebase</a> <small>(114.5k sao GitHub)</small></li><li><a href="/san-pham/d3">D3.js: Thư Viện Trực Quan Hóa Dữ Liệu Dựa Trên Tài Liệu Tùy Biến Vô Hạn Cho Web</a> <small>(113.9k sao GitHub)</small></li><li><a href="/san-pham/ant-design">Ant Design: Hệ Thống Thiết Kế &amp; Bộ Component Giao Diện Quản Trị Doanh Nghiệp Hàng Đầu</a> <small>(100.1k sao GitHub)</small></li><li><a href="/san-pham/material-ui">Material UI (MUI): Thư Viện Thành Phần Giao Diện React Chuẩn Material Design Hàng Đầu</a> <small>(99.3k sao GitHub)</small></li><li><a href="/san-pham/svelte">Svelte: Framework Giao Diện Web Biên Dịch Không Virtual DOM Siêu Nhanh</a> <small>(88.5k sao GitHub)</small></li><li><a href="/san-pham/strapi">Strapi: Hệ Thống Headless CMS Mã Nguồn Mở Tùy Biến API Linh Hoạt</a> <small>(73.4k sao GitHub)</small></li><li><a href="/san-pham/scrapy">Scrapy — Framework thu thập dữ liệu web (Web Scraping) bất đồng bộ bằng Python</a> <small>(65.2k sao GitHub)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

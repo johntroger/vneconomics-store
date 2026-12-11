@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Thanos — Kiến trúc mở rộng Prometheus sẵn sàng cao và lưu trữ không giới hạn: công dụng, cài đặt, giấy phép | VibeLab Việt</title>
+    <meta name="description" content="Dự án giai đoạn ươm tạo thuộc CNCF giúp hợp nhất truy vấn toàn cục qua hàng chục cụm Prometheus và đẩy dữ liệu lịch sử dài hạn lên Object Storage (S3/GCS)." />
+    <link rel="canonical" href="https://store.vneconomics.com/san-pham/thanos" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/san-pham/thanos" />
+    <meta property="og:title" content="Thanos — Kiến trúc mở rộng Prometheus sẵn sàng cao và lưu trữ không giới hạn: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta property="og:description" content="Dự án giai đoạn ươm tạo thuộc CNCF giúp hợp nhất truy vấn toàn cục qua hàng chục cụm Prometheus và đẩy dữ liệu lịch sử dài hạn lên Object Storage (S3/GCS)." />
+    <meta property="og:site_name" content="VibeLab Việt" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Thanos — Kiến trúc mở rộng Prometheus sẵn sàng cao và lưu trữ không giới hạn: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta name="twitter:description" content="Dự án giai đoạn ươm tạo thuộc CNCF giúp hợp nhất truy vấn toàn cục qua hàng chục cụm Prometheus và đẩy dữ liệu lịch sử dài hạn lên Object Storage (S3/GCS)." />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Thanos — Kiến trúc mở rộng Prometheus sẵn sàng cao và lưu trữ không giới hạn","description":"Dự án giai đoạn ươm tạo thuộc CNCF giúp hợp nhất truy vấn toàn cục qua hàng chục cụm Prometheus và đẩy dữ liệu lịch sử dài hạn lên Object Storage (S3/GCS).","url":"https://store.vneconomics.com/san-pham/thanos","applicationCategory":"Dữ liệu và giao diện ứng dụng","operatingSystem":"Cụm Prometheus hiện có (trên Kubernetes hoặc máy chủ Linux) và một kho lưu trữ đối tượng tương thích S3/GCS/Azure","license":"Apache-2.0","sameAs":"https://github.com/thanos-io/thanos","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"author":{"@type":"Organization","name":"thanos-io","url":"https://github.com/thanos-io/thanos"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://store.vneconomics.com/"},{"@type":"ListItem","position":2,"name":"Dữ liệu và giao diện ứng dụng","item":"https://store.vneconomics.com/danh-muc/du-lieu-va-giao-dien-ung-dung"},{"@type":"ListItem","position":3,"name":"Thanos — Kiến trúc mở rộng Prometheus sẵn sàng cao và lưu trữ không giới hạn","item":"https://store.vneconomics.com/san-pham/thanos"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Thanos — Kiến trúc mở rộng Prometheus sẵn sàng cao và lưu trữ không giới hạn dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"Dự án giai đoạn ươm tạo thuộc CNCF giúp hợp nhất truy vấn toàn cục qua hàng chục cụm Prometheus và đẩy dữ liệu lịch sử dài hạn lên Object Storage (S3/GCS). Mục đích chính: Xây dựng ứng dụng và dữ liệu."}},{"@type":"Question","name":"Điều kiện và môi trường cài đặt như thế nào?","acceptedAnswer":{"@type":"Answer","text":"Cụm Prometheus hiện có (trên Kubernetes hoặc máy chủ Linux) và một kho lưu trữ đối tượng tương thích S3/GCS/Azure"}},{"@type":"Question","name":"Giấy phép và chi phí sử dụng?","acceptedAnswer":{"@type":"Answer","text":"Apache-2.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+    </script>
+
+    <!-- Google Fonts hỗ trợ 100% tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-DIDflo2V.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-5DCXOx_l.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DnDVycmh.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bxhq-yKA.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="Điều hướng"><a href="/">Trang chủ</a> · <a href="/tai-nguyen">Sàn công cụ số</a> · <a href="/huong-dan">Hướng dẫn</a> · <a href="/tieu-chi">Tiêu chí biên tập</a></nav><main><article>
+<p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a> › <a href="/danh-muc/du-lieu-va-giao-dien-ung-dung">Dữ liệu và giao diện ứng dụng</a></p>
+<h1>Thanos — Kiến trúc mở rộng Prometheus sẵn sàng cao và lưu trữ không giới hạn</h1>
+<p>Dự án giai đoạn ươm tạo thuộc CNCF giúp hợp nhất truy vấn toàn cục qua hàng chục cụm Prometheus và đẩy dữ liệu lịch sử dài hạn lên Object Storage (S3/GCS).</p>
+<ul><li>Nhu cầu: Xây dựng ứng dụng và dữ liệu</li><li>Giấy phép: Apache-2.0</li><li>14.3k sao GitHub (đối chiếu 03/11/2026)</li><li>Mã nguồn: <a href="https://github.com/thanos-io/thanos" rel="noopener">https://github.com/thanos-io/thanos</a></li></ul>
+<p><strong>Điều kiện cài đặt:</strong> Cụm Prometheus hiện có (trên Kubernetes hoặc máy chủ Linux) và một kho lưu trữ đối tượng tương thích S3/GCS/Azure</p>
+<section><p><strong>Tóm tắt nhanh:</strong> Thanos là tập hợp các thành phần kiến trúc bổ sung (thuộc CNCF Incubating) lắp đặt trực tiếp lên hệ thống Prometheus hiện có nhằm đạt được ba mục tiêu: góc nhìn truy vấn toàn cục (Global Query View), sẵn sàng cao (High Availability) và lưu giữ chỉ số dài hạn chi phí thấp.</p>
+<h3>1. Vấn đề thực tế &amp; Giải pháp</h3>
+<p>Khi doanh nghiệp vận hành nhiều cụm Kubernetes trải dài ở nhiều vùng đám mây (AWS, GCP, On-premise), mỗi Prometheus độc lập chỉ giữ dữ liệu ngắn ngày trên ổ đĩa cục bộ và dễ mất liên tục biểu đồ khi cụm khởi động lại. Thanos gắn thêm các thành phần Sidecar để đẩy block dữ liệu TSDB của Prometheus 2.0 lên Object Storage giá rẻ (như S3/MinIO) và hợp nhất tất cả nguồn qua một cổng Querier tương thích hoàn toàn PromQL.</p>
+<h3>2. Điểm mạnh kỹ thuật nổi bật</h3>
+<ul>
+  <li><strong>Truy vấn PromQL toàn cục &amp; loại bỏ trùng lặp:</strong> Cho phép chạy các cặp Prometheus dự phòng song song cùng một lúc và tự động khử dữ liệu trùng khi hiển thị dashboard trên Grafana.</li>
+  <li><strong>Giảm mẫu lịch sử thông minh (Downsampling &amp; Compaction):</strong> Bộ Compactor tự động nén dữ liệu nhiều tháng/năm thành độ phân giải 5 phút hoặc 1 giờ trên S3, giúp truy vấn biểu đồ cả năm vẫn nhanh chỉ trong vài giây.</li>
+  <li><strong>Kiến trúc cắm ghép từng phần:</strong> Người vận hành có thể bắt đầu chỉ với cặp <code>Sidecar + Querier</code> rồi mở rộng thêm <code>Store Gateway</code>, <code>Ruler</code> hoặc <code>Receiver</code> theo quy mô thực tế.</li>
+</ul>
+<h3>3. Đối tượng sử dụng</h3>
+<ul>
+  <li>Kỹ sư SRE, DevOps và Platform Team vận hành hệ thống đa cụm Kubernetes hoặc hạ tầng hybrid cần một màn hình Grafana hợp nhất toàn bộ máy chủ toàn cầu.</li>
+  <li>Tổ chức yêu cầu lưu trữ dữ liệu hiệu năng, SLA và nhật ký metric nhiều năm phục vụ hoạch định dung lượng và kiểm toán hệ thống.</li>
+</ul>
+<h3>4. Mã nguồn &amp; Bắt đầu nhanh</h3>
+<p>Tải tệp nhị phân/container image đa chức năng chính thức và xem sơ đồ triển khai Sidecar tại <a href="https://github.com/thanos-io/thanos" target="_blank" rel="noopener noreferrer">thanos-io/thanos</a>:</p>
+<pre><code>docker pull quay.io/thanos/thanos:latest</code></pre></section>
+<section><h2>Câu hỏi thường gặp</h2><h3>Thanos — Kiến trúc mở rộng Prometheus sẵn sàng cao và lưu trữ không giới hạn dùng để làm gì?</h3><p>Dự án giai đoạn ươm tạo thuộc CNCF giúp hợp nhất truy vấn toàn cục qua hàng chục cụm Prometheus và đẩy dữ liệu lịch sử dài hạn lên Object Storage (S3/GCS). Mục đích chính: Xây dựng ứng dụng và dữ liệu.</p><h3>Điều kiện và môi trường cài đặt như thế nào?</h3><p>Cụm Prometheus hiện có (trên Kubernetes hoặc máy chủ Linux) và một kho lưu trữ đối tượng tương thích S3/GCS/Azure</p><h3>Giấy phép và chi phí sử dụng?</h3><p>Apache-2.0</p></section>
+<section><h2>Công cụ cùng danh mục</h2><ul><li><a href="/san-pham/firecrawl">Firecrawl: Biến toàn bộ website thành dữ liệu Markdown sạch cho AI và RAG</a> <small>(198.1k sao GitHub)</small></li><li><a href="/san-pham/supabase">Supabase: Nền tảng cơ sở dữ liệu Postgres mã nguồn mở thay thế toàn diện Firebase</a> <small>(114.5k sao GitHub)</small></li><li><a href="/san-pham/d3">D3.js: Thư Viện Trực Quan Hóa Dữ Liệu Dựa Trên Tài Liệu Tùy Biến Vô Hạn Cho Web</a> <small>(113.9k sao GitHub)</small></li><li><a href="/san-pham/ant-design">Ant Design: Hệ Thống Thiết Kế &amp; Bộ Component Giao Diện Quản Trị Doanh Nghiệp Hàng Đầu</a> <small>(100.1k sao GitHub)</small></li><li><a href="/san-pham/material-ui">Material UI (MUI): Thư Viện Thành Phần Giao Diện React Chuẩn Material Design Hàng Đầu</a> <small>(99.3k sao GitHub)</small></li><li><a href="/san-pham/svelte">Svelte: Framework Giao Diện Web Biên Dịch Không Virtual DOM Siêu Nhanh</a> <small>(88.5k sao GitHub)</small></li><li><a href="/san-pham/strapi">Strapi: Hệ Thống Headless CMS Mã Nguồn Mở Tùy Biến API Linh Hoạt</a> <small>(73.4k sao GitHub)</small></li><li><a href="/san-pham/scrapy">Scrapy — Framework thu thập dữ liệu web (Web Scraping) bất đồng bộ bằng Python</a> <small>(65.2k sao GitHub)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

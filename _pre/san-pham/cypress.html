@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cypress — Framework kiểm thử End-to-End (E2E) trực quan cho ứng dụng Web: công dụng, cài đặt, giấy phép | VibeLab Việt</title>
+    <meta name="description" content="Công cụ kiểm thử tự động chạy trực tiếp trong trình duyệt với giao diện Time-Travel Debugging, tự động chờ phần tử và quay video lỗi tự động trên CI." />
+    <link rel="canonical" href="https://store.vneconomics.com/san-pham/cypress" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/san-pham/cypress" />
+    <meta property="og:title" content="Cypress — Framework kiểm thử End-to-End (E2E) trực quan cho ứng dụng Web: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta property="og:description" content="Công cụ kiểm thử tự động chạy trực tiếp trong trình duyệt với giao diện Time-Travel Debugging, tự động chờ phần tử và quay video lỗi tự động trên CI." />
+    <meta property="og:site_name" content="VibeLab Việt" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Cypress — Framework kiểm thử End-to-End (E2E) trực quan cho ứng dụng Web: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta name="twitter:description" content="Công cụ kiểm thử tự động chạy trực tiếp trong trình duyệt với giao diện Time-Travel Debugging, tự động chờ phần tử và quay video lỗi tự động trên CI." />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cypress — Framework kiểm thử End-to-End (E2E) trực quan cho ứng dụng Web","description":"Công cụ kiểm thử tự động chạy trực tiếp trong trình duyệt với giao diện Time-Travel Debugging, tự động chờ phần tử và quay video lỗi tự động trên CI.","url":"https://store.vneconomics.com/san-pham/cypress","applicationCategory":"Coding agent và cách làm dự án","operatingSystem":"Node.js 18+, Chrome / Firefox / Edge / Electron","license":"MIT","sameAs":"https://github.com/cypress-io/cypress","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"author":{"@type":"Organization","name":"cypress-io","url":"https://github.com/cypress-io/cypress"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://store.vneconomics.com/"},{"@type":"ListItem","position":2,"name":"Coding agent và cách làm dự án","item":"https://store.vneconomics.com/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"Cypress — Framework kiểm thử End-to-End (E2E) trực quan cho ứng dụng Web","item":"https://store.vneconomics.com/san-pham/cypress"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cypress — Framework kiểm thử End-to-End (E2E) trực quan cho ứng dụng Web dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"Công cụ kiểm thử tự động chạy trực tiếp trong trình duyệt với giao diện Time-Travel Debugging, tự động chờ phần tử và quay video lỗi tự động trên CI. Mục đích chính: Làm việc với coding agent."}},{"@type":"Question","name":"Điều kiện và môi trường cài đặt như thế nào?","acceptedAnswer":{"@type":"Answer","text":"Node.js 18+, Chrome / Firefox / Edge / Electron"}},{"@type":"Question","name":"Giấy phép và chi phí sử dụng?","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+    </script>
+
+    <!-- Google Fonts hỗ trợ 100% tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-DIDflo2V.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-5DCXOx_l.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DnDVycmh.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bxhq-yKA.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="Điều hướng"><a href="/">Trang chủ</a> · <a href="/tai-nguyen">Sàn công cụ số</a> · <a href="/huong-dan">Hướng dẫn</a> · <a href="/tieu-chi">Tiêu chí biên tập</a></nav><main><article>
+<p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a> › <a href="/danh-muc/coding-agent-va-cach-lam-du-an">Coding agent và cách làm dự án</a></p>
+<h1>Cypress — Framework kiểm thử End-to-End (E2E) trực quan cho ứng dụng Web</h1>
+<p>Công cụ kiểm thử tự động chạy trực tiếp trong trình duyệt với giao diện Time-Travel Debugging, tự động chờ phần tử và quay video lỗi tự động trên CI.</p>
+<ul><li>Nhu cầu: Làm việc với coding agent</li><li>Giấy phép: MIT</li><li>51.0k sao GitHub (đối chiếu 03/11/2026)</li><li>Mã nguồn: <a href="https://github.com/cypress-io/cypress" rel="noopener">https://github.com/cypress-io/cypress</a></li></ul>
+<p><strong>Điều kiện cài đặt:</strong> Node.js 18+, Chrome / Firefox / Edge / Electron</p>
+<section><p><strong>Tóm tắt nhanh:</strong> Cypress là nền tảng kiểm thử tự động End-to-End (E2E) và Component Testing thế hệ mới cho web, chạy chung vòng lặp sự kiện với ứng dụng trong trình duyệt để loại bỏ hiện tượng test chập chờn (flaky tests).</p>
+<h3>1. Vấn đề thực tế &amp; Giải pháp</h3>
+<p>Các công cụ tự động hóa trình duyệt đời cũ thường chạy ngoài trình duyệt qua WebDriver, buộc lập trình viên phải chèn hàng loạt lệnh <code>sleep()</code> thủ công và rất khó truy vết nguyên nhân khi test thất bại trên CI. Cypress tự động chờ phần tử DOM xuất hiện, ghi lại ảnh chụp nhanh (snapshot) ở từng bước lệnh và cho phép tua lại thời gian để kiểm tra trạng thái DOM/Network tại đúng thời điểm lỗi.</p>
+<h3>2. Điểm mạnh kỹ thuật nổi bật</h3>
+<ul>
+  <li><strong>Time-Travel Debugging trực quan:</strong> Di chuột qua từng bước trong bảng Test Runner để xem chính xác giao diện trước và sau mỗi thao tác click, nhập liệu hay API request.</li>
+  <li><strong>Giả lập mạng (Network Stubbing) dễ dàng:</strong> Chặn và giả lập phản hồi API bằng <code>cy.intercept()</code> để kiểm thử các tình huống lỗi server hoặc mạng chậm.</li>
+  <li><strong>Tự động quay video &amp; chụp ảnh khi lỗi:</strong> Tích hợp mượt mà vào GitHub Actions, GitLab CI để lưu bằng chứng trực quan cho mỗi lần chạy kiểm thử.</li>
+</ul>
+<h3>3. Đối tượng sử dụng</h3>
+<ul>
+  <li>Kỹ sư QA Automation và Frontend Developer xây dựng bộ kiểm thử hồi quy (regression testing) cho ứng dụng React, Vue, Angular, Next.js.</li>
+  <li>Nhóm sản phẩm cần đảm bảo các luồng quan trọng (đăng nhập, thanh toán, giỏ hàng) luôn hoạt động ổn định trước khi deploy.</li>
+</ul>
+<h3>4. Mã nguồn &amp; Bắt đầu nhanh</h3>
+<p>Cài đặt Cypress vào dự án Node.js và mở giao diện Test Runner từ <a href="https://github.com/cypress-io/cypress" target="_blank" rel="noopener noreferrer">cypress-io/cypress</a>:</p>
+<pre><code>npm install cypress --save-dev
+npx cypress open</code></pre></section>
+<section><h2>Câu hỏi thường gặp</h2><h3>Cypress — Framework kiểm thử End-to-End (E2E) trực quan cho ứng dụng Web dùng để làm gì?</h3><p>Công cụ kiểm thử tự động chạy trực tiếp trong trình duyệt với giao diện Time-Travel Debugging, tự động chờ phần tử và quay video lỗi tự động trên CI. Mục đích chính: Làm việc với coding agent.</p><h3>Điều kiện và môi trường cài đặt như thế nào?</h3><p>Node.js 18+, Chrome / Firefox / Edge / Electron</p><h3>Giấy phép và chi phí sử dụng?</h3><p>MIT</p></section>
+<section><h2>Công cụ cùng danh mục</h2><ul><li><a href="/san-pham/opencode">OpenCode: Trợ lý AI thông minh hỗ trợ lập trình và phát triển phần mềm</a> <small>(221.1k sao GitHub)</small></li><li><a href="/san-pham/vscode">Visual Studio Code: Trình Soạn Thảo Mã Nguồn Mã Nguồn Mở Phổ Biến Nhất Thế Giới Của Microsoft</a> <small>(194.5k sao GitHub)</small></li><li><a href="/san-pham/flutter">Flutter: Bộ Khung Đa Nền Tảng Của Google Xây Ứng Dụng Mobile, Web &amp; Desktop Từ Một Mã Nguồn</a> <small>(181.0k sao GitHub)</small></li><li><a href="/san-pham/github-gitignore">GitHub gitignore: Bộ Sưu Tập Tệp .gitignore Chuẩn Mực Cho Mọi Ngôn Ngữ Lập Trình</a> <small>(176.1k sao GitHub)</small></li><li><a href="/san-pham/hf-transformers">Hugging Face Transformers: Thư Viện Chuẩn Mực Toàn Cầu Cho Mô Hình AI &amp; LLM</a> <small>(168.5k sao GitHub)</small></li><li><a href="/san-pham/claude-code">Claude Code: Trợ lý coding agent chính thức từ Anthropic chạy trực tiếp trong terminal</a> <small>(153.3k sao GitHub)</small></li><li><a href="/san-pham/langchain">LangChain: Khung kiến trúc kết nối mô hình AI với dữ liệu ngoài và công cụ tự động</a> <small>(148.9k sao GitHub)</small></li><li><a href="/san-pham/awesome-llm-apps">Awesome LLM Apps: Kho Ứng Dụng AI, RAG &amp; Multi-Agent Thực Chiến Có Mã Nguồn</a> <small>(143.8k sao GitHub)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

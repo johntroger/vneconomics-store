@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Vaultwarden: công dụng, cài đặt, giấy phép | VibeLab Việt</title>
+    <meta name="description" content="Máy chủ quản lý mật khẩu tự host viết bằng Rust siêu nhẹ, tương thích 100% với ứng dụng Bitwarden, hỗ trợ xác thực 2 bước 2FA, Bitwarden Send và chia sẻ mật…" />
+    <link rel="canonical" href="https://store.vneconomics.com/san-pham/vaultwarden" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/san-pham/vaultwarden" />
+    <meta property="og:title" content="Vaultwarden: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta property="og:description" content="Máy chủ quản lý mật khẩu tự host viết bằng Rust siêu nhẹ, tương thích 100% với ứng dụng Bitwarden, hỗ trợ xác thực 2 bước 2FA, Bitwarden Send và chia sẻ mật…" />
+    <meta property="og:site_name" content="VibeLab Việt" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-08" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Vaultwarden: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta name="twitter:description" content="Máy chủ quản lý mật khẩu tự host viết bằng Rust siêu nhẹ, tương thích 100% với ứng dụng Bitwarden, hỗ trợ xác thực 2 bước 2FA, Bitwarden Send và chia sẻ mật…" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vaultwarden: Máy Chủ Quản Lý Mật Khẩu Mã Nguồn Mở Tự Host Tương Thích Hoàn Toàn Bitwarden","description":"Máy chủ quản lý mật khẩu tự host viết bằng Rust siêu nhẹ, tương thích 100% với ứng dụng Bitwarden, hỗ trợ xác thực 2 bước 2FA, Bitwarden Send và chia sẻ mật khẩu an toàn.","url":"https://store.vneconomics.com/san-pham/vaultwarden","applicationCategory":"Lưu trữ và công cụ cá nhân","operatingSystem":"Yêu cầu Docker và kết nối bảo mật HTTPS (SSL/TLS). Tiêu thụ cực ít tài nguyên (chưa tới 50MB RAM).","license":"AGPL-3.0","sameAs":"https://github.com/dani-garcia/vaultwarden","dateModified":"2026-11-08","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"author":{"@type":"Organization","name":"dani-garcia","url":"https://github.com/dani-garcia/vaultwarden"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://store.vneconomics.com/"},{"@type":"ListItem","position":2,"name":"Lưu trữ và công cụ cá nhân","item":"https://store.vneconomics.com/danh-muc/luu-tru-va-cong-cu-ca-nhan"},{"@type":"ListItem","position":3,"name":"Vaultwarden: Máy Chủ Quản Lý Mật Khẩu Mã Nguồn Mở Tự Host Tương Thích Hoàn Toàn Bitwarden","item":"https://store.vneconomics.com/san-pham/vaultwarden"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vaultwarden dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"Máy chủ quản lý mật khẩu tự host viết bằng Rust siêu nhẹ, tương thích 100% với ứng dụng Bitwarden, hỗ trợ xác thực 2 bước 2FA, Bitwarden Send và chia sẻ mật khẩu an toàn. Mục đích chính: Quản lý tệp và ứng dụng."}},{"@type":"Question","name":"Điều kiện và môi trường cài đặt như thế nào?","acceptedAnswer":{"@type":"Answer","text":"Yêu cầu Docker và kết nối bảo mật HTTPS (SSL/TLS). Tiêu thụ cực ít tài nguyên (chưa tới 50MB RAM)."}},{"@type":"Question","name":"Giấy phép và chi phí sử dụng?","acceptedAnswer":{"@type":"Answer","text":"AGPL-3.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+    </script>
+
+    <!-- Google Fonts hỗ trợ 100% tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-DIDflo2V.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-5DCXOx_l.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DnDVycmh.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bxhq-yKA.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="Điều hướng"><a href="/">Trang chủ</a> · <a href="/tai-nguyen">Sàn công cụ số</a> · <a href="/huong-dan">Hướng dẫn</a> · <a href="/tieu-chi">Tiêu chí biên tập</a></nav><main><article>
+<p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a> › <a href="/danh-muc/luu-tru-va-cong-cu-ca-nhan">Lưu trữ và công cụ cá nhân</a></p>
+<h1>Vaultwarden: Máy Chủ Quản Lý Mật Khẩu Mã Nguồn Mở Tự Host Tương Thích Hoàn Toàn Bitwarden</h1>
+<p>Máy chủ quản lý mật khẩu tự host viết bằng Rust siêu nhẹ, tương thích 100% với ứng dụng Bitwarden, hỗ trợ xác thực 2 bước 2FA, Bitwarden Send và chia sẻ mật khẩu an toàn.</p>
+<ul><li>Nhu cầu: Quản lý tệp và ứng dụng</li><li>Giấy phép: AGPL-3.0</li><li>70.1k sao GitHub (đối chiếu 08/11/2026)</li><li>Mã nguồn: <a href="https://github.com/dani-garcia/vaultwarden" rel="noopener">https://github.com/dani-garcia/vaultwarden</a></li></ul>
+<p><strong>Điều kiện cài đặt:</strong> Yêu cầu Docker và kết nối bảo mật HTTPS (SSL/TLS). Tiêu thụ cực ít tài nguyên (chưa tới 50MB RAM).</p>
+<section>
+      <div class="space-y-6 text-sm text-ink-700 leading-relaxed">
+        <section class="bg-blue-50/60 border border-blue-200/80 p-4 rounded-xl">
+          <h3 class="font-bold text-blue-900 text-base mb-1.5 flex items-center gap-2">
+            <span>⚡ Tóm tắt nhanh & Giá trị cốt lõi</span>
+          </h3>
+          <p class="text-blue-950/90 leading-relaxed">
+            <strong>Vaultwarden</strong> là máy chủ quản lý mật khẩu mã nguồn mở viết bằng Rust, tương thích 100% với toàn bộ ứng dụng khách chính thức của Bitwarden (tiện ích mở rộng trình duyệt Chrome/Firefox, ứng dụng iPhone/Android và máy tính Desktop). Được thiết kế siêu nhẹ, Vaultwarden tiêu thụ chưa tới 50MB RAM trên máy chủ, cho phép bạn tự sở hữu một két sắt lưu trữ mật khẩu an toàn tuyệt đối cho gia đình hoặc toàn bộ công ty.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">1. Vấn đề thực tế & Giải pháp</h3>
+          <p>
+            Việc phụ thuộc vào các dịch vụ quản lý mật khẩu đám mây độc quyền như LastPass hay 1Password tiềm ẩn nguy cơ bị tin tặc tấn công hoặc chi phí thuê bao tăng giá hàng năm. Vaultwarden cho phép doanh nghiệp tự kiểm soát hoàn toàn dữ liệu mật khẩu, khóa bí mật và ghi chú bảo mật trên máy chủ riêng, loại bỏ hoàn toàn nguy cơ rò rỉ dữ liệu qua bên thứ ba.
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">2. Điểm mạnh kỹ thuật nổi bật</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Tương thích 100% Bitwarden:</strong> Dùng trực tiếp ứng dụng Bitwarden chính thức trên iOS, Android, macOS, Windows và trình duyệt web mà không cần cài phần mềm tùy biến.</li>
+            <li><strong>Hiệu năng Rust siêu nhẹ:</strong> Chạy cực kỳ mượt mà ngay cả trên Raspberry Pi hoặc VPS giá rẻ 1 CPU, 512MB RAM.</li>
+            <li><strong>Đầy đủ tính năng cao cấp (Premium Features):</strong> Mở khóa sẵn các tính năng cao cấp như xác thực 2 bước 2FA (FIDO2 WebAuthn, YubiKey, TOTP Authenticator), Bitwarden Send (chia sẻ mật khẩu mã hóa có thời hạn) và tổ chức chia sẻ nhóm (Organizations).</li>
+            <li><strong>Cơ sở dữ liệu linh hoạt:</strong> Mặc định sử dụng SQLite siêu tiện lợi, đồng thời hỗ trợ PostgreSQL và MariaDB cho các tổ chức quy mô lớn.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">3. Đối tượng sử dụng & Khuyến nghị vận hành</h3>
+          <p>
+            Lựa chọn số 1 cho các chuyên gia công nghệ, người dùng cá nhân muốn bảo vệ danh tính số, gia đình và các doanh nghiệp muốn triển khai hệ thống quản lý mật khẩu nội bộ với độ bảo mật cao nhất. Lưu ý: Bắt buộc cấu hình chứng chỉ SSL/HTTPS khi chạy production để bảo vệ đường truyền mã hóa.
+          </p>
+        </section>
+
+        <section class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <h3 class="font-bold text-ink-900 text-base mb-2">4. Mã nguồn chính thức & Bắt đầu nhanh</h3>
+          <p class="mb-3">Khởi chạy két sắt mật khẩu Vaultwarden qua Docker:</p>
+          <div class="bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto space-y-1">
+            <p className="text-slate-400"># Chạy Vaultwarden container:</p>
+            <p>docker run -d --name vaultwarden -v ~/vw-data:/data -p 8080:80 vaultwarden/server:latest</p>
+          </div>
+        </section>
+      </div>
+</section>
+<section><h2>Câu hỏi thường gặp</h2><h3>Vaultwarden dùng để làm gì?</h3><p>Máy chủ quản lý mật khẩu tự host viết bằng Rust siêu nhẹ, tương thích 100% với ứng dụng Bitwarden, hỗ trợ xác thực 2 bước 2FA, Bitwarden Send và chia sẻ mật khẩu an toàn. Mục đích chính: Quản lý tệp và ứng dụng.</p><h3>Điều kiện và môi trường cài đặt như thế nào?</h3><p>Yêu cầu Docker và kết nối bảo mật HTTPS (SSL/TLS). Tiêu thụ cực ít tài nguyên (chưa tới 50MB RAM).</p><h3>Giấy phép và chi phí sử dụng?</h3><p>AGPL-3.0</p></section>
+<section><h2>Công cụ cùng danh mục</h2><ul><li><a href="/san-pham/immich">Immich: Tiện ích lưu trữ, đồng bộ và quản lý hệ thống cá nhân an toàn</a> <small>(117.1k sao GitHub)</small></li><li><a href="/san-pham/localsend">LocalSend: Chia sẻ tệp siêu tốc giữa các thiết bị qua mạng nội bộ không cần Internet</a> <small>(95.5k sao GitHub)</small></li><li><a href="/san-pham/uptime-kuma">Uptime Kuma: Công cụ tự host theo dõi trạng thái hoạt động (Uptime) của website</a> <small>(92.9k sao GitHub)</small></li><li><a href="/san-pham/home-assistant">Home Assistant — Nền tảng nhà thông minh mã nguồn mở ưu tiên cục bộ</a> <small>(91.9k sao GitHub)</small></li><li><a href="/san-pham/syncthing">Syncthing: Tiện ích lưu trữ, đồng bộ và quản lý hệ thống cá nhân an toàn</a> <small>(89.7k sao GitHub)</small></li><li><a href="/san-pham/fzf">fzf — Bộ lọc tìm kiếm mờ (Fuzzy Finder) siêu tốc cho dòng lệnh</a> <small>(84.0k sao GitHub)</small></li><li><a href="/san-pham/moby">Moby — Dự án khung kiến trúc container mã nguồn mở của Docker</a> <small>(72.2k sao GitHub)</small></li><li><a href="/san-pham/ripgrep">ripgrep (rg) — Công cụ tìm kiếm văn bản đệ quy nhanh nhất cho dòng lệnh</a> <small>(69.7k sao GitHub)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

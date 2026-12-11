@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Grafana Loki — Hệ thống gom và truy vấn nhật ký (Log Aggregation) tiết kiệm tài nguyên: công dụng, cài đặt, giấy phép | VibeLab Việt</title>
+    <meta name="description" content="Nền tảng thu thập log mã nguồn mở lấy cảm hứng từ Prometheus: chỉ lập chỉ mục siêu dữ liệu nhãn (labels) thay vì toàn văn, tích hợp liền mạch với Grafana và…" />
+    <link rel="canonical" href="https://store.vneconomics.com/san-pham/loki" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/san-pham/loki" />
+    <meta property="og:title" content="Grafana Loki — Hệ thống gom và truy vấn nhật ký (Log Aggregation) tiết kiệm tài nguyên: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta property="og:description" content="Nền tảng thu thập log mã nguồn mở lấy cảm hứng từ Prometheus: chỉ lập chỉ mục siêu dữ liệu nhãn (labels) thay vì toàn văn, tích hợp liền mạch với Grafana và…" />
+    <meta property="og:site_name" content="VibeLab Việt" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Grafana Loki — Hệ thống gom và truy vấn nhật ký (Log Aggregation) tiết kiệm tài nguyên: công dụng, cài đặt, giấy phép | VibeLab Việt" />
+    <meta name="twitter:description" content="Nền tảng thu thập log mã nguồn mở lấy cảm hứng từ Prometheus: chỉ lập chỉ mục siêu dữ liệu nhãn (labels) thay vì toàn văn, tích hợp liền mạch với Grafana và…" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Grafana Loki — Hệ thống gom và truy vấn nhật ký (Log Aggregation) tiết kiệm tài nguyên","description":"Nền tảng thu thập log mã nguồn mở lấy cảm hứng từ Prometheus: chỉ lập chỉ mục siêu dữ liệu nhãn (labels) thay vì toàn văn, tích hợp liền mạch với Grafana và LogQL.","url":"https://store.vneconomics.com/san-pham/loki","applicationCategory":"Coding agent và cách làm dự án","operatingSystem":"Docker / Kubernetes (kết hợp Grafana và agent thu log như Grafana Alloy hoặc Promtail)","license":"AGPL-3.0","sameAs":"https://github.com/grafana/loki","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"VND"},"author":{"@type":"Organization","name":"grafana","url":"https://github.com/grafana/loki"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Trang chủ","item":"https://store.vneconomics.com/"},{"@type":"ListItem","position":2,"name":"Coding agent và cách làm dự án","item":"https://store.vneconomics.com/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"Grafana Loki — Hệ thống gom và truy vấn nhật ký (Log Aggregation) tiết kiệm tài nguyên","item":"https://store.vneconomics.com/san-pham/loki"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Grafana Loki — Hệ thống gom và truy vấn nhật ký (Log Aggregation) tiết kiệm tài nguyên dùng để làm gì?","acceptedAnswer":{"@type":"Answer","text":"Nền tảng thu thập log mã nguồn mở lấy cảm hứng từ Prometheus: chỉ lập chỉ mục siêu dữ liệu nhãn (labels) thay vì toàn văn, tích hợp liền mạch với Grafana và LogQL. Mục đích chính: Làm việc với coding agent."}},{"@type":"Question","name":"Điều kiện và môi trường cài đặt như thế nào?","acceptedAnswer":{"@type":"Answer","text":"Docker / Kubernetes (kết hợp Grafana và agent thu log như Grafana Alloy hoặc Promtail)"}},{"@type":"Question","name":"Giấy phép và chi phí sử dụng?","acceptedAnswer":{"@type":"Answer","text":"AGPL-3.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+    </script>
+
+    <!-- Google Fonts hỗ trợ 100% tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script type="module" crossorigin src="/assets/index-DIDflo2V.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-5DCXOx_l.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DnDVycmh.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-Bxhq-yKA.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="Điều hướng"><a href="/">Trang chủ</a> · <a href="/tai-nguyen">Sàn công cụ số</a> · <a href="/huong-dan">Hướng dẫn</a> · <a href="/tieu-chi">Tiêu chí biên tập</a></nav><main><article>
+<p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a> › <a href="/danh-muc/coding-agent-va-cach-lam-du-an">Coding agent và cách làm dự án</a></p>
+<h1>Grafana Loki — Hệ thống gom và truy vấn nhật ký (Log Aggregation) tiết kiệm tài nguyên</h1>
+<p>Nền tảng thu thập log mã nguồn mở lấy cảm hứng từ Prometheus: chỉ lập chỉ mục siêu dữ liệu nhãn (labels) thay vì toàn văn, tích hợp liền mạch với Grafana và LogQL.</p>
+<ul><li>Nhu cầu: Làm việc với coding agent</li><li>Giấy phép: AGPL-3.0</li><li>29.1k sao GitHub (đối chiếu 03/11/2026)</li><li>Mã nguồn: <a href="https://github.com/grafana/loki" rel="noopener">https://github.com/grafana/loki</a></li></ul>
+<p><strong>Điều kiện cài đặt:</strong> Docker / Kubernetes (kết hợp Grafana và agent thu log như Grafana Alloy hoặc Promtail)</p>
+<section><p><strong>Tóm tắt nhanh:</strong> Grafana Loki là hệ thống tổng hợp nhật ký phân tán (log aggregation) được thiết kế với triết lý "giống Prometheus nhưng dành cho logs" — tiết kiệm chi phí lưu trữ và RAM vượt trội so với Elasticsearch nhờ không lập chỉ mục toàn bộ nội dung văn bản dòng log.</p>
+<h3>1. Vấn đề thực tế &amp; Giải pháp</h3>
+<p>Khi cụm server hoặc hệ thống microservices sinh ra hàng chục gigabyte log mỗi ngày, việc đẩy tất cả vào Elasticsearch/ELK stack truyền thống đòi hỏi cụm máy chủ tốn rất nhiều RAM chỉ để giữ chỉ mục toàn văn (full-text inverted index). Loki giải quyết bằng cách chỉ đánh chỉ mục bộ nhãn gọn nhẹ (<code>app</code>, <code>namespace</code>, <code>env</code>), nén nguyên khối log vào S3/MinIO hoặc ổ đĩa cục bộ và quét song song cực nhanh khi cần lọc nội dung.</p>
+<h3>2. Điểm mạnh kỹ thuật nổi bật</h3>
+<ul>
+  <li><strong>Ngôn ngữ truy vấn LogQL mạnh mẽ:</strong> Vừa lọc tìm chuỗi/JSON/regex trong hàng triệu dòng log, vừa biến đổi trực tiếp log thành chỉ số (Metrics — đếm tỷ lệ lỗi HTTP 5xx/giây) giống PromQL.</li>
+  <li><strong>Tích hợp nguyên bản với Grafana:</strong> Chuyển đổi qua lại tức thì giữa biểu đồ CPU/RAM (Prometheus), Logs (Loki) và Traces (Tempo) trên cùng một màn hình Explore.</li>
+  <li><strong>Kiến trúc linh hoạt từ một container đến cụm phân tán:</strong> Chạy ở chế độ Monolithic đơn giản cho VPS/Homelab hoặc tách thành Read/Write/Backend cho hệ thống doanh nghiệp lớn.</li>
+</ul>
+<h3>3. Đối tượng sử dụng</h3>
+<ul>
+  <li>Kỹ sư DevOps, SRE và Platform Engineer giám sát container Docker, cụm Kubernetes và nhật ký ứng dụng production.</li>
+  <li>Đội ngũ muốn thay thế ELK nặng nề bằng hệ sinh thái LGTM gọn nhẹ của Grafana.</li>
+</ul>
+<h3>4. Mã nguồn &amp; Bắt đầu nhanh</h3>
+<p>Triển khai nhanh Loki bằng Docker Compose hoặc Helm tại <a href="https://github.com/grafana/loki" target="_blank" rel="noopener noreferrer">grafana/loki</a>:</p>
+<pre><code>docker run --name loki -d -p 3100:3100 grafana/loki:latest</code></pre></section>
+<section><h2>Câu hỏi thường gặp</h2><h3>Grafana Loki — Hệ thống gom và truy vấn nhật ký (Log Aggregation) tiết kiệm tài nguyên dùng để làm gì?</h3><p>Nền tảng thu thập log mã nguồn mở lấy cảm hứng từ Prometheus: chỉ lập chỉ mục siêu dữ liệu nhãn (labels) thay vì toàn văn, tích hợp liền mạch với Grafana và LogQL. Mục đích chính: Làm việc với coding agent.</p><h3>Điều kiện và môi trường cài đặt như thế nào?</h3><p>Docker / Kubernetes (kết hợp Grafana và agent thu log như Grafana Alloy hoặc Promtail)</p><h3>Giấy phép và chi phí sử dụng?</h3><p>AGPL-3.0</p></section>
+<section><h2>Công cụ cùng danh mục</h2><ul><li><a href="/san-pham/opencode">OpenCode: Trợ lý AI thông minh hỗ trợ lập trình và phát triển phần mềm</a> <small>(221.1k sao GitHub)</small></li><li><a href="/san-pham/vscode">Visual Studio Code: Trình Soạn Thảo Mã Nguồn Mã Nguồn Mở Phổ Biến Nhất Thế Giới Của Microsoft</a> <small>(194.5k sao GitHub)</small></li><li><a href="/san-pham/flutter">Flutter: Bộ Khung Đa Nền Tảng Của Google Xây Ứng Dụng Mobile, Web &amp; Desktop Từ Một Mã Nguồn</a> <small>(181.0k sao GitHub)</small></li><li><a href="/san-pham/github-gitignore">GitHub gitignore: Bộ Sưu Tập Tệp .gitignore Chuẩn Mực Cho Mọi Ngôn Ngữ Lập Trình</a> <small>(176.1k sao GitHub)</small></li><li><a href="/san-pham/hf-transformers">Hugging Face Transformers: Thư Viện Chuẩn Mực Toàn Cầu Cho Mô Hình AI &amp; LLM</a> <small>(168.5k sao GitHub)</small></li><li><a href="/san-pham/claude-code">Claude Code: Trợ lý coding agent chính thức từ Anthropic chạy trực tiếp trong terminal</a> <small>(153.3k sao GitHub)</small></li><li><a href="/san-pham/langchain">LangChain: Khung kiến trúc kết nối mô hình AI với dữ liệu ngoài và công cụ tự động</a> <small>(148.9k sao GitHub)</small></li><li><a href="/san-pham/awesome-llm-apps">Awesome LLM Apps: Kho Ứng Dụng AI, RAG &amp; Multi-Agent Thực Chiến Có Mã Nguồn</a> <small>(143.8k sao GitHub)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>
