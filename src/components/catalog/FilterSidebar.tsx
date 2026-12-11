@@ -12,12 +12,16 @@ import {
   Scale,
   Cpu,
   Tags,
+  Activity,
 } from 'lucide-react';
 import { categories } from '../../data/categories';
 import {
   PLATFORM_OPTIONS,
-  LANGUAGE_OPTIONS,
   LICENSE_OPTIONS,
+  ACTIVITY_OPTIONS,
+  REPO_FACTS_DATE,
+  languageLabel,
+  ActivityKey,
   HARDWARE_OPTIONS,
   SUBTAG_OPTIONS,
   PlatformKey,
@@ -36,7 +40,15 @@ interface FacetCounts {
   licenses: Record<LicenseGroupKey, number>;
   hardware: Record<HardwareKey, number>;
   subTags: Record<SubTagKey, number>;
+  activity: Record<ActivityKey, number>;
 }
+
+function formatViDate(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return y && m && d ? `${d}/${m}/${y}` : iso;
+}
+
+const LANGUAGE_PREVIEW = 8;
 
 interface FilterSidebarProps {
   state: CatalogFilterState;
@@ -105,6 +117,20 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
   onClearAll,
 }) => {
   const [tagSearch, setTagSearch] = useState('');
+  const [showAllLanguages, setShowAllLanguages] = useState(false);
+
+  // Danh sách ngôn ngữ lấy từ dữ liệu, xếp theo số công cụ; mục đang chọn luôn hiện
+  const languageKeys = Array.from(
+    new Set([...state.languages, ...Object.keys(facetCounts.languages)])
+  ).sort((a, b) => {
+    if (a === 'khac' || a === 'khong-ma') return 1;
+    if (b === 'khac' || b === 'khong-ma') return -1;
+    return (facetCounts.languages[b] || 0) - (facetCounts.languages[a] || 0);
+  });
+  const visibleLanguageKeys =
+    showAllLanguages || languageKeys.length <= LANGUAGE_PREVIEW + 2
+      ? languageKeys
+      : Array.from(new Set([...languageKeys.slice(0, LANGUAGE_PREVIEW), ...state.languages]));
 
   const visibleSubTags = SUBTAG_OPTIONS.filter((opt) =>
     tagSearch.trim() ? opt.label.toLowerCase().includes(tagSearch.toLowerCase()) : true
@@ -335,6 +361,57 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </div>
       </AccordionSection>
 
+      {/* Tình trạng phát triển (dữ liệu GitHub) */}
+      <AccordionSection
+        title="Tình trạng phát triển"
+        icon={<Activity className="w-3.5 h-3.5 text-brand-600" />}
+        defaultOpen={true}
+        badgeCount={state.activity ? 1 : 0}
+      >
+        <div className="space-y-1 text-xs">
+          {ACTIVITY_OPTIONS.map((opt) => {
+            const selected = state.activity === opt.key;
+            const count = facetCounts.activity[opt.key] || 0;
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                title={opt.description}
+                onClick={() => onUpdateState({ activity: selected ? '' : opt.key })}
+                className={`w-full flex items-center justify-between gap-2 py-1.5 px-2 rounded text-left transition-colors ${
+                  selected
+                    ? 'bg-brand-50 text-brand-700 font-semibold'
+                    : count === 0
+                    ? 'text-ink-400 opacity-50 hover:bg-slate-50'
+                    : 'text-ink-700 hover:bg-slate-50'
+                }`}
+              >
+                <span className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={`w-2 h-2 rounded-full shrink-0 ${
+                      opt.key === '30d' || opt.key === '6m'
+                        ? 'bg-emerald-500'
+                        : opt.key === '1y'
+                        ? 'bg-lime-500'
+                        : opt.key === 'stale'
+                        ? 'bg-amber-500'
+                        : 'bg-slate-400'
+                    }`}
+                  />
+                  <span className="truncate">{opt.label}</span>
+                </span>
+                <span className="text-[11px] text-ink-400 tabular-nums shrink-0">{count}</span>
+              </button>
+            );
+          })}
+          {REPO_FACTS_DATE && (
+            <p className="px-2 pt-1 text-[10px] text-ink-400 leading-snug">
+              Theo dữ liệu GitHub ngày {formatViDate(REPO_FACTS_DATE)}.
+            </p>
+          )}
+        </div>
+      </AccordionSection>
+
       {/* 5. Giấy phép bản quyền */}
       <AccordionSection
         title="Giấy phép mã nguồn"
@@ -381,13 +458,14 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
       {/* 6. Hệ sinh thái ngôn ngữ */}
       <AccordionSection
-        title="Ngôn ngữ / Runtime"
+        title="Ngôn ngữ lập trình"
         icon={<Code2 className="w-3.5 h-3.5 text-brand-600" />}
         defaultOpen={false}
         badgeCount={state.languages.length}
       >
         <div className="space-y-1 text-xs">
-          {LANGUAGE_OPTIONS.map((opt) => {
+          {visibleLanguageKeys.map((key) => {
+            const opt = { key, label: languageLabel(key) };
             const checked = state.languages.includes(opt.key);
             const count = facetCounts.languages[opt.key] || 0;
             return (
@@ -419,6 +497,17 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               </label>
             );
           })}
+          {languageKeys.length > visibleLanguageKeys.length || showAllLanguages ? (
+            languageKeys.length > LANGUAGE_PREVIEW + 2 && (
+              <button
+                type="button"
+                onClick={() => setShowAllLanguages((v) => !v)}
+                className="w-full text-left px-2 py-1 text-[11px] font-semibold text-brand-600 hover:underline"
+              >
+                {showAllLanguages ? 'Thu gọn' : `Xem thêm ${languageKeys.length - visibleLanguageKeys.length} ngôn ngữ`}
+              </button>
+            )
+          ) : null}
         </div>
       </AccordionSection>
 
@@ -432,6 +521,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         <div className="space-y-1 text-xs">
           {[
             { label: 'Mọi quy mô', val: 0 },
+            { label: 'Từ 1k ★', val: 1000 },
             { label: 'Từ 5k ★ (Phổ biến)', val: 5000 },
             { label: 'Từ 25k ★ (Rộng rãi)', val: 25000 },
             { label: 'Từ 50k ★ (Đầu ngành)', val: 50000 },

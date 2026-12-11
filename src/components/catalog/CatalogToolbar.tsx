@@ -11,7 +11,8 @@ import {
 import { CatalogFilterState, SortMode, ViewMode } from '../../hooks/useResourceCatalog';
 import {
   PLATFORM_OPTIONS,
-  LANGUAGE_OPTIONS,
+  ACTIVITY_OPTIONS,
+  languageLabel,
   LICENSE_OPTIONS,
   HARDWARE_OPTIONS,
   SUBTAG_OPTIONS,
@@ -50,7 +51,8 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
   const sortOptions: { key: SortMode; label: string; show?: boolean }[] = [
     { key: 'relevance', label: 'Phù hợp nhất', show: Boolean(state.q.trim()) },
     { key: 'stars', label: 'Nhiều sao nhất', show: true },
-    { key: 'latest', label: 'Mới cập nhật', show: true },
+    { key: 'updated', label: 'Mới cập nhật mã (GitHub)', show: true },
+    { key: 'latest', label: 'Mới biên tập', show: true },
     { key: 'name', label: 'Tên A–Z', show: true },
   ];
 
@@ -295,11 +297,21 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               onClick={() => onToggleArrayItem('languages', lang)}
               className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded"
             >
-              <span>{labelLookup(LANGUAGE_OPTIONS, lang)}</span>
+              <span>{languageLabel(lang)}</span>
               <X className="w-3 h-3" />
             </button>
           ))}
 
+          {state.activity && (
+            <button
+              type="button"
+              onClick={() => onUpdateState({ activity: '' })}
+              className="inline-flex items-center gap-1 border border-emerald-200 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded"
+            >
+              <span>{labelLookup(ACTIVITY_OPTIONS, state.activity)}</span>
+              <X className="w-3 h-3" />
+            </button>
+          )}
           {state.minStars > 0 && (
             <button
               type="button"

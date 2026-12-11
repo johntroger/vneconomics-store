@@ -92,7 +92,8 @@
     "test:github-stars-production": "node scripts/run-clean.mjs script scripts/test-github-stars-production.mjs",
     "test:theme-release": "node scripts/run-clean.mjs script scripts/test-theme-release.mjs",
     "build:theme-release": "node scripts/run-clean.mjs script scripts/theme-release.mjs build",
-    "release:theme": "node scripts/run-clean.mjs script scripts/theme-candidate.mjs"
+    "release:theme": "node scripts/run-clean.mjs script scripts/theme-candidate.mjs",
+    "refresh:repos": "node scripts/refresh-repo-facts.mjs"
   },
   "devDependencies": {
     "@types/react": "^18.3.31",

@@ -10,16 +10,19 @@ import {
   LicenseGroupKey,
   HardwareKey,
   SubTagKey,
+  ActivityKey,
   PLATFORM_OPTIONS,
-  LANGUAGE_OPTIONS,
+  LANGUAGE_KEYS,
   LICENSE_OPTIONS,
   HARDWARE_OPTIONS,
   SUBTAG_OPTIONS,
+  ACTIVITY_OPTIONS,
+  matchesActivity,
 } from '../utils/facetExtractor';
 import { DomainKey, DOMAIN_OPTIONS } from '../utils/domainClassifier';
 import { scoreEnrichedResource } from '../utils/search';
 
-export type SortMode = 'relevance' | 'stars' | 'latest' | 'name';
+export type SortMode = 'relevance' | 'stars' | 'updated' | 'latest' | 'name';
 export type ViewMode = 'grid' | 'list';
 
 export interface CatalogFilterState {
@@ -31,6 +34,7 @@ export interface CatalogFilterState {
   licenses: LicenseGroupKey[];
   hardware: HardwareKey | '';
   subTags: SubTagKey[];
+  activity: ActivityKey | '';
   minStars: number;
   sort: SortMode;
   view: ViewMode;
@@ -75,6 +79,12 @@ export const QUICK_PRESETS: QuickPreset[] = [
     label: 'Self-host Docker',
     description: 'Triển khai máy chủ nội bộ qua Docker',
     apply: { platforms: ['docker'], subTags: [], hardware: '' },
+  },
+  {
+    id: 'business-safe',
+    label: 'An toàn cho doanh nghiệp',
+    description: 'Giấy phép tự do thương mại, còn cập nhật trong 6 tháng',
+    apply: { licenses: ['permissive'], activity: '6m', platforms: [], subTags: [], hardware: '' },
   },
   {
     id: 'top-coding',
@@ -129,14 +139,17 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       searchParams.get('plat'),
       PLATFORM_OPTIONS.map((o) => o.key)
     );
-    const languages = parseList<LanguageKey>(
-      searchParams.get('lang'),
-      LANGUAGE_OPTIONS.map((o) => o.key)
-    );
+    // Tương thích URL cũ: lang=nodejs, lic=other
+    const langRaw = (searchParams.get('lang') || '').replace(/\bnodejs\b/g, 'typescript,javascript');
+    const languages = parseList<LanguageKey>(langRaw, LANGUAGE_KEYS);
+    const licRaw = (searchParams.get('lic') || '').replace(/\bother\b/g, 'content,restricted,unknown');
     const licenses = parseList<LicenseGroupKey>(
-      searchParams.get('lic'),
+      licRaw,
       LICENSE_OPTIONS.map((o) => o.key)
     );
+    const actRaw = searchParams.get('act') as ActivityKey | null;
+    const activity: ActivityKey | '' =
+      actRaw && ACTIVITY_OPTIONS.some((o) => o.key === actRaw) ? actRaw : '';
     const hwRaw = searchParams.get('hw') as HardwareKey | null;
     const hardware: HardwareKey | '' =
       hwRaw && HARDWARE_OPTIONS.some((o) => o.key === hwRaw) ? hwRaw : '';
@@ -151,7 +164,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
     const sortRaw = searchParams.get('sort') as SortMode | null;
     const defaultSort: SortMode = q.trim() ? 'relevance' : 'stars';
     const sort: SortMode =
-      sortRaw && ['relevance', 'stars', 'latest', 'name'].includes(sortRaw)
+      sortRaw && ['relevance', 'stars', 'updated', 'latest', 'name'].includes(sortRaw)
         ? sortRaw === 'relevance' && !q.trim()
           ? 'stars'
           : sortRaw
@@ -175,6 +188,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       licenses,
       hardware,
       subTags,
+      activity,
       minStars,
       sort,
       view,
@@ -204,6 +218,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       if (next.licenses.length > 0) params.set('lic', next.licenses.join(','));
       if (next.hardware) params.set('hw', next.hardware);
       if (next.subTags.length > 0) params.set('tag', next.subTags.join(','));
+      if (next.activity) params.set('act', next.activity);
       if (next.minStars > 0) params.set('stars', String(next.minStars));
 
       const defaultSort: SortMode = next.q.trim() ? 'relevance' : 'stars';
@@ -248,6 +263,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
         licenses: preset.apply.licenses || [],
         hardware: preset.apply.hardware || '',
         subTags: preset.apply.subTags || [],
+        activity: preset.apply.activity || '',
         minStars: preset.apply.minStars || 0,
       });
     },
@@ -266,6 +282,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
         | 'licenses'
         | 'hardware'
         | 'subTags'
+        | 'activity'
         | 'minStars'
     ): boolean => {
       const r = item.resource;
@@ -279,7 +296,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
         if (!state.platforms.some((p) => item.platforms.includes(p))) return false;
       }
       if (ignore !== 'languages' && state.languages.length > 0) {
-        if (!state.languages.some((l) => item.languages.includes(l))) return false;
+        if (!state.languages.includes(item.language)) return false;
       }
       if (ignore !== 'licenses' && state.licenses.length > 0) {
         if (!state.licenses.includes(item.licenseGroup)) return false;
@@ -289,6 +306,9 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       }
       if (ignore !== 'subTags' && state.subTags.length > 0) {
         if (!state.subTags.some((t) => item.subTags.includes(t))) return false;
+      }
+      if (ignore !== 'activity' && state.activity) {
+        if (!matchesActivity(item, state.activity)) return false;
       }
       if (ignore !== 'minStars' && state.minStars > 0) {
         if (!r.stars || r.stars < state.minStars) return false;
@@ -328,6 +348,11 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
         const bCore = b.coreDomains.includes(state.domain) ? 1 : 0;
         if (aCore !== bCore) return bCore - aCore;
       }
+      if (state.sort === 'updated') {
+        const cmp = (b.pushedAt || '').localeCompare(a.pushedAt || '');
+        if (cmp !== 0) return cmp;
+        return (b.resource.stars || 0) - (a.resource.stars || 0);
+      }
       if (state.sort === 'latest') {
         const dateCmp = (b.resource.observed_at || '').localeCompare(a.resource.observed_at || '');
         if (dateCmp !== 0) return dateCmp;
@@ -356,9 +381,17 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       'logistics-chuoi-cung-ung-xnk': 0,
     };
     const categoryCounts: Record<string, number> = {};
-    const platformCounts: Record<PlatformKey, number> = { web: 0, desktop: 0, docker: 0, cli: 0, mobile: 0 };
-    const languageCounts: Record<LanguageKey, number> = { python: 0, nodejs: 0, rust: 0, go: 0 };
-    const licenseCounts: Record<LicenseGroupKey, number> = { permissive: 0, copyleft: 0, other: 0 };
+    const platformCounts: Record<PlatformKey, number> = { web: 0, desktop: 0, docker: 0, cli: 0, mobile: 0, extension: 0 };
+    const languageCounts: Record<LanguageKey, number> = {};
+    const licenseCounts: Record<LicenseGroupKey, number> = {
+      permissive: 0,
+      'weak-copyleft': 0,
+      copyleft: 0,
+      content: 0,
+      restricted: 0,
+      unknown: 0,
+    };
+    const activityCounts: Record<ActivityKey, number> = { '30d': 0, '6m': 0, '1y': 0, stale: 0, archived: 0 };
     const hardwareCounts: Record<HardwareKey, number> = { light: 0, gpu: 0 };
     const subTagCounts: Record<SubTagKey, number> = {
       'ai-llm': 0,
@@ -386,8 +419,11 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       if (matchesExcept(item, 'platforms')) {
         for (const p of item.platforms) platformCounts[p]++;
       }
-      if (matchesExcept(item, 'languages')) {
-        for (const l of item.languages) languageCounts[l]++;
+      if (matchesExcept(item, 'languages') && item.language) {
+        languageCounts[item.language] = (languageCounts[item.language] || 0) + 1;
+      }
+      if (matchesExcept(item, 'activity')) {
+        for (const opt of ACTIVITY_OPTIONS) if (matchesActivity(item, opt.key)) activityCounts[opt.key]++;
       }
       if (matchesExcept(item, 'licenses')) {
         licenseCounts[item.licenseGroup]++;
@@ -410,6 +446,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       licenses: licenseCounts,
       hardware: hardwareCounts,
       subTags: subTagCounts,
+      activity: activityCounts,
     };
   }, [queryMatchedPool, matchesExcept]);
 
@@ -430,6 +467,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
     state.licenses.length +
     (state.hardware ? 1 : 0) +
     state.subTags.length +
+    (state.activity ? 1 : 0) +
     (state.minStars > 0 ? 1 : 0);
 
   // Compare list (up to 3 items) & Saved bookmarks (localStorage)
