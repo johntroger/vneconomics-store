@@ -11,6 +11,8 @@ import {
   HardwareKey,
   SubTagKey,
   ActivityKey,
+  UseCaseKey,
+  USE_CASE_OPTIONS,
   PLATFORM_OPTIONS,
   LANGUAGE_KEYS,
   LICENSE_OPTIONS,
@@ -35,6 +37,7 @@ export interface CatalogFilterState {
   hardware: HardwareKey | '';
   subTags: SubTagKey[];
   activity: ActivityKey | '';
+  useCases: UseCaseKey[];
   minStars: number;
   sort: SortMode;
   view: ViewMode;
@@ -158,6 +161,11 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       SUBTAG_OPTIONS.map((o) => o.key)
     );
 
+    const useCases = parseList<UseCaseKey>(
+      searchParams.get('uc'),
+      USE_CASE_OPTIONS.map((o) => o.key)
+    );
+
     const starsRaw = parseInt(searchParams.get('stars') || '0', 10);
     const minStars = Number.isFinite(starsRaw) && starsRaw > 0 ? starsRaw : 0;
 
@@ -189,6 +197,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       hardware,
       subTags,
       activity,
+      useCases,
       minStars,
       sort,
       view,
@@ -219,6 +228,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       if (next.hardware) params.set('hw', next.hardware);
       if (next.subTags.length > 0) params.set('tag', next.subTags.join(','));
       if (next.activity) params.set('act', next.activity);
+      if (next.useCases.length > 0) params.set('uc', next.useCases.join(','));
       if (next.minStars > 0) params.set('stars', String(next.minStars));
 
       const defaultSort: SortMode = next.q.trim() ? 'relevance' : 'stars';
@@ -233,7 +243,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
   );
 
   const toggleArrayItem = useCallback(
-    <K extends keyof Pick<CatalogFilterState, 'platforms' | 'languages' | 'licenses' | 'subTags'>>(
+    <K extends keyof Pick<CatalogFilterState, 'platforms' | 'languages' | 'licenses' | 'subTags' | 'useCases'>>(
       key: K,
       value: CatalogFilterState[K][number]
     ) => {
@@ -264,6 +274,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
         hardware: preset.apply.hardware || '',
         subTags: preset.apply.subTags || [],
         activity: preset.apply.activity || '',
+        useCases: [],
         minStars: preset.apply.minStars || 0,
       });
     },
@@ -283,6 +294,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
         | 'hardware'
         | 'subTags'
         | 'activity'
+        | 'useCases'
         | 'minStars'
     ): boolean => {
       const r = item.resource;
@@ -309,6 +321,9 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       }
       if (ignore !== 'activity' && state.activity) {
         if (!matchesActivity(item, state.activity)) return false;
+      }
+      if (ignore !== 'useCases' && state.useCases.length > 0) {
+        if (!state.useCases.some((u) => item.useCases.includes(u))) return false;
       }
       if (ignore !== 'minStars' && state.minStars > 0) {
         if (!r.stars || r.stars < state.minStars) return false;
@@ -393,6 +408,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
     };
     const activityCounts: Record<ActivityKey, number> = { '30d': 0, '6m': 0, '1y': 0, stale: 0, archived: 0 };
     const hardwareCounts: Record<HardwareKey, number> = { light: 0, gpu: 0 };
+    const useCaseCounts = Object.fromEntries(USE_CASE_OPTIONS.map((o) => [o.key, 0])) as Record<UseCaseKey, number>;
     const subTagCounts: Record<SubTagKey, number> = {
       'ai-llm': 0,
       'local-offline': 0,
@@ -434,6 +450,9 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       if (matchesExcept(item, 'subTags')) {
         for (const t of item.subTags) subTagCounts[t]++;
       }
+      if (item.useCases.length > 0 && matchesExcept(item, 'useCases')) {
+        for (const u of item.useCases) useCaseCounts[u]++;
+      }
     }
 
     return {
@@ -447,6 +466,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       hardware: hardwareCounts,
       subTags: subTagCounts,
       activity: activityCounts,
+      useCases: useCaseCounts,
     };
   }, [queryMatchedPool, matchesExcept]);
 
@@ -468,6 +488,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
     (state.hardware ? 1 : 0) +
     state.subTags.length +
     (state.activity ? 1 : 0) +
+    state.useCases.length +
     (state.minStars > 0 ? 1 : 0);
 
   // Compare list (up to 3 items) & Saved bookmarks (localStorage)

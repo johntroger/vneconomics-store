@@ -29,19 +29,61 @@ const categoryPalettes: Record<string, { from: string; to: string; accent: strin
   'Giáo dục và nghiên cứu khoa học': { from: '#713f12', to: '#ca8a04', accent: '#fde047' },
 };
 
-export function getProductCover({ title, category, need, stars }: CoverOptions): string {
+const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+
+/** Escape text for SVG. Always call AFTER truncating, so an entity is never cut in half. */
+function esc(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function clip(text: string, max: number): string {
+  return text.length > max ? text.slice(0, max - 1).trimEnd() + '…' : text;
+}
+
+/** Tên ngắn của công cụ: phần trước dấu ":" / "—" / "(" trong tiêu đề biên tập. */
+export function shortToolName(title: string): string {
+  const head = title.split(/\s[—–-]\s|:|\(/)[0].trim();
+  return head || title;
+}
+
+/** Bẻ tên thành tối đa 2 dòng theo từ. */
+function wrapName(name: string, perLine: number): string[] {
+  const words = name.split(/\s+/);
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of words) {
+    if (!cur) cur = w;
+    else if ((cur + ' ' + w).length <= perLine) cur += ' ' + w;
+    else {
+      lines.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) lines.push(cur);
+  if (lines.length > 2) return [lines[0], clip(lines.slice(1).join(' '), perLine)];
+  return lines.map((l) => clip(l, perLine));
+}
+
+export function getProductCover({ title, category, need }: CoverOptions): string {
   const palette = categoryPalettes[category] || { from: '#141d2c', to: '#2456b8', accent: '#60a5fa' };
-  
-  // Format stars
-  const starsLabel = stars ? (stars >= 1000 ? `${(stars / 1000).toFixed(1)}k★` : `${stars}★`) : 'Verified';
+  const name = shortToolName(title);
+  const big = name.length <= 14;
+  const fontSize = big ? 78 : 60;
+  const lines = wrapName(name, big ? 14 : 20);
+  const lineHeight = fontSize * 1.08;
+  // Khối chữ căn giữa theo chiều dọc (chừa chỗ cho nhãn trên/dưới của thẻ).
+  const blockHeight = lines.length * lineHeight + 56;
+  const top = Math.max(110, (450 - blockHeight) / 2 + fontSize * 0.8);
+  const needText = esc(clip(need || 'Công cụ số', 44));
+  const initial = esc(name.replace(/[^\p{L}\p{N}]/gu, '').charAt(0).toUpperCase() || '•');
 
-  // Sanitize text for SVG
-  const cleanTitle = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const cleanCategory = category.replace(/&/g, '&amp;');
-  const cleanNeed = (need || 'Công cụ số').replace(/&/g, '&amp;');
-
-  // Truncate title if long
-  const displayTitle = cleanTitle.length > 50 ? cleanTitle.slice(0, 48) + '...' : cleanTitle;
+  const nameSvg = lines
+    .map(
+      (line, i) =>
+        `<text x="56" y="${(top + i * lineHeight).toFixed(0)}" font-family="${FONT}" font-size="${fontSize}" font-weight="800" fill="#ffffff" letter-spacing="-1.5">${esc(line)}</text>`
+    )
+    .join('');
+  const needY = (top + (lines.length - 1) * lineHeight + 58).toFixed(0);
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
     <defs>
@@ -49,62 +91,17 @@ export function getProductCover({ title, category, need, stars }: CoverOptions):
         <stop offset="0%" stop-color="${palette.from}"/>
         <stop offset="100%" stop-color="${palette.to}"/>
       </linearGradient>
-      <linearGradient id="glow" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="${palette.accent}" stop-opacity="0.25"/>
-        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
-      </linearGradient>
       <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.08"/>
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-width="1" stroke-opacity="0.07"/>
       </pattern>
     </defs>
-
-    <!-- Background -->
     <rect width="800" height="450" fill="url(#bg)"/>
-    <rect width="800" height="450" fill="url(#glow)"/>
     <rect width="800" height="450" fill="url(#grid)"/>
-
-    <!-- Decorative Top Circle -->
-    <circle cx="700" cy="80" r="140" fill="${palette.accent}" opacity="0.15" filter="blur(30px)"/>
-    <circle cx="100" cy="380" r="160" fill="#ffffff" opacity="0.05" filter="blur(40px)"/>
-
-    <!-- Top Badge Row -->
-    <g transform="translate(50, 50)">
-      <!-- Category Pill -->
-      <rect x="0" y="0" width="240" height="34" rx="17" fill="#ffffff" fill-opacity="0.15" stroke="#ffffff" stroke-width="1" stroke-opacity="0.25"/>
-      <text x="18" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#ffffff" letter-spacing="0.5">
-        ${cleanCategory}
-      </text>
-
-      <!-- Star Badge -->
-      <rect x="250" y="0" width="100" height="34" rx="17" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.6"/>
-      <text x="268" y="22" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="800" fill="#fef3c7">
-        ${starsLabel}
-      </text>
-    </g>
-
-    <!-- Center Product Title Box -->
-    <g transform="translate(50, 160)">
-      <text x="0" y="40" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="800" fill="#ffffff" letter-spacing="-0.5">
-        ${displayTitle}
-      </text>
-      
-      <rect x="0" y="70" width="80" height="4" rx="2" fill="${palette.accent}"/>
-
-      <text x="0" y="115" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="500" fill="#e2e8f0" opacity="0.9">
-        Mục đích: ${cleanNeed}
-      </text>
-    </g>
-
-    <!-- Bottom Footer Bar inside Cover -->
-    <g transform="translate(50, 370)">
-      <line x1="0" y1="0" x2="700" y2="0" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
-      <text x="0" y="32" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#ffffff" opacity="0.8">
-        VIBELAB VIỆT • THƯ VIỆN CÔNG CỤ SỐ CÓ BIÊN TẬP
-      </text>
-      <text x="700" y="32" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" fill="${palette.accent}">
-        STORE.VNECONOMICS.COM
-      </text>
-    </g>
+    <circle cx="690" cy="330" r="190" fill="${palette.accent}" opacity="0.16"/>
+    <text x="690" y="400" text-anchor="middle" font-family="${FONT}" font-size="260" font-weight="900" fill="#ffffff" opacity="0.10">${initial}</text>
+    ${nameSvg}
+    <rect x="56" y="${(Number(needY) - 34).toFixed(0)}" width="64" height="5" rx="2.5" fill="${palette.accent}"/>
+    <text x="56" y="${needY}" font-family="${FONT}" font-size="26" font-weight="600" fill="#ffffff" opacity="0.88">${needText}</text>
   </svg>`;
 
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;

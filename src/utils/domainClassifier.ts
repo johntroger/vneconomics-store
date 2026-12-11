@@ -189,6 +189,12 @@ const CORE_FINANCE_SLUGS = new Set([
   'spliit',
 ]);
 
+const MARKETING_NON_CORE_CATEGORIES = new Set([
+  'Coding agent và cách làm dự án',
+  'Skills và phương pháp làm việc',
+  'Dữ liệu và giao diện ứng dụng',
+]);
+
 const CORE_MARKETING_SLUGS = new Set([
   'mautic',
   'mixpost',
@@ -208,7 +214,6 @@ const CORE_MARKETING_SLUGS = new Set([
   'ghost',
   'saleor',
   'woocommerce',
-  'firecrawl',
   'chatwoot',
   'typebot',
   'chaskiq',
@@ -438,12 +443,17 @@ export function classifyResourceDomains(item: Resource): DomainClassification {
     coreDomains.add('marketing-ban-hang');
   } else if (
     !isAdblocker &&
-    /(\bmarketing\b|\bmarketer\b|\bseo\b|\bcrm\b|copywriter|social media|email marketing|newsletter|thương mại điện tử|e-commerce|landing page|chuyển đổi|khách hàng|bán hàng|affiliate|utm)/i.test(
-      briefAndAud
+    // Chỉ xét tiêu đề + tóm tắt: phần "Đối tượng sử dụng" của rất nhiều công cụ chung chung
+    // (Pandoc, FFmpeg...) có nhắc "chuyên viên marketing", làm trang Marketing lẫn công cụ không liên quan.
+    // Bỏ "chuyển đổi" (chuyển đổi file) và "khách hàng" đứng riêng vì quá rộng.
+    /(\bmarketing\b|\bmarketer\b|\bseo\b|\bcrm\b|copywriter|social media|mạng xã hội|email marketing|newsletter|bản tin|thương mại điện tử|e-?commerce|landing page|trang đích|chăm sóc khách hàng|quan hệ khách hàng|hỗ trợ khách hàng|bán hàng|affiliate|\butm\b|web analytics|phân tích (lưu lượng|web)|khảo sát)/i.test(
+      `${title} ${excerpt}`
     )
   ) {
     domains.add('marketing-ban-hang');
-    if (/(\bmarketing\b|\bseo\b|\bcrm\b|thương mại điện tử|e-commerce|newsletter)/i.test(title + ' ' + excerpt)) {
+    // Framework/công cụ lập trình chỉ nhắc "chuẩn SEO" thì vẫn thuộc lĩnh vực, nhưng không đứng đầu trang Marketing.
+    const isDevTooling = MARKETING_NON_CORE_CATEGORIES.has(category);
+    if (!isDevTooling && /(\bmarketing\b|\bseo\b|\bcrm\b|thương mại điện tử|e-commerce|newsletter)/i.test(title + ' ' + excerpt)) {
       coreDomains.add('marketing-ban-hang');
     }
   }
