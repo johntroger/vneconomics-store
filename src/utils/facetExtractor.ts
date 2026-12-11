@@ -1,11 +1,14 @@
 import { Resource } from '../types';
 import { classifyResourceDomains, DomainKey } from './domainClassifier';
 import { shortLicense } from './license';
+import repoFacts from '../data/repoFacts.json';
 
-export type PlatformKey = 'web' | 'desktop' | 'docker' | 'cli' | 'mobile';
-export type LanguageKey = 'python' | 'nodejs' | 'rust' | 'go';
-export type LicenseGroupKey = 'permissive' | 'copyleft' | 'other';
+export type PlatformKey = 'web' | 'desktop' | 'docker' | 'cli' | 'mobile' | 'extension';
+/** Ngôn ngữ chính của kho mã theo GitHub, dạng slug (python, typescript, ...). */
+export type LanguageKey = string;
+export type LicenseGroupKey = 'permissive' | 'weak-copyleft' | 'copyleft' | 'content' | 'restricted' | 'unknown';
 export type HardwareKey = 'light' | 'gpu';
+export type ActivityKey = '30d' | '6m' | '1y' | 'stale' | 'archived';
 export type SubTagKey =
   | 'pdf-ocr'
   | 'academic'
@@ -27,30 +30,96 @@ export interface FacetOption<T extends string = string> {
 }
 
 export const PLATFORM_OPTIONS: FacetOption<PlatformKey>[] = [
-  { key: 'web', label: 'Chạy trên Trình duyệt', description: 'Dùng qua web hoặc SaaS, không cần cài đặt nặng' },
-  { key: 'desktop', label: 'Ứng dụng Máy tính', description: 'Windows, macOS hoặc Linux Desktop' },
-  { key: 'docker', label: 'Tự host / Docker', description: 'Triển khai nội bộ bằng Docker / Container' },
-  { key: 'cli', label: 'Dòng lệnh (CLI / SDK)', description: 'Công cụ terminal hoặc thư viện tích hợp code' },
-  { key: 'mobile', label: 'Di động (iOS / Android)', description: 'Hỗ trợ điện thoại hoặc máy tính bảng' },
-];
-
-export const LANGUAGE_OPTIONS: FacetOption<LanguageKey>[] = [
-  { key: 'python', label: 'Python' },
-  { key: 'nodejs', label: 'Node.js / TypeScript' },
-  { key: 'go', label: 'Go (Golang)' },
-  { key: 'rust', label: 'Rust' },
+  { key: 'web', label: 'Chạy trên trình duyệt', description: 'Dùng qua web, không cần cài đặt nặng' },
+  { key: 'desktop', label: 'Ứng dụng máy tính', description: 'Windows, macOS hoặc Linux' },
+  { key: 'mobile', label: 'Di động (iOS / Android)', description: 'Có ứng dụng điện thoại hoặc máy tính bảng' },
+  { key: 'docker', label: 'Tự host / Docker', description: 'Cài trên máy chủ riêng bằng Docker / container' },
+  { key: 'cli', label: 'Dòng lệnh / thư viện', description: 'Công cụ terminal, SDK hoặc thư viện lập trình' },
+  { key: 'extension', label: 'Tiện ích mở rộng / plugin', description: 'Tiện ích trình duyệt, VS Code, Obsidian, Zotero...' },
 ];
 
 export const LICENSE_OPTIONS: FacetOption<LicenseGroupKey>[] = [
-  { key: 'permissive', label: 'Thương mại tự do (MIT, Apache, BSD)', description: 'Thoải mái tích hợp sản phẩm thương mại' },
-  { key: 'copyleft', label: 'Mã nguồn mở Copyleft (GPL, AGPL, MPL)', description: 'Bắt buộc giữ mã mở khi phân phối lại' },
-  { key: 'other', label: 'Giấy phép mở khác', description: 'Creative Commons, Fair-code hoặc tùy chỉnh' },
+  { key: 'permissive', label: 'Tự do thương mại (MIT, Apache, BSD)', description: 'Dùng, sửa, tích hợp vào sản phẩm thương mại thoải mái, chỉ cần giữ thông báo bản quyền' },
+  { key: 'weak-copyleft', label: 'Copyleft nhẹ (LGPL, MPL, EPL)', description: 'Dùng thương mại được; chỉ phải mở phần mã của chính thư viện nếu sửa nó' },
+  { key: 'copyleft', label: 'Copyleft mạnh (GPL, AGPL)', description: 'Phân phối lại (AGPL: cả khi cung cấp qua mạng) phải công khai mã nguồn cùng giấy phép' },
+  { key: 'content', label: 'Nội dung mở (Creative Commons, OFL)', description: 'Sách, tài liệu, phông chữ, dữ liệu theo giấy phép nội dung' },
+  { key: 'restricted', label: 'Mã công khai có hạn chế', description: 'Fair-code, Elastic, BUSL, SSPL...: xem được mã nhưng giới hạn dùng thương mại' },
+  { key: 'unknown', label: 'Giấy phép riêng / chưa rõ', description: 'GitHub không nhận diện được; đọc tệp LICENSE trước khi dùng' },
+];
+
+export const ACTIVITY_OPTIONS: FacetOption<ActivityKey>[] = [
+  { key: '30d', label: 'Có cập nhật trong 30 ngày', description: 'Mã nguồn được đẩy lên GitHub trong 30 ngày gần nhất' },
+  { key: '6m', label: 'Có cập nhật trong 6 tháng', description: 'Còn được bảo trì trong nửa năm gần đây' },
+  { key: '1y', label: 'Có cập nhật trong 1 năm', description: 'Có thay đổi mã trong 12 tháng gần đây' },
+  { key: 'stale', label: 'Hơn 1 năm chưa cập nhật', description: 'Có thể đã ổn định hoặc ít được bảo trì' },
+  { key: 'archived', label: 'Đã ngừng phát triển (archived)', description: 'Chủ kho đã khóa lưu trữ, không nhận cập nhật' },
 ];
 
 export const HARDWARE_OPTIONS: FacetOption<HardwareKey>[] = [
-  { key: 'light', label: 'Chạy nhẹ (CPU / Trình duyệt)', description: 'Không yêu cầu card đồ họa rời' },
-  { key: 'gpu', label: 'Yêu cầu GPU / VRAM', description: 'Tối ưu hoặc cần GPU NVIDIA / Apple Silicon' },
+  { key: 'light', label: 'Chạy nhẹ (CPU / trình duyệt)', description: 'Không yêu cầu card đồ họa rời' },
+  { key: 'gpu', label: 'Cần GPU / VRAM', description: 'Tối ưu hoặc cần GPU NVIDIA / Apple Silicon' },
 ];
+
+// Ngôn ngữ GitHub -> slug + nhãn hiển thị
+const LANGUAGE_LABELS: Record<string, string> = {
+  python: 'Python',
+  typescript: 'TypeScript',
+  javascript: 'JavaScript',
+  go: 'Go',
+  rust: 'Rust',
+  java: 'Java',
+  php: 'PHP',
+  cpp: 'C++',
+  c: 'C',
+  csharp: 'C#',
+  ruby: 'Ruby',
+  swift: 'Swift',
+  kotlin: 'Kotlin',
+  dart: 'Dart',
+  shell: 'Shell',
+  jupyter: 'Jupyter Notebook',
+  html: 'HTML / CSS',
+  vue: 'Vue',
+  svelte: 'Svelte',
+  elixir: 'Elixir',
+  scala: 'Scala',
+  r: 'R',
+  julia: 'Julia',
+  lua: 'Lua',
+  zig: 'Zig',
+  haskell: 'Haskell',
+  clojure: 'Clojure',
+  'khong-ma': 'Tài liệu / danh sách (không có mã)',
+  khac: 'Ngôn ngữ khác',
+};
+
+function languageSlug(githubLanguage: string): string {
+  const l = githubLanguage.trim().toLowerCase();
+  if (!l) return '';
+  const map: Record<string, string> = {
+    'c++': 'cpp',
+    'c#': 'csharp',
+    'jupyter notebook': 'jupyter',
+    css: 'html',
+    scss: 'html',
+    html: 'html',
+    'objective-c': 'swift',
+    powershell: 'shell',
+    batchfile: 'shell',
+    'emacs lisp': 'khac',
+    tex: 'khong-ma',
+    markdown: 'khong-ma',
+    mdx: 'khong-ma',
+  };
+  const slug = map[l] ?? l;
+  return LANGUAGE_LABELS[slug] ? slug : 'khac';
+}
+
+export const LANGUAGE_KEYS: string[] = Object.keys(LANGUAGE_LABELS);
+
+export function languageLabel(slug: string): string {
+  return LANGUAGE_LABELS[slug] || slug;
+}
 
 export const SUBTAG_OPTIONS: FacetOption<SubTagKey>[] = [
   { key: 'ai-llm', label: 'AI Agent & LLM' },
@@ -72,64 +141,134 @@ export interface EnrichedResource {
   domains: DomainKey[];
   coreDomains: DomainKey[];
   platforms: PlatformKey[];
+  /** Ngôn ngữ chính (slug); rỗng nếu không có dữ liệu */
+  language: LanguageKey;
+  /** Giữ để tương thích: [language] hoặc [] */
   languages: LanguageKey[];
   licenseGroup: LicenseGroupKey;
   licenseShort: string;
   hardware: HardwareKey;
   subTags: SubTagKey[];
   hasGuide: boolean;
+  /** Dữ liệu GitHub (repoFacts.json) */
+  topics: string[];
+  pushedAt: string;
+  /** Số ngày từ lần đẩy mã gần nhất tới ngày lấy dữ liệu; -1 nếu không rõ */
+  daysSincePush: number;
+  archived: boolean;
+  activity: ActivityKey | '';
 }
 
-function extractPlatforms(req: string, text: string): PlatformKey[] {
-  const result: PlatformKey[] = [];
-  if (/(trình duyệt|browser|web\b|chrome|firefox|trực tuyến|saas|web app)/i.test(req)) {
-    result.push('web');
-  }
+interface RepoFact {
+  l?: string;
+  s?: string;
+  p?: string;
+  st?: number;
+  t?: string[];
+  a?: number;
+}
+
+const FACTS = repoFacts as { fetchedAt: string; repos: Record<string, RepoFact> };
+/** Ngày lấy dữ liệu GitHub (YYYY-MM-DD), dùng làm mốc tính "cập nhật trong N ngày". */
+export const REPO_FACTS_DATE: string = FACTS.fetchedAt || '';
+
+function repoKey(url: string): string {
+  const m = (url || '').match(/github\.com\/([^/#?\s]+)\/([^/#?\s]+)/i);
+  return m ? `${m[1]}/${m[2].replace(/\.git$/i, '')}`.toLowerCase() : '';
+}
+
+export function getRepoFact(item: Resource): RepoFact | undefined {
+  return FACTS.repos[repoKey(item.source_url)];
+}
+
+function daysBetween(from: string, to: string): number {
+  const a = Date.parse(from);
+  const b = Date.parse(to);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return -1;
+  return Math.max(0, Math.round((b - a) / 86400000));
+}
+
+function activityOf(days: number, archived: boolean): ActivityKey | '' {
+  if (archived) return 'archived';
+  if (days < 0) return '';
+  if (days <= 30) return '30d';
+  if (days <= 182) return '6m';
+  if (days <= 365) return '1y';
+  return 'stale';
+}
+
+/** Một công cụ có khớp mức "tình trạng phát triển" đã chọn không (30d ⊂ 6m ⊂ 1y). */
+export function matchesActivity(item: EnrichedResource, key: ActivityKey): boolean {
+  if (key === 'archived') return item.archived;
+  if (key === 'stale') return item.activity === 'stale';
+  if (item.archived || item.daysSincePush < 0) return false;
+  const limit = key === '30d' ? 30 : key === '6m' ? 182 : 365;
+  return item.daysSincePush <= limit;
+}
+
+const TOPIC_PLATFORM: [RegExp, PlatformKey][] = [
+  [/^(cli|command-line|terminal|tui|sdk|library|python-library|npm-package)$/, 'cli'],
+  [/^(docker|self-hosted|selfhosted|kubernetes|helm|docker-compose|homelab)$/, 'docker'],
+  [/^(android|ios|mobile|flutter|react-native|mobile-app|iphone)$/, 'mobile'],
+  [/^(desktop|desktop-app|electron|tauri|macos|windows|linux-desktop|gtk|qt)$/, 'desktop'],
+  [/(extension|plugin|addon|add-on|userscript)$/, 'extension'],
+  [/^(webapp|web-app|pwa|saas|web-application)$/, 'web'],
+];
+
+function extractPlatforms(req: string, text: string, topics: string[]): PlatformKey[] {
+  const result = new Set<PlatformKey>();
+  if (/(trình duyệt|browser|web\b|trực tuyến|saas|web app|pwa)/i.test(req)) result.add('web');
   if (/(windows|macos|\bmac\b|linux|ubuntu|debian|desktop|\.exe|\.msi|\.dmg|homebrew|appimage|flatpak|ứng dụng máy tính)/i.test(req)) {
-    result.push('desktop');
+    result.add('desktop');
   }
-  if (/(docker|self-host|selfhost|container|kubernetes|k8s|compose|máy chủ cá nhân)/i.test(req)) {
-    result.push('docker');
+  if (/(docker|self-host|selfhost|container|kubernetes|k8s|compose|máy chủ cá nhân|tự host)/i.test(req)) result.add('docker');
+  if (/(cli\b|terminal|dòng lệnh|pip\b|npm\b|npx\b|cargo\b|sdk|library|thư viện|api\b)/i.test(req)) result.add('cli');
+  if (/(\bios\b|android|ứng dụng di động|iphone|ipad)/i.test(req + ' ' + text)) result.add('mobile');
+  if (/(extension|tiện ích mở rộng|plugin|add-on|chrome web store|vs ?code marketplace)/i.test(req + ' ' + text)) {
+    result.add('extension');
   }
-  if (/(cli\b|terminal|dòng lệnh|pip\b|npm\b|npx\b|cargo\b|sdk|library|thư viện|api\b)/i.test(req)) {
-    result.push('cli');
+  for (const t of topics) {
+    for (const [re, key] of TOPIC_PLATFORM) if (re.test(t)) result.add(key);
   }
-  if (/(ios|android|mobile|di động|iphone|ipad)/i.test(req + ' ' + text)) {
-    result.push('mobile');
-  }
-  if (result.length === 0) {
-    result.push('desktop');
-  }
-  return result;
+  return [...result];
 }
 
-function extractLanguages(req: string): LanguageKey[] {
-  const result: LanguageKey[] = [];
-  if (/(python|pip\b|\buv\b|conda|pytorch|fastapi|django)/i.test(req)) result.push('python');
-  if (/(node\.?js|\bnpm\b|\bnpx\b|\bbun\b|\bpnpm\b|typescript|javascript|react|next\.js|vite)/i.test(req)) result.push('nodejs');
-  if (/(rust|cargo\b)/i.test(req)) result.push('rust');
-  if (/(\bgo\b|golang)/i.test(req)) result.push('go');
-  return result;
+function extractLanguageFallback(req: string): LanguageKey {
+  if (/(python|pip\b|\buv\b|conda|pytorch|fastapi|django)/i.test(req)) return 'python';
+  if (/(typescript)/i.test(req)) return 'typescript';
+  if (/(node\.?js|\bnpm\b|\bnpx\b|\bbun\b|\bpnpm\b|javascript)/i.test(req)) return 'javascript';
+  if (/(rust|cargo\b)/i.test(req)) return 'rust';
+  if (/(\bgo\b|golang)/i.test(req)) return 'go';
+  return '';
 }
 
-function extractLicense(licenseRaw: string): { group: LicenseGroupKey; short: string } {
-  const upper = (licenseRaw || '').toUpperCase();
-  if (upper.includes('AGPL')) return { group: 'copyleft', short: 'AGPL' };
-  if (upper.includes('LGPL')) return { group: 'copyleft', short: 'LGPL' };
-  if (upper.includes('GPL')) return { group: 'copyleft', short: 'GPL' };
-  if (upper.includes('MPL')) return { group: 'copyleft', short: 'MPL-2.0' };
-  if (upper.includes('APACHE')) return { group: 'permissive', short: 'Apache-2.0' };
-  if (upper.includes('MIT')) return { group: 'permissive', short: 'MIT' };
-  if (upper.includes('BSD')) return { group: 'permissive', short: 'BSD' };
-  if (upper.includes('ISC')) return { group: 'permissive', short: 'ISC' };
-  if (upper.includes('UNLICENSE')) return { group: 'permissive', short: 'Unlicense' };
-  if (upper.includes('ZLIB')) return { group: 'permissive', short: 'Zlib' };
-  if (upper.includes('UPL')) return { group: 'permissive', short: 'UPL-1.0' };
-  if (upper.includes('POSTGRESQL')) return { group: 'permissive', short: 'PostgreSQL' };
-  if (upper.includes('CC0') || upper.includes('CC-BY') || upper.includes('CREATIVE COMMONS')) {
-    return { group: 'other', short: 'Creative Commons' };
+const SPDX_GROUP: [RegExp, LicenseGroupKey][] = [
+  [/^(AGPL|GPL)-/, 'copyleft'],
+  [/^(OSL|EUPL|CECILL)-/, 'copyleft'],
+  [/^(LGPL|MPL|EPL|CDDL|MS-PL|MS-RL)-?/, 'weak-copyleft'],
+  [/^(CC0|CC-BY|OFL|ODbL)/, 'content'],
+  [/^(Elastic|BUSL|SSPL|Commons-Clause)/i, 'restricted'],
+  [/^(MIT|MIT-0|Apache|BSD|0BSD|ISC|Unlicense|Zlib|BSL-1\.0|PostgreSQL|UPL|WTFPL|NCSA|Artistic|PSF|Python|X11|curl|AFL|BlueOak)/, 'permissive'],
+];
+
+function licenseGroupFromText(raw: string): LicenseGroupKey {
+  const t = raw || '';
+  if (/fair[- ]?code|sustainable use|elastic|busl|business source|sspl|commons clause|source[- ]available/i.test(t)) return 'restricted';
+  if (/\bAGPL|\bGPL|GNU General|\bOSL\b|\bEUPL/i.test(t) && !/\bLGPL/i.test(t)) return 'copyleft';
+  if (/\bLGPL|\bMPL|Mozilla Public|\bEPL\b|Eclipse Public/i.test(t)) return 'weak-copyleft';
+  if (/CC0|CC[- ]BY|Creative Commons|\bOFL\b/i.test(t)) return 'content';
+  if (/\bMIT\b|Apache|\bBSD\b|\bISC\b|Unlicense|Zlib|PostgreSQL|\bUPL\b|\bAFL\b|NCSA/i.test(t)) return 'permissive';
+  return 'unknown';
+}
+
+function extractLicenseGroup(spdx: string, raw: string): LicenseGroupKey {
+  // Mô tả biên tập ghi rõ hạn chế (vd giấy phép hỗn hợp) được ưu tiên
+  const fromText = licenseGroupFromText(raw);
+  if (fromText === 'restricted') return 'restricted';
+  if (spdx && spdx !== 'NOASSERTION' && spdx !== 'OTHER') {
+    for (const [re, group] of SPDX_GROUP) if (re.test(spdx)) return group;
   }
-  return { group: 'other', short: 'Open Source' };
+  return fromText;
 }
 
 function extractHardware(req: string): HardwareKey {
@@ -138,6 +277,21 @@ function extractHardware(req: string): HardwareKey {
   }
   return 'light';
 }
+
+const TOPIC_SUBTAG: [RegExp, SubTagKey][] = [
+  [/^(llm|llms|ai|ai-agent|ai-agents|agent|agents|chatgpt|openai|ollama|claude|gemini|gpt|mcp|generative-ai|genai|rag|prompt-engineering)$/, 'ai-llm'],
+  [/^(rag|vector-database|vector-search|embeddings|semantic-search|retrieval-augmented-generation)$/, 'rag-vector'],
+  [/^(ocr|pdf|document-conversion|markdown-converter|docx|epub)$/, 'pdf-ocr'],
+  [/^(self-hosted|selfhosted|local-first|offline|privacy|privacy-first|local)$/, 'local-offline'],
+  [/^(tts|text-to-speech|speech-recognition|speech-to-text|asr|whisper|audio|voice)$/, 'audio-voice'],
+  [/^(video|ffmpeg|subtitles|video-editor|streaming|screen-recorder)$/, 'video-media'],
+  [/^(data-visualization|dashboard|business-intelligence|bi|analytics|sql|database|data-analysis|data-science)$/, 'data-bi'],
+  [/^(note-taking|notes|pkm|knowledge-base|knowledge-management|second-brain|obsidian|wiki|zettelkasten)$/, 'notes-pkm'],
+  [/^(devops|security|monitoring|observability|kubernetes|infosec|ci-cd)$/, 'devops-sec'],
+  [/^(no-code|nocode|low-code|lowcode|workflow-automation|automation|workflow)$/, 'no-code'],
+  [/^(design|diagram|diagrams|svg|figma|image-editor|whiteboard|drawing|3d|ui-design)$/, 'design-diagram'],
+  [/^(latex|zotero|research|academic|bibliography|citation|statistics|econometrics|science)$/, 'academic'],
+];
 
 function extractSubTags(item: Resource): SubTagKey[] {
   const tags: SubTagKey[] = [];
@@ -186,20 +340,34 @@ function extractSubTags(item: Resource): SubTagKey[] {
 export function enrichResource(item: Resource): EnrichedResource {
   const req = item.requirements || '';
   const brief = `${item.title} ${item.excerpt}`;
-  const license = extractLicense(item.license || '');
+  const fact = getRepoFact(item);
+  const topics = fact?.t || [];
   const subTags = extractSubTags(item);
+  for (const t of topics) {
+    for (const [re, tag] of TOPIC_SUBTAG) if (re.test(t) && !subTags.includes(tag)) subTags.push(tag);
+  }
   const domainInfo = classifyResourceDomains(item);
+  const language = fact ? (fact.l ? languageSlug(fact.l) : 'khong-ma') : extractLanguageFallback(req);
+  const pushedAt = fact?.p || '';
+  const archived = Boolean(fact?.a);
+  const daysSincePush = pushedAt ? daysBetween(pushedAt, REPO_FACTS_DATE) : -1;
   return {
     resource: item,
     domains: domainInfo.domains,
     coreDomains: domainInfo.coreDomains,
-    platforms: extractPlatforms(req, brief),
-    languages: extractLanguages(req),
-    licenseGroup: license.group,
+    platforms: extractPlatforms(req, brief, topics),
+    language,
+    languages: language ? [language] : [],
+    licenseGroup: extractLicenseGroup(fact?.s || '', item.license || ''),
     licenseShort: shortLicense(item.license),
     hardware: extractHardware(req),
     subTags,
     hasGuide: /hướng dẫn|thực hành|claude|antigravity/i.test(brief),
+    topics,
+    pushedAt,
+    daysSincePush,
+    archived,
+    activity: activityOf(daysSincePush, archived),
   };
 }
 
