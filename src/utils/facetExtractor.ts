@@ -136,6 +136,45 @@ export const SUBTAG_OPTIONS: FacetOption<SubTagKey>[] = [
   { key: 'no-code', label: 'Trực quan / No-code' },
 ];
 
+/**
+ * Nhu cầu nghiệp vụ trong lĩnh vực Marketing (hàng chọn nhanh trên trang Marketing).
+ * Chỉ gán cho công cụ thuộc lĩnh vực marketing-ban-hang để tránh khớp nhầm ở nơi khác.
+ */
+export type UseCaseKey =
+  | 'seo'
+  | 'analytics'
+  | 'email'
+  | 'social'
+  | 'crm'
+  | 'support'
+  | 'ecommerce'
+  | 'forms'
+  | 'links'
+  | 'landing'
+  | 'experiment'
+  | 'automation';
+
+export const USE_CASE_OPTIONS: { key: UseCaseKey; label: string; re: RegExp }[] = [
+  { key: 'seo', label: 'SEO & hiệu năng web', re: /\bseo\b|lighthouse|core web vitals|sitemap|schema\.org|xếp hạng tìm kiếm/i },
+  { key: 'analytics', label: 'Đo lường website', re: /web analytics|analytics|phân tích (lưu lượng|web|hành vi|sản phẩm)|lưu lượng (truy cập|web)|google analytics|session replay|heatmap/i },
+  { key: 'email', label: 'Email & Newsletter', re: /email|e-mail|newsletter|bản tin|mail server|\bsmtp\b|hộp thư/i },
+  { key: 'social', label: 'Mạng xã hội', re: /mạng xã hội|social media|lên lịch đăng|đăng bài|facebook|instagram|tiktok|linkedin|twitter|\bx\.com\b|youtube/i },
+  { key: 'crm', label: 'CRM & bán hàng', re: /\bcrm\b|quan hệ khách hàng|quản lý khách hàng|pipeline bán hàng|sales pipeline|bán hàng|\bsales\b/i },
+  { key: 'support', label: 'Chăm sóc khách hàng', re: /chăm sóc khách hàng|hỗ trợ khách hàng|live ?chat|helpdesk|help desk|ticket|chatbot|tổng đài|đa kênh/i },
+  { key: 'ecommerce', label: 'Thương mại điện tử', re: /thương mại điện tử|e-?commerce|cửa hàng (trực tuyến|online)|headless commerce|giỏ hàng|shopify|woocommerce|bán hàng online/i },
+  { key: 'forms', label: 'Biểu mẫu & khảo sát', re: /biểu mẫu|khảo sát|form builder|\bforms?\b|survey|typeform|thu thập (ý kiến|phản hồi)/i },
+  { key: 'links', label: 'Rút gọn link & UTM', re: /rút gọn|url shortener|short ?link|\butm\b|liên kết ngắn/i },
+  { key: 'landing', label: 'Website & Landing page', re: /landing page|trang đích|website builder|kéo thả|\bcms\b|blog|xuất bản/i },
+  { key: 'experiment', label: 'A/B test & feature flag', re: /a\/b|ab test|feature flag|thử nghiệm|experiment/i },
+  { key: 'automation', label: 'Marketing automation', re: /marketing automation|tự động hóa (marketing|tiếp thị)|customer journey|hành trình khách hàng|drip|thông báo đa kênh|notification/i },
+];
+
+function extractUseCases(item: Resource, topics: string[], domains: DomainKey[]): UseCaseKey[] {
+  if (!domains.includes('marketing-ban-hang')) return [];
+  const text = `${item.title} ${item.excerpt} ${topics.join(' ').replace(/-/g, ' ')}`;
+  return USE_CASE_OPTIONS.filter((o) => o.re.test(text)).map((o) => o.key);
+}
+
 export interface EnrichedResource {
   resource: Resource;
   domains: DomainKey[];
@@ -157,6 +196,7 @@ export interface EnrichedResource {
   daysSincePush: number;
   archived: boolean;
   activity: ActivityKey | '';
+  useCases: UseCaseKey[];
 }
 
 interface RepoFact {
@@ -368,6 +408,7 @@ export function enrichResource(item: Resource): EnrichedResource {
     daysSincePush,
     archived,
     activity: activityOf(daysSincePush, archived),
+    useCases: extractUseCases(item, topics, domainInfo.domains),
   };
 }
 

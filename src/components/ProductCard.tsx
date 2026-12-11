@@ -145,15 +145,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         </div>
 
         {/* Footer Meta Row: Stars, License & Details */}
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-1.5 text-amber-600 font-bold text-[11px]">
+        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-xs min-w-0">
+          <div className="flex items-center gap-1.5 text-amber-600 font-bold text-[11px] shrink-0">
             <Star className="w-3.5 h-3.5 fill-current" />
             <span>{formatStars(product.stars)}</span>
           </div>
 
-          <div className="flex items-center gap-1 text-[11px] font-medium text-ink-600 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded">
-            <GitBranch className="w-3 h-3 text-slate-400" />
-            <span className="truncate max-w-[90px]">{shortLicense(product.license)}</span>
+          <div className="flex items-center gap-1 text-[11px] font-medium text-ink-600 bg-slate-50 border border-slate-200 px-1.5 sm:px-2 py-0.5 rounded min-w-0">
+            <GitBranch className="w-3 h-3 text-slate-400 shrink-0" />
+            <span className="truncate max-w-[90px]" title={product.license || ''}>{shortLicense(product.license)}</span>
           </div>
         </div>
 
