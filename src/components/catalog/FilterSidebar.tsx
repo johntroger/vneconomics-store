@@ -31,6 +31,21 @@ import {
   SubTagKey,
 } from '../../utils/facetExtractor';
 import { CatalogFilterState } from '../../hooks/useResourceCatalog';
+import {
+  useTranslation,
+  getCategoryLabel,
+  getPlatformLabel,
+  getPlatformDesc,
+  getSubTagLabel,
+  getHardwareLabel,
+  getHardwareDesc,
+  getActivityLabel,
+  getActivityDesc,
+  getLicenseGroupLabel,
+  getLicenseGroupDesc,
+  getSpecialLanguageLabel,
+  formatDateLocalized,
+} from '../../core/i18n';
 
 interface FacetCounts {
   totalAll: number;
@@ -41,11 +56,6 @@ interface FacetCounts {
   hardware: Record<HardwareKey, number>;
   subTags: Record<SubTagKey, number>;
   activity: Record<ActivityKey, number>;
-}
-
-function formatViDate(iso: string): string {
-  const [y, m, d] = iso.split('-');
-  return y && m && d ? `${d}/${m}/${y}` : iso;
 }
 
 const LANGUAGE_PREVIEW = 8;
@@ -116,10 +126,10 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
   onToggleArrayItem,
   onClearAll,
 }) => {
+  const { lang, tx } = useTranslation();
   const [tagSearch, setTagSearch] = useState('');
   const [showAllLanguages, setShowAllLanguages] = useState(false);
 
-  // Danh sách ngôn ngữ lấy từ dữ liệu, xếp theo số công cụ; mục đang chọn luôn hiện
   const languageKeys = Array.from(
     new Set([...state.languages, ...Object.keys(facetCounts.languages)])
   ).sort((a, b) => {
@@ -133,16 +143,18 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
       : Array.from(new Set([...languageKeys.slice(0, LANGUAGE_PREVIEW), ...state.languages]));
 
   const visibleSubTags = SUBTAG_OPTIONS.filter((opt) =>
-    tagSearch.trim() ? opt.label.toLowerCase().includes(tagSearch.toLowerCase()) : true
+    tagSearch.trim()
+      ? getSubTagLabel(opt.key, lang).toLowerCase().includes(tagSearch.toLowerCase()) ||
+        opt.label.toLowerCase().includes(tagSearch.toLowerCase())
+      : true
   );
 
   return (
     <div className="space-y-4 text-ink-800">
-      {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-slate-200">
         <div className="flex items-center gap-2 font-extrabold text-xs uppercase tracking-wider text-ink-900">
           <Filter className="w-4 h-4 text-brand-600" />
-          <span>BỘ LỌC ĐA CHIỀU</span>
+          <span>{tx({ vi: 'BỘ LỌC ĐA CHIỀU', en: 'FACETED FILTERS', zh: '多维筛选器' })}</span>
         </div>
         {activeFilterCount > 0 && (
           <button
@@ -151,14 +163,16 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             className="text-[11px] font-semibold text-brand-600 hover:text-brand-800 hover:underline flex items-center gap-1"
           >
             <RotateCcw className="w-3 h-3" />
-            <span>Đặt lại ({activeFilterCount})</span>
+            <span>
+              {tx({ vi: `Đặt lại (${activeFilterCount})`, en: `Reset (${activeFilterCount})`, zh: `重置 (${activeFilterCount})` })}
+            </span>
           </button>
         )}
       </div>
 
-      {/* 1. Danh mục chính */}
+      {/* 1. Categories */}
       <AccordionSection
-        title="Danh mục"
+        title={tx({ vi: 'Danh mục', en: 'Categories', zh: '分类' })}
         icon={<ChevronRight className="w-3.5 h-3.5 text-brand-600" />}
         defaultOpen={true}
         badgeCount={!lockedCategorySlug && state.category ? 1 : 0}
@@ -169,7 +183,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               to="/tai-nguyen"
               className="w-full flex items-center justify-between py-1.5 px-2 rounded text-left transition-colors text-ink-600 hover:text-brand-600 hover:bg-slate-50"
             >
-              <span>Tất cả danh mục</span>
+              <span>{tx({ vi: 'Tất cả danh mục', en: 'All categories', zh: '全部分类' })}</span>
             </Link>
           ) : (
             <button
@@ -181,7 +195,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                   : 'text-ink-600 hover:text-brand-600 hover:bg-slate-50'
               }`}
             >
-              <span>Tất cả danh mục</span>
+              <span>{tx({ vi: 'Tất cả danh mục', en: 'All categories', zh: '全部分类' })}</span>
               <span className="text-[11px] text-ink-400 font-semibold tabular-nums">
                 {facetCounts.totalAll}
               </span>
@@ -190,6 +204,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
 
           {categories.map((c) => {
             const count = facetCounts.category[c.name] || 0;
+            const label = getCategoryLabel(c.slug, lang);
             const isSelected = lockedCategorySlug
               ? c.slug === lockedCategorySlug
               : state.category.toLowerCase() === c.name.toLowerCase();
@@ -205,7 +220,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                       : 'text-ink-600 hover:text-brand-600 hover:bg-slate-50'
                   }`}
                 >
-                  <span className="truncate pr-2">{c.name}</span>
+                  <span className="truncate pr-2">{label}</span>
                   {isSelected && <ChevronRight className="w-3.5 h-3.5 text-brand-600 shrink-0" />}
                 </Link>
               );
@@ -224,7 +239,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                     : 'text-ink-600 hover:text-brand-600 hover:bg-slate-50'
                 }`}
               >
-                <span className="truncate pr-2">{c.name}</span>
+                <span className="truncate pr-2">{label}</span>
                 <span className="text-[11px] text-ink-400 font-medium tabular-nums shrink-0">
                   {count}
                 </span>
@@ -234,9 +249,9 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </div>
       </AccordionSection>
 
-      {/* 2. Cách dùng & Nền tảng */}
+      {/* 2. Platforms */}
       <AccordionSection
-        title="Nền tảng & Cách dùng"
+        title={tx({ vi: 'Nền tảng & Cách dùng', en: 'Platforms & Usage', zh: '运行平台与部署' })}
         icon={<Monitor className="w-3.5 h-3.5 text-brand-600" />}
         defaultOpen={true}
         badgeCount={state.platforms.length}
@@ -248,7 +263,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             return (
               <label
                 key={opt.key}
-                title={opt.description}
+                title={getPlatformDesc(opt.key, lang)}
                 onClick={(e) => {
                   e.preventDefault();
                   onToggleArrayItem('platforms', opt.key);
@@ -269,7 +284,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                   >
                     {checked && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                   </span>
-                  <span className="truncate">{opt.label}</span>
+                  <span className="truncate">{getPlatformLabel(opt.key, lang)}</span>
                 </span>
                 <span className="text-[11px] text-ink-400 tabular-nums shrink-0">{count}</span>
               </label>
@@ -278,9 +293,9 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </div>
       </AccordionSection>
 
-      {/* 3. Chuyên đề / Tác vụ cụ thể */}
+      {/* 3. SubTags */}
       <AccordionSection
-        title="Tác vụ chuyên sâu"
+        title={tx({ vi: 'Tác vụ chuyên sâu', en: 'Task Tags', zh: '细分任务标签' })}
         icon={<Tags className="w-3.5 h-3.5 text-brand-600" />}
         defaultOpen={true}
         badgeCount={state.subTags.length}
@@ -289,7 +304,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
           type="text"
           value={tagSearch}
           onChange={(e) => setTagSearch(e.target.value)}
-          placeholder="Tìm nhanh tác vụ..."
+          placeholder={tx({ vi: 'Tìm nhanh tác vụ...', en: 'Filter tasks...', zh: '快速筛选标签...' })}
           className="w-full mb-2 px-2.5 py-1.5 text-[11px] border border-slate-200 rounded-md focus:outline-none focus:border-brand-500"
         />
         <div className="space-y-1 text-xs max-h-52 overflow-y-auto pr-1">
@@ -319,7 +334,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                   >
                     {checked && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                   </span>
-                  <span className="truncate">{opt.label}</span>
+                  <span className="truncate">{getSubTagLabel(opt.key, lang)}</span>
                 </span>
                 <span className="text-[11px] text-ink-400 tabular-nums shrink-0">{count}</span>
               </label>
@@ -328,9 +343,9 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </div>
       </AccordionSection>
 
-      {/* 4. Yêu cầu phần cứng */}
+      {/* 4. Hardware */}
       <AccordionSection
-        title="Phần cứng"
+        title={tx({ vi: 'Phần cứng', en: 'Hardware', zh: '硬件要求' })}
         icon={<Cpu className="w-3.5 h-3.5 text-brand-600" />}
         defaultOpen={true}
         badgeCount={state.hardware ? 1 : 0}
@@ -343,7 +358,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               <button
                 key={opt.key}
                 type="button"
-                title={opt.description}
+                title={getHardwareDesc(opt.key, lang)}
                 onClick={() => onUpdateState({ hardware: selected ? '' : opt.key })}
                 className={`w-full flex items-center justify-between gap-2 py-1.5 px-2 rounded text-left transition-colors ${
                   selected
@@ -353,7 +368,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                     : 'text-ink-700 hover:bg-slate-50'
                 }`}
               >
-                <span className="truncate">{opt.label}</span>
+                <span className="truncate">{getHardwareLabel(opt.key, lang)}</span>
                 <span className="text-[11px] text-ink-400 tabular-nums shrink-0">{count}</span>
               </button>
             );
@@ -361,9 +376,9 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </div>
       </AccordionSection>
 
-      {/* Tình trạng phát triển (dữ liệu GitHub) */}
+      {/* Activity */}
       <AccordionSection
-        title="Tình trạng phát triển"
+        title={tx({ vi: 'Tình trạng phát triển', en: 'Development Activity', zh: '项目活跃状态' })}
         icon={<Activity className="w-3.5 h-3.5 text-brand-600" />}
         defaultOpen={true}
         badgeCount={state.activity ? 1 : 0}
@@ -376,7 +391,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
               <button
                 key={opt.key}
                 type="button"
-                title={opt.description}
+                title={getActivityDesc(opt.key, lang)}
                 onClick={() => onUpdateState({ activity: selected ? '' : opt.key })}
                 className={`w-full flex items-center justify-between gap-2 py-1.5 px-2 rounded text-left transition-colors ${
                   selected
@@ -398,7 +413,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                         : 'bg-slate-400'
                     }`}
                   />
-                  <span className="truncate">{opt.label}</span>
+                  <span className="truncate">{getActivityLabel(opt.key, lang)}</span>
                 </span>
                 <span className="text-[11px] text-ink-400 tabular-nums shrink-0">{count}</span>
               </button>
@@ -406,15 +421,19 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
           })}
           {REPO_FACTS_DATE && (
             <p className="px-2 pt-1 text-[10px] text-ink-400 leading-snug">
-              Theo dữ liệu GitHub ngày {formatViDate(REPO_FACTS_DATE)}.
+              {tx({
+                vi: `Theo dữ liệu GitHub ngày ${formatDateLocalized(REPO_FACTS_DATE, 'vi')}.`,
+                en: `Based on GitHub snapshot from ${formatDateLocalized(REPO_FACTS_DATE, 'en')}.`,
+                zh: `数据同步自 GitHub（${formatDateLocalized(REPO_FACTS_DATE, 'zh')}）。`,
+              })}
             </p>
           )}
         </div>
       </AccordionSection>
 
-      {/* 5. Giấy phép bản quyền */}
+      {/* 5. Licenses */}
       <AccordionSection
-        title="Giấy phép mã nguồn"
+        title={tx({ vi: 'Giấy phép mã nguồn', en: 'Open-Source License', zh: '开源协议类型' })}
         icon={<Scale className="w-3.5 h-3.5 text-brand-600" />}
         defaultOpen={false}
         badgeCount={state.licenses.length}
@@ -426,7 +445,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             return (
               <label
                 key={opt.key}
-                title={opt.description}
+                title={getLicenseGroupDesc(opt.key, lang)}
                 onClick={(e) => {
                   e.preventDefault();
                   onToggleArrayItem('licenses', opt.key);
@@ -447,7 +466,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                   >
                     {checked && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                   </span>
-                  <span className="truncate">{opt.label}</span>
+                  <span className="truncate">{getLicenseGroupLabel(opt.key, lang)}</span>
                 </span>
                 <span className="text-[11px] text-ink-400 tabular-nums shrink-0">{count}</span>
               </label>
@@ -456,24 +475,24 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </div>
       </AccordionSection>
 
-      {/* 6. Hệ sinh thái ngôn ngữ */}
+      {/* 6. Programming Languages */}
       <AccordionSection
-        title="Ngôn ngữ lập trình"
+        title={tx({ vi: 'Ngôn ngữ lập trình', en: 'Code Language', zh: '主要编程语言' })}
         icon={<Code2 className="w-3.5 h-3.5 text-brand-600" />}
         defaultOpen={false}
         badgeCount={state.languages.length}
       >
         <div className="space-y-1 text-xs">
           {visibleLanguageKeys.map((key) => {
-            const opt = { key, label: languageLabel(key) };
-            const checked = state.languages.includes(opt.key);
-            const count = facetCounts.languages[opt.key] || 0;
+            const label = getSpecialLanguageLabel(key, languageLabel(key), lang);
+            const checked = state.languages.includes(key);
+            const count = facetCounts.languages[key] || 0;
             return (
               <label
-                key={opt.key}
+                key={key}
                 onClick={(e) => {
                   e.preventDefault();
-                  onToggleArrayItem('languages', opt.key);
+                  onToggleArrayItem('languages', key);
                 }}
                 className={`flex items-center justify-between gap-2 py-1.5 px-2 rounded cursor-pointer transition-colors ${
                   checked
@@ -491,7 +510,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                   >
                     {checked && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                   </span>
-                  <span className="truncate">{opt.label}</span>
+                  <span className="truncate">{label}</span>
                 </span>
                 <span className="text-[11px] text-ink-400 tabular-nums shrink-0">{count}</span>
               </label>
@@ -504,28 +523,34 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                 onClick={() => setShowAllLanguages((v) => !v)}
                 className="w-full text-left px-2 py-1 text-[11px] font-semibold text-brand-600 hover:underline"
               >
-                {showAllLanguages ? 'Thu gọn' : `Xem thêm ${languageKeys.length - visibleLanguageKeys.length} ngôn ngữ`}
+                {showAllLanguages
+                  ? tx({ vi: 'Thu gọn', en: 'Show less', zh: '收起' })
+                  : tx({
+                      vi: `Xem thêm ${languageKeys.length - visibleLanguageKeys.length} ngôn ngữ`,
+                      en: `Show ${languageKeys.length - visibleLanguageKeys.length} more languages`,
+                      zh: `展开其余 ${languageKeys.length - visibleLanguageKeys.length} 种语言`,
+                    })}
               </button>
             )
           ) : null}
         </div>
       </AccordionSection>
 
-      {/* 7. Quy mô cộng đồng GitHub */}
+      {/* 7. GitHub Stars */}
       <AccordionSection
-        title="Quy mô GitHub Stars"
+        title={tx({ vi: 'Quy mô GitHub Stars', en: 'GitHub Stars', zh: 'GitHub 星标规模' })}
         icon={<Star className="w-3.5 h-3.5 text-amber-500" />}
         defaultOpen={true}
         badgeCount={state.minStars > 0 ? 1 : 0}
       >
         <div className="space-y-1 text-xs">
           {[
-            { label: 'Mọi quy mô', val: 0 },
-            { label: 'Từ 1k ★', val: 1000 },
-            { label: 'Từ 5k ★ (Phổ biến)', val: 5000 },
-            { label: 'Từ 25k ★ (Rộng rãi)', val: 25000 },
-            { label: 'Từ 50k ★ (Đầu ngành)', val: 50000 },
-            { label: 'Từ 100k ★ (Huyền thoại)', val: 100000 },
+            { label: tx({ vi: 'Mọi quy mô', en: 'Any star count', zh: '不限星标数' }), val: 0 },
+            { label: tx({ vi: 'Từ 1k ★', en: '1k+ ★', zh: '1k ★ 以上' }), val: 1000 },
+            { label: tx({ vi: 'Từ 5k ★ (Phổ biến)', en: '5k+ ★ (Popular)', zh: '5k ★ 以上（热门）' }), val: 5000 },
+            { label: tx({ vi: 'Từ 25k ★ (Rộng rãi)', en: '25k+ ★ (Widely Adopted)', zh: '25k ★ 以上（广泛使用）' }), val: 25000 },
+            { label: tx({ vi: 'Từ 50k ★ (Đầu ngành)', en: '50k+ ★ (Industry Leaders)', zh: '50k ★ 以上（行业标杆）' }), val: 50000 },
+            { label: tx({ vi: 'Từ 100k ★ (Huyền thoại)', en: '100k+ ★ (Iconic)', zh: '100k ★ 以上（现象级）' }), val: 100000 },
           ].map((item) => {
             const active = state.minStars === item.val;
             return (
@@ -551,7 +576,6 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </div>
       </AccordionSection>
 
-      {/* Clear All CTA */}
       {activeFilterCount > 0 && (
         <div className="pt-2">
           <button
@@ -560,7 +584,13 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
             className="w-full py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-xs transition-colors flex items-center justify-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Xóa tất cả ({activeFilterCount})</span>
+            <span>
+              {tx({
+                vi: `Xóa tất cả (${activeFilterCount})`,
+                en: `Clear all (${activeFilterCount})`,
+                zh: `全部清除 (${activeFilterCount})`,
+              })}
+            </span>
           </button>
         </div>
       )}

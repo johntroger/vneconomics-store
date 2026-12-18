@@ -2,6 +2,8 @@ import { Guide, GuideTroubleItem } from '../types';
 import { mocCafeAntigravityGuide } from './guides/moc-cafe-antigravity';
 import { mocStudioGuides } from './guides/moc-studio-guides';
 import { safetyFoundationGuide } from './guides/safety-foundation';
+import { getLanguage, type SupportedLanguage } from '../core/i18n/i18nService';
+import { getLocalizedGuides } from '../core/i18n/localeDataService';
 
 export const guides: Guide[] = [
   mocCafeAntigravityGuide,
@@ -28,15 +30,20 @@ export interface GuideTroubleEntry extends GuideTroubleItem {
   stepTitle: string;
 }
 
-export function getAllGuidePrompts(): GuidePromptEntry[] {
+export function getAllGuidePrompts(lang: SupportedLanguage = getLanguage()): GuidePromptEntry[] {
+  const localizedGuides = getLocalizedGuides(guides, lang);
+  const checkLabel = lang === 'en' ? 'Self-check' : lang === 'zh' ? '自检' : 'Kiểm tra';
+  const stepPrefix = lang === 'en' ? 'Step ' : lang === 'zh' ? '步骤 ' : 'Bước ';
+  const rescueLabel = lang === 'en' ? 'Rescue' : lang === 'zh' ? '急救' : 'Cứu hộ';
+
   const entries: GuidePromptEntry[] = [];
-  for (const guide of guides) {
+  for (const guide of localizedGuides) {
     if (guide.selfCheckPrompt) {
       entries.push({
         id: `${guide.slug}-self-check`,
         guideSlug: guide.slug,
         guideTitle: guide.title,
-        stepNumber: 'Kiểm tra',
+        stepNumber: checkLabel,
         title: guide.selfCheckPrompt.badge,
         targetInput: 'agent-chat',
         template: guide.selfCheckPrompt.template,
@@ -49,7 +56,7 @@ export function getAllGuidePrompts(): GuidePromptEntry[] {
           id: `${guide.slug}-${step.stepNumber}`,
           guideSlug: guide.slug,
           guideTitle: guide.title,
-          stepNumber: `Bước ${step.stepNumber}`,
+          stepNumber: `${stepPrefix}${step.stepNumber}`,
           title: step.promptTitle || step.title,
           targetInput: step.targetInput,
           template: step.promptTemplate,
@@ -63,7 +70,7 @@ export function getAllGuidePrompts(): GuidePromptEntry[] {
         id: `${guide.slug}-${rescue.id}`,
         guideSlug: guide.slug,
         guideTitle: guide.title,
-        stepNumber: 'Cứu hộ',
+        stepNumber: rescueLabel,
         title: rescue.title,
         targetInput: 'agent-chat',
         template: rescue.template,
@@ -74,16 +81,23 @@ export function getAllGuidePrompts(): GuidePromptEntry[] {
   return entries;
 }
 
-export function getAllTroubleshootingItems(): GuideTroubleEntry[] {
+export function getAllTroubleshootingItems(
+  lang: SupportedLanguage = getLanguage()
+): GuideTroubleEntry[] {
+  const localizedGuides = getLocalizedGuides(guides, lang);
+  const stepPrefix = lang === 'en' ? 'Step ' : lang === 'zh' ? '步骤 ' : 'Bước ';
+  const pluginLabel =
+    lang === 'en' ? 'Plugin / Add-on' : lang === 'zh' ? '插件 / 扩展' : 'Plugin / Mở rộng';
+
   const entries: GuideTroubleEntry[] = [];
-  for (const guide of guides) {
+  for (const guide of localizedGuides) {
     for (const step of guide.stepDetails || []) {
       for (const item of step.troubleshooting || []) {
         entries.push({
           ...item,
           guideSlug: guide.slug,
           guideTitle: guide.title,
-          stepNumber: `Bước ${step.stepNumber}`,
+          stepNumber: `${stepPrefix}${step.stepNumber}`,
           stepTitle: step.title,
         });
       }
@@ -94,7 +108,7 @@ export function getAllTroubleshootingItems(): GuideTroubleEntry[] {
           ...item,
           guideSlug: guide.slug,
           guideTitle: guide.title,
-          stepNumber: 'Plugin / Mở rộng',
+          stepNumber: pluginLabel,
           stepTitle: mod.title,
         });
       }
@@ -115,9 +129,12 @@ export interface GuideDownloadEntry {
   guideTitle: string;
 }
 
-export function getAllGuideDownloads(): GuideDownloadEntry[] {
+export function getAllGuideDownloads(
+  lang: SupportedLanguage = getLanguage()
+): GuideDownloadEntry[] {
+  const localizedGuides = getLocalizedGuides(guides, lang);
   const list: GuideDownloadEntry[] = [];
-  for (const guide of guides) {
+  for (const guide of localizedGuides) {
     for (const d of guide.downloads || []) {
       list.push({
         ...d,

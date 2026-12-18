@@ -1,6 +1,7 @@
 import React from 'react';
 import { Resource } from '../types';
 import { useResourceContent } from '../hooks/useResourceContent';
+import { useTranslation } from '../core/i18n';
 
 interface Props {
   resource: Resource;
@@ -10,6 +11,7 @@ interface Props {
 /** Hiển thị bài viết của một công cụ, tải nội dung theo yêu cầu. */
 export const ResourceContent: React.FC<Props> = ({ resource, className }) => {
   const { html, status } = useResourceContent(resource);
+  const { tx } = useTranslation();
 
   if (status === 'loading') {
     return (
@@ -27,9 +29,17 @@ export const ResourceContent: React.FC<Props> = ({ resource, className }) => {
     return (
       <div className={className}>
         <p className="text-ink-600">
-          Chưa tải được nội dung bài viết. Hãy tải lại trang hoặc xem trực tiếp tại{' '}
+          {tx({
+            vi: 'Chưa tải được nội dung bài viết. Hãy tải lại trang hoặc xem trực tiếp tại',
+            en: 'Unable to load the full brief right now. Please refresh or view directly at',
+            zh: '暂无法加载工具详情，请刷新页面或直接访问',
+          })}{' '}
           <a href={resource.source_url} target="_blank" rel="noopener noreferrer" className="text-brand-600 underline">
-            kho mã nguồn của tác giả
+            {tx({
+              vi: 'kho mã nguồn của tác giả',
+              en: "the author's repository",
+              zh: '原作者官方仓库',
+            })}
           </a>
           .
         </p>

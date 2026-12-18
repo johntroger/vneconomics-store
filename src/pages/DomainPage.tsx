@@ -20,6 +20,13 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
+import {
+  useTranslation,
+  getLocalizedDomain,
+  getBrandName,
+  getLocaleCode,
+  formatNumberLocalized,
+} from '../core/i18n';
 
 const DOMAIN_SLUG_ALIASES: Record<string, DomainKey> = {
   marketing: 'marketing-ban-hang',
@@ -44,6 +51,7 @@ const DOMAIN_SLUG_ALIASES: Record<string, DomainKey> = {
 
 export const DomainPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { lang, tx } = useTranslation();
   const [selectedProduct, setSelectedProduct] = useState<Resource | null>(null);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
@@ -52,6 +60,11 @@ export const DomainPage: React.FC = () => {
     const normalized = DOMAIN_SLUG_ALIASES[slug] || slug;
     return DOMAIN_OPTIONS.find((d) => d.slug === normalized || d.key === normalized);
   }, [slug]);
+
+  const locDomain = useMemo(
+    () => (domain ? getLocalizedDomain(domain, lang) : undefined),
+    [domain, lang]
+  );
 
   const {
     state,
@@ -70,37 +83,58 @@ export const DomainPage: React.FC = () => {
   } = useResourceCatalog({ lockedDomainKey: domain?.key });
 
   const domainTotal = domain ? facetCounts.domains[domain.key] || filteredItems.length : 0;
+  const brandName = getBrandName(lang);
+  const currencyCode = lang === 'en' ? 'USD' : lang === 'zh' ? 'CNY' : 'VND';
 
   useSEO({
-    title: domain
-      ? `Công cụ mã nguồn mở ngành ${domain.name} | VibeLab Việt`
-      : 'Lĩnh vực công cụ',
+    title: locDomain
+      ? tx({
+          vi: `Công cụ mã nguồn mở ngành ${locDomain.name} | VibeLab Việt`,
+          en: `Open-Source Tools for ${locDomain.name} | VibeLab Viet`,
+          zh: `${locDomain.name} 开源数字工具 | VibeLab Viet`,
+        })
+      : tx({ vi: 'Lĩnh vực công cụ', en: 'Industry Domain', zh: '行业领域' }),
     description:
-      domain?.description ||
-      'Tuyển chọn các công cụ mã nguồn mở miễn phí theo từng lĩnh vực và ngành nghề tại VibeLab Việt.',
-    canonicalUrl: domain
-      ? `https://store.vneconomics.com/linh-vuc/${domain.slug}`
+      locDomain?.description ||
+      tx({
+        vi: 'Tuyển chọn các công cụ mã nguồn mở miễn phí theo từng lĩnh vực và ngành nghề tại VibeLab Việt.',
+        en: 'Curated free open-source tools organized by industry domain at VibeLab Viet.',
+        zh: 'VibeLab Viet 按不同行业与专业领域精选的免费开源工具集。',
+      }),
+    canonicalUrl: locDomain
+      ? `https://store.vneconomics.com/linh-vuc/${locDomain.slug}`
       : 'https://store.vneconomics.com/tai-nguyen',
-    keywords: domain
-      ? [domain.name, domain.shortLabel, 'phần mềm mã nguồn mở', 'công cụ chuyên ngành', 'VibeLab Việt']
+    keywords: locDomain
+      ? [
+          locDomain.name,
+          locDomain.shortLabel,
+          tx({ vi: 'phần mềm mã nguồn mở', en: 'open-source software', zh: '开源软件' }),
+          tx({ vi: 'công cụ chuyên ngành', en: 'industry tools', zh: '行业专用工具' }),
+          brandName,
+        ]
       : [],
-    jsonLdSchemas: domain
+    jsonLdSchemas: locDomain
       ? [
           {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
-            name: `Công cụ cho ${domain.name}`,
-            description: domain.description,
-            url: `https://store.vneconomics.com/linh-vuc/${domain.slug}`,
+            name: tx({
+              vi: `Công cụ cho ${locDomain.name}`,
+              en: `Tools for ${locDomain.name}`,
+              zh: `${locDomain.name} 精选工具`,
+            }),
+            description: locDomain.description,
+            inLanguage: getLocaleCode(lang),
+            url: `https://store.vneconomics.com/linh-vuc/${locDomain.slug}`,
             hasPart: filteredItems.slice(0, 50).map((e) => ({
               '@type': 'SoftwareApplication',
               name: e.resource.title,
               url: `https://store.vneconomics.com/san-pham/${e.resource.slug}`,
-              applicationCategory: domain.name,
+              applicationCategory: locDomain.name,
               offers: {
                 '@type': 'Offer',
                 price: '0',
-                priceCurrency: 'VND',
+                priceCurrency: currencyCode,
               },
             })),
           },
@@ -111,20 +145,20 @@ export const DomainPage: React.FC = () => {
               {
                 '@type': 'ListItem',
                 position: 1,
-                name: 'Trang chủ',
+                name: tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' }),
                 item: 'https://store.vneconomics.com/',
               },
               {
                 '@type': 'ListItem',
                 position: 2,
-                name: 'Sàn công cụ',
+                name: tx({ vi: 'Sàn công cụ', en: 'Tool Mall', zh: '工具商城' }),
                 item: 'https://store.vneconomics.com/tai-nguyen',
               },
               {
                 '@type': 'ListItem',
                 position: 3,
-                name: domain.name,
-                item: `https://store.vneconomics.com/linh-vuc/${domain.slug}`,
+                name: locDomain.name,
+                item: `https://store.vneconomics.com/linh-vuc/${locDomain.slug}`,
               },
             ],
           },
@@ -132,21 +166,31 @@ export const DomainPage: React.FC = () => {
       : [],
   });
 
-  if (!domain) {
+  if (!domain || !locDomain) {
     return (
       <div className="bg-surface-100 min-h-[70vh] py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <div className="bg-white p-12 rounded-xl shadow-soft border border-slate-200">
             <ShoppingBag className="w-16 h-16 text-slate-300 mx-auto mb-4" />
-            <h2 className="text-xl font-bold text-ink-900">Không tìm thấy lĩnh vực yêu cầu</h2>
+            <h2 className="text-xl font-bold text-ink-900">
+              {tx({
+                vi: 'Không tìm thấy lĩnh vực yêu cầu',
+                en: 'Requested domain not found',
+                zh: '未找到所请求的行业领域',
+              })}
+            </h2>
             <p className="mt-2 text-sm text-ink-500">
-              Lĩnh vực bạn đang tìm kiếm không tồn tại hoặc đã được cập nhật.
+              {tx({
+                vi: 'Lĩnh vực bạn đang tìm kiếm không tồn tại hoặc đã được cập nhật.',
+                en: 'The domain you are looking for does not exist or has been updated.',
+                zh: '您查找的行业领域不存在或已更新。',
+              })}
             </p>
             <Link
               to="/tai-nguyen"
               className="mt-6 inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-brand-600 text-white text-xs font-bold uppercase tracking-wider hover:bg-brand-700 transition-colors shadow-xs"
             >
-              <span>Về Sàn Công Cụ VibeLab</span>
+              <span>{tx({ vi: 'Về Sàn Công Cụ VibeLab', en: 'Back to VibeLab Mall', zh: '返回 VibeLab 工具商城' })}</span>
             </Link>
           </div>
         </div>
@@ -167,82 +211,101 @@ export const DomainPage: React.FC = () => {
 
   return (
     <div className="bg-surface-100 min-h-screen pb-20 text-ink-900">
-      {/* Domain Top Banner */}
       <div className="bg-white border-b border-slate-200/90 py-7 shadow-xs">
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
           <div className="flex items-center gap-2 text-xs text-ink-500 mb-3">
             <Link to="/" className="text-brand-600 hover:underline">
-              Trang chủ
+              {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
             </Link>
             <span>›</span>
             <Link to="/tai-nguyen" className="text-brand-600 hover:underline">
-              Sàn công cụ
+              {tx({ vi: 'Sàn công cụ', en: 'Tool Mall', zh: '工具商城' })}
             </Link>
             <span>›</span>
-            <span className="text-ink-800 font-bold">{domain.name}</span>
+            <span className="text-ink-800 font-bold">{locDomain.name}</span>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2.5 mb-1.5">
                 <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-50 text-brand-700 border border-brand-200">
-                  LĨNH VỰC CHUYÊN NGÀNH
+                  {tx({ vi: 'LĨNH VỰC CHUYÊN NGÀNH', en: 'INDUSTRY DOMAIN', zh: '行业专题领域' })}
                 </span>
                 <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  Biên tập theo tiêu chí VibeLab
+                  {tx({
+                    vi: 'Biên tập theo tiêu chí VibeLab',
+                    en: 'Curated to VibeLab criteria',
+                    zh: '按 VibeLab 标准编审',
+                  })}
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink-900">
-                Công cụ cho ngành {domain.name}
+                {tx({
+                  vi: `Công cụ cho ngành ${locDomain.name}`,
+                  en: `Open-Source Tools for ${locDomain.name}`,
+                  zh: `${locDomain.name} 精选工具集`,
+                })}
               </h1>
               <p className="text-xs sm:text-sm text-ink-600 mt-1 max-w-2xl leading-relaxed">
-                {domain.description}
+                {locDomain.description}
               </p>
             </div>
 
             <div className="flex items-center gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200 self-start md:self-auto shadow-2xs">
               <div className="text-center px-2">
                 <div className="text-lg font-black text-ink-900">{domainTotal}</div>
-                <div className="text-[10px] uppercase text-ink-500 font-bold">Công cụ</div>
+                <div className="text-[10px] uppercase text-ink-500 font-bold">
+                  {tx({ vi: 'Công cụ', en: 'Tools', zh: '款工具' })}
+                </div>
               </div>
               <div className="w-px h-8 bg-slate-200" />
               <div className="text-center px-2">
                 <div className="text-lg font-black text-emerald-600">{facetCounts.activity['6m']}</div>
-                <div className="text-[10px] uppercase text-ink-500 font-bold" title="Số công cụ có cập nhật mã nguồn trên GitHub trong 6 tháng gần nhất">Còn cập nhật</div>
+                <div
+                  className="text-[10px] uppercase text-ink-500 font-bold"
+                  title={tx({
+                    vi: 'Số công cụ có cập nhật mã nguồn trên GitHub trong 6 tháng gần nhất',
+                    en: 'Tools updated on GitHub within the last 6 months',
+                    zh: '近 6 个月在 GitHub 有更新的工具数量',
+                  })}
+                >
+                  {tx({ vi: 'Còn cập nhật', en: 'Active 6m', zh: '近期更新' })}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Quick Cross-Domain Links */}
           <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <span className="text-[11px] font-bold text-ink-500 shrink-0 mr-1">Chuyển nhanh ngành:</span>
-            {DOMAIN_OPTIONS.map((d) => (
-              <Link
-                key={d.key}
-                to={`/linh-vuc/${d.slug}`}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors ${
-                  d.key === domain.key
-                    ? 'bg-brand-600 text-white border-brand-600'
-                    : 'bg-slate-50 text-ink-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50'
-                }`}
-              >
-                {d.shortLabel}
-              </Link>
-            ))}
+            <span className="text-[11px] font-bold text-ink-500 shrink-0 mr-1">
+              {tx({ vi: 'Chuyển nhanh ngành:', en: 'Switch domain:', zh: '快速切换领域:' })}
+            </span>
+            {DOMAIN_OPTIONS.map((d) => {
+              const ld = getLocalizedDomain(d, lang);
+              return (
+                <Link
+                  key={d.key}
+                  to={`/linh-vuc/${d.slug}`}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-semibold border whitespace-nowrap transition-colors ${
+                    d.key === domain.key
+                      ? 'bg-brand-600 text-white border-brand-600'
+                      : 'bg-slate-50 text-ink-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50'
+                  }`}
+                >
+                  {ld.shortLabel}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* Main 2-Column Marketplace Body */}
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-6">
         <div className="flex flex-col lg:flex-row items-start gap-4 sm:gap-6">
-          {/* LEFT SIDEBAR */}
           <aside className="hidden lg:block w-64 xl:w-72 shrink-0 bg-white p-4 rounded-xl shadow-soft border border-slate-200 sticky top-24 max-h-[calc(100vh-112px)] overflow-y-auto">
             {sidebarNode}
           </aside>
 
-          {/* Mobile Filter Toggle Button */}
           <div className="lg:hidden w-full flex items-center justify-between bg-white border border-slate-200/90 p-3 rounded-xl shadow-soft">
             <button
               type="button"
@@ -250,14 +313,17 @@ export const DomainPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-600 text-white font-bold text-xs rounded-lg"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>BỘ LỌC ĐA CHIỀU {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}</span>
+              <span>
+                {tx({ vi: 'BỘ LỌC ĐA CHIỀU', en: 'FACETED FILTERS', zh: '多维筛选' })}{' '}
+                {activeFilterCount > 0 ? `(${activeFilterCount})` : ''}
+              </span>
             </button>
             <span className="text-xs text-ink-600 font-semibold tabular-nums">
-              {filteredItems.length} công cụ
+              {formatNumberLocalized(filteredItems.length, lang)}{' '}
+              {tx({ vi: 'công cụ', en: 'tools', zh: '款工具' })}
             </span>
           </div>
 
-          {/* Mobile Drawer */}
           {mobileFilterOpen && (
             <div
               className="fixed inset-0 z-50 bg-black/60 flex justify-end"
@@ -269,7 +335,9 @@ export const DomainPage: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
-                    <span className="font-bold text-sm text-brand-600">BỘ LỌC CÔNG CỤ</span>
+                    <span className="font-bold text-sm text-brand-600">
+                      {tx({ vi: 'BỘ LỌC CÔNG CỤ', en: 'TOOL FILTERS', zh: '工具筛选器' })}
+                    </span>
                     <button type="button" onClick={() => setMobileFilterOpen(false)} className="p-1">
                       <X className="w-5 h-5 text-slate-500" />
                     </button>
@@ -282,16 +350,19 @@ export const DomainPage: React.FC = () => {
                     onClick={() => setMobileFilterOpen(false)}
                     className="w-full py-2.5 bg-brand-600 text-white font-bold text-xs uppercase rounded-lg"
                   >
-                    Xem {filteredItems.length} công cụ
+                    {tx({
+                      vi: `Xem ${filteredItems.length} công cụ`,
+                      en: `View ${filteredItems.length} tools`,
+                      zh: `查看 ${filteredItems.length} 款工具`,
+                    })}
                   </button>
                 </div>
               </div>
             </div>
           )}
 
-          {/* RIGHT CONTENT */}
           <main className="flex-1 min-w-0 w-full space-y-4">
-            {(domain.key === 'marketing-ban-hang') && (
+            {domain.key === 'marketing-ban-hang' && (
               <UseCaseChips
                 selected={state.useCases}
                 counts={facetCounts.useCases}
@@ -304,7 +375,7 @@ export const DomainPage: React.FC = () => {
               totalResults={filteredItems.length}
               totalPages={totalPages}
               activeFilterCount={activeFilterCount}
-              lockedDomainName={domain.name}
+              lockedDomainName={locDomain.name}
               onUpdateState={updateState}
               onToggleArrayItem={toggleArrayItem}
               onClearAll={clearAllFilters}
@@ -339,16 +410,22 @@ export const DomainPage: React.FC = () => {
             ) : (
               <div className="bg-white p-12 text-center rounded-xl border border-slate-200 shadow-soft">
                 <ShoppingBag className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-sm font-bold text-ink-800">Không tìm thấy công cụ phù hợp</h3>
+                <h3 className="text-sm font-bold text-ink-800">
+                  {tx({ vi: 'Không tìm thấy công cụ phù hợp', en: 'No matching tools found', zh: '未找到符合条件的工具' })}
+                </h3>
                 <p className="text-xs text-ink-500 mt-1">
-                  Hãy thử xóa bớt bộ lọc hoặc chọn tiêu chí khác.
+                  {tx({
+                    vi: 'Hãy thử xóa bớt bộ lọc hoặc chọn tiêu chí khác.',
+                    en: 'Try clearing some filters or choosing other criteria.',
+                    zh: '请尝试清除部分筛选条件或选择其他条件。',
+                  })}
                 </p>
                 <button
                   type="button"
                   onClick={clearAllFilters}
                   className="mt-4 px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded uppercase tracking-wider hover:bg-brand-700 transition-colors"
                 >
-                  XÓA BỘ LỌC
+                  {tx({ vi: 'XÓA BỘ LỌC', en: 'CLEAR FILTERS', zh: '清除筛选' })}
                 </button>
               </div>
             )}
@@ -359,19 +436,28 @@ export const DomainPage: React.FC = () => {
               onPageChange={(page) => updateState({ page }, false)}
             />
 
-            {/* Tổng quan lĩnh vực */}
             <div className="bg-white p-6 sm:p-8 rounded-xl border border-slate-200 mt-8 space-y-6 text-ink-800 shadow-soft">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-1 rounded border border-brand-200">
-                  TIÊU CHÍ BIÊN TẬP & ĐÁNH GIÁ CHUYÊN NGÀNH
+                  {tx({
+                    vi: 'TIÊU CHÍ BIÊN TẬP & ĐÁNH GIÁ CHUYÊN NGÀNH',
+                    en: 'DOMAIN EDITORIAL & TECHNICAL STANDARDS',
+                    zh: '行业领域编审与评估标准',
+                  })}
                 </span>
                 <h2 className="text-lg font-bold text-ink-900 mt-2">
-                  Ứng dụng phần mềm mã nguồn mở trong lĩnh vực {domain.name}
+                  {tx({
+                    vi: `Ứng dụng phần mềm mã nguồn mở trong lĩnh vực ${locDomain.name}`,
+                    en: `Open-Source Adoption in ${locDomain.name}`,
+                    zh: `${locDomain.name} 领域的开源软件实践`,
+                  })}
                 </h2>
                 <p className="text-xs text-ink-600 mt-1 leading-relaxed">
-                  Danh sách công cụ dành cho ngành <strong>{domain.name}</strong> được sắp xếp ưu
-                  tiên các phần mềm chuyên ngành trực tiếp lên đầu, kết hợp cùng các công cụ hỗ trợ
-                  nghiệp vụ (xử lý tài liệu, dữ liệu, tự động hóa) đã qua đối chiếu nguồn gốc GitHub.
+                  {tx({
+                    vi: `Danh sách công cụ dành cho ngành ${locDomain.name} được sắp xếp ưu tiên các phần mềm chuyên ngành trực tiếp lên đầu, kết hợp cùng các công cụ hỗ trợ nghiệp vụ (xử lý tài liệu, dữ liệu, tự động hóa) đã qua đối chiếu nguồn gốc GitHub.`,
+                    en: `Tools curated for ${locDomain.name} prioritize specialized core software first, paired with supporting productivity, data, and automation utilities verified against their GitHub source.`,
+                    zh: `面向 ${locDomain.name} 领域的工具清单优先展示核心行业软件，并结合经 GitHub 官方源头核验的文档、数据与自动化辅助工具。`,
+                  })}
                 </p>
               </div>
 
@@ -379,33 +465,42 @@ export const DomainPage: React.FC = () => {
                 <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
                   <div className="flex items-center gap-1.5 font-bold text-ink-900 mb-1">
                     <FileCheck2 className="w-4 h-4 text-brand-600" />
-                    <span>Chủ Quyền Dữ Liệu</span>
+                    <span>{tx({ vi: 'Chủ Quyền Dữ Liệu', en: 'Data Sovereignty', zh: '数据主权与隐私' })}</span>
                   </div>
                   <p className="text-ink-600 leading-normal">
-                    Ưu tiên các giải pháp tự lưu trữ (Self-hosted) hoặc chạy ngoại tuyến, bảo vệ dữ
-                    liệu nhạy cảm của doanh nghiệp, khách hàng và bệnh nhân.
+                    {tx({
+                      vi: 'Ưu tiên các giải pháp tự lưu trữ (Self-hosted) hoặc chạy ngoại tuyến, bảo vệ dữ liệu nhạy cảm của doanh nghiệp và khách hàng.',
+                      en: 'Prioritizes self-hosted and offline-capable solutions to protect sensitive business and customer records.',
+                      zh: '优先收录支持自托管 (Self-hosted) 或本地离线运行的方案，全力保障企业与客户敏感数据安全。',
+                    })}
                   </p>
                 </div>
 
                 <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
                   <div className="flex items-center gap-1.5 font-bold text-ink-900 mb-1">
                     <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    <span>Minh Bạch Bản Quyền</span>
+                    <span>{tx({ vi: 'Minh Bạch Bản Quyền', en: 'License Clarity', zh: '授权协议清晰' })}</span>
                   </div>
                   <p className="text-ink-600 leading-normal">
-                    Ghi rõ giấy phép sử dụng (MIT, Apache 2.0, GPL, MPL) giúp bộ phận IT và pháp chế
-                    dễ dàng thẩm định trước khi đưa vào vận hành.
+                    {tx({
+                      vi: 'Ghi rõ giấy phép sử dụng (MIT, Apache 2.0, GPL, MPL) giúp bộ phận IT và pháp chế dễ dàng thẩm định trước khi đưa vào vận hành.',
+                      en: 'Explicitly lists MIT, Apache 2.0, GPL, and MPL licenses so IT and legal teams can evaluate deployment early.',
+                      zh: '清晰标注 MIT、Apache 2.0、GPL、MPL 等协议，助力 IT 与法务团队在部署前快速合规评审。',
+                    })}
                   </p>
                 </div>
 
                 <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
                   <div className="flex items-center gap-1.5 font-bold text-ink-900 mb-1">
                     <Award className="w-4 h-4 text-amber-500" />
-                    <span>Chuẩn SEO, AEO & GEO</span>
+                    <span>{tx({ vi: 'Chuẩn SEO, AEO & GEO', en: 'SEO, AEO & GEO Ready', zh: '结构化数据规范' })}</span>
                   </div>
                   <p className="text-ink-600 leading-normal">
-                    Cấu trúc dữ liệu Schema.org CollectionPage và SoftwareApplication hỗ trợ tra cứu
-                    chính xác theo ngành nghề.
+                    {tx({
+                      vi: 'Cấu trúc dữ liệu Schema.org CollectionPage và SoftwareApplication hỗ trợ tra cứu chính xác theo ngành nghề.',
+                      en: 'Schema.org CollectionPage and SoftwareApplication markup structured for accurate industry lookup.',
+                      zh: '采用 Schema.org CollectionPage 与 SoftwareApplication 结构化数据，支持按行业精准索引。',
+                    })}
                   </p>
                 </div>
               </div>

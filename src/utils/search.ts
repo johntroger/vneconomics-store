@@ -1,8 +1,10 @@
 import { Resource } from '../types';
 import { EnrichedResource } from './facetExtractor';
+import { getLanguage } from '../core/i18n/i18nService';
+import { getCategoryLabel, getNeedLabel } from '../core/i18n/taxonomy';
 
 /**
- * Remove Vietnamese accents and normalize for flexible search
+ * Remove Vietnamese accents and normalize for flexible search (supports VI, EN, ZH)
  */
 export function normalizeVietnamese(str: string): string {
   if (!str) return '';
@@ -16,21 +18,22 @@ export function normalizeVietnamese(str: string): string {
 }
 
 /**
- * Domain-specific Vietnamese <-> English synonyms for technical & office tools
+ * Domain-specific Vietnamese <-> English <-> Simplified Chinese synonyms
  */
 const SYNONYM_GROUPS: string[][] = [
-  ['tts', 'speech', 'voice', 'doc van ban', 'giong noi'],
-  ['asr', 'whisper', 'chep loi', 'chuyen giong noi thanh van ban', 'subtitles', 'phu de'],
-  ['ocr', 'nhan dien chu', 'scan', 'anh sang chu'],
-  ['offline', 'local', 'cuc bo', 'tren may', 'khong can mang', 'rieng tu', 'self-host'],
-  ['academic', 'hoc thuat', 'nghien cuu', 'luan van', 'trich dan', 'zotero', 'latex', 'apa'],
-  ['pdf', 'tai lieu', 'van ban', 'word', 'docx', 'markdown'],
-  ['diagram', 'so do', 'bieu do', 'erd', 'mindmap', 'luu do', 've so do'],
-  ['video', 'cat ghep video', 'quay man hinh', 'screen recorder'],
-  ['database', 'co so du lieu', 'sql', 'postgres', 'sqlite'],
-  ['automation', 'tu dong hoa', 'workflow', 'ket noi api'],
-  ['password', 'mat khau', 'bao mat', 'ma hoa', 'encrypted'],
-  ['note', 'ghi chu', 'second brain', 'pkm', 'tri thuc'],
+  ['tts', 'speech', 'voice', 'doc van ban', 'giong noi', '语音合成', '文本转语音', '配音'],
+  ['asr', 'whisper', 'chep loi', 'chuyen giong noi thanh van ban', 'subtitles', 'phu de', '语音识别', '字幕', '转写'],
+  ['ocr', 'nhan dien chu', 'scan', 'anh sang chu', '文字识别', '扫描'],
+  ['offline', 'local', 'cuc bo', 'tren may', 'khong can mang', 'rieng tu', 'self-host', '本地', '离线', '自托管', '隐私'],
+  ['academic', 'hoc thuat', 'nghien cuu', 'luan van', 'trich dan', 'zotero', 'latex', 'apa', '学术', '科研', '论文', '文献'],
+  ['pdf', 'tai lieu', 'van ban', 'word', 'docx', 'markdown', '文档', '格式转换'],
+  ['diagram', 'so do', 'bieu do', 'erd', 'mindmap', 'luu do', 've so do', '流程图', '思维导图', '架构图'],
+  ['video', 'cat ghep video', 'quay man hinh', 'screen recorder', '视频', '剪辑', '录屏'],
+  ['database', 'co so du lieu', 'sql', 'postgres', 'sqlite', '数据库'],
+  ['automation', 'tu dong hoa', 'workflow', 'ket noi api', '自动化', '工作流'],
+  ['password', 'mat khau', 'bao mat', 'ma hoa', 'encrypted', '密码', '安全', '加密'],
+  ['note', 'ghi chu', 'second brain', 'pkm', 'tri thuc', '笔记', '知识库', '第二大脑'],
+  ['open source', 'ma nguon mo', '开源', '免费'],
 ];
 
 /**
@@ -56,13 +59,14 @@ export function scoreEnrichedResource(enriched: EnrichedResource, query: string)
   if (!query || !query.trim()) return 1;
 
   const item = enriched.resource;
+  const lang = getLanguage();
   const normQuery = normalizeVietnamese(query);
   if (!normQuery) return 1;
 
   const normTitle = normalizeVietnamese(item.title);
   const normExcerpt = normalizeVietnamese(item.excerpt);
-  const normCategory = normalizeVietnamese(item.category);
-  const normNeed = normalizeVietnamese(item.need);
+  const normCategory = normalizeVietnamese(`${item.category} ${getCategoryLabel(item.category, lang)}`);
+  const normNeed = normalizeVietnamese(`${item.need} ${getNeedLabel(item.need, lang)}`);
   const normReq = normalizeVietnamese(item.requirements);
   const normRepo = normalizeVietnamese(item.repo_id);
   const normSlug = normalizeVietnamese(item.slug);
@@ -125,18 +129,21 @@ export function scoreEnrichedResource(enriched: EnrichedResource, query: string)
 export function matchResource(item: Resource, query: string): boolean {
   if (!query || !query.trim()) return true;
 
+  const lang = getLanguage();
   const rawQuery = query.toLowerCase().trim();
   const normQuery = normalizeVietnamese(query);
 
+  const locCat = getCategoryLabel(item.category, lang);
+  const locNeed = getNeedLabel(item.need, lang);
+
   const rawTitle = (item.title || '').toLowerCase();
   const rawExcerpt = (item.excerpt || '').toLowerCase();
-  const rawCategory = (item.category || '').toLowerCase();
-  const rawNeed = (item.need || '').toLowerCase();
+  const rawCategory = `${item.category || ''} ${locCat}`.toLowerCase();
+  const rawNeed = `${item.need || ''} ${locNeed}`.toLowerCase();
   const rawRequirements = (item.requirements || '').toLowerCase();
   const rawRepo = (item.repo_id || '').toLowerCase();
   const rawSlug = (item.slug || '').toLowerCase();
 
-  // Direct raw match
   if (
     rawTitle.includes(rawQuery) ||
     rawExcerpt.includes(rawQuery) ||
@@ -149,11 +156,10 @@ export function matchResource(item: Resource, query: string): boolean {
     return true;
   }
 
-  // Normalized Vietnamese match
   const normTitle = normalizeVietnamese(item.title);
   const normExcerpt = normalizeVietnamese(item.excerpt);
-  const normCategory = normalizeVietnamese(item.category);
-  const normNeed = normalizeVietnamese(item.need);
+  const normCategory = normalizeVietnamese(`${item.category} ${locCat}`);
+  const normNeed = normalizeVietnamese(`${item.need} ${locNeed}`);
   const normRequirements = normalizeVietnamese(item.requirements);
   const normRepo = normalizeVietnamese(item.repo_id);
   const normSlug = normalizeVietnamese(item.slug);
@@ -164,7 +170,6 @@ export function matchResource(item: Resource, query: string): boolean {
     return true;
   }
 
-  // Multi-word split match (all words must appear in content)
   const queryTokens = normQuery.split(/\s+/).filter(Boolean);
   if (queryTokens.length > 1) {
     return queryTokens.every((token) => fullNormalizedContent.includes(token));
@@ -179,22 +184,23 @@ export function matchResource(item: Resource, query: string): boolean {
 export function searchResources(items: Resource[], query: string, limit = 8): Resource[] {
   if (!query || !query.trim()) return [];
 
+  const lang = getLanguage();
   const normQuery = normalizeVietnamese(query);
   const queryTokens = normQuery.split(/\s+/).filter(Boolean);
+  const variants = expandQueryWithSynonyms(normQuery);
 
   const scored: { item: Resource; score: number }[] = [];
 
   for (const item of items) {
     const normTitle = normalizeVietnamese(item.title);
     const normExcerpt = normalizeVietnamese(item.excerpt);
-    const normCategory = normalizeVietnamese(item.category);
-    const normNeed = normalizeVietnamese(item.need);
+    const normCategory = normalizeVietnamese(`${item.category} ${getCategoryLabel(item.category, lang)}`);
+    const normNeed = normalizeVietnamese(`${item.need} ${getNeedLabel(item.need, lang)}`);
     const normRepo = normalizeVietnamese(item.repo_id);
     const fullNormalizedContent = `${normTitle} ${normExcerpt} ${normCategory} ${normNeed} ${normRepo} ${item.slug}`;
 
     let score = 0;
 
-    // Exact title match
     if (normTitle === normQuery) {
       score += 100;
     } else if (normTitle.startsWith(normQuery)) {
@@ -203,22 +209,18 @@ export function searchResources(items: Resource[], query: string, limit = 8): Re
       score += 40;
     }
 
-    // Repo / Slug match
     if (normRepo.includes(normQuery) || item.slug.includes(normQuery)) {
       score += 30;
     }
 
-    // Category / Need match
     if (normCategory.includes(normQuery) || normNeed.includes(normQuery)) {
       score += 25;
     }
 
-    // Excerpt match
     if (normExcerpt.includes(normQuery)) {
       score += 15;
     }
 
-    // Multi-token match check
     if (score === 0 && queryTokens.length > 1) {
       const allTokensMatch = queryTokens.every((token) => fullNormalizedContent.includes(token));
       if (allTokensMatch) {
@@ -226,8 +228,16 @@ export function searchResources(items: Resource[], query: string, limit = 8): Re
       }
     }
 
+    if (score === 0) {
+      for (const v of variants) {
+        if (v !== normQuery && fullNormalizedContent.includes(v)) {
+          score += 12;
+          break;
+        }
+      }
+    }
+
     if (score > 0) {
-      // Add a slight boost from stars for relevance sorting
       const stars = item.stars || 0;
       const starBonus = Math.min(20, Math.log10(stars + 1) * 3);
       scored.push({ item, score: score + starBonus });

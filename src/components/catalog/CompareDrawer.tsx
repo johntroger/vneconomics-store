@@ -1,7 +1,14 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Scale, Star, ExternalLink, ArrowRight } from 'lucide-react';
-import { EnrichedResource, PLATFORM_OPTIONS } from '../../utils/facetExtractor';
+import { EnrichedResource } from '../../utils/facetExtractor';
+import {
+  useTranslation,
+  getCategoryLabel,
+  getPlatformLabel,
+  getHardwareLabel,
+  formatNumberLocalized,
+} from '../../core/i18n';
 
 interface CompareDrawerProps {
   items: EnrichedResource[];
@@ -10,21 +17,24 @@ interface CompareDrawerProps {
 }
 
 export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, onClear }) => {
+  const { lang, tx } = useTranslation();
   const [modalOpen, setModalOpen] = useState(false);
 
   if (items.length === 0) return null;
 
-  const platformLabel = (key: string) =>
-    PLATFORM_OPTIONS.find((o) => o.key === key)?.label || key;
-
   return (
     <>
-      {/* Floating Bottom Bar */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-3xl bg-ink-900 text-white rounded-2xl shadow-2xl border border-slate-700 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 flex-wrap">
           <div className="flex items-center gap-1.5 text-xs font-bold text-amber-300">
             <Scale className="w-4 h-4" />
-            <span>So sánh ({items.length}/3):</span>
+            <span>
+              {tx({
+                vi: `So sánh (${items.length}/3):`,
+                en: `Compare (${items.length}/3):`,
+                zh: `工具对比 (${items.length}/3):`,
+              })}
+            </span>
           </div>
           <div className="flex items-center gap-1.5 flex-wrap">
             {items.map((e) => (
@@ -32,12 +42,12 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                 key={e.resource.id}
                 className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-700 text-xs px-2.5 py-1 rounded-lg max-w-[180px]"
               >
-                <span className="truncate font-medium">{e.resource.title.split(':')[0]}</span>
+                <span className="truncate font-medium">{e.resource.title.split(/[:：]/)[0]}</span>
                 <button
                   type="button"
                   onClick={() => onRemove(e.resource.id)}
                   className="text-slate-400 hover:text-white"
-                  aria-label="Bỏ khỏi so sánh"
+                  aria-label={tx({ vi: 'Bỏ khỏi so sánh', en: 'Remove from compare', zh: '移出对比' })}
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -52,7 +62,7 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
             onClick={onClear}
             className="text-xs text-slate-300 hover:text-white px-2.5 py-1.5"
           >
-            Xóa
+            {tx({ vi: 'Xóa', en: 'Clear', zh: '清空' })}
           </button>
           <button
             type="button"
@@ -60,12 +70,13 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
             onClick={() => setModalOpen(true)}
             className="px-4 py-1.5 bg-brand-600 hover:bg-brand-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold rounded-lg transition-colors"
           >
-            {items.length < 2 ? 'Chọn thêm 1 công cụ' : 'So sánh ngay'}
+            {items.length < 2
+              ? tx({ vi: 'Chọn thêm 1 công cụ', en: 'Select 1 more tool', zh: '再选 1 款工具' })
+              : tx({ vi: 'So sánh ngay', en: 'Compare now', zh: '立即对比' })}
           </button>
         </div>
       </div>
 
-      {/* Side-by-Side Comparison Modal */}
       {modalOpen && (
         <div
           className="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4"
@@ -79,7 +90,11 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
               <div className="flex items-center gap-2">
                 <Scale className="w-5 h-5 text-brand-600" />
                 <h2 className="text-base sm:text-lg font-extrabold text-ink-900">
-                  Đối chiếu kỹ thuật ({items.length} công cụ)
+                  {tx({
+                    vi: `Đối chiếu kỹ thuật (${items.length} công cụ)`,
+                    en: `Side-by-Side Comparison (${items.length} tools)`,
+                    zh: `技术参数对比 (${items.length} 款工具)`,
+                  })}
                 </h2>
               </div>
               <button
@@ -96,7 +111,7 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                 <thead>
                   <tr className="border-b border-slate-200">
                     <th className="text-left py-3 pr-4 w-36 text-ink-500 font-bold uppercase tracking-wider">
-                      Tiêu chí
+                      {tx({ vi: 'Tiêu chí', en: 'Criteria', zh: '对比项' })}
                     </th>
                     {items.map((e) => (
                       <th key={e.resource.id} className="text-left py-3 px-3 align-top">
@@ -108,7 +123,7 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                           {e.resource.title}
                         </Link>
                         <span className="inline-block mt-1 text-[11px] font-medium text-ink-500">
-                          {e.resource.category}
+                          {getCategoryLabel(e.resource.category, lang)}
                         </span>
                       </th>
                     ))}
@@ -121,13 +136,15 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                       <td key={e.resource.id} className="py-3 px-3 font-bold text-amber-600">
                         <span className="inline-flex items-center gap-1">
                           <Star className="w-3.5 h-3.5 fill-current" />
-                          {e.resource.stars ? e.resource.stars.toLocaleString() : 'N/A'}
+                          {e.resource.stars ? formatNumberLocalized(e.resource.stars, lang) : 'N/A'}
                         </span>
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-bold text-ink-700">Nền tảng hỗ trợ</td>
+                    <td className="py-3 pr-4 font-bold text-ink-700">
+                      {tx({ vi: 'Nền tảng hỗ trợ', en: 'Platforms', zh: '支持平台' })}
+                    </td>
                     {items.map((e) => (
                       <td key={e.resource.id} className="py-3 px-3">
                         <div className="flex flex-wrap gap-1">
@@ -136,7 +153,7 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                               key={p}
                               className="px-2 py-0.5 rounded bg-slate-100 text-ink-700 font-medium text-[11px]"
                             >
-                              {platformLabel(p)}
+                              {getPlatformLabel(p, lang)}
                             </span>
                           ))}
                         </div>
@@ -144,15 +161,19 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-bold text-ink-700">Phần cứng</td>
+                    <td className="py-3 pr-4 font-bold text-ink-700">
+                      {tx({ vi: 'Phần cứng', en: 'Hardware', zh: '硬件要求' })}
+                    </td>
                     {items.map((e) => (
                       <td key={e.resource.id} className="py-3 px-3 text-ink-800 font-medium">
-                        {e.hardware === 'gpu' ? 'Yêu cầu GPU / VRAM' : 'Chạy nhẹ (CPU / Web)'}
+                        {getHardwareLabel(e.hardware, lang)}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-bold text-ink-700">Giấy phép</td>
+                    <td className="py-3 pr-4 font-bold text-ink-700">
+                      {tx({ vi: 'Giấy phép', en: 'License', zh: '开源协议' })}
+                    </td>
                     {items.map((e) => (
                       <td key={e.resource.id} className="py-3 px-3 text-ink-700">
                         <span className="font-bold text-ink-900 block mb-0.5">{e.licenseShort}</span>
@@ -161,7 +182,9 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-bold text-ink-700">Yêu cầu cài đặt</td>
+                    <td className="py-3 pr-4 font-bold text-ink-700">
+                      {tx({ vi: 'Yêu cầu cài đặt', en: 'Requirements', zh: '安装要求' })}
+                    </td>
                     {items.map((e) => (
                       <td key={e.resource.id} className="py-3 px-3 text-ink-700 leading-relaxed">
                         {e.resource.requirements}
@@ -169,7 +192,9 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-bold text-ink-700">Công dụng chính</td>
+                    <td className="py-3 pr-4 font-bold text-ink-700">
+                      {tx({ vi: 'Công dụng chính', en: 'Summary', zh: '核心功能' })}
+                    </td>
                     {items.map((e) => (
                       <td key={e.resource.id} className="py-3 px-3 text-ink-600 leading-relaxed">
                         {e.resource.excerpt}
@@ -177,7 +202,9 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 font-bold text-ink-700">Liên kết</td>
+                    <td className="py-3 pr-4 font-bold text-ink-700">
+                      {tx({ vi: 'Liên kết', en: 'Links', zh: '相关链接' })}
+                    </td>
                     {items.map((e) => (
                       <td key={e.resource.id} className="py-3 px-3">
                         <div className="flex flex-wrap gap-2">
@@ -186,7 +213,7 @@ export const CompareDrawer: React.FC<CompareDrawerProps> = ({ items, onRemove, o
                             onClick={() => setModalOpen(false)}
                             className="inline-flex items-center gap-1 text-brand-600 font-bold hover:underline"
                           >
-                            <span>Chi tiết</span>
+                            <span>{tx({ vi: 'Chi tiết', en: 'Details', zh: '详情' })}</span>
                             <ArrowRight className="w-3 h-3" />
                           </Link>
                           <a

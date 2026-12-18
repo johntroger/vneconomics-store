@@ -13,6 +13,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { DOMAIN_OPTIONS, DomainInfo, DomainKey } from '../../utils/domainClassifier';
+import { useTranslation, getLocalizedDomain } from '../../core/i18n';
 
 interface DomainPillsBarProps {
   selectedDomain: DomainKey | '';
@@ -53,11 +54,17 @@ export const DomainPillsBar: React.FC<DomainPillsBarProps> = ({
   totalCount,
   onSelectDomain,
 }) => {
+  const { lang, tx } = useTranslation();
+
   return (
     <div className="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs space-y-2">
       <div className="flex items-center justify-between">
         <span className="text-[11px] font-extrabold uppercase tracking-wider text-ink-600">
-          Lọc theo Lĩnh vực / Ngành nghề
+          {tx({
+            vi: 'Lọc theo Lĩnh vực / Ngành nghề',
+            en: 'Filter by Industry / Domain',
+            zh: '按行业与工作领域筛选',
+          })}
         </span>
         {selectedDomain && (
           <button
@@ -65,7 +72,7 @@ export const DomainPillsBar: React.FC<DomainPillsBarProps> = ({
             onClick={() => onSelectDomain('')}
             className="text-[11px] font-semibold text-brand-600 hover:underline"
           >
-            Xem tất cả lĩnh vực
+            {tx({ vi: 'Xem tất cả lĩnh vực', en: 'All domains', zh: '查看全部领域' })}
           </button>
         )}
       </div>
@@ -81,7 +88,7 @@ export const DomainPillsBar: React.FC<DomainPillsBarProps> = ({
           }`}
         >
           <Layers className={`w-3.5 h-3.5 ${selectedDomain === '' ? 'text-white' : 'text-ink-500'}`} />
-          <span>Tất cả</span>
+          <span>{tx({ vi: 'Tất cả', en: 'All', zh: '全部' })}</span>
           <span
             className={`text-[10px] px-1.5 py-0.2 rounded-full tabular-nums ${
               selectedDomain === '' ? 'bg-white/20 text-white' : 'bg-slate-200/70 text-ink-600'
@@ -92,13 +99,14 @@ export const DomainPillsBar: React.FC<DomainPillsBarProps> = ({
         </button>
 
         {DOMAIN_OPTIONS.map((dom) => {
+          const loc = getLocalizedDomain(dom, lang);
           const active = selectedDomain === dom.key;
           const count = domainCounts[dom.key] || 0;
           return (
             <button
               key={dom.key}
               type="button"
-              title={dom.description}
+              title={loc.description}
               onClick={() => onSelectDomain(active ? '' : dom.key)}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all whitespace-nowrap shrink-0 ${
                 active
@@ -109,7 +117,7 @@ export const DomainPillsBar: React.FC<DomainPillsBarProps> = ({
               }`}
             >
               {renderDomainIcon(dom.iconName, active)}
-              <span>{dom.shortLabel}</span>
+              <span>{loc.shortLabel}</span>
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full tabular-nums ${
                   active ? 'bg-white/20 text-white' : 'bg-slate-200/70 text-ink-600'

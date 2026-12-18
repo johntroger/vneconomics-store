@@ -8,6 +8,8 @@
     "build": "node scripts/generate-sitemap.mjs && tsc && vite build && node scripts/prerender-catalog.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "test:trilingual": "node --test tests/trilingual.test.mjs",
+    "translate:trilingual": "node scripts/translate-trilingual-data.mjs",
     "legacy:dev": "node scripts/run-clean.mjs script scripts/dev.mjs",
     "test": "node scripts/run-clean.mjs script scripts/smoke.mjs",
     "test:fast": "npm test",

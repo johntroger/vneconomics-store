@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Presentation, X } from 'lucide-react';
 import { GuideSlide } from '../../types';
+import { useTranslation } from '../../core/i18n';
 
 interface GuideSlideViewerProps {
   slides: GuideSlide[];
@@ -20,6 +21,7 @@ export const GuideSlideViewer: React.FC<GuideSlideViewerProps> = ({
   guideTitle,
   onClose,
 }) => {
+  const { tx } = useTranslation();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -39,13 +41,15 @@ export const GuideSlideViewer: React.FC<GuideSlideViewerProps> = ({
 
   return (
     <section
-      aria-label="Trình xem Slide tóm tắt"
+      aria-label={tx({ vi: 'Trình xem Slide tóm tắt', en: 'Summary Slide Viewer', zh: '摘要幻灯片查看器' })}
       className="bg-white border-2 border-brand-200 rounded-2xl p-5 sm:p-7 shadow-card space-y-5 no-print"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2 text-xs font-bold text-brand-700">
           <Presentation className="w-4 h-4" />
-          <span>SLIDE TÓM TẮT · {current.chapter}</span>
+          <span>
+            {tx({ vi: 'SLIDE TÓM TẮT', en: 'SUMMARY SLIDE', zh: '摘要幻灯片' })} · {current.chapter}
+          </span>
           <span className="px-2 py-0.5 rounded bg-slate-100 text-ink-700 font-mono">
             {index + 1}/{slides.length}
           </span>
@@ -57,7 +61,7 @@ export const GuideSlideViewer: React.FC<GuideSlideViewerProps> = ({
             className="inline-flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-900 cursor-pointer"
           >
             <X className="w-4 h-4" />
-            <span>Đóng Slide</span>
+            <span>{tx({ vi: 'Đóng Slide', en: 'Close Slides', zh: '关闭幻灯片' })}</span>
           </button>
         )}
       </div>
@@ -70,12 +74,7 @@ export const GuideSlideViewer: React.FC<GuideSlideViewerProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {current.bullets.map((b, i) => (
-            <div
-              key={i}
-              className={`p-4 rounded-xl border ${
-                TONE_STYLES[b.tone || 'navy']
-              } space-y-1`}
-            >
+            <div key={i} className={`p-4 rounded-xl border ${TONE_STYLES[b.tone || 'navy']} space-y-1`}>
               <p className="text-xs font-extrabold uppercase tracking-wide">{b.label}</p>
               <p className="text-xs sm:text-sm leading-relaxed opacity-90">{b.detail}</p>
             </div>
@@ -99,7 +98,7 @@ export const GuideSlideViewer: React.FC<GuideSlideViewerProps> = ({
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-ink-700 disabled:opacity-40 hover:bg-slate-50 cursor-pointer"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
-            <span>Trước</span>
+            <span>{tx({ vi: 'Trước', en: 'Prev', zh: '上一页' })}</span>
           </button>
           <button
             type="button"
@@ -107,7 +106,7 @@ export const GuideSlideViewer: React.FC<GuideSlideViewerProps> = ({
             onClick={() => setIndex((i) => Math.min(slides.length - 1, i + 1))}
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-semibold disabled:opacity-40 hover:bg-brand-700 cursor-pointer"
           >
-            <span>Tiếp</span>
+            <span>{tx({ vi: 'Tiếp', en: 'Next', zh: '下一页' })}</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>

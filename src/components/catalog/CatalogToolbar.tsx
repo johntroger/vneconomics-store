@@ -9,16 +9,21 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { CatalogFilterState, SortMode, ViewMode } from '../../hooks/useResourceCatalog';
-import {
-  PLATFORM_OPTIONS,
-  ACTIVITY_OPTIONS,
-  USE_CASE_OPTIONS,
-  languageLabel,
-  LICENSE_OPTIONS,
-  HARDWARE_OPTIONS,
-  SUBTAG_OPTIONS,
-} from '../../utils/facetExtractor';
+import { languageLabel } from '../../utils/facetExtractor';
 import { DOMAIN_OPTIONS } from '../../utils/domainClassifier';
+import {
+  useTranslation,
+  getCategoryLabel,
+  getLocalizedDomain,
+  getPlatformLabel,
+  getSubTagLabel,
+  getHardwareLabel,
+  getLicenseGroupLabel,
+  getActivityLabel,
+  getUseCaseLabel,
+  getSpecialLanguageLabel,
+  formatNumberLocalized,
+} from '../../core/i18n';
 
 interface CatalogToolbarProps {
   state: CatalogFilterState;
@@ -35,9 +40,6 @@ interface CatalogToolbarProps {
   onClearAll: () => void;
 }
 
-const labelLookup = <T extends string>(options: { key: T; label: string }[], key: T) =>
-  options.find((o) => o.key === key)?.label || key;
-
 export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
   state,
   totalResults,
@@ -49,13 +51,17 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
   onToggleArrayItem,
   onClearAll,
 }) => {
+  const { lang, tx } = useTranslation();
+
   const sortOptions: { key: SortMode; label: string; show?: boolean }[] = [
-    { key: 'relevance', label: 'Phù hợp nhất', show: Boolean(state.q.trim()) },
-    { key: 'stars', label: 'Nhiều sao nhất', show: true },
-    { key: 'updated', label: 'Mới cập nhật mã (GitHub)', show: true },
-    { key: 'latest', label: 'Mới biên tập', show: true },
-    { key: 'name', label: 'Tên A–Z', show: true },
+    { key: 'relevance', label: tx({ vi: 'Phù hợp nhất', en: 'Best Match', zh: '最相关' }), show: Boolean(state.q.trim()) },
+    { key: 'stars', label: tx({ vi: 'Nhiều sao nhất', en: 'Most Stars', zh: '最多星标' }), show: true },
+    { key: 'updated', label: tx({ vi: 'Mới cập nhật mã (GitHub)', en: 'Recently Updated (GitHub)', zh: '最近更新 (GitHub)' }), show: true },
+    { key: 'latest', label: tx({ vi: 'Mới biên tập', en: 'Newly Curated', zh: '最新收录' }), show: true },
+    { key: 'name', label: tx({ vi: 'Tên A–Z', en: 'Name A–Z', zh: '名称 A–Z' }), show: true },
   ];
+
+  const domainObj = state.domain ? DOMAIN_OPTIONS.find((d) => d.key === state.domain) : undefined;
 
   return (
     <div className="space-y-3">
@@ -77,7 +83,11 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
                 true
               );
             }}
-            placeholder="Tìm theo tên công cụ, nhu cầu (VD: đọc văn bản, OCR, offline, Zotero)..."
+            placeholder={tx({
+              vi: 'Tìm theo tên công cụ, nhu cầu (VD: đọc văn bản, OCR, offline, Zotero)...',
+              en: 'Search by tool name or task (e.g., OCR, offline, Zotero, PDF)...',
+              zh: '按工具名称或需求搜索（例：OCR、离线、Zotero、PDF）...',
+            })}
             className="w-full pl-9 pr-8 py-2 text-xs border border-slate-200 rounded-lg text-ink-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600"
           />
           {state.q && (
@@ -87,7 +97,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
                 onUpdateState({ q: '', sort: state.sort === 'relevance' ? 'stars' : state.sort })
               }
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
-              title="Xóa từ khóa"
+              title={tx({ vi: 'Xóa từ khóa', en: 'Clear query', zh: '清除关键词' })}
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -96,18 +106,18 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
 
         <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto text-xs">
           <div className="flex items-center gap-2 text-ink-500 font-medium">
-            <span>Tìm thấy:</span>
+            <span>{tx({ vi: 'Tìm thấy:', en: 'Found:', zh: '找到:' })}</span>
             <span className="font-bold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md border border-brand-200/70 tabular-nums">
-              {totalResults} công cụ
+              {formatNumberLocalized(totalResults, lang)}{' '}
+              {tx({ vi: 'công cụ', en: 'tools', zh: '款工具' })}
             </span>
           </div>
 
-          {/* Grid / List View Switcher */}
           <div className="inline-flex items-center border border-slate-200 rounded-lg p-0.5 bg-slate-50">
             <button
               type="button"
               onClick={() => onUpdateState({ view: 'grid' as ViewMode }, false)}
-              title="Xem dạng lưới"
+              title={tx({ vi: 'Xem dạng lưới', en: 'Grid view', zh: '网格视图' })}
               className={`p-1.5 rounded-md transition-colors ${
                 state.view === 'grid'
                   ? 'bg-white text-brand-600 shadow-2xs'
@@ -119,7 +129,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
             <button
               type="button"
               onClick={() => onUpdateState({ view: 'list' as ViewMode }, false)}
-              title="Xem dạng bảng gọn"
+              title={tx({ vi: 'Xem dạng bảng gọn', en: 'Compact list view', zh: '紧凑列表视图' })}
               className={`p-1.5 rounded-md transition-colors ${
                 state.view === 'list'
                   ? 'bg-white text-brand-600 shadow-2xs'
@@ -135,8 +145,9 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
       {/* Sort Bar + Per Page + Mini Pagination */}
       <div className="bg-slate-200/70 p-2.5 sm:p-3 rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <label htmlFor="catalog-sort-mobile" className="text-ink-600 font-medium mr-1">Sắp xếp:</label>
-          {/* Điện thoại: dùng ô chọn cho gọn, tránh 4 nút chiếm 3 hàng */}
+          <label htmlFor="catalog-sort-mobile" className="text-ink-600 font-medium mr-1">
+            {tx({ vi: 'Sắp xếp:', en: 'Sort:', zh: '排序:' })}
+          </label>
           <select
             id="catalog-sort-mobile"
             value={state.sort}
@@ -170,9 +181,8 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
         </div>
 
         <div className="flex items-center gap-3 ml-auto">
-          {/* Per Page Selector */}
           <div className="hidden sm:flex items-center gap-1.5 text-ink-600">
-            <span>Hiển thị:</span>
+            <span>{tx({ vi: 'Hiển thị:', en: 'Show:', zh: '每页:' })}</span>
             <select
               value={state.perPage}
               onChange={(e) =>
@@ -180,13 +190,12 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               }
               className="bg-white border border-slate-300 rounded px-2 py-1 text-xs font-semibold text-ink-800 focus:outline-none focus:border-brand-600"
             >
-              <option value={20}>20 / trang</option>
-              <option value={40}>40 / trang</option>
-              <option value={60}>60 / trang</option>
+              <option value={20}>20 / {tx({ vi: 'trang', en: 'page', zh: '条' })}</option>
+              <option value={40}>40 / {tx({ vi: 'trang', en: 'page', zh: '条' })}</option>
+              <option value={60}>60 / {tx({ vi: 'trang', en: 'page', zh: '条' })}</option>
             </select>
           </div>
 
-          {/* Mini Pagination */}
           <div className="flex items-center gap-2">
             <span className="tabular-nums">
               <span className="text-brand-600 font-bold">{state.page}</span>
@@ -198,7 +207,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
                 disabled={state.page <= 1}
                 onClick={() => onUpdateState({ page: Math.max(1, state.page - 1) }, false)}
                 className="p-1.5 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-white"
-                aria-label="Trang trước"
+                aria-label={tx({ vi: 'Trang trước', en: 'Previous page', zh: '上一页' })}
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
               </button>
@@ -208,7 +217,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
                 disabled={state.page >= totalPages}
                 onClick={() => onUpdateState({ page: Math.min(totalPages, state.page + 1) }, false)}
                 className="p-1.5 hover:bg-slate-100 disabled:opacity-40 disabled:hover:bg-white"
-                aria-label="Trang sau"
+                aria-label={tx({ vi: 'Trang sau', en: 'Next page', zh: '下一页' })}
               >
                 <ChevronRight className="w-3.5 h-3.5" />
               </button>
@@ -220,7 +229,9 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
       {/* Active Filter Chips */}
       {activeFilterCount > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 bg-white p-2.5 rounded-lg border border-slate-200 text-xs">
-          <span className="text-ink-500 font-medium mr-1">Đang lọc:</span>
+          <span className="text-ink-500 font-medium mr-1">
+            {tx({ vi: 'Đang lọc:', en: 'Active filters:', zh: '当前筛选:' })}
+          </span>
 
           {state.q.trim() && (
             <button
@@ -230,7 +241,9 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               }
               className="inline-flex items-center gap-1 border border-slate-300 text-ink-800 bg-slate-50 hover:bg-slate-100 px-2 py-0.5 rounded"
             >
-              <span>Từ khóa: "{state.q.trim()}"</span>
+              <span>
+                {tx({ vi: 'Từ khóa:', en: 'Query:', zh: '关键词:' })} "{state.q.trim()}"
+              </span>
               <X className="w-3 h-3" />
             </button>
           )}
@@ -242,7 +255,8 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded font-semibold"
             >
               <span>
-                Lĩnh vực: {DOMAIN_OPTIONS.find((d) => d.key === state.domain)?.shortLabel || state.domain}
+                {tx({ vi: 'Lĩnh vực:', en: 'Domain:', zh: '领域:' })}{' '}
+                {domainObj ? getLocalizedDomain(domainObj, lang).shortLabel : state.domain}
               </span>
               <X className="w-3 h-3" />
             </button>
@@ -254,7 +268,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               onClick={() => onUpdateState({ category: '' })}
               className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded"
             >
-              <span>{state.category}</span>
+              <span>{getCategoryLabel(state.category, lang)}</span>
               <X className="w-3 h-3" />
             </button>
           )}
@@ -266,7 +280,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               onClick={() => onToggleArrayItem('platforms', p)}
               className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded"
             >
-              <span>{labelLookup(PLATFORM_OPTIONS, p)}</span>
+              <span>{getPlatformLabel(p, lang)}</span>
               <X className="w-3 h-3" />
             </button>
           ))}
@@ -278,7 +292,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               onClick={() => onToggleArrayItem('subTags', t)}
               className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded"
             >
-              <span>{labelLookup(SUBTAG_OPTIONS, t)}</span>
+              <span>{getSubTagLabel(t, lang)}</span>
               <X className="w-3 h-3" />
             </button>
           ))}
@@ -289,7 +303,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               onClick={() => onUpdateState({ hardware: '' })}
               className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded"
             >
-              <span>{labelLookup(HARDWARE_OPTIONS, state.hardware)}</span>
+              <span>{getHardwareLabel(state.hardware, lang)}</span>
               <X className="w-3 h-3" />
             </button>
           )}
@@ -301,19 +315,19 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               onClick={() => onToggleArrayItem('licenses', l)}
               className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded"
             >
-              <span>{labelLookup(LICENSE_OPTIONS, l)}</span>
+              <span>{getLicenseGroupLabel(l, lang)}</span>
               <X className="w-3 h-3" />
             </button>
           ))}
 
-          {state.languages.map((lang) => (
+          {state.languages.map((langSlug) => (
             <button
-              key={lang}
+              key={langSlug}
               type="button"
-              onClick={() => onToggleArrayItem('languages', lang)}
+              onClick={() => onToggleArrayItem('languages', langSlug)}
               className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded"
             >
-              <span>{languageLabel(lang)}</span>
+              <span>{getSpecialLanguageLabel(langSlug, languageLabel(langSlug), lang)}</span>
               <X className="w-3 h-3" />
             </button>
           ))}
@@ -324,7 +338,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               onClick={() => onUpdateState({ activity: '' })}
               className="inline-flex items-center gap-1 border border-emerald-200 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded"
             >
-              <span>{labelLookup(ACTIVITY_OPTIONS, state.activity)}</span>
+              <span>{getActivityLabel(state.activity, lang)}</span>
               <X className="w-3 h-3" />
             </button>
           )}
@@ -335,7 +349,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               onClick={() => onToggleArrayItem('useCases', uc)}
               className="inline-flex items-center gap-1 border border-pink-200 text-pink-800 bg-pink-50 hover:bg-pink-100 px-2 py-0.5 rounded"
             >
-              <span>{labelLookup(USE_CASE_OPTIONS, uc)}</span>
+              <span>{getUseCaseLabel(uc, lang)}</span>
               <X className="w-3 h-3" />
             </button>
           ))}
@@ -356,7 +370,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
             className="ml-auto inline-flex items-center gap-1 text-ink-500 hover:text-brand-600 font-semibold underline text-[11px]"
           >
             <RotateCcw className="w-3 h-3" />
-            <span>Xóa tất cả</span>
+            <span>{tx({ vi: 'Xóa tất cả', en: 'Clear all', zh: '全部清除' })}</span>
           </button>
         </div>
       )}

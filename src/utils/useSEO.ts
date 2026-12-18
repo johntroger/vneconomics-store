@@ -1,4 +1,14 @@
 import { useEffect } from 'react';
+import {
+  getBrandName,
+  getLanguage,
+  getOgLocale,
+  SITE_ORIGIN,
+  stripLocalePrefix,
+  withEnPrefix,
+  withLocalePrefix,
+  withZhPrefix,
+} from '../core/i18n/i18nService';
 
 export interface SEOProps {
   title: string;
@@ -12,20 +22,52 @@ export interface SEOProps {
   jsonLdSchemas?: Record<string, any>[];
 }
 
+function upsertHreflang(hreflang: string, href: string): void {
+  const selector = `link[rel="alternate"][hreflang="${hreflang}"]`;
+  let el = document.querySelector<HTMLLinkElement>(selector);
+  if (!el) {
+    el = document.createElement('link');
+    el.rel = 'alternate';
+    el.hreflang = hreflang;
+    document.head.appendChild(el);
+  }
+  el.href = href;
+}
+
+function extractBasePath(canonicalUrl?: string): string {
+  if (canonicalUrl) {
+    try {
+      const parsed = new URL(canonicalUrl, SITE_ORIGIN);
+      return stripLocalePrefix(parsed.pathname);
+    } catch {
+      return stripLocalePrefix(canonicalUrl);
+    }
+  }
+  if (typeof window !== 'undefined') {
+    return stripLocalePrefix(window.location.pathname || '/');
+  }
+  return '/';
+}
+
 export function useSEO({
   title,
   description,
   keywords,
-  canonicalUrl = typeof window !== 'undefined' ? window.location.href : 'https://store.vneconomics.com/',
-  ogImage = 'https://store.vneconomics.com/logo.png',
+  canonicalUrl,
+  ogImage = `${SITE_ORIGIN}/logo.png`,
   ogType = 'website',
   publishedTime,
   modifiedTime,
   jsonLdSchemas = [],
 }: SEOProps) {
   useEffect(() => {
-    // 1. Page Title
-    document.title = title.includes('VibeLab Việt') ? title : `${title} | VibeLab Việt`;
+    const activeLang = getLanguage();
+    const brandName = getBrandName(activeLang);
+
+    // 1. Page Title (never leak "VibeLab Việt" into EN/ZH)
+    const hasBrand = /vibelab\s*vi[ệe]t/i.test(title);
+    const fullTitle = hasBrand ? title : `${title} | ${brandName}`;
+    document.title = fullTitle;
 
     // Helper: update or create meta tag
     const setMetaTag = (attrName: string, attrVal: string, content: string) => {
@@ -44,41 +86,48 @@ export function useSEO({
       setMetaTag('name', 'keywords', keywords.join(', '));
     }
 
-    // 3. Canonical Link
+    // 3. Canonical & Trilingual hreflang links
+    const baseRoute = extractBasePath(canonicalUrl);
+    const localizedCanonical = `${SITE_ORIGIN}${withLocalePrefix(baseRoute, activeLang)}`;
+
     let canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');
       document.head.appendChild(canonicalLink);
     }
-    canonicalLink.setAttribute('href', canonicalUrl);
+    canonicalLink.setAttribute('href', localizedCanonical);
 
-    // 4. OpenGraph Tags (Facebook / Zalo / LinkedIn)
-    setMetaTag('property', 'og:title', title);
+    upsertHreflang('vi', `${SITE_ORIGIN}${baseRoute}`);
+    upsertHreflang('en', `${SITE_ORIGIN}${withEnPrefix(baseRoute)}`);
+    upsertHreflang('zh-Hans', `${SITE_ORIGIN}${withZhPrefix(baseRoute)}`);
+    upsertHreflang('x-default', `${SITE_ORIGIN}${baseRoute}`);
+
+    // 4. OpenGraph Tags
+    setMetaTag('property', 'og:title', fullTitle);
     setMetaTag('property', 'og:description', description);
-    setMetaTag('property', 'og:url', canonicalUrl);
+    setMetaTag('property', 'og:url', localizedCanonical);
     setMetaTag('property', 'og:image', ogImage);
     setMetaTag('property', 'og:type', ogType === 'product' ? 'website' : ogType);
-    setMetaTag('property', 'og:site_name', 'VibeLab Việt - Vneconomics Store');
-    setMetaTag('property', 'og:locale', 'vi_VN');
+    setMetaTag('property', 'og:site_name', `${brandName} - Vneconomics Store`);
+    setMetaTag('property', 'og:locale', getOgLocale(activeLang));
 
-    // 5. Article / Product Dates (for GEO & Answer Engines)
+    // 5. Article / Product Dates
     if (ogType === 'article') {
       if (publishedTime) setMetaTag('property', 'article:published_time', publishedTime);
       if (modifiedTime) setMetaTag('property', 'article:modified_time', modifiedTime);
-      setMetaTag('property', 'article:publisher', 'https://store.vneconomics.com');
+      setMetaTag('property', 'article:publisher', SITE_ORIGIN);
     }
 
     // 6. Twitter Card Tags
     setMetaTag('name', 'twitter:card', 'summary_large_image');
-    setMetaTag('name', 'twitter:title', title);
+    setMetaTag('name', 'twitter:url', localizedCanonical);
+    setMetaTag('name', 'twitter:title', fullTitle);
     setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'twitter:image', ogImage);
 
-    // 7. Dynamic JSON-LD Structured Data (AEO & GEO Powerhouse)
+    // 7. Dynamic JSON-LD Structured Data
     const injectedScriptIds: string[] = [];
-
-    // Clear previous dynamic schemas
     document.querySelectorAll('script[data-dynamic-seo="true"]').forEach((el) => el.remove());
 
     jsonLdSchemas.forEach((schema, idx) => {

@@ -1,4 +1,4 @@
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect, Suspense, useMemo } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
@@ -7,8 +7,18 @@ import { Search, X, Star, BookOpen } from 'lucide-react';
 import { resources } from './data/resources';
 import { guides } from './data/guides';
 import { searchResources } from './utils/search';
-
 import { lazyPage } from './utils/lazyPage';
+import {
+  LanguageProvider,
+  useTranslation,
+  getRouterBasename,
+  stripLocalePrefix,
+  getLocalizedResources,
+  getLocalizedGuides,
+  getCategoryLabel,
+  getNeedLabel,
+  formatNumberLocalized,
+} from './core/i18n';
 
 // Mỗi trang là một chunk riêng, chỉ tải khi người dùng mở trang đó (React.lazy)
 const HomePage = lazyPage(() => import('./pages/HomePage'), 'HomePage');
@@ -23,7 +33,7 @@ const FounderPage = lazyPage(() => import('./pages/FounderPage'), 'FounderPage')
 
 /** Tải trước chunk của trang đang mở, gọi trong main.tsx trước lần render đầu. */
 export function preloadRoute(pathname: string): Promise<unknown> {
-  const p = pathname.replace(/\/+$/, '') || '/';
+  const p = stripLocalePrefix(pathname).replace(/\/+$/, '') || '/';
   if (p === '/tai-nguyen') return CatalogPage.preload();
   if (/^\/(san-pham|tai-nguyen)\/[^/]+$/.test(p)) return ProductDetailPage.preload();
   if (p.startsWith('/danh-muc/')) return CategoryPage.preload();
@@ -39,7 +49,6 @@ function PageFallback() {
   return <div className="min-h-[70vh]" aria-busy="true" />;
 }
 
-
 // Scroll to top on route change & track page view in Google Analytics
 function ScrollToTop() {
   const { pathname, search } = useLocation();
@@ -50,7 +59,7 @@ function ScrollToTop() {
     const timer = window.setTimeout(() => {
       if (typeof (window as unknown as { gtag?: Function }).gtag === 'function') {
         (window as unknown as { gtag: Function }).gtag('event', 'page_view', {
-          page_path: pathname + search,
+          page_path: window.location.pathname + search,
           page_location: window.location.href,
           page_title: document.title,
         });
@@ -72,10 +81,20 @@ function QuickSearchDialog({
 }) {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const { lang, t, dataRev } = useTranslation();
+
+  const localizedResources = useMemo(
+    () => getLocalizedResources(resources, lang),
+    [lang, dataRev]
+  );
+  const localizedGuides = useMemo(
+    () => getLocalizedGuides(guides, lang),
+    [lang, dataRev]
+  );
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         onClose();
       }
@@ -89,9 +108,9 @@ function QuickSearchDialog({
 
   if (!isOpen) return null;
 
-  const filtered = query.trim() ? searchResources(resources, query, 8) : [];
+  const filtered = query.trim() ? searchResources(localizedResources, query, 8) : [];
   const filteredGuides = query.trim()
-    ? guides
+    ? localizedGuides
         .filter((g) =>
           `${g.title} ${g.excerpt} ${(g.tools || []).join(' ')}`
             .toLowerCase()
@@ -101,8 +120,11 @@ function QuickSearchDialog({
     : [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-ink-950/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div 
+    <div
+      className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-ink-950/60 backdrop-blur-sm animate-in fade-in duration-200"
+      onClick={onClose}
+    >
+      <div
         className="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
@@ -112,12 +134,12 @@ function QuickSearchDialog({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm kiếm công cụ, tài liệu, AI, tác giả..."
+            placeholder={t('search.quickPlaceholder')}
             className="w-full py-4 text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
             autoFocus
           />
           {query && (
-            <button 
+            <button
               onClick={() => setQuery('')}
               className="p-1 text-ink-400 hover:text-ink-600 rounded-lg"
             >
@@ -141,7 +163,7 @@ function QuickSearchDialog({
                   <div className="flex items-center gap-1.5 mb-0.5">
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-700 bg-brand-100 px-1.5 py-0.5 rounded">
                       <BookOpen className="w-3 h-3" />
-                      Hướng dẫn thực hành
+                      {t('search.guideBadge')}
                     </span>
                     {g.version && (
                       <span className="text-[10px] font-mono text-ink-500">{g.version}</span>
@@ -166,15 +188,15 @@ function QuickSearchDialog({
                   <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{r.excerpt}</p>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="text-[10px] font-semibold text-primary bg-primary/10 px-1.5 py-0.5 rounded">
-                      {r.category}
+                      {getCategoryLabel(r.category, lang)}
                     </span>
-                    <span className="text-[10px] text-ink-400">• {r.need}</span>
+                    <span className="text-[10px] text-ink-400">• {getNeedLabel(r.need, lang)}</span>
                   </div>
                 </div>
                 {r.stars && (
                   <div className="flex items-center text-amber-500 text-xs font-medium shrink-0 ml-3">
                     <Star className="w-3.5 h-3.5 fill-current mr-1" />
-                    <span>{r.stars.toLocaleString()}</span>
+                    <span>{formatNumberLocalized(r.stars, lang)}</span>
                   </div>
                 )}
               </div>
@@ -182,12 +204,12 @@ function QuickSearchDialog({
           </div>
         ) : query.trim() ? (
           <div className="p-8 text-center text-xs text-ink-500">
-            Không tìm thấy kết quả nào cho "{query}"
+            {t('search.emptyResults', { query })}
           </div>
         ) : (
           <div className="p-4 bg-slate-50 text-[11px] text-ink-400 flex items-center justify-between">
-            <span>Gõ từ khóa để tìm trong hơn 830 công cụ và bài hướng dẫn</span>
-            <span className="font-mono">ESC để đóng</span>
+            <span>{t('search.hint', { count: formatNumberLocalized(resources.length, lang) })}</span>
+            <span className="font-mono">{t('search.escToClose')}</span>
           </div>
         )}
       </div>
@@ -199,49 +221,51 @@ export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <ScrollToTop />
-        <div className="flex flex-col min-h-screen">
-          <Navbar onOpenSearch={() => setSearchOpen(true)} />
-          <main className="flex-grow">
-            <Suspense fallback={<PageFallback />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/tai-nguyen" element={<CatalogPage />} />
-              
-              {/* Mỗi category có URL riêng */}
-              <Route path="/danh-muc/:slug" element={<CategoryPage />} />
+    <LanguageProvider>
+      <BrowserRouter basename={getRouterBasename()}>
+        <AuthProvider>
+          <ScrollToTop />
+          <div className="flex flex-col min-h-screen">
+            <Navbar onOpenSearch={() => setSearchOpen(true)} />
+            <main className="flex-grow">
+              <Suspense fallback={<PageFallback />}>
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/tai-nguyen" element={<CatalogPage />} />
 
-              {/* Mỗi lĩnh vực / ngành nghề có URL riêng chuẩn SEO */}
-              <Route path="/linh-vuc/:slug" element={<DomainPage />} />
-              
-              {/* Mỗi sản phẩm / bài viết có URL riêng */}
-              <Route path="/san-pham/:slug" element={<ProductDetailPage />} />
-              <Route path="/tai-nguyen/:slug" element={<ProductDetailPage />} />
-              
-              {/* Mỗi cẩm nang có URL riêng */}
-              <Route path="/huong-dan" element={<GuidesPage />} />
-              <Route path="/huong-dan/:slug" element={<GuideDetailPage />} />
-              
-              {/* Tiêu chí tuyển chọn */}
-              <Route path="/tieu-chi" element={<CriteriaPage />} />
-              
-              {/* Admin / Founder */}
-              <Route path="/founder" element={<FounderPage />} />
+                  {/* Mỗi category có URL riêng */}
+                  <Route path="/danh-muc/:slug" element={<CategoryPage />} />
 
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-            </Suspense>
-          </main>
-          <Footer />
-          <QuickSearchDialog 
-            isOpen={searchOpen} 
-            onClose={() => setSearchOpen(false)} 
-          />
-        </div>
-      </AuthProvider>
-    </BrowserRouter>
+                  {/* Mỗi lĩnh vực / ngành nghề có URL riêng chuẩn SEO */}
+                  <Route path="/linh-vuc/:slug" element={<DomainPage />} />
+
+                  {/* Mỗi sản phẩm / bài viết có URL riêng */}
+                  <Route path="/san-pham/:slug" element={<ProductDetailPage />} />
+                  <Route path="/tai-nguyen/:slug" element={<ProductDetailPage />} />
+
+                  {/* Mỗi cẩm nang có URL riêng */}
+                  <Route path="/huong-dan" element={<GuidesPage />} />
+                  <Route path="/huong-dan/:slug" element={<GuideDetailPage />} />
+
+                  {/* Tiêu chí tuyển chọn */}
+                  <Route path="/tieu-chi" element={<CriteriaPage />} />
+
+                  {/* Admin / Founder */}
+                  <Route path="/founder" element={<FounderPage />} />
+
+                  <Route path="*" element={<HomePage />} />
+                </Routes>
+              </Suspense>
+            </main>
+            <Footer />
+            <QuickSearchDialog
+              isOpen={searchOpen}
+              onClose={() => setSearchOpen(false)}
+            />
+          </div>
+        </AuthProvider>
+      </BrowserRouter>
+    </LanguageProvider>
   );
 }
 

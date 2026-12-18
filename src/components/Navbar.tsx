@@ -1,13 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
-import { 
-  Search, 
-  ShoppingCart, 
-  Bell, 
-  HelpCircle, 
-  Globe, 
-  Github, 
-  Menu, 
+import {
+  Search,
+  ShoppingCart,
+  Bell,
+  HelpCircle,
+  Github,
+  Menu,
   X,
   ShieldCheck,
   LogIn,
@@ -15,21 +14,37 @@ import {
   User as UserIcon,
   Star,
   ArrowRight,
-  ExternalLink
+  ExternalLink,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { resources } from '../data/resources';
 import { searchResources } from '../utils/search';
+import {
+  useTranslation,
+  getBrandName,
+  getParentSiteUrl,
+  getLocalizedResources,
+  getCategoryLabel,
+  formatNumberLocalized,
+  type SupportedLanguage,
+} from '../core/i18n';
 
 interface NavbarProps {
   onOpenSearch?: () => void;
 }
+
+const LANG_BUTTONS: { code: SupportedLanguage; flag: string; label: string }[] = [
+  { code: 'vi', flag: '🇻🇳', label: 'VI' },
+  { code: 'en', flag: '🌐', label: 'EN' },
+  { code: 'zh', flag: '🇨🇳', label: '中文' },
+];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) => {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signInWithGoogle, logout } = useAuth();
+  const { lang, setLanguage, t, tx, dataRev } = useTranslation();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -37,6 +52,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
+
+  const brandName = getBrandName(lang);
+  const parentSiteUrl = getParentSiteUrl(lang);
+  const totalFormatted = formatNumberLocalized(resources.length, lang);
+
+  const localizedResources = useMemo(
+    () => getLocalizedResources(resources, lang),
+    [lang, dataRev]
+  );
 
   // Sync search input with URL query param if on /tai-nguyen
   useEffect(() => {
@@ -78,36 +102,72 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     navigate(`/san-pham/${slug}`);
   };
 
-  // Live matching results
-  const searchResults = searchQuery.trim() ? searchResources(resources, searchQuery, 5) : [];
+  const searchResults = searchQuery.trim()
+    ? searchResources(localizedResources, searchQuery, 5)
+    : [];
 
-  const trendingTags = [
-    { label: 'MarkItDown', q: 'markitdown' },
-    { label: 'Chuyển PDF', q: 'pdf' },
-    { label: 'Obsidian Ghi Chú', q: 'obsidian' },
-    { label: 'AI Offline Trên Máy', q: 'ai' },
-    { label: 'Coding Agent', q: 'agent' },
-    { label: 'Làm Landing Page', q: 'landing page' },
-    { label: 'Mã Nguồn Mở', q: 'mã nguồn mở' }
-  ];
+  const trendingTags = useMemo(
+    () => [
+      { label: 'MarkItDown', q: 'markitdown' },
+      { label: tx({ vi: 'Chuyển PDF', en: 'PDF Converter', zh: 'PDF 转换' }), q: 'pdf' },
+      { label: tx({ vi: 'Obsidian Ghi Chú', en: 'Obsidian Notes', zh: 'Obsidian 笔记' }), q: 'obsidian' },
+      { label: tx({ vi: 'AI Offline Trên Máy', en: 'Local Offline AI', zh: '本地离线 AI' }), q: 'ai' },
+      { label: 'Coding Agent', q: 'agent' },
+      { label: tx({ vi: 'Làm Landing Page', en: 'Landing Page', zh: '落地页构建' }), q: 'landing page' },
+      { label: tx({ vi: 'Mã Nguồn Mở', en: 'Open Source', zh: '开源软件' }), q: tx({ vi: 'mã nguồn mở', en: 'open source', zh: '开源' }) },
+    ],
+    [lang]
+  );
+
+  const renderLanguageSwitcher = (compact = false) => (
+    <div
+      role="group"
+      aria-label={t('nav.switchLangAria')}
+      className={`inline-flex items-center rounded-full border p-0.5 font-bold shrink-0 ${
+        compact
+          ? 'bg-slate-100 border-slate-200 text-[10px]'
+          : 'bg-white border-slate-200 text-[11px] shadow-2xs'
+      }`}
+    >
+      {LANG_BUTTONS.map((btn) => {
+        const active = lang === btn.code;
+        return (
+          <button
+            key={btn.code}
+            type="button"
+            onClick={() => setLanguage(btn.code)}
+            className={`px-2 py-0.5 rounded-full transition-colors ${
+              active
+                ? 'bg-brand-600 text-white shadow-xs'
+                : 'text-ink-600 hover:text-brand-700 hover:bg-slate-100'
+            }`}
+          >
+            {btn.flag} {btn.label}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-slate-200/90 shadow-xs">
-      
       {/* Top Utility Bar */}
       <div className="bg-slate-50/80 border-b border-slate-200/70 text-[11px] font-medium hidden md:block text-ink-500">
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-1.5 flex items-center justify-between">
-          
           <div className="flex items-center gap-4">
-            <span className="hover:text-ink-800 transition-colors cursor-pointer">Kênh Tác Giả & Nhà Phát Triển</span>
+            <span className="hover:text-ink-800 transition-colors cursor-pointer">
+              {t('nav.creatorChannel')}
+            </span>
             <span className="text-slate-300">|</span>
-            <span className="hover:text-ink-800 transition-colors cursor-pointer">Vneconomics Store</span>
+            <span className="hover:text-ink-800 transition-colors cursor-pointer">
+              {t('common.storeName')}
+            </span>
             <span className="text-slate-300">|</span>
             <div className="flex items-center gap-1.5">
-              <span>Mã nguồn:</span>
-              <a 
-                href="https://github.com/johntroger/vneconomics-store" 
-                target="_blank" 
+              <span>{t('nav.sourceCode')}</span>
+              <a
+                href="https://github.com/johntroger/vneconomics-store"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-brand-600 transition-colors flex items-center gap-1 text-ink-700 font-semibold"
               >
@@ -120,41 +180,40 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           <div className="flex items-center gap-4">
             <Link to="/huong-dan" className="flex items-center gap-1 hover:text-brand-600 transition-colors">
               <Bell className="w-3.5 h-3.5 text-slate-400" />
-              <span>Hướng Dẫn Thực Hành</span>
+              <span>{t('nav.practiceGuides')}</span>
             </Link>
             <Link to="/tieu-chi" className="flex items-center gap-1 hover:text-brand-600 transition-colors">
               <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
-              <span>Tiêu Chí VibeLab</span>
+              <span>{t('common.criteria')}</span>
             </Link>
-            <div className="flex items-center gap-1 cursor-pointer hover:text-ink-800 transition-colors">
-              <Globe className="w-3.5 h-3.5 text-slate-400" />
-              <span>Tiếng Việt</span>
-            </div>
+            {renderLanguageSwitcher(false)}
           </div>
-
         </div>
       </div>
 
       {/* Main Search & Logo Bar */}
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 pb-2.5">
-        <div className="flex items-center justify-between gap-3 sm:gap-8">
-          
+        <div className="flex items-center justify-between gap-2 sm:gap-8">
           {/* Brand Logo */}
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
             <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center p-1 shadow-2xs group-hover:scale-105 group-hover:border-brand-300 transition-all overflow-hidden">
-              <img src="/logo.png" alt="Vneconomics - VibeLab Việt" className="w-full h-full object-contain" />
+              <img
+                src="/logo.png"
+                alt={`Vneconomics - ${brandName}`}
+                className="w-full h-full object-contain"
+              />
             </div>
             <div className="leading-none">
               <div className="flex items-center gap-1.5">
                 <span className="text-lg sm:text-2xl font-black tracking-tight text-ink-900 group-hover:text-brand-700 transition-colors">
-                  VibeLab Việt
+                  {brandName}
                 </span>
                 <span className="bg-brand-600 text-white text-[9px] font-black uppercase px-1.5 py-0.5 rounded tracking-wide">
                   MALL
                 </span>
               </div>
               <p className="text-[10px] text-ink-500 font-medium tracking-wide mt-1 hidden sm:block">
-                bởi Vneconomics Store • Biên tập theo tiêu chí VibeLab
+                {t('nav.editorialTagline')}
               </p>
             </div>
           </Link>
@@ -174,11 +233,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   onKeyDown={(e) => {
                     if (e.key === 'Escape') setIsSearchFocused(false);
                   }}
-                  placeholder="Tìm kiếm công cụ mã nguồn mở, chuyển đổi PDF, AI Agent, tài liệu..."
+                  placeholder={t('nav.searchPlaceholder')}
                   className="w-full px-4 py-2.5 text-xs sm:text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
                 />
 
-                {/* Clear Button */}
                 {searchQuery && (
                   <button
                     type="button"
@@ -187,7 +245,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                       setIsSearchFocused(true);
                     }}
                     className="p-1.5 text-slate-400 hover:text-slate-600 rounded-full mr-1 transition-colors"
-                    title="Xóa tìm kiếm"
+                    title={t('nav.clearSearch')}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -198,7 +256,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   className="bg-brand-600 hover:bg-brand-700 text-white px-5 sm:px-6 py-2.5 font-semibold text-xs sm:text-sm flex items-center justify-center transition-colors shrink-0"
                 >
                   <Search className="w-4 h-4 mr-1.5" />
-                  <span>Tìm kiếm</span>
+                  <span>{t('common.search')}</span>
                 </button>
               </div>
             </form>
@@ -210,8 +268,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   searchResults.length > 0 ? (
                     <div>
                       <div className="px-3.5 pb-1.5 pt-0.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100 flex items-center justify-between">
-                        <span>Gợi ý công cụ ({searchResults.length})</span>
-                        <span className="text-[10px] lowercase font-normal text-slate-400">bấm để xem chi tiết</span>
+                        <span>{t('nav.suggestionsHeader', { count: searchResults.length })}</span>
+                        <span className="text-[10px] lowercase font-normal text-slate-400">
+                          {t('nav.clickToView')}
+                        </span>
                       </div>
                       <div className="divide-y divide-slate-100">
                         {searchResults.map((item) => (
@@ -226,7 +286,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                                   {item.title}
                                 </span>
                                 <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">
-                                  {item.category}
+                                  {getCategoryLabel(item.category, lang)}
                                 </span>
                               </div>
                               <p className="text-[11px] text-ink-500 truncate mt-0.5">
@@ -242,7 +302,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                         ))}
                       </div>
 
-                      {/* Footer: View all results in Catalog */}
                       <div className="pt-2 px-3 border-t border-slate-100 mt-1">
                         <button
                           type="button"
@@ -250,42 +309,42 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                           className="w-full py-2 px-3 bg-brand-50 hover:bg-brand-100 text-brand-700 font-bold text-xs rounded-lg flex items-center justify-center gap-1.5 transition-colors"
                         >
                           <Search className="w-3.5 h-3.5" />
-                          <span>Xem tất cả kết quả cho "{searchQuery}"</span>
+                          <span>{t('nav.viewAllResults', { query: searchQuery })}</span>
                         </button>
                       </div>
                     </div>
                   ) : (
-                    /* No results found popup */
                     <div className="p-4 text-center">
-                      <p className="text-ink-600 font-medium">Không tìm thấy công cụ khớp với "{searchQuery}"</p>
-                      <p className="text-[11px] text-ink-400 mt-1">Thử từ khóa chung hơn hoặc nhấn Enter để tìm trong kho</p>
+                      <p className="text-ink-600 font-medium">
+                        {t('nav.noMatchTitle', { query: searchQuery })}
+                      </p>
+                      <p className="text-[11px] text-ink-400 mt-1">{t('nav.noMatchHint')}</p>
                       <button
                         type="button"
                         onClick={(e) => handleSearchSubmit(e)}
                         className="mt-2.5 px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold"
                       >
-                        Tìm trong toàn bộ {resources.length}+ công cụ
+                        {t('nav.searchEntireCatalog', { count: totalFormatted })}
                       </button>
                     </div>
                   )
                 ) : (
-                  /* Focused with empty query: Trending Suggestions */
                   <div className="px-3.5 py-1">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                      Gợi ý từ khóa phổ biến
+                      {t('nav.popularSuggestions')}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
-                      {trendingTags.map((t) => (
+                      {trendingTags.map((tag) => (
                         <button
-                          key={t.q}
+                          key={tag.q}
                           type="button"
                           onClick={(e) => {
-                            setSearchQuery(t.q);
-                            handleSearchSubmit(e, t.q);
+                            setSearchQuery(tag.q);
+                            handleSearchSubmit(e, tag.q);
                           }}
                           className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-ink-700 text-xs font-medium transition-colors"
                         >
-                          {t.label}
+                          {tag.label}
                         </button>
                       ))}
                     </div>
@@ -296,35 +355,34 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
             {/* Trending Suggestions Ribbon */}
             <div className="flex items-center gap-3 mt-1.5 text-[11px] text-ink-500 overflow-hidden whitespace-nowrap">
-              <span className="text-ink-400 font-medium shrink-0">Tìm kiếm phổ biến:</span>
+              <span className="text-ink-400 font-medium shrink-0">{t('nav.popularLabel')}</span>
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                {trendingTags.map((t) => (
+                {trendingTags.map((tag) => (
                   <Link
-                    key={t.q}
-                    to={`/tai-nguyen?q=${encodeURIComponent(t.q)}`}
+                    key={tag.q}
+                    to={`/tai-nguyen?q=${encodeURIComponent(tag.q)}`}
                     className="hover:text-brand-600 transition-colors"
                   >
-                    {t.label}
+                    {tag.label}
                   </Link>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Right Actions: Parent Site + Auth + Inventory Pill + Mobile Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            
-            {/* Parent Website Button */}
+          {/* Right Actions: Language (mobile) + Parent Site + Auth + Inventory Pill + Mobile Toggle */}
+          <div className="flex items-center gap-1.5 sm:gap-3">
+            <div className="md:hidden">{renderLanguageSwitcher(true)}</div>
+
             <a
-              href="https://vneconomics.com/"
+              href={parentSiteUrl}
               className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 font-semibold text-xs shadow-2xs transition-colors shrink-0"
-              title="Về trang mẹ Vneconomics.com"
+              title={t('nav.backToParentTitle')}
             >
-              <span>Về Vneconomics</span>
+              <span>{t('nav.backToParent')}</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
 
-            {/* User Authentication Button / Dropdown */}
             {user ? (
               <div className="relative">
                 <button
@@ -332,9 +390,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   className="flex items-center gap-2 p-1.5 sm:px-3 sm:py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors"
                 >
                   {user.photoURL ? (
-                    <img 
-                      src={user.photoURL} 
-                      alt={user.displayName || 'Avatar'} 
+                    <img
+                      src={user.photoURL}
+                      alt={user.displayName || 'Avatar'}
                       className="w-7 h-7 rounded-full object-cover border border-slate-200"
                     />
                   ) : (
@@ -347,14 +405,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   </span>
                 </button>
 
-                {/* Dropdown Menu */}
                 {userDropdownOpen && (
-                  <div 
+                  <div
                     className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50 text-xs animate-in fade-in"
                     onClick={() => setUserDropdownOpen(false)}
                   >
                     <div className="px-4 py-2 border-b border-slate-100">
-                      <p className="font-bold text-ink-900 truncate">{user.displayName || 'Tài khoản Google'}</p>
+                      <p className="font-bold text-ink-900 truncate">
+                        {user.displayName || t('nav.googleAccount')}
+                      </p>
                       <p className="text-[11px] text-ink-500 truncate mt-0.5">{user.email}</p>
                     </div>
                     <button
@@ -362,7 +421,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                       className="w-full text-left px-4 py-2 text-rose-600 hover:bg-rose-50 font-semibold flex items-center gap-2 transition-colors mt-1"
                     >
                       <LogOut className="w-3.5 h-3.5" />
-                      <span>Đăng xuất</span>
+                      <span>{t('nav.signOut')}</span>
                     </button>
                   </div>
                 )}
@@ -370,27 +429,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             ) : (
               <button
                 onClick={signInWithGoogle}
-                className="inline-flex items-center gap-1.5 px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-ink-800 font-semibold text-xs shadow-2xs transition-colors"
-                title="Đăng nhập với Google"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-ink-800 font-semibold text-xs shadow-2xs transition-colors"
+                title={t('nav.signInGoogle')}
               >
                 <LogIn className="w-3.5 h-3.5 text-brand-600" />
-                <span className="hidden sm:inline">Đăng nhập</span>
+                <span className="hidden sm:inline">{t('nav.signIn')}</span>
               </button>
             )}
 
-            {/* Inventory Bag Button */}
-            <Link 
-              to="/tai-nguyen" 
-              className="relative p-2.5 hover:bg-slate-100 rounded-xl transition-colors border border-slate-200/80 bg-white"
-              title="Kho công cụ đã thẩm định"
+            <Link
+              to="/tai-nguyen"
+              className="relative p-2 sm:p-2.5 hover:bg-slate-100 rounded-xl transition-colors border border-slate-200/80 bg-white"
+              title={t('nav.catalogTooltip')}
             >
               <ShoppingCart className="w-5 h-5 text-ink-700" />
-              <span className="absolute -top-1.5 -right-1.5 bg-brand-600 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow-2xs">
+              <span className="absolute -top-1.5 -right-1.5 bg-brand-600 text-white text-[10px] font-black min-w-5 h-5 px-1 rounded-full flex items-center justify-center border-2 border-white shadow-2xs">
                 {resources.length}
               </span>
             </Link>
 
-            {/* Mobile Hamburger Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-lg hover:bg-slate-100 text-ink-700 border border-slate-200"
@@ -399,10 +456,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5 text-ink-700" />}
             </button>
           </div>
-
         </div>
 
-        {/* Mobile Search Input (Visible only on small screens < sm) */}
+        {/* Mobile Search Input */}
         <div ref={mobileSearchRef} className="sm:hidden mt-2.5 relative">
           <form onSubmit={handleSearchSubmit} className="relative">
             <div className="flex items-center bg-white border border-brand-500 rounded-xl overflow-hidden shadow-2xs">
@@ -414,7 +470,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   setIsSearchFocused(true);
                 }}
                 onFocus={() => setIsSearchFocused(true)}
-                placeholder="Tìm công cụ, PDF, AI, mã nguồn..."
+                placeholder={t('nav.mobileSearchPlaceholder')}
                 className="w-full px-3 py-2 text-xs text-ink-900 placeholder:text-ink-400 focus:outline-none"
               />
               {searchQuery && (
@@ -435,7 +491,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             </div>
           </form>
 
-          {/* Mobile Live Suggestions Dropdown */}
           {isSearchFocused && searchQuery.trim() && searchResults.length > 0 && (
             <div className="absolute left-0 right-0 top-full mt-1 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50 text-xs max-h-72 overflow-y-auto">
               {searchResults.map((item) => (
@@ -446,7 +501,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-ink-900">{item.title}</span>
-                    <span className="text-[10px] text-amber-500 font-semibold">{item.stars ? `${(item.stars / 1000).toFixed(0)}k★` : '5★'}</span>
+                    <span className="text-[10px] text-amber-500 font-semibold">
+                      {item.stars ? `${(item.stars / 1000).toFixed(0)}k★` : '5★'}
+                    </span>
                   </div>
                   <p className="text-[11px] text-ink-500 truncate mt-0.5">{item.excerpt}</p>
                 </div>
@@ -457,33 +514,49 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                   onClick={(e) => handleSearchSubmit(e)}
                   className="w-full py-1.5 bg-brand-50 text-brand-700 font-bold text-xs rounded text-center"
                 >
-                  Xem kết quả trên Sàn công cụ
+                  {t('nav.viewCatalogResults')}
                 </button>
               </div>
             </div>
           )}
         </div>
-
       </div>
 
       {/* Category Navigation Ribbon */}
       <div className="bg-slate-50/70 border-t border-slate-200/80 text-xs hidden md:block">
         <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex items-center justify-between overflow-x-auto whitespace-nowrap text-ink-600">
           <div className="flex items-center gap-6">
-            <Link to="/" className="font-bold text-ink-900 hover:text-brand-600 transition-colors">TRANG CHỦ</Link>
-            <Link to="/tai-nguyen" className="font-bold text-brand-600 hover:underline">SÀN CÔNG CỤ ({resources.length})</Link>
-            <Link to="/danh-muc/chuyen-doi-tai-lieu" className="hover:text-brand-600 transition-colors">Chuyển đổi tài liệu</Link>
-            <Link to="/danh-muc/ghi-chu-tri-thuc" className="hover:text-brand-600 transition-colors">Ghi chú tri thức</Link>
-            <Link to="/danh-muc/ai-tren-may" className="hover:text-brand-600 transition-colors">AI trên máy</Link>
-            <Link to="/danh-muc/coding-agent" className="hover:text-brand-600 transition-colors">Coding Agent</Link>
-            <Link to="/huong-dan" className="hover:text-brand-600 transition-colors">Hướng dẫn thực hành</Link>
-            <Link to="/tieu-chi" className="hover:text-brand-600 transition-colors flex items-center gap-1 text-ink-700 font-medium">
+            <Link to="/" className="font-bold text-ink-900 hover:text-brand-600 transition-colors">
+              {t('nav.homeUpper')}
+            </Link>
+            <Link to="/tai-nguyen" className="font-bold text-brand-600 hover:underline">
+              {t('nav.catalogUpper', { count: totalFormatted })}
+            </Link>
+            <Link to="/danh-muc/chuyen-doi-tai-lieu" className="hover:text-brand-600 transition-colors">
+              {t('nav.catDocConversion')}
+            </Link>
+            <Link to="/danh-muc/ghi-chu-tri-thuc" className="hover:text-brand-600 transition-colors">
+              {t('nav.catNotes')}
+            </Link>
+            <Link to="/danh-muc/ai-tren-may" className="hover:text-brand-600 transition-colors">
+              {t('nav.catLocalAi')}
+            </Link>
+            <Link to="/danh-muc/coding-agent" className="hover:text-brand-600 transition-colors">
+              {t('nav.catCodingAgent')}
+            </Link>
+            <Link to="/huong-dan" className="hover:text-brand-600 transition-colors">
+              {t('common.guides')}
+            </Link>
+            <Link
+              to="/tieu-chi"
+              className="hover:text-brand-600 transition-colors flex items-center gap-1 text-ink-700 font-medium"
+            >
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Tiêu chí VibeLab</span>
+              <span>{t('common.criteria')}</span>
             </Link>
           </div>
           <div className="text-[11px] text-ink-400">
-            <span>Phiên bản kiểm định độc lập 2026</span>
+            <span>{t('nav.editionNote')}</span>
           </div>
         </div>
       </div>
@@ -500,7 +573,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-brand-50 border border-brand-200 text-brand-700 font-bold rounded-xl"
             >
               <LogIn className="w-4 h-4" />
-              <span>Đăng nhập với Google</span>
+              <span>{t('nav.signInGoogle')}</span>
             </button>
           ) : (
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -517,7 +590,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 }}
                 className="text-xs text-rose-600 font-bold"
               >
-                Đăng xuất
+                {t('nav.signOut')}
               </button>
             </div>
           )}
@@ -527,14 +600,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-ink-900 font-medium hover:text-brand-600"
           >
-            Trang chủ
+            {t('common.home')}
           </Link>
           <a
-            href="https://vneconomics.com/"
+            href={parentSiteUrl}
             onClick={() => setMobileMenuOpen(false)}
             className="flex items-center justify-between py-2 px-3 rounded-lg bg-brand-50 text-brand-700 font-semibold border border-brand-200/80"
           >
-            <span>Về trang mẹ Vneconomics.com</span>
+            <span>{t('nav.backToParentLong')}</span>
             <ExternalLink className="w-4 h-4" />
           </a>
           <Link
@@ -542,53 +615,52 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-brand-600 font-bold"
           >
-            Sàn công cụ (Tất cả {resources.length}+)
+            {t('nav.catalogUpper', { count: `${totalFormatted}+` })}
           </Link>
           <Link
             to="/danh-muc/chuyen-doi-tai-lieu"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-ink-600 hover:text-ink-900"
           >
-            Chuyển đổi tài liệu
+            {t('nav.catDocConversion')}
           </Link>
           <Link
             to="/danh-muc/ghi-chu-tri-thuc"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-ink-600 hover:text-ink-900"
           >
-            Ghi chú tri thức
+            {t('nav.catNotes')}
           </Link>
           <Link
             to="/danh-muc/ai-tren-may"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-ink-600 hover:text-ink-900"
           >
-            AI trên máy
+            {t('nav.catLocalAi')}
           </Link>
           <Link
             to="/danh-muc/coding-agent"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-ink-600 hover:text-ink-900"
           >
-            Coding Agent
+            {t('nav.catCodingAgent')}
           </Link>
           <Link
             to="/huong-dan"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-ink-600 hover:text-ink-900"
           >
-            Hướng dẫn thực hành
+            {t('common.guides')}
           </Link>
           <Link
             to="/tieu-chi"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-ink-600 hover:text-ink-900"
           >
-            Tiêu chí VibeLab
+            {t('common.criteria')}
           </Link>
         </div>
       )}
-
     </header>
   );
 };
