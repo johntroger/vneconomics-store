@@ -42,6 +42,14 @@ export default defineConfig({
           if (id.includes('guides.zh.json')) {
             return 'locale-guides-zh';
           }
+          if (
+            (id.includes('src/data/tech-companies/') &&
+              !id.includes('summary.ts') &&
+              !id.includes('categories.ts')) ||
+            id.includes('src/data/techCompanies.ts')
+          ) {
+            return 'tech-companies-database';
+          }
           if (id.includes('src/data/')) {
             return 'library-database';
           }
