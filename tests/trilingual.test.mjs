@@ -251,6 +251,12 @@ test('Translated data JSON files cover 100% of resources and guides with strict 
   const guidesMod = await importTsModule('src/data/guides.ts');
   const guides = guidesMod.guides || [];
 
+  // Ensure Vietnamese source data itself has zero CJK characters
+  const viResourceIssues = findPurityIssues(resources, 'vi');
+  assert.deepEqual(viResourceIssues.slice(0, 10), [], `CJK leaked in VI resources.ts (${viResourceIssues.length} total)`);
+  const viGuideIssues = findPurityIssues(guides, 'vi');
+  assert.deepEqual(viGuideIssues.slice(0, 10), [], `CJK leaked in VI guides (${viGuideIssues.length} total)`);
+
   for (const lang of ['en', 'zh']) {
     const metaPath = path.resolve(ROOT, `src/data/resources.${lang}.json`);
     const contentPath = path.resolve(ROOT, `src/data/resources-content.${lang}.json`);

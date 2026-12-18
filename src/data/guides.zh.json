@@ -29,7 +29,7 @@
       },
       {
         "title": "步骤 ⑤：将源码上传至 GitHub (Public Repo)",
-        "description": "检查无机密文件泄露，使用越南语写 commit 信息，并推送到 moc-shop-[MSSV] 的 main 分支。"
+        "description": "检查无机密文件泄露，使用越南语写 commit 信息，并推送到 moc-shop-[STUDENT_ID] 的 main 分支。"
       },
       {
         "title": "步骤 ⑥：连接 Cloud Firestore 存储真实订单",
@@ -63,7 +63,7 @@
       "创建一个名为 moc-shop 的空文件夹（例如 D:\\moc-shop），路径无变音符号、无空格、不在 OneDrive 中。",
       "在家提前运行 Prompt ①（安装工具）：获取显示 5 个工具版本号的表格。",
       "在家提前运行 Prompt ②（登录）：Agent 报告正确的 GitHub、Vercel 和 Gmail 账号名称。",
-      "提前将 [MSSV] 和 GitHub 账号名称记在备忘录中，以便命名仓库/项目时不会重复。"
+      "提前将 [STUDENT_ID] 和 GitHub 账号名称记在备忘录中，以便命名仓库/项目时不会重复。"
     ],
     "selfCheckPrompt": {
       "badge": "开始前进行 6 项自查",
@@ -226,7 +226,7 @@
         }
       ],
       "submissionChecklist": [
-        "包含所有 4 个源文件的公开 GitHub 仓库链接 (moc-shop-[MSSV])。",
+        "包含所有 4 个源文件的公开 GitHub 仓库链接 (moc-shop-[STUDENT_ID])。",
         "可在手机上打开的 Vercel 生产环境网站链接 (.vercel.app)。",
         "显示刚下单的示例订单的 Cloud Firestore Data 选项卡截图。"
       ]
@@ -428,7 +428,7 @@
             "fixPrompt": "将所有文件移回项目根目录并删除空的子目录"
           },
           {
-            "symptom": "越南语文字出现乱码，例如 Cua hang (UTF-8 乱码)",
+            "symptom": "越南语文字出现乱码，例如 UTF-8 编码乱码",
             "cause": "缺少 UTF-8 编码声明标签。",
             "fix": "为所有文件补充 UTF-8 meta charset。",
             "fixPrompt": "添加 meta charset UTF-8 并以 UTF-8 编码保存所有文件"
