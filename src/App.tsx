@@ -3,11 +3,13 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-ro
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { Search, X, Star, BookOpen } from 'lucide-react';
+import { Search, X, Star, BookOpen, Building2 } from 'lucide-react';
 import { resources } from './data/resources';
 import { guides } from './data/guides';
 import { searchResources } from './utils/search';
+import { searchTechCompanies } from './utils/techCompanySearch';
 import { lazyPage } from './utils/lazyPage';
+import type { TechCompany } from './types';
 import {
   LanguageProvider,
   useTranslation,
@@ -30,6 +32,14 @@ const GuidesPage = lazyPage(() => import('./pages/GuidesPage'), 'GuidesPage');
 const GuideDetailPage = lazyPage(() => import('./pages/GuideDetailPage'), 'GuideDetailPage');
 const CriteriaPage = lazyPage(() => import('./pages/CriteriaPage'), 'CriteriaPage');
 const FounderPage = lazyPage(() => import('./pages/FounderPage'), 'FounderPage');
+const TechCompanyCatalogPage = lazyPage(
+  () => import('./pages/TechCompanyCatalogPage'),
+  'TechCompanyCatalogPage'
+);
+const TechCompanyDetailPage = lazyPage(
+  () => import('./pages/TechCompanyDetailPage'),
+  'TechCompanyDetailPage'
+);
 
 /** Tải trước chunk của trang đang mở, gọi trong main.tsx trước lần render đầu. */
 export function preloadRoute(pathname: string): Promise<unknown> {
@@ -42,6 +52,8 @@ export function preloadRoute(pathname: string): Promise<unknown> {
   if (p.startsWith('/huong-dan/')) return GuideDetailPage.preload();
   if (p === '/tieu-chi') return CriteriaPage.preload();
   if (p === '/founder') return FounderPage.preload();
+  if (p === '/san-cong-ty') return TechCompanyCatalogPage.preload();
+  if (p.startsWith('/san-cong-ty/')) return TechCompanyDetailPage.preload();
   return HomePage.preload();
 }
 
@@ -80,8 +92,16 @@ function QuickSearchDialog({
   onClose: () => void;
 }) {
   const [query, setQuery] = useState('');
+  const [loadedCompanies, setLoadedCompanies] = useState<TechCompany[]>([]);
   const navigate = useNavigate();
   const { lang, t, dataRev } = useTranslation();
+
+  useEffect(() => {
+    if (!isOpen || loadedCompanies.length > 0) return;
+    import('./data/techCompanies')
+      .then((mod) => setLoadedCompanies(mod.techCompanies))
+      .catch(() => undefined);
+  }, [isOpen, loadedCompanies.length]);
 
   const localizedResources = useMemo(
     () => getLocalizedResources(resources, lang),
@@ -118,6 +138,10 @@ function QuickSearchDialog({
         )
         .slice(0, 3)
     : [];
+  const filteredCompanies =
+    query.trim() && loadedCompanies.length > 0
+      ? searchTechCompanies(loadedCompanies, query, 4)
+      : [];
 
   return (
     <div
@@ -148,8 +172,42 @@ function QuickSearchDialog({
           )}
         </div>
 
-        {filtered.length > 0 || filteredGuides.length > 0 ? (
+        {filtered.length > 0 || filteredGuides.length > 0 || filteredCompanies.length > 0 ? (
           <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
+            {filteredCompanies.map((c) => {
+              const cName =
+                lang === 'zh'
+                  ? c.nameZh || c.nameEn || c.name
+                  : lang === 'en'
+                    ? c.nameEn || c.name
+                    : c.name;
+              const cCat =
+                lang === 'zh' ? c.categoryZh : lang === 'en' ? c.categoryEn : c.category;
+              const cTagline =
+                lang === 'zh' ? c.taglineZh : lang === 'en' ? c.taglineEn : c.tagline;
+              return (
+                <div
+                  key={`qs-company-${c.slug}`}
+                  onClick={() => {
+                    navigate(`/san-cong-ty/${c.slug}`);
+                    onClose();
+                  }}
+                  className="p-3.5 bg-indigo-50/30 hover:bg-indigo-50/70 cursor-pointer flex items-center justify-between transition-colors"
+                >
+                  <div>
+                    <div className="flex items-center gap-1.5 mb-0.5">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-indigo-700 bg-indigo-100 px-1.5 py-0.5 rounded">
+                        <Building2 className="w-3 h-3" />
+                        {t('search.companyBadge')}
+                      </span>
+                      <span className="text-[10px] font-medium text-ink-500">{cCat}</span>
+                    </div>
+                    <h4 className="text-xs font-bold text-ink-900 line-clamp-1">{cName}</h4>
+                    <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{cTagline}</p>
+                  </div>
+                </div>
+              );
+            })}
             {filteredGuides.map((g) => (
               <div
                 key={g.id}
@@ -249,6 +307,10 @@ export function App() {
 
                   {/* Tiêu chí tuyển chọn */}
                   <Route path="/tieu-chi" element={<CriteriaPage />} />
+
+                  {/* Sàn Công Ty Công Nghệ Việt Nam */}
+                  <Route path="/san-cong-ty" element={<TechCompanyCatalogPage />} />
+                  <Route path="/san-cong-ty/:slug" element={<TechCompanyDetailPage />} />
 
                   {/* Admin / Founder */}
                   <Route path="/founder" element={<FounderPage />} />

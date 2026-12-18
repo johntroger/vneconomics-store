@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { resources } from '../data/resources';
+import { TECH_COMPANY_COUNT } from '../data/tech-companies/summary';
 import { Github, ShieldCheck, Heart, UserCheck } from 'lucide-react';
 import { useTranslation, getBrandName, formatNumberLocalized } from '../core/i18n';
 
@@ -8,6 +9,7 @@ export const Footer: React.FC = () => {
   const { lang, t } = useTranslation();
   const brandName = getBrandName(lang);
   const totalFormatted = formatNumberLocalized(resources.length, lang);
+  const techCountFormatted = formatNumberLocalized(TECH_COMPANY_COUNT, lang);
 
   return (
     <footer className="bg-white border-t border-slate-200 mt-20">
@@ -72,6 +74,11 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/tai-nguyen" className="text-ink-600 hover:text-brand-600 transition-colors">
                   {t('footer.allResourcesLink', { count: totalFormatted })}
+                </Link>
+              </li>
+              <li>
+                <Link to="/san-cong-ty" className="text-indigo-700 font-semibold hover:text-indigo-800 hover:underline transition-colors">
+                  {t('footer.techHubLink', { count: techCountFormatted })}
                 </Link>
               </li>
               <li>

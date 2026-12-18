@@ -166,3 +166,91 @@ export interface NeedInfo {
   description: string;
   count?: number;
 }
+
+export type TechCompanyCategorySlug =
+  | 'software-outsourcing'
+  | 'enterprise-erp-saas'
+  | 'cloud-telecom-infra'
+  | 'ai-data-analytics'
+  | 'fintech-digital-finance'
+  | 'cybersecurity'
+  | 'consumer-tech-superapp'
+  | 'edtech-healthtech-proptech'
+  | 'game-web3-digital-media'
+  | 'hardware-iot-semiconductor';
+
+export type TechCompanyType =
+  | 'Tech Corporation'
+  | 'Product & Startup'
+  | 'IT Services & Outsourcing'
+  | 'Global Tech & R&D Center';
+
+export type TechCompanyCity = 'TP.HCM' | 'Hà Nội' | 'Đà Nẵng' | 'Toàn quốc';
+
+export type TechCompanySize =
+  | 'Enterprise (1,000+)'
+  | 'Large (200–1,000)'
+  | 'Mid-size (50–200)'
+  | 'Startup / Boutique (< 50)';
+
+export interface TechCompanyCategoryInfo {
+  id: TechCompanyCategorySlug;
+  slug: TechCompanyCategorySlug;
+  name: string;
+  nameEn: string;
+  nameZh: string;
+  shortName: string;
+  shortNameEn: string;
+  shortNameZh: string;
+  description: string;
+  descriptionEn: string;
+  descriptionZh: string;
+}
+
+export interface TechCompany {
+  id: number;
+  slug: string;
+  name: string;
+  nameEn?: string;
+  nameZh?: string;
+  tagline: string;
+  taglineEn: string;
+  taglineZh: string;
+  excerpt: string;
+  excerptEn: string;
+  excerptZh: string;
+  description: string;
+  descriptionEn: string;
+  descriptionZh: string;
+  category: string;
+  categoryEn: string;
+  categoryZh: string;
+  categorySlug: TechCompanyCategorySlug;
+  secondaryCategories?: TechCompanyCategorySlug[];
+  companyType: TechCompanyType;
+  cities: TechCompanyCity[];
+  headquarters: string;
+  headquartersEn: string;
+  headquartersZh: string;
+  companySize: TechCompanySize;
+  foundedYear?: number;
+  parentGroup?: string;
+  stockTicker?: string;
+  officialUrl: string;
+  solutions: string[];
+  solutionsEn: string[];
+  solutionsZh: string[];
+  techDomains: string[];
+  notableProductsOrClients: string[];
+  strengths: string[];
+  strengthsEn: string[];
+  strengthsZh: string[];
+  careerOpportunity: string;
+  careerOpportunityEn: string;
+  careerOpportunityZh: string;
+  hiringFreshers: boolean;
+  featured?: boolean;
+  tags: string[];
+  verifiedAt: string;
+}
+

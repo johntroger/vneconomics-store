@@ -69,13 +69,33 @@ Sitemap: ${BASE_URL}/sitemap.xml
     }
   }
 
+  const techCompaniesDir = path.resolve('src/data/tech-companies');
+  const techSlugs = [];
+  if (fs.existsSync(techCompaniesDir)) {
+    for (const fileName of fs.readdirSync(techCompaniesDir)) {
+      if (
+        fileName.endsWith('.ts') &&
+        fileName !== 'categories.ts' &&
+        fileName !== 'summary.ts'
+      ) {
+        const text = fs.readFileSync(path.join(techCompaniesDir, fileName), 'utf8');
+        for (const match of text.matchAll(/^\s*slug:\s*['"]([^'"]+)['"]/gm)) {
+          if (!techSlugs.includes(match[1])) {
+            techSlugs.push(match[1]);
+          }
+        }
+      }
+    }
+  }
+
   console.log(
-    `Found ${resources.length} resources, ${categories.length} categories, ${DOMAIN_OPTIONS.length} domains, ${guideSlugs.length} guides.`
+    `Found ${resources.length} resources, ${categories.length} categories, ${DOMAIN_OPTIONS.length} domains, ${guideSlugs.length} guides, ${techSlugs.length} tech companies.`
   );
 
   const routes = [
     { path: '/', priority: '1.0', changefreq: 'daily', lastmod: catalogLastmod },
     { path: '/tai-nguyen', priority: '0.9', changefreq: 'daily', lastmod: catalogLastmod },
+    { path: '/san-cong-ty', priority: '0.9', changefreq: 'weekly', lastmod: TODAY },
     { path: '/huong-dan', priority: '0.8', changefreq: 'weekly', lastmod: TODAY },
     { path: '/tieu-chi', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
     { path: '/founder', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
@@ -115,6 +135,15 @@ Sitemap: ${BASE_URL}/sitemap.xml
       priority: '0.8',
       changefreq: 'weekly',
       lastmod: r.observed_at || TODAY,
+    });
+  }
+
+  for (const slug of techSlugs) {
+    routes.push({
+      path: `/san-cong-ty/${slug}`,
+      priority: '0.8',
+      changefreq: 'monthly',
+      lastmod: TODAY,
     });
   }
 

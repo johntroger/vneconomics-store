@@ -308,3 +308,93 @@ test('Translated data JSON files cover 100% of resources and guides with strict 
     assert.deepEqual(guideIssues.slice(0, 20), [], `Purity errors in guides.${lang}.json (${guideIssues.length} total)`);
   }
 });
+
+test('Vietnam Tech Companies dataset has 100 unique valid entries and passes strict VI/EN/ZH purity', async () => {
+  const [techMod, summaryMod] = await Promise.all([
+    importTsModule('src/data/techCompanies.ts'),
+    importTsModule('src/data/tech-companies/summary.ts'),
+  ]);
+
+  const companies = techMod.techCompanies || [];
+  const categories = techMod.techCompanyCategories || [];
+  const catSlugs = new Set(categories.map((c) => c.slug));
+
+  assert.equal(companies.length, summaryMod.TECH_COMPANY_COUNT, 'Company count must match TECH_COMPANY_COUNT');
+  assert.equal(companies.length, 100, 'Expected 100 tech companies');
+  assert.equal(categories.length, 10, 'Expected 10 tech company categories');
+
+  for (const cat of categories) {
+    assert.deepEqual(findPurityIssues([cat.name, cat.shortName, cat.description], 'vi'), [], `cat.vi ${cat.slug}`);
+    assert.deepEqual(findPurityIssues([cat.nameEn, cat.shortNameEn, cat.descriptionEn], 'en'), [], `cat.en ${cat.slug}`);
+    assert.deepEqual(findPurityIssues([cat.nameZh, cat.shortNameZh, cat.descriptionZh], 'zh'), [], `cat.zh ${cat.slug}`);
+  }
+
+  const seenIds = new Set();
+  const seenSlugs = new Set();
+
+  for (const c of companies) {
+    assert.equal(seenIds.has(c.id), false, `Duplicate company id: ${c.id}`);
+    assert.equal(seenSlugs.has(c.slug), false, `Duplicate company slug: ${c.slug}`);
+    seenIds.add(c.id);
+    seenSlugs.add(c.slug);
+
+    assert.match(c.officialUrl, /^https:\/\//, `Invalid officialUrl for ${c.slug}`);
+    assert.equal(catSlugs.has(c.categorySlug), true, `Unknown categorySlug on ${c.slug}: ${c.categorySlug}`);
+    for (const sec of c.secondaryCategories || []) {
+      assert.equal(catSlugs.has(sec), true, `Unknown secondaryCategory on ${c.slug}: ${sec}`);
+    }
+
+    assert.deepEqual(
+      findPurityIssues(
+        [c.name, c.tagline, c.excerpt, c.description, c.category, c.headquarters, c.solutions, c.strengths, c.careerOpportunity],
+        'vi'
+      ),
+      [],
+      `VI purity failed on ${c.slug}`
+    );
+    assert.deepEqual(
+      findPurityIssues(
+        [
+          c.nameEn || c.name,
+          c.taglineEn,
+          c.excerptEn,
+          c.descriptionEn,
+          c.categoryEn,
+          c.headquartersEn,
+          c.solutionsEn,
+          c.strengthsEn,
+          c.careerOpportunityEn,
+          c.techDomains,
+          c.notableProductsOrClients,
+          c.tags,
+          c.parentGroup || '',
+        ],
+        'en'
+      ),
+      [],
+      `EN purity failed on ${c.slug}`
+    );
+    assert.deepEqual(
+      findPurityIssues(
+        [
+          c.nameZh || c.nameEn || c.name,
+          c.taglineZh,
+          c.excerptZh,
+          c.descriptionZh,
+          c.categoryZh,
+          c.headquartersZh,
+          c.solutionsZh,
+          c.strengthsZh,
+          c.careerOpportunityZh,
+          c.techDomains,
+          c.notableProductsOrClients,
+          c.tags,
+          c.parentGroup || '',
+        ],
+        'zh'
+      ),
+      [],
+      `ZH purity failed on ${c.slug}`
+    );
+  }
+});

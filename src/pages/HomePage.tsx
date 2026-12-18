@@ -4,6 +4,12 @@ import { ProductCard } from '../components/ProductCard';
 import { resources } from '../data/resources';
 import { categories } from '../data/categories';
 import { guides } from '../data/guides';
+import { techCompanyCategories } from '../data/tech-companies/categories';
+import {
+  TECH_COMPANY_COUNT,
+  FEATURED_TECH_COMPANIES_PREVIEW,
+} from '../data/tech-companies/summary';
+import { formatTechCity, formatTechCompanyType } from '../components/TechCompanyCard';
 import { useSEO } from '../utils/useSEO';
 import { searchResources } from '../utils/search';
 import { getRepoFact, REPO_FACTS_DATE } from '../utils/facetExtractor';
@@ -28,6 +34,7 @@ import {
   BookMarked,
   BookOpen,
   Briefcase,
+  Building2,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
@@ -925,7 +932,109 @@ export const HomePage: React.FC = () => {
           </section>
         </div>
 
-        {/* 5. Curation methodology */}
+        {/* 5. Vietnam Tech Companies Hub */}
+        <section aria-labelledby="home-tech-hub" className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 sm:p-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-bold mb-2">
+                <Building2 className="w-3.5 h-3.5" />
+                <span>
+                  {tx({
+                    vi: `${TECH_COMPANY_COUNT} Công Ty Công Nghệ • ${techCompanyCategories.length} Nhóm Lĩnh Vực`,
+                    en: `${TECH_COMPANY_COUNT} Tech Companies • ${techCompanyCategories.length} Tech Domains`,
+                    zh: `${TECH_COMPANY_COUNT} 家科技企业 • ${techCompanyCategories.length} 大技术领域`,
+                  })}
+                </span>
+              </div>
+              <h2 id="home-tech-hub" className="text-lg sm:text-xl font-bold text-ink-900">
+                {tx({
+                  vi: 'Sàn Công Ty Công Nghệ & Phần Mềm Việt Nam',
+                  en: 'Vietnam Technology & Software Companies Hub',
+                  zh: '越南科技与软件企业目录',
+                })}
+              </h2>
+              <p className="text-xs sm:text-sm text-ink-500 mt-1">
+                {tx({
+                  vi: 'Tra cứu tập đoàn công nghệ, công ty phần mềm, SaaS, Cloud, AI, Fintech, bảo mật và trung tâm R&D hàng đầu tại Việt Nam.',
+                  en: 'Explore Vietnam’s leading tech corporations, software engineering firms, SaaS, Cloud, AI, Fintech, cybersecurity, and global R&D centers.',
+                  zh: '探索越南领先的科技集团、软件开发、SaaS、云计算、AI、金融科技、网络安全及跨国研发中心。',
+                })}
+              </p>
+            </div>
+            <Link
+              to="/san-cong-ty"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0"
+            >
+              <span>
+                {tx({
+                  vi: `Khám phá ${TECH_COMPANY_COUNT} công ty`,
+                  en: `Explore ${TECH_COMPANY_COUNT} companies`,
+                  zh: `浏览全部 ${TECH_COMPANY_COUNT} 家企业`,
+                })}
+              </span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 mb-5">
+            {techCompanyCategories.map((cat) => (
+              <Link
+                key={cat.slug}
+                to={`/san-cong-ty?cat=${cat.slug}`}
+                className="px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 text-[11px] font-semibold text-ink-700 transition-colors"
+              >
+                {lang === 'zh' ? cat.shortNameZh : lang === 'en' ? cat.shortNameEn : cat.shortName}
+              </Link>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {FEATURED_TECH_COMPANIES_PREVIEW.map((co) => {
+              const coName =
+                lang === 'zh' ? co.nameZh || co.nameEn || co.name : lang === 'en' ? co.nameEn || co.name : co.name;
+              const coCat =
+                lang === 'zh' ? co.categoryZh : lang === 'en' ? co.categoryEn : co.category;
+              const coTagline =
+                lang === 'zh' ? co.taglineZh : lang === 'en' ? co.taglineEn : co.tagline;
+              return (
+                <Link
+                  key={co.slug}
+                  to={`/san-cong-ty/${co.slug}`}
+                  className="group p-4 rounded-xl border border-slate-200 bg-slate-50/40 hover:bg-white hover:border-indigo-400 hover:shadow-card transition-all flex flex-col justify-between gap-2.5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 truncate">
+                        {coCat}
+                      </span>
+                      <span className="text-[10px] font-semibold text-ink-400 shrink-0">
+                        {formatTechCompanyType(co.companyType, lang, true)}
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-extrabold text-ink-900 group-hover:text-indigo-700 mt-2">
+                      {coName}
+                    </h3>
+                    <p className="text-xs text-ink-500 mt-1 line-clamp-2 leading-relaxed">{coTagline}</p>
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-ink-500 pt-2 border-t border-slate-100">
+                    <span className="truncate">
+                      {co.cities
+                        .slice(0, 2)
+                        .map((ct) => formatTechCity(ct, lang))
+                        .join(', ')}
+                    </span>
+                    <span className="text-indigo-600 font-bold inline-flex items-center gap-0.5 shrink-0">
+                      {tx({ vi: 'Chi tiết', en: 'Details', zh: '详情' })}
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 6. Curation methodology */}
         <section aria-labelledby="home-method" className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 sm:p-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
             <div>
