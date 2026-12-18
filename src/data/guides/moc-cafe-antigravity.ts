@@ -808,6 +808,35 @@ Nếu Vercel yêu cầu cấp quyền GitHub trên trình duyệt, hãy dừng l
       ],
     },
   ],
+  downloads: [
+    {
+      title: 'Thư viện Prompt Thực hành (Phiếu 1–7)',
+      description: 'Nguyên văn các prompt chuẩn bị môi trường, tạo cửa hàng, kiểm tra, GitHub, Firebase, Vercel và plugin mẫu.',
+      fileName: '1-Thu-vien-prompt.pdf',
+      url: '/downloads/huong-dan/1-Thu-vien-prompt.pdf',
+      sizeLabel: '281 KB',
+      format: 'PDF',
+      pagesLabel: '7 trang',
+    },
+    {
+      title: 'Sổ tay Tự gỡ rối 3 tầng & Lối thoát dự phòng',
+      description: 'Tra nhanh bảng lỗi tiếng Anh màu đỏ theo từng bước, prompt cứu hộ và quy trình xử lý sự cố trong lớp.',
+      fileName: '2-So-tay-tu-go-roi.pdf',
+      url: '/downloads/huong-dan/2-So-tay-tu-go-roi.pdf',
+      sizeLabel: '711 KB',
+      format: 'PDF',
+      pagesLabel: '14 trang',
+    },
+    {
+      title: 'Slide Bài giảng: Cửa hàng online với Antigravity 2.0',
+      description: 'Bộ slide đầy đủ 95 trang trực quan hóa quy trình 7 bước, 4 gói miễn phí, Security Rules và an toàn thực hành.',
+      fileName: '3-Slide-bai-giang.pdf',
+      url: '/downloads/huong-dan/3-Slide-bai-giang.pdf',
+      sizeLabel: '2.43 MB',
+      format: 'PDF',
+      pagesLabel: '95 trang',
+    },
+  ],
   validationNote:
     'Biên soạn & đối chiếu học liệu v2.3 ngày 17/11/2026 bởi ThS. Trần Thanh Tùng (Khoa Quản trị Kinh doanh, Đại học Nguyễn Tất Thành).',
 };

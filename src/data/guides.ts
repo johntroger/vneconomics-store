@@ -103,6 +103,32 @@ export function getAllTroubleshootingItems(): GuideTroubleEntry[] {
   return entries;
 }
 
+export interface GuideDownloadEntry {
+  title: string;
+  description: string;
+  fileName: string;
+  url: string;
+  sizeLabel: string;
+  format: 'PDF';
+  pagesLabel: string;
+  guideSlug: string;
+  guideTitle: string;
+}
+
+export function getAllGuideDownloads(): GuideDownloadEntry[] {
+  const list: GuideDownloadEntry[] = [];
+  for (const guide of guides) {
+    for (const d of guide.downloads || []) {
+      list.push({
+        ...d,
+        guideSlug: guide.slug,
+        guideTitle: guide.title,
+      });
+    }
+  }
+  return list;
+}
+
 export function resolveGuideTemplate(
   template: string,
   options: { classroomMode: boolean; mssv: string; projectPrefix?: string }

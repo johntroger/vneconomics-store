@@ -19,12 +19,14 @@ import {
   X,
 } from 'lucide-react';
 import {
+  getAllGuideDownloads,
   getAllGuidePrompts,
   getAllTroubleshootingItems,
   guides,
   resolveGuideTemplate,
 } from '../data/guides';
 import { GuideCopyButton } from '../components/guides/GuideCopyButton';
+import { GuideDownloadsSection } from '../components/guides/GuideDownloadsSection';
 import { useSEO } from '../utils/useSEO';
 
 type HubTab = 'labs' | 'prompts' | 'troubleshoot';
@@ -139,6 +141,7 @@ export const GuidesPage: React.FC = () => {
   }, [allPrompts, normalizedQuery]);
 
   const allTroubles = useMemo(() => getAllTroubleshootingItems(), []);
+  const allDownloads = useMemo(() => getAllGuideDownloads(), []);
   const filteredTroubles = useMemo(() => {
     if (!normalizedQuery) return allTroubles;
     return allTroubles.filter((t) =>
@@ -702,6 +705,11 @@ export const GuidesPage: React.FC = () => {
             </div>
           </div>
         )}
+
+        <GuideDownloadsSection
+          items={allDownloads}
+          showSourceGuideLink={true}
+        />
       </div>
     </div>
   );

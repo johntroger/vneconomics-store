@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  Download,
   ExternalLink,
   GraduationCap,
   LifeBuoy,
@@ -28,6 +29,7 @@ import { GuideCopyButton } from '../components/guides/GuideCopyButton';
 import { GuideSlideViewer } from '../components/guides/GuideSlideViewer';
 import { PromptStepCard } from '../components/guides/PromptStepCard';
 import { ClassroomSupportPanel } from '../components/guides/ClassroomSupportPanel';
+import { GuideDownloadsSection } from '../components/guides/GuideDownloadsSection';
 
 export const GuideDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -225,6 +227,7 @@ export const GuideDetailPage: React.FC = () => {
     ...(guide.supportsClassroomMode && classroomMode && guide.classroomSupport
       ? [{ id: 'ho-tro-lop-hoc', label: 'Hỗ trợ sinh viên trên lớp' }]
       : []),
+    ...(guide.downloads?.length ? [{ id: 'tai-lieu-tai-ve', label: 'Tải tài liệu PDF' }] : []),
   ];
 
   return (
@@ -344,6 +347,16 @@ export const GuideDetailPage: React.FC = () => {
                   <Presentation className="w-4 h-4" />
                   <span>{showSlides ? 'Ẩn Slide tóm tắt' : `Xem Slide tóm tắt (${guide.slides.length})`}</span>
                 </button>
+              )}
+
+              {guide.downloads && guide.downloads.length > 0 && (
+                <a
+                  href="#tai-lieu-tai-ve"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Tải bộ PDF ({guide.downloads.length})</span>
+                </a>
               )}
 
               <button
@@ -744,6 +757,10 @@ export const GuideDetailPage: React.FC = () => {
                   ))}
                 </div>
               </section>
+            )}
+
+            {guide.downloads && guide.downloads.length > 0 && (
+              <GuideDownloadsSection items={guide.downloads} />
             )}
 
             {/* Editorial Verification Note */}

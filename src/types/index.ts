@@ -136,6 +136,15 @@ export interface Guide {
     threeTiers: { tier: string; limit: string; action: string }[];
     submissionChecklist: string[];
   };
+  downloads?: {
+    title: string;
+    description: string;
+    fileName: string;
+    url: string;
+    sizeLabel: string;
+    format: 'PDF';
+    pagesLabel: string;
+  }[];
   validationNote?: string;
 }
 
