@@ -105,6 +105,63 @@ async function main() {
   const total = resources.length.toLocaleString('vi-VN');
   let count = 0;
 
+  // 0. Trang chủ "/" -> dist/_pre/index.html (.htaccess phục vụ cho URL gốc)
+  {
+    const groups = categories
+      .map((c) => ({ c, items: byStars.filter((r) => r.category === c.name) }))
+      .filter((g) => g.items.length);
+    const domains = DOMAIN_OPTIONS.map((d) => ({
+      d,
+      count: resources.filter((r) => classifyResourceDomains(r).domains.includes(d.key)).length,
+    })).filter((x) => x.count);
+    const title = `VibeLab Việt — Thư viện ${total} công cụ số, AI và mã nguồn mở có biên tập`;
+    const description = `Tra cứu ${total} công cụ AI, phần mềm mã nguồn mở và công cụ số cho văn phòng, marketing, dữ liệu, nghiên cứu. Tóm tắt tiếng Việt, ghi rõ giấy phép, điều kiện cài đặt và dẫn về kho gốc.`;
+    const body = `${nav}<main><h1>Tìm đúng công cụ. Hiểu trước khi dùng.</h1>
+<p>${total} công cụ AI và phần mềm mã nguồn mở, mỗi công cụ có tóm tắt tiếng Việt về công dụng, giấy phép, điều kiện cài đặt và link về kho gốc của tác giả.</p>
+<form action="/tai-nguyen" method="get" role="search"><label>Tìm công cụ <input type="search" name="q" /></label> <button type="submit">Tìm</button></form>
+<section><h2>Chọn theo nhu cầu</h2><ul>${groups
+      .map((g) => `<li><a href="/danh-muc/${g.c.slug}">${esc(g.c.name)}</a> (${g.items.length} công cụ): ${esc(g.c.description)} Tiêu biểu: ${g.items.slice(0, 3).map((r) => `<a href="/san-pham/${r.slug}">${esc(shortName(r.title))}</a>`).join(', ')}.</li>`)
+      .join('')}</ul></section>
+<section><h2>Công cụ theo ngành nghề</h2><ul>${domains.map(({ d, count }) => `<li><a href="/linh-vuc/${d.slug}">${esc(d.name)}</a> (${count} công cụ)</li>`).join('')}</ul></section>
+<section><h2>Công cụ nhiều sao GitHub nhất</h2><ul>${byStars.slice(0, 24).map(toolLink).join('')}</ul></section>
+<section><h2>VibeLab biên tập mỗi công cụ thế nào</h2><ol><li>Chọn từ nguồn gốc: chỉ đưa vào công cụ có kho mã nguồn hoặc trang chính thức của tác giả.</li><li>Tóm tắt bằng tiếng Việt: công dụng, đối tượng phù hợp, cách cài và giới hạn.</li><li>Ghi rõ điều kiện: giấy phép, nền tảng, phần cứng, chi phí.</li><li>Theo dõi tình trạng: số sao, ngày cập nhật mã lấy từ GitHub.</li></ol><p><a href="/tieu-chi">Đọc tiêu chí biên tập</a> · <a href="/huong-dan">Hướng dẫn thực hành</a></p></section>
+</main>`;
+    write(
+      'index',
+      render(template, {
+        title,
+        description,
+        canonical: `${SITE}/`,
+        modified: latest,
+        schemas: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'VibeLab Việt',
+            alternateName: 'VNEconomics Store',
+            url: `${SITE}/`,
+            inLanguage: 'vi-VN',
+            publisher: { '@type': 'Organization', name: 'VNEconomics', url: 'https://vneconomics.com/' },
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: `${SITE}/tai-nguyen?q={search_term_string}`,
+              'query-input': 'required name=search_term_string',
+            },
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'VNEconomics',
+            url: 'https://vneconomics.com/',
+            logo: OG_IMAGE,
+          },
+        ],
+        body,
+      })
+    );
+    count++;
+  }
+
   // 1. /tai-nguyen
   {
     const groups = categories

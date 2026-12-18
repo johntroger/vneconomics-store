@@ -5,6 +5,7 @@ import { ProductCard } from '../components/ProductCard';
 import { ResourceDetailModal } from '../components/ResourceDetailModal';
 import { FilterSidebar } from '../components/catalog/FilterSidebar';
 import { CatalogToolbar } from '../components/catalog/CatalogToolbar';
+import { UseCaseChips } from '../components/catalog/UseCaseChips';
 import { SmartPagination } from '../components/catalog/SmartPagination';
 import { ProductListRow } from '../components/catalog/ProductListRow';
 import { CompareDrawer } from '../components/catalog/CompareDrawer';
@@ -206,8 +207,8 @@ export const CategoryPage: React.FC = () => {
               </div>
               <div className="w-px h-8 bg-slate-200" />
               <div className="text-center px-2">
-                <div className="text-lg font-black text-amber-600">5.0 ★</div>
-                <div className="text-[10px] uppercase text-ink-500 font-bold">Thẩm định</div>
+                <div className="text-lg font-black text-emerald-600">{facetCounts.activity['6m']}</div>
+                <div className="text-[10px] uppercase text-ink-500 font-bold" title="Số công cụ có cập nhật mã nguồn trên GitHub trong 6 tháng gần nhất">Còn cập nhật</div>
               </div>
             </div>
           </div>
@@ -271,6 +272,14 @@ export const CategoryPage: React.FC = () => {
 
           {/* RIGHT CONTENT */}
           <main className="flex-1 min-w-0 w-full space-y-4">
+            {(category.name === 'Marketing, CRM và chăm sóc khách hàng') && (
+              <UseCaseChips
+                selected={state.useCases}
+                counts={facetCounts.useCases}
+                onToggle={(key) => toggleArrayItem('useCases', key)}
+                onClear={() => updateState({ useCases: [] })}
+              />
+            )}
             <CatalogToolbar
               state={state}
               totalResults={filteredItems.length}

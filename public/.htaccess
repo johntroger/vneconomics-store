@@ -31,6 +31,10 @@
   RewriteRule ^ _pre%{REQUEST_URI}.html [L]
   # ===== Hết phần sàn công cụ =====
 
+  # Trang chủ: HTML prerender có nội dung thật (dist/_pre/index.html) thay cho #root rỗng
+  RewriteCond %{DOCUMENT_ROOT}/_pre/index.html -f
+  RewriteRule ^$ _pre/index.html [L]
+
   # SPA Routing: Route non-existing files/directories to index.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

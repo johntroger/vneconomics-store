@@ -66,7 +66,7 @@ export function scoreEnrichedResource(enriched: EnrichedResource, query: string)
   const normReq = normalizeVietnamese(item.requirements);
   const normRepo = normalizeVietnamese(item.repo_id);
   const normSlug = normalizeVietnamese(item.slug);
-  const normMeta = `${normTitle} ${normExcerpt} ${normCategory} ${normNeed} ${normReq} ${normRepo} ${normSlug} ${enriched.subTags.join(' ')} ${enriched.platforms.join(' ')} ${enriched.languages.join(' ')} ${enriched.licenseShort.toLowerCase()}`;
+  const normMeta = `${normTitle} ${normExcerpt} ${normCategory} ${normNeed} ${normReq} ${normRepo} ${normSlug} ${enriched.subTags.join(' ')} ${enriched.platforms.join(' ')} ${enriched.languages.join(' ')} ${enriched.topics.join(' ').replace(/-/g, ' ')} ${enriched.licenseShort.toLowerCase()}`;
 
   let score = 0;
 

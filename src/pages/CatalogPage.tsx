@@ -7,6 +7,7 @@ import { FilterSidebar } from '../components/catalog/FilterSidebar';
 import { DomainPillsBar } from '../components/catalog/DomainPillsBar';
 import { QuickPresetsBar } from '../components/catalog/QuickPresetsBar';
 import { CatalogToolbar } from '../components/catalog/CatalogToolbar';
+import { UseCaseChips } from '../components/catalog/UseCaseChips';
 import { SmartPagination } from '../components/catalog/SmartPagination';
 import { ProductListRow } from '../components/catalog/ProductListRow';
 import { CompareDrawer } from '../components/catalog/CompareDrawer';
@@ -189,6 +190,14 @@ export const CatalogPage: React.FC = () => {
             <QuickPresetsBar state={state} onApplyPreset={applyPreset} />
 
             {/* Toolbar: Instant Search, Sort, View Mode, Per Page, Active Chips */}
+            {(state.domain === 'marketing-ban-hang' || state.category === 'Marketing, CRM và chăm sóc khách hàng') && (
+              <UseCaseChips
+                selected={state.useCases}
+                counts={facetCounts.useCases}
+                onToggle={(key) => toggleArrayItem('useCases', key)}
+                onClear={() => updateState({ useCases: [] })}
+              />
+            )}
             <CatalogToolbar
               state={state}
               totalResults={filteredItems.length}

@@ -1,21 +1,44 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { HomePage } from './pages/HomePage';
-import { CatalogPage } from './pages/CatalogPage';
-import { CategoryPage } from './pages/CategoryPage';
-import { DomainPage } from './pages/DomainPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { GuidesPage } from './pages/GuidesPage';
-import { GuideDetailPage } from './pages/GuideDetailPage';
-import { CriteriaPage } from './pages/CriteriaPage';
-import { FounderPage } from './pages/FounderPage';
 import { Search, X, Star, BookOpen } from 'lucide-react';
 import { resources } from './data/resources';
 import { guides } from './data/guides';
 import { searchResources } from './utils/search';
+
+import { lazyPage } from './utils/lazyPage';
+
+// Mỗi trang là một chunk riêng, chỉ tải khi người dùng mở trang đó (React.lazy)
+const HomePage = lazyPage(() => import('./pages/HomePage'), 'HomePage');
+const CatalogPage = lazyPage(() => import('./pages/CatalogPage'), 'CatalogPage');
+const CategoryPage = lazyPage(() => import('./pages/CategoryPage'), 'CategoryPage');
+const DomainPage = lazyPage(() => import('./pages/DomainPage'), 'DomainPage');
+const ProductDetailPage = lazyPage(() => import('./pages/ProductDetailPage'), 'ProductDetailPage');
+const GuidesPage = lazyPage(() => import('./pages/GuidesPage'), 'GuidesPage');
+const GuideDetailPage = lazyPage(() => import('./pages/GuideDetailPage'), 'GuideDetailPage');
+const CriteriaPage = lazyPage(() => import('./pages/CriteriaPage'), 'CriteriaPage');
+const FounderPage = lazyPage(() => import('./pages/FounderPage'), 'FounderPage');
+
+/** Tải trước chunk của trang đang mở, gọi trong main.tsx trước lần render đầu. */
+export function preloadRoute(pathname: string): Promise<unknown> {
+  const p = pathname.replace(/\/+$/, '') || '/';
+  if (p === '/tai-nguyen') return CatalogPage.preload();
+  if (/^\/(san-pham|tai-nguyen)\/[^/]+$/.test(p)) return ProductDetailPage.preload();
+  if (p.startsWith('/danh-muc/')) return CategoryPage.preload();
+  if (p.startsWith('/linh-vuc/')) return DomainPage.preload();
+  if (p === '/huong-dan') return GuidesPage.preload();
+  if (p.startsWith('/huong-dan/')) return GuideDetailPage.preload();
+  if (p === '/tieu-chi') return CriteriaPage.preload();
+  if (p === '/founder') return FounderPage.preload();
+  return HomePage.preload();
+}
+
+function PageFallback() {
+  return <div className="min-h-[70vh]" aria-busy="true" />;
+}
+
 
 // Scroll to top on route change & track page view in Google Analytics
 function ScrollToTop() {
@@ -182,6 +205,7 @@ export function App() {
         <div className="flex flex-col min-h-screen">
           <Navbar onOpenSearch={() => setSearchOpen(true)} />
           <main className="flex-grow">
+            <Suspense fallback={<PageFallback />}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/tai-nguyen" element={<CatalogPage />} />
@@ -208,6 +232,7 @@ export function App() {
 
               <Route path="*" element={<HomePage />} />
             </Routes>
+            </Suspense>
           </main>
           <Footer />
           <QuickSearchDialog 

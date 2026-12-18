@@ -11,7 +11,9 @@ import {
 import { CatalogFilterState, SortMode, ViewMode } from '../../hooks/useResourceCatalog';
 import {
   PLATFORM_OPTIONS,
-  LANGUAGE_OPTIONS,
+  ACTIVITY_OPTIONS,
+  USE_CASE_OPTIONS,
+  languageLabel,
   LICENSE_OPTIONS,
   HARDWARE_OPTIONS,
   SUBTAG_OPTIONS,
@@ -26,7 +28,7 @@ interface CatalogToolbarProps {
   lockedCategoryName?: string;
   lockedDomainName?: string;
   onUpdateState: (patch: Partial<CatalogFilterState>, resetPage?: boolean, replace?: boolean) => void;
-  onToggleArrayItem: <K extends 'platforms' | 'languages' | 'licenses' | 'subTags'>(
+  onToggleArrayItem: <K extends 'platforms' | 'languages' | 'licenses' | 'subTags' | 'useCases'>(
     key: K,
     value: CatalogFilterState[K][number]
   ) => void;
@@ -50,7 +52,8 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
   const sortOptions: { key: SortMode; label: string; show?: boolean }[] = [
     { key: 'relevance', label: 'Phù hợp nhất', show: Boolean(state.q.trim()) },
     { key: 'stars', label: 'Nhiều sao nhất', show: true },
-    { key: 'latest', label: 'Mới cập nhật', show: true },
+    { key: 'updated', label: 'Mới cập nhật mã (GitHub)', show: true },
+    { key: 'latest', label: 'Mới biên tập', show: true },
     { key: 'name', label: 'Tên A–Z', show: true },
   ];
 
@@ -132,7 +135,22 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
       {/* Sort Bar + Per Page + Mini Pagination */}
       <div className="bg-slate-200/70 p-2.5 sm:p-3 rounded-lg flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <span className="text-ink-600 font-medium mr-1">Sắp xếp:</span>
+          <label htmlFor="catalog-sort-mobile" className="text-ink-600 font-medium mr-1">Sắp xếp:</label>
+          {/* Điện thoại: dùng ô chọn cho gọn, tránh 4 nút chiếm 3 hàng */}
+          <select
+            id="catalog-sort-mobile"
+            value={state.sort}
+            onChange={(e) => onUpdateState({ sort: e.target.value as SortMode }, true)}
+            className="sm:hidden bg-white border border-slate-300 rounded px-2 py-1.5 text-xs font-semibold text-ink-800 focus:outline-none focus:border-brand-600"
+          >
+            {sortOptions
+              .filter((o) => o.show)
+              .map((opt) => (
+                <option key={opt.key} value={opt.key}>
+                  {opt.label}
+                </option>
+              ))}
+          </select>
           {sortOptions
             .filter((o) => o.show)
             .map((opt) => (
@@ -140,7 +158,7 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
                 key={opt.key}
                 type="button"
                 onClick={() => onUpdateState({ sort: opt.key }, true)}
-                className={`px-3 py-1.5 rounded font-semibold shadow-2xs transition-all ${
+                className={`hidden sm:inline-block px-3 py-1.5 rounded font-semibold shadow-2xs transition-all ${
                   state.sort === opt.key
                     ? 'bg-brand-600 text-white'
                     : 'bg-white text-ink-800 hover:bg-white/90'
@@ -295,11 +313,32 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
               onClick={() => onToggleArrayItem('languages', lang)}
               className="inline-flex items-center gap-1 border border-brand-200 text-brand-700 bg-brand-50 hover:bg-brand-100 px-2 py-0.5 rounded"
             >
-              <span>{labelLookup(LANGUAGE_OPTIONS, lang)}</span>
+              <span>{languageLabel(lang)}</span>
               <X className="w-3 h-3" />
             </button>
           ))}
 
+          {state.activity && (
+            <button
+              type="button"
+              onClick={() => onUpdateState({ activity: '' })}
+              className="inline-flex items-center gap-1 border border-emerald-200 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded"
+            >
+              <span>{labelLookup(ACTIVITY_OPTIONS, state.activity)}</span>
+              <X className="w-3 h-3" />
+            </button>
+          )}
+          {state.useCases.map((uc) => (
+            <button
+              key={uc}
+              type="button"
+              onClick={() => onToggleArrayItem('useCases', uc)}
+              className="inline-flex items-center gap-1 border border-pink-200 text-pink-800 bg-pink-50 hover:bg-pink-100 px-2 py-0.5 rounded"
+            >
+              <span>{labelLookup(USE_CASE_OPTIONS, uc)}</span>
+              <X className="w-3 h-3" />
+            </button>
+          ))}
           {state.minStars > 0 && (
             <button
               type="button"

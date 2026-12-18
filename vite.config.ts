@@ -25,6 +25,10 @@ export default defineConfig({
             if (id.includes('lucide-react')) {
               return 'vendor-icons';
             }
+            // Firebase chỉ được import động (AuthContext, ReviewSection) nên chunk này tải sau
+            if (id.includes('/firebase/') || id.includes('/@firebase/')) {
+              return 'vendor-firebase';
+            }
           }
           if (id.includes('src/data/')) {
             return 'library-database';
