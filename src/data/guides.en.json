@@ -29,7 +29,7 @@
       },
       {
         "title": "Step 5: Push Source Code to GitHub (Public Repo)",
-        "description": "Verify no secret files are exposed, commit in English, and push to the main branch of moc-shop-[MSSV]."
+        "description": "Verify no secret files are exposed, commit in English, and push to the main branch of moc-shop-[STUDENT_ID]."
       },
       {
         "title": "Step 6: Connect Cloud Firestore to Store Real Orders",
@@ -63,7 +63,7 @@
       "Create an empty folder named moc-shop (e.g., D:\\moc-shop), with a path containing no accents, no spaces, and not inside OneDrive.",
       "Run Prompt 1 (tool installation) at home in advance: receive a table showing all 5 tools with version numbers.",
       "Run Prompt 2 (login) at home in advance: agent reports correct GitHub, Vercel, and Gmail account names.",
-      "Prepare your [MSSV] and GitHub account name in your notes to avoid duplicate repo/project names."
+      "Prepare your [STUDENT_ID] and GitHub account name in your notes to avoid duplicate repo/project names."
     ],
     "selfCheckPrompt": {
       "badge": "Self-check 6 items before starting",
@@ -223,7 +223,7 @@
         }
       ],
       "submissionChecklist": [
-        "Public GitHub repository link (moc-shop-[MSSV]) containing all 4 original files.",
+        "Public GitHub repository link (moc-shop-[STUDENT_ID]) containing all 4 original files.",
         "Vercel production website link (.vercel.app) accessible on mobile phones.",
         "Screenshot of the Cloud Firestore Data tab displaying the newly placed sample order."
       ]
@@ -425,7 +425,7 @@
             "fixPrompt": "Move all files to the root directory of the project and delete the empty subfolder"
           },
           {
-            "symptom": "Vietnamese text has font errors, e.g., Cua hang (mojibake)",
+            "symptom": "Vietnamese text has font errors, e.g., broken UTF-8 characters (mojibake)",
             "cause": "Missing UTF-8 character encoding declaration tag.",
             "fix": "Add the UTF-8 meta charset to all files.",
             "fixPrompt": "Add meta charset UTF-8 and save all files using UTF-8"

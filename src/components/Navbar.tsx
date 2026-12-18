@@ -36,7 +36,7 @@ interface NavbarProps {
 const LANG_BUTTONS: { code: SupportedLanguage; flag: string; label: string }[] = [
   { code: 'vi', flag: '🇻🇳', label: 'VI' },
   { code: 'en', flag: '🌐', label: 'EN' },
-  { code: 'zh', flag: '🇨🇳', label: '中文' },
+  { code: 'zh', flag: '🇨🇳', label: 'ZH' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) => {
@@ -142,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                 : 'text-ink-600 hover:text-brand-700 hover:bg-slate-100'
             }`}
           >
-            {btn.flag} {btn.label}
+            {btn.flag} {btn.code === 'zh' && lang === 'zh' ? '中文' : btn.label}
           </button>
         );
       })}
