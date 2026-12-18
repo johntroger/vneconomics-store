@@ -20,10 +20,18 @@ export async function loadCatalogData(root = process.cwd()) {
       `export { resourceSlugAliases } from ${src('src/data/resourceAliases.ts')};`,
       `export { DOMAIN_OPTIONS, classifyResourceDomains } from ${src('src/utils/domainClassifier.ts')};`,
       `export { shortLicense } from ${src('src/utils/license.ts')};`,
+      `export { CATEGORY_TRANSLATIONS, DOMAIN_TRANSLATIONS, NEED_TRANSLATIONS } from ${src('src/core/i18n/taxonomy.ts')};`,
     ].join('\n')
   );
   try {
-    await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error' });
+    await build({
+      entryPoints: [entry],
+      bundle: true,
+      format: 'esm',
+      platform: 'node',
+      outfile: out,
+      logLevel: 'error',
+    });
     return await import(pathToFileURL(out).href);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });

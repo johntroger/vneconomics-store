@@ -15,6 +15,7 @@ import {
 import { GuideStepDetail } from '../../types';
 import { resolveGuideTemplate } from '../../data/guides';
 import { GuideCopyButton } from './GuideCopyButton';
+import { useTranslation } from '../../core/i18n';
 
 interface PromptStepCardProps {
   step: GuideStepDetail;
@@ -35,6 +36,7 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
   mssv,
   projectPrefix,
 }) => {
+  const { tx } = useTranslation();
   const [troubleOpen, setTroubleOpen] = useState(false);
 
   const resolvedPrompt = step.promptTemplate
@@ -44,16 +46,28 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
   const targetMeta =
     step.targetInput === 'powershell'
       ? {
-          label: 'Dán vào PowerShell (Không dán vào AI)',
+          label: tx({
+            vi: 'Dán vào PowerShell (Không dán vào AI)',
+            en: 'Paste into PowerShell (Not AI chat)',
+            zh: '粘贴到 PowerShell（请勿粘贴进 AI 对话框）',
+          }),
           badgeClass: 'bg-slate-900 text-white',
         }
       : step.targetInput === 'manual'
       ? {
-          label: 'Thao tác trực tiếp trên máy / trình duyệt',
+          label: tx({
+            vi: 'Thao tác trực tiếp trên máy / trình duyệt',
+            en: 'Perform manually on PC / browser',
+            zh: '直接在电脑或浏览器中手动操作',
+          }),
           badgeClass: 'bg-amber-100 text-amber-900 border border-amber-300',
         }
       : {
-          label: 'Dán vào ô chat Agent (Antigravity / AI)',
+          label: tx({
+            vi: 'Dán vào ô chat Agent (Antigravity / AI)',
+            en: 'Paste into Agent Chat (Antigravity / AI)',
+            zh: '粘贴到 Agent 对话框 (Antigravity / AI)',
+          }),
           badgeClass: 'bg-support-50 text-support-700 border border-support-100',
         };
 
@@ -69,7 +83,11 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-2.5 py-0.5 rounded-md bg-brand-600 text-white text-xs font-bold">
-              Bước {step.stepNumber}
+              {tx({
+                vi: `Bước ${step.stepNumber}`,
+                en: `Step ${step.stepNumber}`,
+                zh: `步骤 ${step.stepNumber}`,
+              })}
             </span>
             <span className="text-xs font-semibold text-ink-500">{step.phase}</span>
             <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-semibold ${targetMeta.badgeClass}`}>
@@ -89,7 +107,11 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
           }`}
         >
           {isDone ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}
-          <span>{isDone ? 'Đã xong bước này' : 'Đánh dấu đã xong'}</span>
+          <span>
+            {isDone
+              ? tx({ vi: 'Đã xong bước này', en: 'Step completed', zh: '已完成此步' })
+              : tx({ vi: 'Đánh dấu đã xong', en: 'Mark as done', zh: '标记为已完成' })}
+          </span>
         </button>
       </div>
 
@@ -100,7 +122,7 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <Terminal className="w-3.5 h-3.5 text-amber-400" />
               <span className="text-xs font-semibold text-slate-200">
-                {step.promptTitle || 'Nội dung sao chép'}
+                {step.promptTitle || tx({ vi: 'Nội dung sao chép', en: 'Prompt to copy', zh: '可复制内容' })}
               </span>
               {step.formulaTags && (
                 <div className="hidden sm:flex items-center gap-1 ml-1">
@@ -117,7 +139,7 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
             </div>
             <GuideCopyButton
               text={resolvedPrompt}
-              label="Copy nguyên văn"
+              label={tx({ vi: 'Copy nguyên văn', en: 'Copy exact text', zh: '一键复制原文' })}
               className="no-print"
             />
           </div>
@@ -127,12 +149,12 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
         </div>
       )}
 
-      {/* 4 Signals Grid (Gõ · Agent · Bạn · Thấy) */}
+      {/* 4 Signals Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="p-3.5 rounded-xl bg-brand-50/60 border border-brand-200/80 space-y-1">
           <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-brand-800">
             <Terminal className="w-3.5 h-3.5" />
-            <span>1. Gõ / Chuẩn bị</span>
+            <span>{tx({ vi: '1. Gõ / Chuẩn bị', en: '1. Input / Prep', zh: '1. 输入 / 准备' })}</span>
           </div>
           <p className="text-xs text-ink-700 leading-relaxed">{step.inputSummary}</p>
         </div>
@@ -140,7 +162,7 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
         <div className="p-3.5 rounded-xl bg-support-50/70 border border-support-100 space-y-1">
           <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-support-700">
             <Bot className="w-3.5 h-3.5" />
-            <span>2. Agent sẽ làm</span>
+            <span>{tx({ vi: '2. Agent sẽ làm', en: '2. Agent Actions', zh: '2. Agent 执行' })}</span>
           </div>
           <p className="text-xs text-ink-700 leading-relaxed">{step.agentActions}</p>
         </div>
@@ -148,7 +170,7 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
         <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1">
           <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-amber-800">
             <MousePointerClick className="w-3.5 h-3.5" />
-            <span>3. Bạn thao tác</span>
+            <span>{tx({ vi: '3. Bạn thao tác', en: '3. Your Actions', zh: '3. 人工确认' })}</span>
           </div>
           <p className="text-xs text-ink-700 leading-relaxed">{step.humanActions}</p>
         </div>
@@ -156,7 +178,7 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
         <div className="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-1">
           <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wide text-emerald-800">
             <Eye className="w-3.5 h-3.5" />
-            <span>4. Xong khi thấy</span>
+            <span>{tx({ vi: '4. Xong khi thấy', en: '4. Done Signal', zh: '4. 完成标志' })}</span>
           </div>
           <p className="text-xs text-ink-700 leading-relaxed">{step.doneSignal}</p>
         </div>
@@ -165,7 +187,9 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
       {/* Commands Seen */}
       {step.commandsSeen && step.commandsSeen.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-500">
-          <span className="font-semibold text-ink-700">Lệnh sẽ thấy:</span>
+          <span className="font-semibold text-ink-700">
+            {tx({ vi: 'Lệnh sẽ thấy:', en: 'Commands seen:', zh: '将会看到的命令:' })}
+          </span>
           {step.commandsSeen.map((cmd) => (
             <code
               key={cmd}
@@ -182,7 +206,7 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
         <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 flex items-start gap-2.5">
           <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            <strong>Lưu ý an toàn:</strong> {step.safetyAlert}
+            <strong>{tx({ vi: 'Lưu ý an toàn:', en: 'Safety Note:', zh: '安全提示:' })}</strong> {step.safetyAlert}
           </p>
         </div>
       )}
@@ -197,8 +221,11 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
           >
             <Wrench className="w-3.5 h-3.5 text-amber-600" />
             <span>
-              Kẹt ở bước {step.stepNumber}? Xem {step.troubleshooting?.length || 0} lỗi hay gặp &
-              Lối thoát dự phòng
+              {tx({
+                vi: `Kẹt ở bước ${step.stepNumber}? Xem ${step.troubleshooting?.length || 0} lỗi hay gặp & Lối thoát dự phòng`,
+                en: `Stuck at step ${step.stepNumber}? View ${step.troubleshooting?.length || 0} common fixes & Fallback route`,
+                zh: `卡在步骤 ${step.stepNumber}？查看 ${step.troubleshooting?.length || 0} 个常见排错与备用方案`,
+              })}
             </span>
             {troubleOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
@@ -209,9 +236,15 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
                 <table className="w-full text-left text-xs border-collapse">
                   <thead className="bg-slate-50 text-ink-700 border-b border-slate-200">
                     <tr>
-                      <th className="p-3 font-bold">Bạn thấy (Giữ chữ tiếng Anh gốc)</th>
-                      <th className="p-3 font-bold">Nguyên nhân</th>
-                      <th className="p-3 font-bold">Cách gỡ</th>
+                      <th className="p-3 font-bold">
+                        {tx({
+                          vi: 'Bạn thấy (Giữ chữ tiếng Anh gốc)',
+                          en: 'Symptom (Exact Error)',
+                          zh: '报错现象（保留英文原文）',
+                        })}
+                      </th>
+                      <th className="p-3 font-bold">{tx({ vi: 'Nguyên nhân', en: 'Cause', zh: '原因' })}</th>
+                      <th className="p-3 font-bold">{tx({ vi: 'Cách gỡ', en: 'Fix', zh: '解决方法' })}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -227,10 +260,12 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
                             <p>{err.fix}</p>
                             {resolvedFix && (
                               <div className="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-lg border border-slate-200">
-                                <code className="font-mono text-[11px] text-ink-900">
-                                  “{resolvedFix}”
-                                </code>
-                                <GuideCopyButton text={resolvedFix} label="Copy" className="no-print shrink-0" />
+                                <code className="font-mono text-[11px] text-ink-900">“{resolvedFix}”</code>
+                                <GuideCopyButton
+                                  text={resolvedFix}
+                                  label={tx({ vi: 'Copy', en: 'Copy', zh: '复制' })}
+                                  className="no-print shrink-0"
+                                />
                               </div>
                             )}
                           </td>
@@ -246,13 +281,21 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
               <div className="p-4 rounded-xl bg-amber-50/80 border border-amber-200 text-xs space-y-2">
                 <div className="flex items-center gap-2 font-bold text-amber-900">
                   <LifeBuoy className="w-4 h-4 text-amber-700" />
-                  <span>Lối thoát dự phòng (Đi vòng để không bị bỏ lại)</span>
+                  <span>
+                    {tx({
+                      vi: 'Lối thoát dự phòng (Đi vòng để không bị bỏ lại)',
+                      en: 'Fallback Route (Keep moving without getting blocked)',
+                      zh: '备用方案（绕过障碍继续推进）',
+                    })}
+                  </span>
                 </div>
                 <p className="text-ink-800 leading-relaxed">
-                  <strong>Cách đi vòng:</strong> {resolveGuideTemplate(step.fallbackRoute.action, { classroomMode, mssv, projectPrefix })}
+                  <strong>{tx({ vi: 'Cách đi vòng:', en: 'Workaround:', zh: '替代做法:' })}</strong>{' '}
+                  {resolveGuideTemplate(step.fallbackRoute.action, { classroomMode, mssv, projectPrefix })}
                 </p>
                 <p className="text-ink-600">
-                  <strong>Đánh đổi:</strong> {step.fallbackRoute.tradeoff}
+                  <strong>{tx({ vi: 'Đánh đổi:', en: 'Tradeoff:', zh: '权衡说明:' })}</strong>{' '}
+                  {step.fallbackRoute.tradeoff}
                 </p>
                 {step.fallbackRoute.prompt && (
                   <div className="flex items-center justify-between gap-2 bg-white p-2.5 rounded-lg border border-amber-200">
@@ -261,7 +304,7 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
                     </code>
                     <GuideCopyButton
                       text={resolveGuideTemplate(step.fallbackRoute.prompt, { classroomMode, mssv, projectPrefix })}
-                      label="Copy"
+                      label={tx({ vi: 'Copy', en: 'Copy', zh: '复制' })}
                       className="no-print shrink-0"
                     />
                   </div>

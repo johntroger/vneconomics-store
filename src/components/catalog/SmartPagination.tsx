@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTranslation } from '../../core/i18n';
 
 interface SmartPaginationProps {
   currentPage: number;
@@ -29,6 +30,8 @@ export const SmartPagination: React.FC<SmartPaginationProps> = ({
   totalPages,
   onPageChange,
 }) => {
+  const { tx } = useTranslation();
+
   if (totalPages <= 1) return null;
 
   const pages = buildPageList(currentPage, totalPages);
@@ -39,7 +42,10 @@ export const SmartPagination: React.FC<SmartPaginationProps> = ({
   };
 
   return (
-    <nav aria-label="Phân trang kết quả" className="py-8 flex items-center justify-center gap-1.5 flex-wrap">
+    <nav
+      aria-label={tx({ vi: 'Phân trang kết quả', en: 'Pagination', zh: '分页导航' })}
+      className="py-8 flex items-center justify-center gap-1.5 flex-wrap"
+    >
       <button
         type="button"
         disabled={currentPage <= 1}
@@ -47,7 +53,7 @@ export const SmartPagination: React.FC<SmartPaginationProps> = ({
         className="h-9 px-2.5 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 text-xs font-semibold"
       >
         <ChevronLeft className="w-4 h-4" />
-        <span className="hidden sm:inline">Trước</span>
+        <span className="hidden sm:inline">{tx({ vi: 'Trước', en: 'Prev', zh: '上一页' })}</span>
       </button>
 
       {pages.map((entry, idx) =>
@@ -78,7 +84,7 @@ export const SmartPagination: React.FC<SmartPaginationProps> = ({
         onClick={() => goTo(Math.min(totalPages, currentPage + 1))}
         className="h-9 px-2.5 border border-slate-300 bg-white text-ink-600 rounded-lg hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 text-xs font-semibold"
       >
-        <span className="hidden sm:inline">Sau</span>
+        <span className="hidden sm:inline">{tx({ vi: 'Sau', en: 'Next', zh: '下一页' })}</span>
         <ChevronRight className="w-4 h-4" />
       </button>
     </nav>

@@ -23,6 +23,8 @@ import {
 } from '../utils/facetExtractor';
 import { DomainKey, DOMAIN_OPTIONS } from '../utils/domainClassifier';
 import { scoreEnrichedResource } from '../utils/search';
+import { shortLicense } from '../utils/license';
+import { useTranslation, localizeResource, getLocaleCode } from '../core/i18n';
 
 export type SortMode = 'relevance' | 'stars' | 'updated' | 'latest' | 'name';
 export type ViewMode = 'grid' | 'list';
@@ -127,8 +129,20 @@ export interface UseResourceCatalogOptions {
 export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
   const { lockedCategoryName, lockedDomainKey } = options;
   const [searchParams, setSearchParams] = useSearchParams();
+  const { lang, dataRev } = useTranslation();
 
-  const enrichedAll = useMemo(() => getEnrichedResources(resources), []);
+  const baseEnrichedAll = useMemo(() => getEnrichedResources(resources), []);
+  const enrichedAll = useMemo(() => {
+    if (lang === 'vi') return baseEnrichedAll;
+    return baseEnrichedAll.map((item) => {
+      const loc = localizeResource(item.resource, lang);
+      return {
+        ...item,
+        resource: loc,
+        licenseShort: shortLicense(loc.license, lang),
+      };
+    });
+  }, [baseEnrichedAll, lang, dataRev]);
 
   // Parse state from URLSearchParams
   const state = useMemo<CatalogFilterState>(() => {
@@ -374,7 +388,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
         return b.resource.id - a.resource.id;
       }
       if (state.sort === 'name') {
-        return a.resource.title.localeCompare(b.resource.title, 'vi');
+        return a.resource.title.localeCompare(b.resource.title, getLocaleCode(lang));
       }
       // Default 'stars'
       return (b.resource.stars || 0) - (a.resource.stars || 0);

@@ -1,16 +1,17 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  collection, 
-  query, 
-  where, 
-  onSnapshot, 
-  addDoc, 
+import {
+  collection,
+  query,
+  where,
+  onSnapshot,
+  addDoc,
   serverTimestamp,
-  Timestamp 
+  Timestamp,
 } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { useAuth } from '../context/AuthContext';
-import { Star, MessageSquare, Send, CheckCircle2, User as UserIcon, LogIn, AlertCircle } from 'lucide-react';
+import { Star, MessageSquare, Send, CheckCircle2, LogIn, AlertCircle } from 'lucide-react';
+import { useTranslation, getLocaleCode } from '../core/i18n';
 
 interface Review {
   id: string;
@@ -30,6 +31,7 @@ interface ReviewSectionProps {
 
 export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, productTitle }) => {
   const { user, signInWithGoogle } = useAuth();
+  const { lang, tx } = useTranslation();
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedRating, setSelectedRating] = useState<number>(5);
@@ -39,56 +41,62 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Real-time listener for reviews (Single field query - NO composite index required)
   useEffect(() => {
     setLoading(true);
     setErrorMessage(null);
 
     try {
       const reviewsRef = collection(db, 'reviews');
-      const q = query(
-        reviewsRef,
-        where('productSlug', '==', productSlug)
-      );
+      const q = query(reviewsRef, where('productSlug', '==', productSlug));
 
-      const unsubscribe = onSnapshot(q, (snapshot) => {
-        const items: Review[] = [];
-        snapshot.forEach((doc) => {
-          const data = doc.data();
-          items.push({
-            id: doc.id,
-            productSlug: data.productSlug,
-            userId: data.userId,
-            userName: data.userName || 'Người dùng ẩn danh',
-            userAvatar: data.userAvatar || '',
-            rating: data.rating || 5,
-            comment: data.comment || '',
-            createdAt: data.createdAt || null,
+      const unsubscribe = onSnapshot(
+        q,
+        (snapshot) => {
+          const items: Review[] = [];
+          snapshot.forEach((doc) => {
+            const data = doc.data();
+            items.push({
+              id: doc.id,
+              productSlug: data.productSlug,
+              userId: data.userId,
+              userName: data.userName || tx({ vi: 'Người dùng ẩn danh', en: 'Anonymous User', zh: '匿名用户' }),
+              userAvatar: data.userAvatar || '',
+              rating: data.rating || 5,
+              comment: data.comment || '',
+              createdAt: data.createdAt || null,
+            });
           });
-        });
 
-        // Client-side sort by createdAt desc (Safest, avoids Firestore index errors)
-        items.sort((a, b) => {
-          const tA = a.createdAt?.toMillis ? a.createdAt.toMillis() : ((a.createdAt as any)?.seconds ? (a.createdAt as any).seconds * 1000 : 0);
-          const tB = b.createdAt?.toMillis ? b.createdAt.toMillis() : ((b.createdAt as any)?.seconds ? (b.createdAt as any).seconds * 1000 : 0);
-          return tB - tA;
-        });
+          items.sort((a, b) => {
+            const tA = a.createdAt?.toMillis
+              ? a.createdAt.toMillis()
+              : (a.createdAt as any)?.seconds
+              ? (a.createdAt as any).seconds * 1000
+              : 0;
+            const tB = b.createdAt?.toMillis
+              ? b.createdAt.toMillis()
+              : (b.createdAt as any)?.seconds
+              ? (b.createdAt as any).seconds * 1000
+              : 0;
+            return tB - tA;
+          });
 
-        setReviews(items);
-        setLoading(false);
-      }, (error) => {
-        console.warn('Firestore reviews fetch notice:', error.message);
-        setLoading(false);
-      });
+          setReviews(items);
+          setLoading(false);
+        },
+        (error) => {
+          console.warn('Firestore reviews fetch notice:', error.message);
+          setLoading(false);
+        }
+      );
 
       return () => unsubscribe();
     } catch (err: any) {
       console.warn('Firestore setup error:', err);
       setLoading(false);
     }
-  }, [productSlug]);
+  }, [productSlug, lang]);
 
-  // Average Rating
   const averageRating = useMemo(() => {
     if (reviews.length === 0) return 5.0;
     const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
@@ -96,11 +104,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
   }, [reviews]);
 
   const ratingDescriptions: { [key: number]: string } = {
-    1: 'Rất tệ — Chưa đáp ứng nhu cầu',
-    2: 'Tạm ổn — Còn nhiều hạn chế',
-    3: 'Khá tốt — Dùng ổn định',
-    4: 'Rất tốt — Đúng như mong đợi',
-    5: 'Tuyệt vời — Rất đáng sử dụng!'
+    1: tx({ vi: 'Rất tệ — Chưa đáp ứng nhu cầu', en: 'Poor — Did not meet needs', zh: '很差 — 未满足需求' }),
+    2: tx({ vi: 'Tạm ổn — Còn nhiều hạn chế', en: 'Fair — Notable limitations', zh: '一般 — 仍有较多限制' }),
+    3: tx({ vi: 'Khá tốt — Dùng ổn định', en: 'Good — Works reliably', zh: '较好 — 运行稳定' }),
+    4: tx({ vi: 'Rất tốt — Đúng như mong đợi', en: 'Very Good — Works as expected', zh: '很好 — 符合预期' }),
+    5: tx({ vi: 'Tuyệt vời — Rất đáng sử dụng!', en: 'Excellent — Highly recommended!', zh: '极佳 — 非常值得使用！' }),
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -113,7 +121,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
     }
 
     if (!commentText.trim()) {
-      alert('Vui lòng nhập nội dung đánh giá của bạn.');
+      alert(tx({ vi: 'Vui lòng nhập nội dung đánh giá của bạn.', en: 'Please enter your review comment.', zh: '请输入您的评价内容。' }));
       return;
     }
 
@@ -123,7 +131,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
         productSlug,
         productTitle,
         userId: user.uid,
-        userName: user.displayName || user.email?.split('@')[0] || 'Người dùng Google',
+        userName: user.displayName || user.email?.split('@')[0] || tx({ vi: 'Người dùng Google', en: 'Google User', zh: 'Google 用户' }),
         userAvatar: user.photoURL || '',
         rating: selectedRating,
         comment: commentText.trim(),
@@ -136,9 +144,21 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
     } catch (error: any) {
       console.error('Error adding review:', error);
       if (error.code === 'permission-denied' || error.message?.includes('permission')) {
-        setErrorMessage('Quyền truy cập Firestore chưa được bật: Vui lòng vào Firebase Console > Firestore Database > Rules và dán quy tắc: allow read: if true; allow create: if request.auth != null; rồi bấm Publish.');
+        setErrorMessage(
+          tx({
+            vi: 'Quyền truy cập Firestore chưa được bật: Vui lòng vào Firebase Console > Firestore Database > Rules và bật quyền tạo đánh giá cho người dùng đã đăng nhập.',
+            en: 'Firestore write permission is not enabled yet. Please check Firebase Console > Firestore Database > Rules.',
+            zh: 'Firestore 写入权限尚未开启：请前往 Firebase Console > Firestore Database > Rules 配置授权规则。',
+          })
+        );
       } else {
-        setErrorMessage(`Lỗi gửi đánh giá (${error.code || 'error'}): ${error.message}`);
+        setErrorMessage(
+          tx({
+            vi: `Lỗi gửi đánh giá (${error.code || 'error'}): ${error.message}`,
+            en: `Failed to submit review (${error.code || 'error'}): ${error.message}`,
+            zh: `提交评价失败 (${error.code || 'error'}): ${error.message}`,
+          })
+        );
       }
     } finally {
       setSubmitting(false);
@@ -147,26 +167,29 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
 
   return (
     <section className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8 mt-10">
-      
-      {/* Header Section */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
         <div>
           <div className="flex items-center gap-2">
             <MessageSquare className="w-5 h-5 text-brand-600" />
             <h2 className="text-xl font-bold text-ink-900 tracking-tight">
-              Đánh Giá & Nhận Xét Từ Cộng Đồng
+              {tx({
+                vi: 'Đánh Giá & Nhận Xét Từ Cộng Đồng',
+                en: 'Community Reviews & Notes',
+                zh: '社区评价与实战反馈',
+              })}
             </h2>
           </div>
           <p className="text-xs text-ink-500 mt-1">
-            Chia sẻ trải nghiệm thực tế của bạn khi sử dụng công cụ {productTitle.split(':')[0]}
+            {tx({
+              vi: `Chia sẻ trải nghiệm thực tế của bạn khi sử dụng công cụ ${productTitle.split(/[:：]/)[0]}`,
+              en: `Share your hands-on experience using ${productTitle.split(/[:：]/)[0]}`,
+              zh: `分享您实际使用 ${productTitle.split(/[:：]/)[0]} 的真实体验`,
+            })}
           </p>
         </div>
 
-        {/* Rating Badge */}
         <div className="flex items-center gap-3 bg-amber-50/80 border border-amber-200/80 px-4 py-2 rounded-xl shrink-0">
-          <div className="text-2xl font-black text-amber-600">
-            {averageRating}
-          </div>
+          <div className="text-2xl font-black text-amber-600">{averageRating}</div>
           <div>
             <div className="flex items-center gap-0.5">
               {[1, 2, 3, 4, 5].map((star) => (
@@ -181,27 +204,30 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
               ))}
             </div>
             <div className="text-[11px] font-medium text-ink-500 mt-0.5">
-              {reviews.length} lượt đánh giá thực tế
+              {tx({
+                vi: `${reviews.length} lượt đánh giá thực tế`,
+                en: `${reviews.length} user reviews`,
+                zh: `${reviews.length} 条真实评价`,
+              })}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Review Submission Box */}
       <div className="my-8 p-5 sm:p-6 bg-slate-50/70 border border-slate-200/80 rounded-xl">
         <h3 className="text-sm font-bold text-ink-900 mb-3 flex items-center gap-2">
-          <span>Gửi đánh giá của bạn</span>
+          <span>{tx({ vi: 'Gửi đánh giá của bạn', en: 'Write a review', zh: '提交您的评价' })}</span>
           {user && (
             <span className="text-[11px] font-normal text-ink-500">
-              (Đang đăng nhập với tên <strong>{user.displayName || user.email}</strong>)
+              ({tx({ vi: 'Đang đăng nhập với tên', en: 'Signed in as', zh: '当前登录账号' })}{' '}
+              <strong>{user.displayName || user.email}</strong>)
             </span>
           )}
         </h3>
 
-        {/* Interactive Star Picker */}
         <div className="mb-4">
           <label className="block text-xs font-medium text-ink-700 mb-1.5">
-            Mức độ hài lòng của bạn:
+            {tx({ vi: 'Mức độ hài lòng của bạn:', en: 'Your rating:', zh: '您的评分:' })}
           </label>
           <div className="flex items-center gap-1.5">
             {[1, 2, 3, 4, 5].map((star) => (
@@ -212,7 +238,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
                 onMouseEnter={() => setHoverRating(star)}
                 onMouseLeave={() => setHoverRating(0)}
                 className="p-1 hover:scale-110 transition-transform focus:outline-none"
-                title={`${star} sao`}
+                title={tx({ vi: `${star} sao`, en: `${star} stars`, zh: `${star} 星` })}
               >
                 <Star
                   className={`w-6 h-6 transition-colors ${
@@ -229,14 +255,17 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
           </div>
         </div>
 
-        {/* Input Form */}
         <form onSubmit={handleSubmit}>
           <div className="mb-3">
             <textarea
               rows={3}
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
-              placeholder="Chia sẻ cảm nhận, cách bạn áp dụng công cụ này trong công việc hoặc lưu ý cho người mới..."
+              placeholder={tx({
+                vi: 'Chia sẻ cảm nhận, cách bạn áp dụng công cụ này trong công việc hoặc lưu ý cho người mới...',
+                en: 'Share how you used this tool in your workflow, pros/cons, or tips for newcomers...',
+                zh: '分享您在实际工作中的使用体验、优缺点或给新手的避坑建议...',
+              })}
               className="w-full text-xs sm:text-sm p-3.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 focus:outline-none placeholder:text-ink-400 text-ink-900 transition-all resize-y"
               required
             />
@@ -244,7 +273,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="text-[11px] text-ink-400">
-              * Hãy chia sẻ trải nghiệm thật khi dùng công cụ, tôn trọng cộng đồng. Bình luận quảng cáo hoặc không liên quan sẽ bị gỡ.
+              {tx({
+                vi: '* Hãy chia sẻ trải nghiệm thật khi dùng công cụ, tôn trọng cộng đồng. Bình luận quảng cáo hoặc không liên quan sẽ bị gỡ.',
+                en: '* Please share genuine hands-on feedback. Spam or off-topic promotional comments will be removed.',
+                zh: '* 请分享真实使用体验并尊重社区规范。广告或无关内容将被清理。',
+              })}
             </div>
 
             {user ? (
@@ -254,7 +287,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
                 className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{submitting ? 'Đang gửi...' : 'Đăng đánh giá'}</span>
+                <span>
+                  {submitting
+                    ? tx({ vi: 'Đang gửi...', en: 'Submitting...', zh: '提交中...' })
+                    : tx({ vi: 'Đăng đánh giá', en: 'Submit review', zh: '发布评价' })}
+                </span>
               </button>
             ) : (
               <button
@@ -263,7 +300,13 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-ink-800 font-semibold text-xs transition-colors shadow-2xs cursor-pointer"
               >
                 <LogIn className="w-4 h-4 text-brand-600" />
-                <span>Đăng nhập Google để gửi đánh giá</span>
+                <span>
+                  {tx({
+                    vi: 'Đăng nhập Google để gửi đánh giá',
+                    en: 'Sign in with Google to review',
+                    zh: '使用 Google 登录并发表评价',
+                  })}
+                </span>
               </button>
             )}
           </div>
@@ -278,21 +321,34 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
           {submitSuccess && (
             <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-xl flex items-center gap-2 animate-in fade-in">
               <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
-              <span>Cảm ơn bạn! Đánh giá của bạn đã được lưu và hiển thị trực tiếp.</span>
+              <span>
+                {tx({
+                  vi: 'Cảm ơn bạn! Đánh giá của bạn đã được lưu và hiển thị trực tiếp.',
+                  en: 'Thank you! Your review has been published.',
+                  zh: '感谢您的分享！您的评价已成功发布。',
+                })}
+              </span>
             </div>
           )}
         </form>
       </div>
 
-      {/* Reviews List */}
       <div className="space-y-4">
         <h3 className="text-sm font-bold text-ink-800">
-          Tất cả nhận xét ({reviews.length})
+          {tx({
+            vi: `Tất cả nhận xét (${reviews.length})`,
+            en: `All reviews (${reviews.length})`,
+            zh: `全部评价 (${reviews.length})`,
+          })}
         </h3>
 
         {loading ? (
           <div className="py-8 text-center text-xs text-ink-400">
-            Đang tải dữ liệu đánh giá từ Firebase...
+            {tx({
+              vi: 'Đang tải dữ liệu đánh giá từ Firebase...',
+              en: 'Loading reviews from Firebase...',
+              zh: '正在从 Firebase 加载评价数据...',
+            })}
           </div>
         ) : reviews.length > 0 ? (
           <div className="divide-y divide-slate-100">
@@ -318,7 +374,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
                       <div className="flex items-center gap-1.5">
                         <span className="text-xs font-bold text-ink-900">{rev.userName}</span>
                         <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-1.5 py-0.2 rounded font-medium">
-                          Đã xác thực
+                          {tx({ vi: 'Đã xác thực', en: 'Verified', zh: '已认证' })}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 mt-0.5">
@@ -327,16 +383,21 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
                             <Star
                               key={s}
                               className={`w-3 h-3 ${
-                                s <= rev.rating
-                                  ? 'fill-amber-400 text-amber-400'
-                                  : 'text-slate-200'
+                                s <= rev.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-200'
                               }`}
                             />
                           ))}
                         </div>
                         {rev.createdAt && (
                           <span className="text-[10px] text-ink-400">
-                            • {new Date(rev.createdAt.toDate ? rev.createdAt.toDate() : (rev.createdAt as any).seconds ? (rev.createdAt as any).seconds * 1000 : Date.now()).toLocaleDateString('vi-VN')}
+                            •{' '}
+                            {new Date(
+                              rev.createdAt.toDate
+                                ? rev.createdAt.toDate()
+                                : (rev.createdAt as any).seconds
+                                ? (rev.createdAt as any).seconds * 1000
+                                : Date.now()
+                            ).toLocaleDateString(getLocaleCode(lang))}
                           </span>
                         )}
                       </div>
@@ -344,23 +405,30 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
                   </div>
                 </div>
 
-                <div className="mt-2 text-xs text-ink-700 leading-relaxed pl-10.5">
-                  {rev.comment}
-                </div>
+                <div className="mt-2 text-xs text-ink-700 leading-relaxed pl-10.5">{rev.comment}</div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="py-10 text-center bg-slate-50/50 rounded-xl border border-dashed border-slate-200 p-6">
-            <UserIcon className="w-8 h-8 text-slate-300 mx-auto mb-2" />
-            <p className="text-xs font-medium text-ink-700">Chưa có đánh giá nào từ cộng đồng.</p>
-            <p className="text-[11px] text-ink-400 mt-1">
-              Bạn đã trải nghiệm công cụ này? Hãy là người đầu tiên để lại đánh giá hữu ích nhé!
+          <div className="py-10 text-center bg-slate-50/50 rounded-xl border border-dashed border-slate-200">
+            <MessageSquare className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+            <p className="text-xs font-medium text-ink-500">
+              {tx({
+                vi: 'Chưa có đánh giá nào cho công cụ này.',
+                en: 'No reviews yet for this tool.',
+                zh: '该工具暂无社区评价。',
+              })}
+            </p>
+            <p className="text-[11px] text-ink-400 mt-0.5">
+              {tx({
+                vi: 'Hãy là người đầu tiên chia sẻ trải nghiệm sử dụng!',
+                en: 'Be the first to share your hands-on experience!',
+                zh: '欢迎成为第一位分享实战体验的用户！',
+              })}
             </p>
           </div>
         )}
       </div>
-
     </section>
   );
 };

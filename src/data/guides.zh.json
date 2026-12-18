@@ -1,0 +1,1682 @@
+{
+  "cua-hang-online-voi-antigravity-2": {
+    "title": "使用 Antigravity 2.0 搭建在线店铺：从 Prompt 到真实链接",
+    "excerpt": "实践制作 Moc Cafe 销售网站的完整 7 步流程（纯 HTML/CSS/JS、localStorage 购物车、Cloud Firestore 订单存储、Vercel 发布），遵循“你下达指令 – Agent 动手做 – 你审核”的口号。",
+    "prerequisites": "已安装 Antigravity 2.0（选择 Software Engineering 布局）和 Chrome 浏览器的 Windows 10 (64 位) 或 Windows 11 电脑；个人 Gmail 邮箱（请勿使用学校邮箱）、GitHub 账号、Vercel 账号（Hobby 套餐），并且已同意过一次 Firebase 条款。",
+    "readTime": "25 分钟阅读 · 1 节实战课",
+    "level": "项目实战",
+    "author": {
+      "name": "陈清松 (Tran Thanh Tung)",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "steps": [
+      {
+        "title": "步骤 ①：准备环境与 5 个基础工具",
+        "description": "Agent 自动检查并通过 winget/npm 安装 Git、Node.js LTS、GitHub CLI (gh)、Vercel CLI 和 Firebase CLI。"
+      },
+      {
+        "title": "步骤 ②：通过浏览器登录 GitHub、Vercel、Firebase",
+        "description": "在官方浏览器中验证 3 个账号（无需复制 Token），并配置 noreply 的 git 邮箱。"
+      },
+      {
+        "title": "步骤 ③：使用 4 部分 Prompt 创建 Moc Cafe 店铺",
+        "description": "浏览 Implementation Plan，在根目录创建 4 个包含 localStorage 购物车和货到付款 (COD) 功能的纯 HTML/CSS/JS 文件。"
+      },
+      {
+        "title": "步骤 ④：在本地检查购物流程与界面",
+        "description": "运行本地服务器，测试 300,000 越南盾上下金额的订单、表单验证、干净的 Console 以及 375px 视口。"
+      },
+      {
+        "title": "步骤 ⑤：将源码上传至 GitHub (Public Repo)",
+        "description": "检查无机密文件泄露，使用越南语写 commit 信息，并推送到 moc-shop-[MSSV] 的 main 分支。"
+      },
+      {
+        "title": "步骤 ⑥：连接 Cloud Firestore 存储真实订单",
+        "description": "创建 Spark 套餐的 Firebase 项目，部署 Security Rules（仅允许在 donhang 中创建新订单，禁止读取/修改/删除）。"
+      },
+      {
+        "title": "步骤 ⑦：发布到 Vercel 并连接自动更新",
+        "description": "将 GitHub 仓库关联到 Vercel，以便每次推送到 main 分支时，约 1 分钟内自动更新 .vercel.app 链接。"
+      }
+    ],
+    "goldenRules": [
+      {
+        "title": "不绑定银行卡，不升级套餐",
+        "detail": "仅使用 4 个免费套餐（Antigravity 周套餐、GitHub Free、Firebase Spark、Vercel Hobby）。如果 Agent 建议开启计费、Blaze 或付费 Gemini API，请立即点击停止并拒绝。"
+      },
+      {
+        "title": "切勿将密码、OTP 或 Token 粘贴到聊天框",
+        "detail": "登录操作请始终直接在 GitHub、Vercel、Google 的官方页面上进行。插件 Token（如果使用）仅可粘贴到插件设置弹窗中，绝对不能粘贴到聊天框中。"
+      },
+      {
+        "title": "仅打开唯一的 moc-shop 文件夹",
+        "detail": "Turbo 模式允许 Agent 在磁盘上运行命令；请仅打开正确的项目文件夹（路径无中文/越南语变音符号、无空格、不在 OneDrive 中）。看到删除文件或 --force 的命令时，请立即点击停止。"
+      }
+    ],
+    "homeChecklist": [
+      "拥有个人 Gmail 邮箱（请勿使用学校邮箱）并记得密码；如开启两步验证请随身携带手机。",
+      "在 github.com 创建 GitHub 账号并验证邮箱。",
+      "在 vercel.com 使用 Continue with GitHub 按钮注册 Vercel，并选择 Hobby 套餐。",
+      "使用个人 Gmail 登录 console.firebase.google.com，同意一次 Firebase 条款（暂不需要创建项目，无需绑定银行卡）。",
+      "安装 Antigravity 2.0，使用个人 Gmail 登录，选择 Software Engineering 布局。",
+      "创建一个名为 moc-shop 的空文件夹（例如 D:\\moc-shop），路径无变音符号、无空格、不在 OneDrive 中。",
+      "在家提前运行 Prompt ①（安装工具）：获取显示 5 个工具版本号的表格。",
+      "在家提前运行 Prompt ②（登录）：Agent 报告正确的 GitHub、Vercel 和 Gmail 账号名称。",
+      "提前将 [MSSV] 和 GitHub 账号名称记在备忘录中，以便命名仓库/项目时不会重复。"
+    ],
+    "selfCheckPrompt": {
+      "badge": "开始前进行 6 项自查",
+      "template": "请帮我检查，只读不改：git --version, node -v, gh auth status, vercel whoami, firebase login:list, git config user.email。请用 3 列的表格回复：检查项目 – 结果 – OK 或 NOT PASSED。如有未达标的项目，请明确说明下一步该做什么。",
+      "doneSignal": "结果表格中的所有 6 行均显示 OK（其中 git config user.email 的格式为 ...@users.noreply.github.com）。"
+    },
+    "rescuePrompts": [
+      {
+        "id": "rescue-diagnose",
+        "title": "诊断任意错误（优先尝试）",
+        "when": "遇到当前步骤表格中没有的红色错误提示时",
+        "template": "我当前在第 [步骤编号] 步遇到了错误。请重新阅读最近的错误提示，用通俗易懂的越南语解释原因，并提出 2 种修复方法。对于每种方法，请明确说明是否会删除或覆盖任何内容。在我选择之前不要执行。"
+      },
+      {
+        "id": "rescue-waiting",
+        "title": "命令正在等待回复 (?, Y/n)",
+        "when": "终端因 CLI 命令等待交互而卡住",
+        "template": "刚刚的命令卡住了，正在等待我在终端中回答问题。请停止该命令，并使用不需要交互的参数重新运行。如果没有此类参数，请准确告诉我需要在终端框中输入什么。"
+      },
+      {
+        "id": "rescue-loop",
+        "title": "Agent 陷入死循环超过 3 次",
+        "when": "Agent 反复修复同一个错误但无法解决",
+        "template": "停下。你已经尝试多次但仍未解决。请不要继续修复。请总结：根本错误是什么、你尝试过什么、为什么没有成功，并提出一个完全不同的方向。"
+      },
+      {
+        "id": "rescue-handover",
+        "title": "移交至新对话 / 检查当前进度",
+        "when": "忘记进行到哪一步或切换到了新对话",
+        "template": "我正在该文件夹中制作销售网站，遵循 7 步流程：安装工具、登录、创建店铺、检查、上传至 GitHub、使用 Firebase 存储订单、部署到 Vercel。请读取文件夹中的文件并运行 git status, git log, gh auth status, vercel whoami, firebase projects:list（仅读取，不修改）。告诉我我已经完成了哪一步，以及接下来需要做什么。请勿执行任何操作。"
+      },
+      {
+        "id": "rescue-revert",
+        "title": "使用 git revert 回滚到正常版本",
+        "when": "刚才的修改破坏了原本运行正常的功能",
+        "template": "刚才的修改破坏了 [描述]。请带我重新查看最近的 commit，并建议如何回滚到运行正常的版本，使用不删除历史记录的安全方法（例如 git revert）。在我同意之前不要执行。"
+      },
+      {
+        "id": "rescue-daily-update",
+        "title": "每日更新循环 Prompt 示例（GitHub → Vercel）",
+        "when": "网页已上线 Vercel 后想要添加新功能",
+        "template": "请添加优惠码 MOC10，满 200,000 越南盾减 10%，并在购物车中显示折扣行。完成后，在本地重新检查。如果正常，请使用清晰的越南语编写 commit 信息并推送到 main 分支。然后告诉我 Vercel 是否已更新完毕。"
+      }
+    ],
+    "productionBridge": {
+      "title": "要在越南本土开展真实销售需要补充什么？",
+      "items": [
+        {
+          "label": "电商网站通知备案",
+          "detail": "根据第 122/2025/QH15 号《电子商务法》（自 2026 年 7 月 1 日起生效），向国家管理机关进行通知备案。"
+        },
+        {
+          "label": "保护客户个人数据",
+          "detail": "在收集姓名、电话号码、地址时，遵守第 91/2025/QH15 号《个人数据保护法》（自 2026 年 1 月 1 日起生效）。"
+        },
+        {
+          "label": "后端重新计算价格与支付网关",
+          "detail": "实际店铺必须在后端计算价格和检查库存（避免从浏览器篡改价格），并集成获批的支付网关。"
+        },
+        {
+          "label": "商业托管",
+          "detail": "Vercel 的 Hobby 套餐仅适用于非商业个人项目；开展真实商业运营时，需要升级商业套餐或使用专属基础设施。"
+        }
+      ],
+      "note": "本信息为课程导向性参考；在开展真实业务时，必须查阅原始法律法规文件。"
+    },
+    "cleanupChecklist": [
+      {
+        "timing": "课末（机房电脑 / 借用电脑）",
+        "tasks": [
+          "在 Antigravity 的内置浏览器中：点击网址栏旁边的挂锁图标 > 删除 github.com、vercel.com、google.com 的 cookies 和网站数据。",
+          "如果使用公共电脑，请让 Agent 运行 gh auth logout、vercel logout、firebase logout。"
+        ]
+      },
+      {
+        "timing": "学期末",
+        "tasks": [
+          "进入 GitHub > Settings > Developer settings > Fine-grained tokens 删除已发放的 Token（如有）。",
+          "进入 GitHub > Settings > Applications 和 Vercel > Settings 取消不再使用的访问权限。"
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Agent",
+        "meaning": "Antigravity 中的 AI 助手，按要求自动编写代码和运行命令。",
+        "step": "全部"
+      },
+      {
+        "term": "Turbo / Auto",
+        "meaning": "命令运行权限级别：Turbo 自动运行不询问，Auto 仅在有风险时询问。",
+        "step": "准备阶段"
+      },
+      {
+        "term": "localStorage",
+        "meaning": "浏览器上的存储空间，可在刷新页面时保留购物车内容。",
+        "step": "步骤 ③"
+      },
+      {
+        "term": "Commit / Push / main",
+        "meaning": "保存带有注释的版本并推送到 GitHub；main 分支是正式版本。",
+        "step": "步骤 ⑤ · ⑦"
+      },
+      {
+        "term": "Revert",
+        "meaning": "返回上一版本同时保留历史记录（比删除更安全）。",
+        "step": "救援"
+      },
+      {
+        "term": "Firestore & Collection",
+        "meaning": "Firebase 的数据库；donhang 集合包含订单。",
+        "step": "步骤 ⑥"
+      },
+      {
+        "term": "Security Rules",
+        "meaning": "数据保护规则：本文中仅允许创建新订单，禁止读取/修改/删除。",
+        "step": "步骤 ⑥"
+      },
+      {
+        "term": "Production vs. Preview",
+        "meaning": "正式版本（main 分支，所有人可打开）与独立预览版本。",
+        "step": "步骤 ⑦"
+      }
+    ],
+    "classroomSupport": {
+      "syncMilestones": [
+        "里程碑 1（步骤 ② 之后）：全班完成 GitHub、Vercel、Firebase 登录（未完成者转入备用逃生通道继续 ③④ 步）。",
+        "里程碑 2（步骤 ④ 之后）：店铺在本地运行平稳，总金额计算正确，并完成 375px 视口检查。",
+        "里程碑 3（步骤 ⑥ 之后）：Firestore 中已有状态为 thai: moi 且 Security Rules 禁止读取的示例订单。"
+      ],
+      "tableSignals": [
+        {
+          "signal": "未插卡",
+          "meaning": "正在正常实战。"
+        },
+        {
+          "signal": "黄卡",
+          "meaning": "已完成当前步骤，随时准备协助 6 人小组中的其他同学。"
+        },
+        {
+          "signal": "红卡",
+          "meaning": "经过 3 层自主排查仍被卡住，已按模板提交协助请求。"
+        }
+      ],
+      "threeTiers": [
+        {
+          "tier": "第 1 层：查阅手册",
+          "limit": "最多 5 分钟",
+          "action": "按步骤编号查找，或使用 Ctrl+F 搜索红色英文错误短语。"
+        },
+        {
+          "tier": "第 2 层：询问同桌 / 小组助教",
+          "limit": "最多 5 分钟",
+          "action": "让邻座同学看屏幕并对照手册一起核对。"
+        },
+        {
+          "tier": "第 3 层：举红卡并提交模板",
+          "limit": "卡住超过 10 分钟",
+          "action": "复制报错模板并附带截图（Windows + Shift + S），按照备用逃生通道操作。"
+        }
+      ],
+      "submissionChecklist": [
+        "包含所有 4 个源文件的公开 GitHub 仓库链接 (moc-shop-[MSSV])。",
+        "可在手机上打开的 Vercel 生产环境网站链接 (.vercel.app)。",
+        "显示刚下单的示例订单的 Cloud Firestore Data 选项卡截图。"
+      ]
+    },
+    "downloads": [
+      {
+        "title": "实战 Prompt 库（表单 1–7）",
+        "description": "环境准备、建店、检查、GitHub、Firebase、Vercel 及示例插件的 Prompt 原文。",
+        "fileName": "1-Thu-vien-prompt.pdf",
+        "url": "/downloads/huong-dan/1-Thu-vien-prompt.pdf",
+        "sizeLabel": "281 KB",
+        "format": "PDF",
+        "pagesLabel": "7 页"
+      },
+      {
+        "title": "三层自排查手册与备用逃生通道",
+        "description": "按步骤快速查找红色英文错误表格、救援 prompt 以及课堂故障处理流程。",
+        "fileName": "2-So-tay-tu-go-roi.pdf",
+        "url": "/downloads/huong-dan/2-So-tay-tu-go-roi.pdf",
+        "sizeLabel": "711 KB",
+        "format": "PDF",
+        "pagesLabel": "14 页"
+      },
+      {
+        "title": "讲义幻灯片：使用 Antigravity 2.0 搭建在线店铺",
+        "description": "包含 95 页直观展示 7 步流程、4 个免费套餐、Security Rules 和实战安全的完整幻灯片。",
+        "fileName": "3-Slide-bai-giang.pdf",
+        "url": "/downloads/huong-dan/3-Slide-bai-giang.pdf",
+        "sizeLabel": "2.43 MB",
+        "format": "PDF",
+        "pagesLabel": "95 页"
+      }
+    ],
+    "validationNote": "学习资料 v2.3 编写与校对时间：2026 年 11 月 17 日，作者：陈清松副教授（阮惠大学工商管理系）。",
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "准备环境 (安装 5 个工具)",
+        "phase": "课前 / 上课伊始准备",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt ① — 安装 Git、Node.js、gh、Vercel CLI、Firebase CLI",
+        "promptTemplate": "你是一位针对编程新手的安装助手。请检查我的 Windows 电脑上是否已安装以下工具：Git、Node.js (LTS 版本)、GitHub CLI (gh)、Vercel CLI 和 Firebase CLI (firebase-tools)。\n对于缺少的工具，请使用 winget 或 npm 进行安装。在执行每个命令之前，用简短的中文解释该命令的作用。如果需要打开新的终端以使刚安装的工具生效，请自行完成。如果 Windows 阻止运行脚本 (.ps1)，则只能使用 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned。\n仅安装上述正确的工具，切勿删除或卸载任何软件。\n安装完成后，运行版本检查命令，并向我提供一个包含以下内容的表格：工具名称 – 版本 – 状态。",
+        "inputSummary": "将 Prompt ① 的原文复制并粘贴到 Antigravity 聊天框中 (Turbo 模式)。",
+        "agentActions": "通过 winget / npm 自动检查并安装 5 个工具，如果 Windows 阻止 .ps1 则配置 ExecutionPolicy。",
+        "humanActions": "观察屏幕；当 Windows 弹出管理员权限对话框（盾牌图标）时，点击“是 (Yes)”。",
+        "doneSignal": "Agent 返回包含 5 个工具（Git、Node.js、gh、Vercel CLI、Firebase CLI）的表格，每一行都有版本号。",
+        "commandsSeen": [
+          "git --version",
+          "node -v",
+          "winget install --id Git.Git",
+          "winget install --id OpenJS.NodeJS.LTS",
+          "winget install --id GitHub.cli",
+          "npm install -g vercel firebase-tools"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "安装后立即出现 ... is not recognized as the name of a cmdlet",
+            "cause": "旧终端尚未识别刚安装的新工具路径。",
+            "fix": "彻底关闭 Antigravity（包括系统托盘图标），重新打开，开启新对话然后运行自检 Prompt。"
+          },
+          {
+            "symptom": "调用 vercel 或 firebase 时出现 running scripts is disabled on this system",
+            "cause": "Windows PowerShell 默认阻止运行 .ps1 脚本文件。",
+            "fix": "允许运行命令 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned (已在 Prompt ① 中交代过)。"
+          },
+          {
+            "symptom": "'winget' is not recognized",
+            "cause": "Windows 电脑缺失或未更新 App Installer。",
+            "fix": "打开 Microsoft Store，搜索 App Installer，点击更新，然后重新运行 Prompt ①。"
+          },
+          {
+            "symptom": "ENOTFOUND, could not resolve host, network",
+            "cause": "Wi-Fi 网络不稳定或连接受阻。",
+            "fix": "检查 Wi-Fi 或使用手机开热点 4G，然后输入下方命令。",
+            "fixPrompt": "重新运行刚刚出错的命令"
+          },
+          {
+            "symptom": "Agent 挂起时间过长，没有任何反应",
+            "cause": "Windows 的管理员权限提示框 (UAC) 被其他窗口遮挡。",
+            "fix": "看任务栏，点击闪烁的盾牌图标并选择“是 (Yes)”。"
+          },
+          {
+            "symptom": "npm install -g 时出现 EPERM 或 operation not permitted",
+            "cause": "杀毒软件或后台进程正在锁定文件。",
+            "fix": "关闭 Antigravity，重新打开并再次运行命令；如果仍然报错则寻求支持。"
+          }
+        ],
+        "fallbackRoute": {
+          "action": "与同桌坐在一起，查看并记录每个 prompt，回家后在个人电脑上重新做一遍安装部分。",
+          "tradeoff": "课堂上暂时无法在个人电脑上运行成品。"
+        }
+      },
+      {
+        "stepNumber": "②",
+        "title": "登录 GitHub、Vercel、Firebase 并配置 Git",
+        "phase": "3 个平台的身份验证",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt ② — 通过浏览器登录 (0 密钥泄露)",
+        "promptTemplate": "请帮我依次逐步登录 3 个工具并配置 git：\n1. GitHub CLI：通过浏览器登录，HTTPS 协议，然后配置 git 使用 gh 的登录信息。\n2. Vercel CLI：通过浏览器登录。\n3. Firebase CLI：通过浏览器登录。\n4. 根据我的 GitHub 账号配置 git user.name 和 user.email，使用 GitHub 的 noreply 邮箱地址以避免泄露个人邮箱。\n对于每个工具，请打开浏览器让我自己点击确认。如果有验证码，请清晰显示以便我输入。绝对不要要求我在这里粘贴 token 或密码。\n完成后，运行检查命令并告诉我目前在各个地方使用的是哪个账号登录的。",
+        "inputSummary": "将 Prompt ② 粘贴到 Antigravity 中，在浏览器上开启 3 个官方登录流。",
+        "agentActions": "依次运行 gh auth login --web、vercel login、firebase login，并配置 git user.name / user.email noreply。",
+        "humanActions": "浏览器打开 3 次：为 GitHub 输入 8 位代码并点击 Authorize；为 Vercel 选择 Continue with GitHub；为 Firebase 选择个人 Gmail 并点击 Allow。",
+        "doneSignal": "Agent 报告正确的 GitHub 账号名称、Vercel 账号名称、Firebase 的个人 Gmail 以及形如 ...@users.noreply.github.com 的 Git 邮箱。",
+        "commandsSeen": [
+          "gh auth login --web",
+          "gh auth setup-git",
+          "vercel login",
+          "firebase login",
+          "git config --global user.name",
+          "git config --global user.email"
+        ],
+        "safetyAlert": "请勿使用学校邮箱（容易提示 Not eligible）。绝对不要将 token、密码或 OTP 粘贴到聊天框中。",
+        "troubleshooting": [
+          {
+            "symptom": "浏览器无法自动打开",
+            "cause": "Antigravity 无法打开外部浏览器窗口。",
+            "fix": "复制 agent 显示的链接（例如 github.com/login/device）并手动粘贴到 Chrome 中。"
+          },
+          {
+            "symptom": "8 位代码提示过期 (expired)",
+            "cause": "超过 15 分钟未输入验证码。",
+            "fix": "要求 agent 重新运行 GitHub 登录并立即输入代码。",
+            "fixPrompt": "重新运行 GitHub 登录，我会立即输入代码"
+          },
+          {
+            "symptom": "终端处于等待状态，带有 ? 或 (Y/n) 标志",
+            "cause": "CLI 命令正在询问交互内容，但 agent 无法自动回答。",
+            "fix": "在救援栏中使用“命令正在等待回答”的 prompt。"
+          },
+          {
+            "symptom": "Firebase 登录错了学校邮箱",
+            "cause": "Chrome 已经处于学校账号的登录会话中。",
+            "fix": "登出并在账号选择界面重新选择个人 Gmail。",
+            "fixPrompt": "运行 firebase logout 然后重新登录"
+          },
+          {
+            "symptom": "点击 Allow 后，页面提示 localhost refused to connect",
+            "cause": "登录终端进程在浏览器重定向回来之前被关闭了。",
+            "fix": "重新运行 firebase login 并保持会话直到完成。",
+            "fixPrompt": "重新运行 firebase login 并保持终端打开直到我点击 Allow"
+          },
+          {
+            "symptom": "vercel whoami 提示未登录",
+            "cause": "尚未完成 Vercel 页面上的确认步骤。",
+            "fix": "重新登录并选择 Continue with GitHub。",
+            "fixPrompt": "重新运行 vercel login"
+          },
+          {
+            "symptom": "Agent 请求将 token、密码或 OTP 粘贴到聊天框中",
+            "cause": "Agent 选错了非交互式登录方法。",
+            "fix": "切勿粘贴任何敏感信息；要求 agent 切换到浏览器流程。",
+            "fixPrompt": "不要使用 token，请通过浏览器登录"
+          }
+        ],
+        "fallbackRoute": {
+          "action": "如果其中一个工具的登录卡住，请立即继续步骤 ③ 和 ④（无需登录），等讲师空闲时再返回步骤 ②。",
+          "tradeoff": "不损失进度；本地的界面搭建和测试部分依然可以正常完成。"
+        }
+      },
+      {
+        "stepNumber": "③",
+        "title": "使用 4 部分 Prompt 创建 Moc Cafe 店铺",
+        "phase": "构建静态网页应用",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt ③ — 创建 Moc Cafe 在线店铺（纯 HTML/CSS/JS）",
+        "formulaTags": [
+          "角色",
+          "目标",
+          "内容",
+          "约束"
+        ],
+        "promptTemplate": "角色：你是一位经验丰富的电商网页设计师，精通越南用户的网购行为习惯。\n目标：为“Moc Cafe”创建一个基础的销售网站，该店在胡志明市销售咖啡豆和冲煮器具。客户可以浏览商品、加入购物车、下单并在收货时付款（货到付款 COD）。\n内容：\n1. 页眉：文字 Logo、菜单（商品、政策、联系我们）、带数量显示的购物车图标。\n2. 促销横幅，并附带始终显示的文字：“实战练习网站 – 非真实售卖”。\n3. 8 款商品分类存放在 2 个组中（咖啡豆、冲煮器具）：名称、简短描述、以 VND 计价的价格、“加入购物车”按钮；支持按组过滤。\n4. 购物车：查看列表、增加/减少数量、删除商品；自动计算小计、配送费  VND（ VND 及以上订单免运费）以及总金额。\n5. 下单：姓名、电话号码、收货地址、备注；支付方式仅限 COD；必须勾选“我同意店铺使用此信息进行配送”的方框。\n6. 政策：配送、7 天退换货、联系信息。\n约束：\n- 在编写代码之前，初始化 Git（git init）并创建 .gitignore 文件。\n- 仅使用纯 HTML、CSS、JavaScript，无框架，无构建步骤。\n- index.html、style.css、script.js、products.js（商品列表）文件放置在根目录下。\n- 购物车使用 localStorage 保存，以便刷新页面时不丢失。\n- 价格显示格式为  VND。在手机和电脑上均能良好显示。全部文字使用越南语。\n- 不从互联网下载图片；使用色块和 emoji 表情符号。\n- 暂时无需将订单发送到任何地方：下单后显示订单号、感谢语并清空购物车。\n- 无在线支付，不收集卡片信息。\n- 仅在此项目目录中工作；不删除文件，不使用 --force。\n在编写代码之前，请简要陈述计划供我审批。",
+        "inputSummary": "按 4 部分公式粘贴 Prompt ③。如需制作其他品牌店铺，只需修改“目标”和“内容”，保持“约束”不变。",
+        "agentActions": "首先陈述实施计划（Implementation Plan）；获得批准后，将运行 git init 并在根目录下创建 4 个文件。",
+        "humanActions": "阅读计划后方可表示同意。点击 Review 查看每个文件的 diff。尝试添加商品到购物车，刷新页面检查 localStorage。",
+        "doneSignal": "moc-shop 目录中恰好有 4 个文件：index.html、style.css、script.js、products.js 位于根目录下；显示 8 款商品；刷新页面购物车不丢失。",
+        "commandsSeen": [
+          "git init",
+          "创建 .gitignore、index.html、style.css、script.js、products.js"
+        ],
+        "safetyAlert": "绝对不要在 Review 框中点击“Discard unstaged changes”，因为该按钮会立即删除代码且不会二次确认。",
+        "troubleshooting": [
+          {
+            "symptom": "Agent 直接编写代码，未陈述计划",
+            "cause": "Agent 忽略了 prompt 的最后一行要求。",
+            "fix": "点击 Stop 并要求先陈述计划。",
+            "fixPrompt": "停下。先陈述简短计划，暂不编写代码"
+          },
+          {
+            "symptom": "Agent 想使用 React、Vite、Next.js、npm create",
+            "cause": "Agent 自动选择了默认框架，而没有遵守约束。",
+            "fix": "重申纯 HTML/CSS/JS 以及根目录下 4 个文件的约束。",
+            "fixPrompt": "不要使用框架。请使用纯 HTML、CSS、JavaScript 重新制作，根目录下放置 4 个文件"
+          },
+          {
+            "symptom": "文件位于子目录中（例如 moc-shop/moc-shop/index.html）",
+            "cause": "Agent 额外创建了嵌套目录（这会在 Vercel 上导致 404 错误）。",
+            "fix": "将所有文件移动到项目根目录。",
+            "fixPrompt": "将所有文件移回项目根目录并删除空的子目录"
+          },
+          {
+            "symptom": "越南语文字出现乱码，例如 Cua hang (UTF-8 乱码)",
+            "cause": "缺少 UTF-8 编码声明标签。",
+            "fix": "为所有文件补充 UTF-8 meta charset。",
+            "fixPrompt": "添加 meta charset UTF-8 并以 UTF-8 编码保存所有文件"
+          },
+          {
+            "symptom": "页面一片空白",
+            "cause": "加载页面时出现 JavaScript 语法错误。",
+            "fix": "请 agent 打开 Console 读取错误并修复。",
+            "fixPrompt": "页面当前空白。打开 Console，读取错误，解释并修复"
+          },
+          {
+            "symptom": "总金额或运费计算错误",
+            "cause": "小计公式或  VND 免运费门槛逻辑出错。",
+            "fix": "提供具体的数字示例供 agent 对照和修复。",
+            "fixPrompt": "2 件商品（分别为  VND 和  VND）加上 1 件  VND 的商品，小计应为  VND，运费  VND，总计  VND。当前页面显示为 [错误数字]。请帮我修复"
+          },
+          {
+            "symptom": "包含从互联网下载的图片",
+            "cause": "Agent 插入了外部图片 URL，而不是使用色块和 emoji。",
+            "fix": "要求移除外部图片链接。",
+            "fixPrompt": "移除互联网图片，替换为色块和 emoji"
+          }
+        ],
+        "fallbackRoute": {
+          "action": "如果不小心弄丢了文件或代码过度混乱，请将讲师的标准模板下载到新目录中，然后从步骤 ④ 继续。",
+          "tradeoff": "不再拥有自行设计的个性化界面，但能赶上连接 GitHub/Firebase/Vercel 的进度。",
+          "prompt": "此目录当前存在错误，我想使用模板。请将源码从 [模板链接] 下载到一个名为 [PROJECT_DIR] 的新目录中（不要覆盖旧目录），解除与原始仓库的关联（删除 remote origin），然后在本地进行测试。暂不进行 push。"
+        }
+      },
+      {
+        "stepNumber": "④",
+        "title": "发布前检查整个购买流程",
+        "phase": "本地测试 (Local QA)",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt ④ — 375px 与桌面端浏览器测试",
+        "promptTemplate": "请帮我检查这个店铺：\n1. 启动本地服务器并在内置浏览器中打开页面。\n2. 测试整个购买流程：筛选商品、添加 3 件商品、修改数量、删除 1 件商品；检查小计、运费和总金额，包括低于和高于  VND 的订单。\n3. 刷新页面，查看购物车是否仍被保留。\n4. 测试在留空必填项、输入错误电话号码、未勾选同意框的情况下下单：必须用越南语给出明确的错误提示。\n5. 检查手机尺寸（375px）和电脑尺寸；检查 Console 是否有报错；如果可以，请运行 Lighthouse。\n拍摄结果截图。按照以下 3 个要点用越南语进行汇报：运行正常的内容、你已自行修复的错误、需要我来决定的内容。",
+        "inputSummary": "交由 agent 运行本地服务器，并在手机（375px）和电脑上自主测试整个购物流程。",
+        "agentActions": "启动本地服务器（serve/http.server），打开内置浏览器，测试表单/购物车，截图并输出 3 点报告。",
+        "humanActions": "通过肉眼进行 3 点自主检查：(1) 手动计算任意订单与页面进行核对，(2) 配送/退换货政策是否清晰，(3) 在真实手机上是否易于点击购买。",
+        "doneSignal": "有一份附带截图的 3 点报告，Console 中不再有红色的错误，且你手动计算的结果与页面上的总金额相符。",
+        "commandsSeen": [
+          "npx serve",
+          "npx http-server",
+          "python -m http.server"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "port ... already in use",
+            "cause": "上一轮运行的本地服务器仍在旧端口上运行。",
+            "fix": "切换到另一个空闲的端口。",
+            "fixPrompt": "使用其他端口，例如 5500"
+          },
+          {
+            "symptom": "Agent 无法打开内置浏览器",
+            "cause": "内置浏览器功能未开启或出现临时故障。",
+            "fix": "手动打开 Chrome，输入 localhost 地址（例如 http://localhost:3000）并按步骤自行测试。"
+          },
+          {
+            "symptom": "Lighthouse 无法运行",
+            "cause": "环境中缺少 Lighthouse CLI 工具。",
+            "fix": "跳过 Lighthouse 项（在本次实战中非必须）。"
+          },
+          {
+            "symptom": "Agent 在修复错误时顺便改动了许多界面",
+            "cause": "Agent 修改范围超出了所报告错误的范围。",
+            "fix": "将修改范围严格锁定在所指出的错误上。",
+            "fixPrompt": "仅修复指出的错误，不要更改界面"
+          }
+        ]
+      },
+      {
+        "stepNumber": "⑤",
+        "title": "将源代码保存到 GitHub (Public Repository)",
+        "phase": "版本管理与推送到 GitHub",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt ⑤ — 安全检查与推送至 GitHub",
+        "promptTemplate": "请将此项目推送到 GitHub：\n1. 请先检查并确保没有敏感文件（.env、密钥、密码）被上传。\n2. 提交所有更改，并使用清晰的越南语提交信息。\n3. 在我的 GitHub 账户上创建一个名为 \"[PROJECT_NAME]\" 的公开 (public) 仓库，并将其推送到 main 分支（如果当前是 master 分支，请重命名为 main）。\n4. 发给我仓库的链接。\n在执行每个命令之前，请简要解释该命令的作用。仅在此项目目录中工作；不要删除文件，不要使用 --force。",
+        "inputSummary": "将稳定版本打包到 GitHub Public 仓库中，以保存原始版本并作为 Vercel 的桥梁。",
+        "agentActions": "检查 git status，编写越南语 commit 信息，并运行 gh repo create [PROJECT_NAME] --public --source=. --push。",
+        "humanActions": "打开 agent 发送的 GitHub 链接，检查仓库名称是否为 [PROJECT_NAME]、是否为 Public 模式，并确认包含 4 个 HTML/CSS/JS 文件。",
+        "doneSignal": "github.com/[账户名]/[PROJECT_NAME] 链接可公开访问，能够看到 index.html、style.css、script.js、products.js 这 4 个文件。",
+        "commandsSeen": [
+          "git status",
+          "git add .",
+          "git commit -m \"...\"",
+          "gh repo create [PROJECT_NAME] --public --source=. --push"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "Author identity unknown 或 Please tell me who you are",
+            "cause": "尚未为 Git 配置用户名和电子邮件。",
+            "gaps": "重新配置 git user.name 和 noreply 邮箱，然后重新提交。",
+            "fix": "重新配置 git user.name 和 noreply 邮箱，然后重新提交",
+            "fixPrompt": "根据 GitHub 账户配置 git user.name 和 user.email，使用 noreply 邮箱，然后重新提交"
+          },
+          {
+            "symptom": "Name already exists on this account",
+            "cause": "你的 GitHub 账户中已经有一个同名仓库。",
+            "gaps": "在仓库名称后添加后缀 -2，并记住新名称用于第 ⑦ 步。",
+            "fix": "在仓库名称后添加后缀 -2，并记住新名称用于第 ⑦ 步。",
+            "fixPrompt": "将仓库名称命名为 [PROJECT_NAME]-2"
+          },
+          {
+            "symptom": "src refspec main does not match any",
+            "cause": "没有任何提交，或者默认分支名称为 master。",
+            "gaps": "先提交，将分支重命名为 main，然后再推送。",
+            "fix": "先提交，将分支重命名为 main，然后再推送。",
+            "fixPrompt": "先提交，将分支重命名为 main，然后推送"
+          },
+          {
+            "symptom": "Permission denied 或 403",
+            "cause": "Git 未使用 gh 的登录信息，或者处于错误的账户中。",
+            "gaps": "检查 gh 状态并同步凭据。",
+            "fix": "检查 gh 状态并同步凭据。",
+            "fixPrompt": "运行 gh auth status 和 gh auth setup-git，然后重新推送"
+          },
+          {
+            "symptom": "! [rejected] ... (fetch first)",
+            "cause": "GitHub 上的仓库已经有了预先初始化的文件（例如 README）。",
+            "gaps": "使用 rebase 拉取代码然后重新推送，绝对不要使用 --force。",
+            "fix": "使用 rebase 拉取代码然后重新推送，绝对不要使用 --force。",
+            "fixPrompt": "通过 git pull --rebase 同步，然后重新推送。切勿使用 --force"
+          },
+          {
+            "symptom": "Repo 被创建为 Private 模式",
+            "cause": "Agent 选错了隐私权限。",
+            "gaps": "将仓库转为 Public，以便讲师查看和评分。",
+            "fix": "将仓库转为 Public，以便讲师查看和评分。",
+            "fixPrompt": "将此仓库更改为 Public"
+          }
+        ],
+        "fallbackRoute": {
+          "action": "在 github.com 上手动创建仓库（点击 New 按钮，命名为 [PROJECT_NAME]，选择 Public，不要勾选 Add README），然后让 agent 推送到刚刚创建的链接。",
+          "tradeoff": "没有任何损失；结果与运行 CLI 完全相同。",
+          "prompt": "将项目推送到 [刚刚创建的仓库链接]"
+        }
+      },
+      {
+        "stepNumber": "⑥",
+        "title": "使用 Firebase Cloud Firestore 保存订单",
+        "phase": "连接数据库（谨慎对待每个命令）",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt ⑥ — 创建 Firestore & 仅允许写入订单的 Security Rules",
+        "promptTemplate": "请将下单功能与 Firebase 连接以保存订单：\n1. 创建一个名为 \"[PROJECT_NAME]\" 的新 Firebase 项目（如果名称已存在，请在后面加数字）。\n2. 注册一个 Web App 并获取 firebaseConfig 配置。\n3. 在 asia-southeast1（新加坡）位置创建 Cloud Firestore，选择 Production 模式。\n4. 编写简单的 Security Rules：仅允许在 \"donhang\" 集合中创建新文档；禁止从浏览器进行读取、修改和删除。无需检查每个字段。然后部署此 Rules。\n5. 修改 script.js，以便在点击下单时，通过 CDN 使用 Firebase JS SDK 将订单写入 Firestore。成功则显示订单号并清空购物车；出错则用越南语报错。\n6. 通过本地服务器打开页面，使用虚拟数据测试下单，并通过页面上显示的订单号进行确认。不要为了测试而放宽 Rules；我将自行在 Firebase 控制台中查看订单。\n7. 不要启用 Gemini API 或任何付费服务；将项目保持在 Spark 免费套餐。\n不要使用诸如 firebase init 之类的交互式询问命令；请自行创建 firebase.json、firestore.rules 并使用 --project 参数。用越南语简要解释每个步骤。仅在此项目目录中工作；不要删除文件，不要使用 --force。",
+        "inputSummary": "这是最容易卡住的一步：放慢速度，仔细阅读 agent 创建 Firebase 项目、Web App、新加坡 Firestore 和 Rules 的每一个命令。",
+        "agentActions": "创建 Spark 套餐项目，注册 Web App，创建 asia-southeast1 Firestore，部署 firestore.rules，将 Firebase JS SDK CDN 连接到 script.js。",
+        "humanActions": "自行进入 console.firebase.google.com > Firestore > Data 选项卡检查示例订单（status: moi），并在 Rules 选项卡确认包含禁止读取的代码行。",
+        "doneSignal": "在本地下单会显示订单号；在 Firebase Console > Firestore > donhang 集合中有名为 donhang 的示例订单；Rules 禁止浏览器进行读取/修改/删除。",
+        "commandsSeen": [
+          "firebase projects:create [PROJECT_NAME]",
+          "firebase apps:create web",
+          "firebase apps:sdkconfig",
+          "firebase firestore:databases:create \"(default)\" --location=asia-southeast1",
+          "firebase deploy --only firestore:rules"
+        ],
+        "safetyAlert": "如果 agent 要求开放读取权限（allow read, write: if true）以便自行测试订单：立刻拒绝。如果收到来自 Google/GitHub 关于公开 apiKey 的警告邮件：对于 Firebase web config 来说这是正常的，只要不开启 Gemini API 即可。",
+        "troubleshooting": [
+          {
+            "symptom": "Failed to create project 且带有 terms 字样",
+            "cause": "Gmail 账户首次使用时尚未同意 Firebase 条款。",
+            "gaps": "使用正确的个人 Gmail 打开 console.firebase.google.com，同意条款，然后让 agent 重试。",
+            "fix": "使用正确的个人 Gmail 打开 console.firebase.google.com，同意条款，然后让 agent 重试。",
+            "fixPrompt": "尝试重新创建 Firebase 项目"
+          },
+          {
+            "symptom": "project ID ... already exists",
+            "cause": "Firebase 项目 ID 必须在全球范围内保持唯一。",
+            "gaps": "在 ID 末尾添加数字。",
+            "fix": "在 ID 末尾添加数字。",
+            "fixPrompt": "在 ID 末尾添加数字，例如 [PROJECT_NAME]-1"
+          },
+          {
+            "symptom": "提示项目配额（quota）已满",
+            "cause": "Google 账户创建的免费项目已达到上限（5–10 个项目）。",
+            "gaps": "不要让 agent 删除旧项目；使用一个尚有空位的旧项目或寻求支持。",
+            "fix": "不要让 agent 删除旧项目；使用一个尚有空位的旧项目或寻求支持。"
+          },
+          {
+            "symptom": "创建项目后立即创建 Firestore 出现 permission denied",
+            "cause": "在 Google Cloud 上刚创建的项目尚未完成初始化。",
+            "gaps": "等待约 2 分钟，然后重试创建 Firestore 的步骤。",
+            "fix": "等待约 2 分钟，然后重试创建 Firestore 的步骤。",
+            "fixPrompt": "重试创建 Firestore 步骤"
+          },
+          {
+            "symptom": "终端停留在带有箭头选项的 firebase init",
+            "cause": "Agent 运行了错误的交互式命令。",
+            "gaps": "停止该命令并要求直接创建配置文件。",
+            "fix": "停止该命令并要求直接创建配置文件。",
+            "fixPrompt": "不要使用 firebase init。请自行创建 firebase.json 和 firestore.rules，然后通过 --project [PROJECT_NAME] 进行部署"
+          },
+          {
+            "symptom": "点击下单时出现 Missing or insufficient permissions",
+            "cause": "Rules 尚未部署，或者 agent 自行添加了错误的字段检查条件。",
+            "gaps": "要求重写 Rules，仅允许在 donhang 中进行 create；绝不接受 allow read, write: if true。",
+            "fix": "要求重写 Rules，仅允许在 donhang 中进行 create；绝不接受 allow read, write: if true。",
+            "fixPrompt": "重写 Rules，仅允许在 donhang 中创建新订单，不要检查每个字段，然后重新部署 Rules"
+          },
+          {
+            "symptom": "点击下单没有反应，控制台报错 CORS 或 module",
+            "cause": "你正在通过 file:/// 路径直接打开 HTML 文件，而不是通过本地服务器。",
+            "gaps": "像第 ④ 步一样，通过 http://localhost:... 地址打开页面。",
+            "fix": "像第 ④ 步一样，通过 http://localhost:... 地址打开页面。"
+          },
+          {
+            "symptom": "Agent 建议升级到 Blaze 套餐、开启计费或 Gemini",
+            "cause": "Agent 想要开启不必要的的高级功能。",
+            "gaps": "立即点击 Stop 并拒绝。",
+            "fix": "立即点击 Stop 并拒绝。",
+            "fixPrompt": "保持 Spark 套餐，不要启用付费服务"
+          }
+        ],
+        "fallbackRoute": {
+          "action": "暂时跳过 Firebase，直接进入第 ⑦ 步将静态商店部署到 Vercel；学完课程后再返回第 ⑦ 步（推送到 main 分支后 Vercel 会自动更新）。",
+          "tradeoff": "网站可以正常上线，但暂时无法将订单保存到 Firestore。",
+          "prompt": "将 script.js 中的 Firebase 部分撤销回已提交的版本，使用安全的方法"
+        }
+      },
+      {
+        "stepNumber": "⑦",
+        "title": "发布到 Vercel 并连接自动更新",
+        "phase": "将网站部署到互联网",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt ⑦ — 关联 GitHub 并在 Vercel 上部署生产环境",
+        "promptTemplate": "请将网站部署到 Vercel：\n1. 提交并推送最新更改到 GitHub。\n2. 使用 vercel link --yes 从此目录创建 Vercel 项目，以避免交互式提示。这是一个静态网站，无需构建步骤。\n3. 将项目连接到 GitHub 仓库 \"[PROJECT_NAME]\" (vercel git connect)，以便每次推送到 main 分支时 Vercel 都能自动更新。\n4. 部署生产版本并给我发送 .vercel.app 链接。\n如果 Vercel 要求在浏览器中授予 GitHub 权限，请停下来并一步步指导我。仅在此项目目录中工作；不要删除文件，不要使用 --force。",
+        "inputSummary": "将完整版本发布到 Vercel Hobby 以获取真实的 .vercel.app 链接，任何人都可以通过手机打开。",
+        "agentActions": "推送最新代码（包含 Firebase 部分），运行 vercel link --yes、vercel git connect 和 vercel --prod。",
+        "humanActions": "如果出现安装 Vercel GitHub App 页面，选择 Only select repositories -> 选择正确的 [PROJECT_NAME] -> Save。在手机上打开 .vercel.app 链接并使用测试数据下一单。",
+        "doneSignal": "链接 [PROJECT_NAME].vercel.app 可以在手机上打开，带有“实战网站 – 非真实销售”字样，并且下一单后能在 Firestore 中看到。",
+        "commandsSeen": [
+          "git push",
+          "vercel link --yes",
+          "vercel git connect",
+          "vercel --prod",
+          "vercel ls"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "终端停留在 Set up and deploy? 或 Which scope?",
+            "cause": "vercel link 命令正在等待用户确认。",
+            "fix": "带上 --yes 参数重新运行以跳过询问。",
+            "fixPrompt": "使用 vercel link --yes 重新运行"
+          },
+          {
+            "symptom": "vercel git connect 报错 Failed to connect / 无法访问仓库",
+            "cause": "Vercel GitHub App 尚未被授予访问新仓库的权限。",
+            "fix": "打开 github.com/apps/vercel -> Configure -> Only select repositories -> 选择 [PROJECT_NAME] -> Save，然后重试。",
+            "fixPrompt": "重试 vercel git connect"
+          },
+          {
+            "symptom": "打开 Vercel 链接时显示 404: NOT_FOUND",
+            "cause": "index.html 不在仓库的根目录中。",
+            "fix": "将文件移回根目录（如步骤 ③ 中的解决方法）然后重新推送。"
+          },
+          {
+            "symptom": "网站上线了，但在真实版本上下单报错（在本地电脑上正常）",
+            "cause": "步骤 ⑥ 的 Firebase 代码尚未提交并推送到 GitHub。",
+            "fix": "检查 git status，提交并推送缺失的部分。",
+            "fixPrompt": "检查 git status，提交并推送所有缺失的内容"
+          },
+          {
+            "symptom": "链接非常长，形如 moc-shop-abc123-tentk.vercel.app 或者提示需要登录 Vercel",
+            "cause": "这是预览部署（Preview，默认受保护）的链接，而不是正式的生产环境链接。",
+            "fix": "要求 agent 获取正确的简短生产环境链接。",
+            "fixPrompt": "给我正式的生产环境链接，形如简短的 .vercel.app"
+          }
+        ],
+        "fallbackRoute": {
+          "action": "在 vercel.com 上：点击 Add New > Project > Import Git Repository > 选择 [PROJECT_NAME] > Framework Preset 选择 Other > Deploy。",
+          "tradeoff": "没有任何损失；从那以后，每次推送到 main 分支，Vercel 仍然会自动更新。"
+        }
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "课程目标",
+        "title": "从 Prompt 到线上网店链接",
+        "subtitle": "电商实战：使用 Antigravity 2.0 (v2.3)",
+        "bullets": [
+          {
+            "label": "用 Prompt 开店",
+            "detail": "无需手写代码；您只需下达指令并审核结果。",
+            "tone": "navy"
+          },
+          {
+            "label": "购物车与下单",
+            "detail": "自动计算小计、运费并将订单保存到 Firestore。",
+            "tone": "teal"
+          },
+          {
+            "label": "真实的公网链接",
+            "detail": "免费部署至 Vercel，可在任何手机上打开。",
+            "tone": "amber"
+          }
+        ],
+        "callout": "实战练习网站 —— 不进行真实销售，不收集银行卡信息。"
+      },
+      {
+        "number": 2,
+        "chapter": "口号与思维",
+        "title": "Chatbot 与 Agent 的区别是什么？",
+        "bullets": [
+          {
+            "label": "Chatbot",
+            "detail": "仅回答问题 —— 您必须自己复制、自己创建文件并自己运行。",
+            "tone": "navy"
+          },
+          {
+            "label": "Agent (Antigravity 2.0)",
+            "detail": "自主完成多个连贯步骤；您扮演审核者的角色。",
+            "tone": "teal"
+          },
+          {
+            "label": "核心口号",
+            "detail": "您下达指令 → Agent 动手做 → 您肉眼审核。",
+            "tone": "amber"
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "chapter": "四大工具架构",
+        "title": "四个工具，四个角色（4个免费套餐）",
+        "bullets": [
+          {
+            "label": "Antigravity 2.0",
+            "detail": "编写代码并运行命令的 Agent（按周限制额度，建议将意图归纳简洁）。",
+            "tone": "navy"
+          },
+          {
+            "label": "GitHub Free",
+            "detail": "无限容量的公开发/私有代码仓库。",
+            "tone": "teal"
+          },
+          {
+            "label": "Firebase Spark",
+            "detail": "存储 Firestore 订单（1 GiB，每天 5 万次读取 / 2 万次写入，无需绑定银行卡）。",
+            "tone": "amber"
+          },
+          {
+            "label": "Vercel Hobby",
+            "detail": "将网站发布到互联网（100 GB/月，非商业用途）。",
+            "tone": "coral"
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "chapter": "界面地图",
+        "title": "Antigravity 的 4 个界面区域与 4 个权限级别",
+        "bullets": [
+          {
+            "label": "必选布局",
+            "detail": "选择 Software Engineering（如果选错为 Knowledge Work，将丢失 Review 和 Terminal 窗口）。",
+            "tone": "coral"
+          },
+          {
+            "label": "4 个工作区",
+            "detail": "1. 左侧栏 (Project) · 2. 对话框 · 3. 输入框 · 4. 右侧窗口 (Review/预览)。",
+            "tone": "navy"
+          },
+          {
+            "label": "Turbo 模式",
+            "detail": "Agent 自动运行命令而无需再次确认 —— 仅打开 moc-shop 文件夹并随时关注屏幕。",
+            "tone": "amber"
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "chapter": "4步 Prompt 公式",
+        "title": "如何给 Agent 布置任务而不跑题",
+        "bullets": [
+          {
+            "label": "1. 角色",
+            "detail": "懂越南客户购物行为的电商网页设计师。",
+            "tone": "navy"
+          },
+          {
+            "label": "2. 目标",
+            "detail": "Moc Cafe 店铺，浏览商品、加入购物车并支持货到付款 (COD)。",
+            "tone": "teal"
+          },
+          {
+            "label": "3. 内容",
+            "detail": "6个具体部分：页眉、横幅、8个商品、购物车、下单表单、政策。",
+            "tone": "amber"
+          },
+          {
+            "label": "4. 约束",
+            "detail": "原生 HTML/CSS/JS，根目录下4个文件，使用 localStorage，无网络图片，先出计划方案。",
+            "tone": "coral"
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "chapter": "数据与安全",
+        "title": "Security Rules：Firebase 的真正安全锁",
+        "bullets": [
+          {
+            "label": "购物车 (localStorage)",
+            "detail": "临时保存在客户浏览器中，刷新页面不丢失。",
+            "tone": "teal"
+          },
+          {
+            "label": "订单 (Firestore)",
+            "detail": "发送至 donhang 集合；Rules 规则仅允许创建新订单，禁止从浏览器读取/修改/删除。",
+            "tone": "amber"
+          },
+          {
+            "label": "公开 apiKey 是正常的",
+            "detail": "firebaseConfig 中的 apiKey 仅用于定位正确的项目；Rules 规则才是安全锁。",
+            "tone": "navy"
+          }
+        ],
+        "callout": "真正的网店必须在服务端重新计算价格；本次实战练习接受此风险，以便专注于核心流程。"
+      },
+      {
+        "number": 7,
+        "chapter": "运营与安全",
+        "title": "三大黄金法则与期末检查清单",
+        "bullets": [
+          {
+            "label": "不绑定银行卡",
+            "detail": "不升级套餐，不开启计费功能，也不使用付费的 Gemini API。",
+            "tone": "coral"
+          },
+          {
+            "label": "不泄露机密",
+            "detail": "不要将密码、OTP 验证码、Token 粘贴到聊天框中。",
+            "tone": "coral"
+          },
+          {
+            "label": "肉眼核对",
+            "detail": ".vercel.app 链接可在手机上运行，总金额与手算一致，Firestore 中有对应订单。",
+            "tone": "teal"
+          }
+        ]
+      }
+    ],
+    "optionalModules": [
+      {
+        "id": "plugins-mcp",
+        "title": "扩展 1：使用 Plugin Marketplace (Firebase · Vercel · GitHub)",
+        "subtitle": "完成 7 个步骤非必选，但可帮助 Agent 读取真实的 Firestore 订单、查看 Vercel 构建日志以及管理 GitHub Issue。",
+        "cards": [
+          {
+            "title": "Firebase 插件 (无需放宽 Rules 即可读取订单)",
+            "badge": "建议安装",
+            "description": "在 Marketplace > Firebase 中安装，启用 MCP Servers > Firebase > Add。共用步骤 ② 的登录会话。",
+            "prompts": [
+              {
+                "label": "检查最近 5 个订单",
+                "prompt": "使用 Firebase 插件，读取 project [PROJECT_NAME] 的 donhang 集合中的最近 5 个订单，并将其总结成表格：订单号、客户姓名、商品数量、总金额、时间。仅读取，不修改，不删除。"
+              },
+              {
+                "label": "解释 Security Rules",
+                "prompt": "使用 Firebase 插件，查看 project [PROJECT_NAME] 当前的 Security Rules，并用中文解释：Rules 当前允许和禁止哪些操作。仅查看，不修改。"
+              }
+            ],
+            "caution": "如果 Agent 打算修改 Rules 来读取订单：立即点击停止并重申\"仅读取，不修改\"。"
+          },
+          {
+            "title": "Vercel 插件 (检查 Deploy 与 Build Log)",
+            "badge": "可选",
+            "description": "在 Marketplace > Vercel > Add 中安装，当浏览器打开时选择个人 Hobby 团队。",
+            "prompts": [
+              {
+                "label": "检查最近一次 deploy",
+                "prompt": "使用 Vercel 插件，告诉我 project [PROJECT_NAME] 最近一次 deploy 的状态和 production 链接。如果 deploy 报错，请读取 build log，用中文解释原因并提出修复建议。切勿自行修改。"
+              }
+            ]
+          },
+          {
+            "title": "GitHub 插件 (通过 Issue 管理工作)",
+            "badge": "可选 · 需要 Fine-grained Token",
+            "description": "在 GitHub 上创建 Fine-grained token (仅勾选 repo [PROJECT_NAME]，Contents/Issues/Pull requests 权限：Read & write)，并将其粘贴到插件对话框中。",
+            "prompts": [
+              {
+                "label": "创建 3 个新功能 Issue",
+                "prompt": "使用 GitHub 插件，在 repo [PROJECT_NAME] 中创建 3 个 issue：(1) 添加按名称搜索商品的输入框，(2) 添加 MOC10 优惠券，满 200,000d 减 10%，(3) 添加商店介绍页面。每个 issue 都要有简短的中文描述。"
+              }
+            ],
+            "caution": "切勿将 token 粘贴到聊天框中；期末时请前往 GitHub 删除 token。"
+          }
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "Agent 未使用插件，仍然像以前一样运行命令",
+            "cause": "Prompt 中未提及插件名称，或者 Installed 标签页中的插件开关处于关闭状态。",
+            "fix": "打开插件开关，并在 prompt 开头添加\"请使用 [插件名称] 插件\"。"
+          },
+          {
+            "symptom": "GitHub 提示 401 Bad credentials 或 403 Resource not accessible",
+            "cause": "Token 错误、已过期或未针对正确的仓库授予足够的权限。",
+            "fix": "重新创建一个 Fine-grained token，正确选择 repo [PROJECT_NAME]，并赋予 Contents、Issues、Pull requests 权限 (Read & write)。"
+          }
+        ]
+      },
+      {
+        "id": "browser-agent",
+        "title": "扩展 2：让 Agent 在浏览器中进行操作 (/browser)",
+        "subtitle": "当不熟悉网页操作时的可选方案（GitHub、Vercel、Firebase Console）。代价是速度较慢且会消耗更多每周配额。",
+        "cards": [
+          {
+            "title": "请 Agent 协助在网页上点击的 Prompt 示例",
+            "badge": "仅在卡壳时使用",
+            "description": "Agent 将自动打开内置浏览器，并在遇到密码、2FA 或 CAPTCHA 时暂停，等待您自行登录。",
+            "prompts": [
+              {
+                "label": "通用示例 (/browser)",
+                "text": "我对 [页面名称] 上的操作不太熟悉。请使用内置浏览器来 [需要完成的工作]。遇到登录页面、两步验证或 CAPTCHA 时，请停下来等我自己登录。不要输入密码，不要点击同意条款，不要碰支付、账单或套餐升级，也不要删除任何东西。在点击最后的保存或创建按钮之前，请先截图并询问我以进行确认。完成后，请总结你做了什么。"
+              }
+            ],
+            "caution": "您必须亲自完成的 4 件事：(1) 输入密码/OTP/CAPTCHA，(2) 点击同意条款，(3) 所有与支付/账单相关的事项，(4) 删除仓库/项目。"
+          }
+        ]
+      }
+    ]
+  },
+  "antigravity-functional-trial": {
+    "title": "Moc Studio 与 Antigravity IDE：输出测试、修改与恢复",
+    "excerpt": "在 Windows 上使用 Antigravity IDE 从新文件夹到首个 HTML/CSS 页面：指派任务、在 Artifacts 中阅读 Implementation Plan、自我检查、修改 H1 并恢复 checkpoint。",
+    "prerequisites": "Windows 上的 Antigravity IDE，打开本地文件夹并使用 Agent 面板。在设置 Agent 工作方式时选择 Review-driven development；无需 Node、数据库或服务器。",
+    "readTime": "7 分钟阅读 · 25 分钟实战",
+    "level": "基础 · 离线",
+    "author": {
+      "name": "陈清松 (Tran Thanh Tung)",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "steps": [
+      {
+        "title": "步骤 1–3：准备 Antigravity IDE，创建 moc-studio-antigravity 文件夹并审阅方案",
+        "description": "在 Windows 上隔离干净的文件夹，下达 Moc Studio 课题任务（纯 HTML/CSS）并在生成代码前仔细阅读方案。"
+      },
+      {
+        "title": "步骤 4–5：检查真实文件并测试 390px / 320px",
+        "description": "直接在浏览器中打开 index.html，点击 #lien-he 的 CTA 并在窄屏下检查是否发生横向溢出。"
+      },
+      {
+        "title": "步骤 6–8：创建 checkpoint-v1、修改 1 个 H1 标签并恢复",
+        "description": "使用 PowerShell 备份里程碑版本，修改单个 H1 标题但保持 CSS 不变，随后练习回滚到初始里程碑版本。"
+      }
+    ],
+    "homeChecklist": [
+      "已安装 Antigravity IDE 并检查账户访问权限。",
+      "Windows 机器支持原生 PowerShell（切勿将 PowerShell 命令粘贴至 Bash/WSL 中）。",
+      "准备好一个具有写入权限的空文件夹，使用 Moc Studio 虚拟数据。"
+    ],
+    "validationNote": "已于 2026 年 10 月 25 日在 Windows（Antigravity IDE 2.26.0.0）上进行功能测试：修改后通过 88 项检查，恢复通过 15 项检查，恢复后通过 88 项检查。恢复后的 HTML/CSS 与 checkpoint 字节完全一致。",
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "准备 Antigravity IDE",
+        "phase": "设置工具与浏览模式",
+        "targetInput": "manual",
+        "inputSummary": "根据官方 codelab 安装 Windows 版 Antigravity IDE，登录 Google 并选择 Review-driven development。",
+        "agentActions": "在你打开正确的练习目录后，在 Agent 面板等待。",
+        "humanActions": "检查 Google 账号条件和配额显示情况；在同意之前阅读目录读写权限要求。",
+        "doneSignal": "已进入正确的 Antigravity IDE（带有代码编辑区和 Agent 面板），账号拥有使用权限。",
+        "troubleshooting": [
+          {
+            "symptom": "误开产品或找不到代码编辑区",
+            "cause": "正在打开其他管理界面或布局错误。",
+            "fix": "检查是否停留在带有代码编辑区和 Agent 面板的 Antigravity IDE 中。"
+          },
+          {
+            "symptom": "登录或模型无法使用",
+            "cause": "账号暂未获得支持或配额已耗尽。",
+            "fix": "阅读账号权限/配额通知；请勿更换区域或通过绕过方式创建账号。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "在 Windows 上创建专属练习目录",
+        "phase": "隔离环境",
+        "targetInput": "powershell",
+        "promptTitle": "创建干净目录的 PowerShell 命令块（请粘贴至 PowerShell，勿粘贴至 AI）",
+        "promptTemplate": "& {\n$ErrorActionPreference = 'Stop'\nNew-Item -ItemType Directory -Name moc-studio-antigravity -ErrorAction Stop\nSet-Location -LiteralPath .\\moc-studio-antigravity\nGet-Location\n}",
+        "inputSummary": "在用于学习的空白目录中打开原生 PowerShell，并运行创建专属目录的命令块。",
+        "agentActions": "此步骤尚未使用 AI。",
+        "humanActions": "打开刚刚创建的 moc-studio-antigravity 目录，作为 Antigravity IDE 中的工作区。",
+        "doneSignal": "路径以 moc-studio-antigravity 结尾。如果名称已存在，命令将立即停止且不会覆盖。",
+        "commandsSeen": [
+          "New-Item -ItemType Directory",
+          "Set-Location",
+          "Get-Location"
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "交付题目与审批方案",
+        "phase": "受控代码生成",
+        "targetInput": "agent-chat",
+        "promptTitle": "Moc Studio 题目交付 Prompt（纯 HTML + CSS）",
+        "formulaTags": [
+          "背景",
+          "输出",
+          "约束",
+          "控制"
+        ],
+        "promptTemplate": "我刚开始学习，目前在 Windows 上的空目录 moc-studio-antigravity 中。\n请简要提出一个针对虚构服务 Moc Studio 的产品摄影 landing page 方案；等我同意后再编写代码。\n页面代码仅包含 index.html 和 style.css，UTF-8 编码，lang=zh，可直接在浏览器中打开。\n包含 hero 区、核心优势、3 项服务、3 步骤流程以及演示用的联系区域。\nH1: \"好照片让产品自己说话\"。CTA 按钮 \"查看联系方式\" 链接至 #lien-he。\n明确注明此为演示信息，暂不接受预约。严禁虚构客户、价格、评价或承诺。\n禁止使用 JavaScript、表单、外部图片/字体、库、API、analytics、package 或部署。\n仅可读写练习目录。如有 checkpoint-v1，切勿修改或删除。\n在我审批通过后，创建两个文件，然后解释如何打开及自行检查。在未实际运行前，切勿声称已经过测试。\n请将页面内的文本翻译为简体中文。",
+        "inputSummary": "将 prompt 粘贴到 Agent 的聊天框中。Landing page 是一个聚焦于单一目标的介绍页面。",
+        "agentActions": "先简要提出方案，等待你同意后再创建 index.html 和 style.css。",
+        "humanActions": "点击 Proceed 前先阅读 Artifacts 中的 Implementation Plan；等 Agent 完成后查看 code diff 和 walkthrough。",
+        "doneSignal": "方案仅包含 2 个文件，各模块齐全，未引入登录、购买、框架或外部服务。",
+        "troubleshooting": [
+          {
+            "symptom": "Agent 未等待方案审批就直接编写代码",
+            "cause": "Agent 忽略了等待同意的要求，或者开启了自动接受模式。",
+            "fix": "点击停止，检查已创建的文件，并要求其在继续前先展示方案。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "④",
+        "title": "检查真实文件并在浏览器中打开",
+        "phase": "实际输出验证",
+        "targetInput": "powershell",
+        "promptTitle": "检查两个文件是否存在于同级目录下",
+        "promptTemplate": "Get-Item -LiteralPath .\\index.html, .\\style.css",
+        "inputSummary": "检查磁盘上的真实文件（不仅是查看聊天框中的代码片段）并在浏览器中打开。",
+        "agentActions": "完成向正确练习目录的文件写入。",
+        "humanActions": "在 File Explorer 中双击 index.html。检查地址栏是否以 file:/// 开头，且文件名没有变成 index.html.txt。",
+        "doneSignal": "看到标题 \"好照片让产品自己说话\"，CSS 颜色和布局生效。",
+        "troubleshooting": [
+          {
+            "symptom": "页面仅显示纯文本，没有 CSS 颜色/布局",
+            "cause": "style.css 文件名错误、目录不一致或 index.html 中缺少 <link> 标签。",
+            "fix": "检查两个文件是否在同一目录下，并要求 Agent 修正 style.css 的路径。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "⑤",
+        "title": "测试 CTA 链接与窄屏显示 (390px / 320px)",
+        "phase": "视觉测试",
+        "targetInput": "manual",
+        "inputSummary": "切勿将 AI 声称的“已完成”视为页面正常运行的证据 —— 必须在浏览器中亲自点击测试。",
+        "agentActions": "若发现错误，等待反馈。",
+        "humanActions": "点击“查看联系方式”检查 URL 是否带有 #lien-he 且页面是否正确滚动至相应区域；将窗口缩小至 390px 和 320px 以检查是否有横向溢出。",
+        "doneSignal": "CTA 可正确滚动到 #lien-he，联系区域明确标注了演示信息，无数据提交表单，且在 320px 宽度下无横向溢出。"
+      },
+      {
+        "stepNumber": "⑥",
+        "title": "在修改前保留 checkpoint-v1 里程碑版本",
+        "phase": "创建安全回滚点",
+        "targetInput": "powershell",
+        "promptTitle": "将 2 个原始文件复制到 checkpoint-v1 目录中",
+        "promptTemplate": "&\n{\n$ErrorActionPreference = 'Stop'\nNew-Item -ItemType Directory -Name checkpoint-v1 -ErrorAction Stop\nCopy-Item -LiteralPath .\\index.html, .\\style.css -Destination .\\checkpoint-v1\\ -ErrorAction Stop\nGet-ChildItem -LiteralPath .\\checkpoint-v1\n}",
+        "inputSummary": "在要求 AI 修改任何细节之前，先创建里程碑版本。",
+        "agentActions": "请勿触碰 checkpoint-v1 目录。",
+        "humanActions": "在作业目录中运行完整的 PowerShell 代码块。",
+        "doneSignal": "checkpoint-v1 目录中包含完整的 index.html 和 style.css 文件。"
+      },
+      {
+        "stepNumber": "⑦",
+        "title": "要求进行小型修改（仅修改 H1）",
+        "phase": "修正正确范围",
+        "targetInput": "agent-chat",
+        "promptTitle": "缩小修改范围的 Prompt",
+        "promptTemplate": "仅将 index.html 中的 h1 修改为 \"用精致影像为您的产品代言\"。保持 style.css、各个链接以及 checkpoint-v1 不变。请勿安装或部署其他内容。说明已修改的文件及检查方法。",
+        "inputSummary": "尝试分配一个受限制的小型修改，并检查 AI 是否会波及修改其他文件。",
+        "agentActions": "仅修改 index.html 中的 <h1> 标签，保持 style.css 和 checkpoint-v1 原样不动。",
+        "humanActions": "批准前先查看 diff，然后在浏览器中按 Ctrl+R 自行观察新标题。",
+        "doneSignal": "仅 H1 标题发生更改，CSS 和 checkpoint-v1 保持完整无缺。"
+      },
+      {
+        "stepNumber": "⑧",
+        "title": "尝试回滚到 checkpoint-v1 版本",
+        "phase": "恢复实战",
+        "targetInput": "powershell",
+        "promptTitle": "从 checkpoint-v1 恢复原状",
+        "promptTemplate": "&\n$ErrorActionPreference = 'Stop'\nGet-Item -LiteralPath .\\checkpoint-v1\\index.html, .\\checkpoint-v1\\style.css -ErrorAction Stop | Out-Null\nCopy-Item -LiteralPath .\\checkpoint-v1\\index.html -Destination .\\index.html -Force -ErrorAction Stop\nCopy-Item -LiteralPath .\\checkpoint-v1\\style.css -Destination .\\style.css -Force -ErrorAction Stop\nGet-Item -LiteralPath .\\index.html, .\\style.css\n}",
+        "inputSummary": "仅在想要放弃步骤 ⑦ 中的修改以返回初始基准版本时运行。",
+        "agentActions": "不进行干预。",
+        "humanActions": "在正确的练习目录中运行代码块，然后按 Ctrl+R 在浏览器中重新检查。",
+        "doneSignal": "页面恢复为旧标题 \"用精美摄影展现品牌魅力\"，CTA 和布局保持不变。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "入门课程目标",
+        "title": "使用 Antigravity IDE 制作 Moc Studio 落地页",
+        "bullets": [
+          {
+            "label": "轻量输出",
+            "detail": "仅包含 index.html 和 style.css 2 个文件，可直接用浏览器打开。",
+            "tone": "teal"
+          },
+          {
+            "label": "无需服务器",
+            "detail": "无需安装 Node.js，无需数据库，无需网络部署。",
+            "tone": "navy"
+          },
+          {
+            "label": "核心技能",
+            "detail": "明确分配任务、审核变更、创建里程碑并安全恢复。",
+            "tone": "amber"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "chapter": "三环安全流程",
+        "title": "创建里程碑 → 局部修改 → 验证与恢复",
+        "bullets": [
+          {
+            "label": "独立目录 (moc-studio-antigravity)",
+            "detail": "切勿直接在真实的网站目录中进行实操。",
+            "tone": "coral"
+          },
+          {
+            "label": "Checkpoint-v1",
+            "detail": "在让 AI 进行修改之前，务必备份运行正常的版本。",
+            "tone": "teal"
+          },
+          {
+            "label": "自我验证",
+            "detail": "亲自点击 CTA #lien-he 并将屏幕缩小至 390px / 320px 进行测试。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ]
+  },
+  "claude-functional-trial": {
+    "title": "Moc Studio 与 Claude Code：尝试修改标题与恢复",
+    "excerpt": "从新文件夹到使用 Claude Code（Code 标签页，Windows 本地环境）创建第一个 HTML/CSS 页面：分配任务、手动模式下审查 diff、验证与恢复。",
+    "prerequisites": "Claude desktop 应用 Code 标签页中的 Claude Code（Windows 本地环境），Pro/Max/Team/Enterprise 订阅用户可用。使用原生 PowerShell 命令。",
+    "readTime": "阅读 6 分钟 · 实战 25 分钟",
+    "level": "基础 · 离线",
+    "author": {
+      "name": "陈清松 (Tran Thanh Tung)",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "steps": [
+      {
+        "title": "步骤 1-3：准备 Claude Code，创建 moc-studio-claude 文件夹并审查方案",
+        "description": "在 Windows 上隔离一个干净的文件夹，下达 Moc Studio（纯 HTML/CSS）任务，并在生成代码前仔细阅读方案。"
+      },
+      {
+        "title": "步骤 4-5：检查真实文件并测试 390px / 320px",
+        "description": "在浏览器中直接打开 index.html，点击 #lien-he 按钮，并检查窄屏下是否出现横向溢出。"
+      },
+      {
+        "title": "步骤 6-8：创建 checkpoint-v1，修改 1 个 H1 标签并恢复",
+        "description": "使用 PowerShell 备份里程碑版本，仅修改 1 个保留 CSS 的 H1 标题，然后练习回滚到初始里程碑版本。"
+      }
+    ],
+    "homeChecklist": [
+      "已安装 Claude Code 并检查账号访问权限。",
+      "Windows 电脑支持原生 PowerShell（请勿将 PowerShell 命令粘贴到 Bash/WSL 中）。",
+      "准备好一个具有写入权限的空文件夹，使用 Moc Studio 虚构数据。"
+    ],
+    "validationNote": "已于 2026 年 10 月 25 日在 Windows 的 Claude Code 上完成功能测试：修改后 40 项检查、恢复 15 项检查以及恢复后 40 项检查全部通过。恢复后的 HTML/CSS 与 checkpoint 字节完全一致。",
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "准备 Claude Code",
+        "phase": "设置工具与浏览模式",
+        "targetInput": "manual",
+        "inputSummary": "打开官方桌面指南，安装 Windows 版本，选择 Code -> Local 标签页并开启 Manual 模式。",
+        "agentActions": "仅建议在 diff 框中进行修改，以便您逐个文件进行审查。",
+        "humanActions": "保持 Manual 模式（不要为了追求速度而切换为自动接受），并打开正确的 moc-studio-claude 文件夹。",
+        "doneSignal": "已进入正确的 Code (Local) 标签页，账号拥有使用权限，并且知道在哪里选择文件夹。",
+        "troubleshooting": [
+          {
+            "symptom": "看不到 Code 标签页或提示需要升级",
+            "cause": "免费聊天账号暂不包含 Claude Code 的使用权限。",
+            "fix": "检查登录状态和套餐权限；如暂不想付费，请在提示购买套餐前暂停。"
+          },
+          {
+            "symptom": "Agent 识别到 Linux 路径 (/home/...)",
+            "cause": "错误地选择了 WSL 环境，而不是 Local Windows。",
+            "fix": "将环境选择器切换回 Windows 上的 Local。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "在 Windows 上创建专属练习文件夹",
+        "phase": "隔离环境",
+        "targetInput": "powershell",
+        "promptTitle": "用于创建干净文件夹的 PowerShell 命令块（请粘贴至 PowerShell，切勿粘贴至 AI）",
+        "promptTemplate": "& {\n$ErrorActionPreference = 'Stop'\nNew-Item -ItemType Directory -Name moc-studio-claude -ErrorAction Stop\nSet-Location -LiteralPath .\\moc-studio-claude\nGet-Location\n}",
+        "inputSummary": "在用于学习的空文件夹中打开原生 PowerShell，并运行创建专属文件夹的命令块。",
+        "agentActions": "此步骤尚未使用 AI。",
+        "humanActions": "将刚创建的 moc-studio-claude 文件夹设为 Claude Code 中的工作目录。",
+        "doneSignal": "路径以 moc-studio-claude 结尾。如果名称已存在，命令将立即停止且不会覆盖。",
+        "commandsSeen": [
+          "New-Item -ItemType Directory",
+          "Set-Location",
+          "Get-Location"
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "交付任务与审批方案",
+        "phase": "受控代码生成",
+        "targetInput": "agent-chat",
+        "promptTitle": "Moc Studio 任务交付 Prompt (纯 HTML + CSS)",
+        "formulaTags": [
+          "背景",
+          "输出",
+          "约束",
+          "控制"
+        ],
+        "promptTemplate": "我刚开始学习，目前在 Windows 系统上一个空的 moc-studio-claude 目录下。\n请为虚拟产品摄影服务 Moc Studio 简要提出一个 landing page 方案；请等我同意后再编写代码。\n页面代码仅包含 index.html 和 style.css，UTF-8 编码，lang=zh-CN，可直接通过浏览器打开。\n包含首屏 (hero)、优势、3 项服务、3 步流程和演示联系区域。\nH1: \"用影像让产品自己说话\"。CTA \"查看联系方式\" 链接至 #lien-he。\n请明确说明此为演示信息，暂不接受预约。切勿捏造客户、价格、评价或承诺。\n不要使用 JavaScript、表单、外部图片/字体、库、API、analytics、package 或部署。\n仅读取/写入作业目录。如有 checkpoint-v1，请勿修改或删除。\n在我审批后，创建这两个文件并解释如何打开和自测。在未实际运行前，切勿声称已运行测试。",
+        "inputSummary": "将 prompt 粘贴到 agent 聊天框中。Landing page 是一个专注于单一目标的介绍页面。",
+        "agentActions": "先简要提出方案，等待你同意后再创建 index.html 和 style.css。",
+        "humanActions": "阅读方案后发送同意回复；在审批这两个文件之前，打开 diff 视图检查添加/删除的行。",
+        "doneSignal": "方案仅包含 2 个文件，结构齐全，未添加登录、购买、框架或外部服务。",
+        "troubleshooting": [
+          {
+            "symptom": "Agent 未等待方案审批就直接编写代码",
+            "cause": "Agent 忽略了等待同意的要求，或者开启了自动接受模式。",
+            "fix": "点击停止，检查已创建的文件，并要求其在继续之前先展示方案。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "④",
+        "title": "检查真实文件并在浏览器中打开页面",
+        "phase": "实际输出验证",
+        "targetInput": "powershell",
+        "promptTitle": "检查同一目录下是否存在 2 个文件",
+        "promptTemplate": "Get-Item -LiteralPath .\\index.html, .\\style.css",
+        "inputSummary": "检查磁盘上的真实文件（不只看聊天框中的代码块）并通过浏览器打开。",
+        "agentActions": "完成将文件写入正确的作业目录。",
+        "humanActions": "在文件资源管理器中双击 index.html。检查地址是否以 file:/// 开头，且文件名没有变成 index.html.txt。",
+        "doneSignal": "看到标题 \"用影像让产品自己说话\"，CSS 颜色和布局生效。",
+        "troubleshooting": [
+          {
+            "symptom": "页面显示为无颜色/无 CSS 布局的纯文本",
+            "cause": "style.css 文件名错误、目录不对或 index.html 中缺少 <link> 标签。",
+            "fix": "检查两个文件是否在同一目录，并要求 agent 修正 style.css 的正确路径。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "⑤",
+        "title": "自行测试 CTA 链接与窄屏幕（390px / 320px）",
+        "phase": "视觉测试",
+        "targetInput": "manual",
+        "inputSummary": "不要将 AI 的“已完成”说辞当作页面正常运行的证据 —— 请在浏览器中亲自点击测试。",
+        "agentActions": "若发现错误，等待反馈。",
+        "humanActions": "点击“查看联系方式”，检查 URL 是否包含 #lien-he 并且是否滚动到正确区域；将窗口缩小至 390px 和 320px，检查是否有横向溢出。",
+        "doneSignal": "CTA 能够正确滚动到 #lien-he，联系区域清晰标注了演示信息，无数据提交表单，且在 320px 宽度下没有横向溢出。"
+      },
+      {
+        "stepNumber": "⑥",
+        "title": "修改前保留 checkpoint-v1 里程碑版本",
+        "phase": "创建安全回滚点",
+        "targetInput": "powershell",
+        "promptTitle": "将 2 个原始文件复制到 checkpoint-v1 目录",
+        "promptTemplate": "& {\n$ErrorActionPreference = 'Stop'\nNew-Item -ItemType Directory -Name checkpoint-v1 -ErrorAction Stop\nCopy-Item -LiteralPath .\\index.html, .\\style.css -Destination .\\checkpoint-v1\\ -ErrorAction Stop\nGet-ChildItem -LiteralPath .\\checkpoint-v1\n}",
+        "inputSummary": "在要求 AI 修改任何细节之前，先创建里程碑版本。",
+        "agentActions": "切勿动 checkpoint-v1 目录。",
+        "humanActions": "在作业目录中运行整段 PowerShell 命令块。",
+        "doneSignal": "checkpoint-v1 目录中包含完整的 index.html 和 style.css。"
+      },
+      {
+        "stepNumber": "⑦",
+        "title": "要求进行小型修改（仅修改 H1）",
+        "phase": "精准控制修改范围",
+        "targetInput": "agent-chat",
+        "promptTitle": "缩小修改范围的 Prompt",
+        "promptTemplate": "仅将 index.html 中的 h1 修改为 \"用精致影像为您的产品代言\"。保持 style.css、各个链接以及 checkpoint-v1 不变。请勿安装额外依赖或进行部署。说明修改了哪个文件以及如何进行验证。",
+        "inputSummary": "尝试分配一个受限制的小型修改任务，并检查 AI 是否会波及并修改其他文件。",
+        "agentActions": "仅修改 index.html 中的 <h1> 标签，保持 style.css 和 checkpoint-v1 原样不动。",
+        "humanActions": "在批准之前查看 diff，然后在浏览器中按 Ctrl+R 自行观察新标题。",
+        "doneSignal": "仅 H1 标题发生更改，CSS 和 checkpoint-v1 保持完整无缺。"
+      },
+      {
+        "stepNumber": "⑧",
+        "title": "尝试回滚到 checkpoint-v1 版本",
+        "phase": "恢复实操",
+        "targetInput": "powershell",
+        "promptTitle": "从 checkpoint-v1 恢复原状",
+        "promptTemplate": "&\n{\n$ErrorActionPreference = 'Stop'\nGet-Item -LiteralPath .\\checkpoint-v1\\index.html, .\\checkpoint-v1\\style.css -ErrorAction Stop | Out-Null\nCopy-Item -LiteralPath .\\checkpoint-v1\\index.html -Destination .\\index.html -Force -ErrorAction Stop\nCopy-Item -LiteralPath .\\checkpoint-v1\\style.css -Destination .\\style.css -Force -ErrorAction Stop\nGet-Item -LiteralPath .\\index.html, .\\style.css\n}",
+        "inputSummary": "仅在想要放弃第 ⑦ 步的修改并返回初始基准版本时运行。",
+        "agentActions": "不进行干预。",
+        "humanActions": "在正确的练习目录中运行代码块，然后按 Ctrl+R 在浏览器中重新检查。",
+        "doneSignal": "页面恢复为旧标题 \"用精美摄影展现品牌魅力\"，CTA 和布局保持不变。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "入门课程目标",
+        "title": "使用 Claude Code 制作 Moc Studio Landing Page",
+        "bullets": [
+          {
+            "label": "精简轻量输出",
+            "detail": "仅包含 index.html 和 style.css 两个文件，可直接在浏览器中打开。",
+            "tone": "teal"
+          },
+          {
+            "label": "无需服务器",
+            "detail": "无需安装 Node.js，无需数据库，无需网络部署。",
+            "tone": "navy"
+          },
+          {
+            "label": "核心技能",
+            "detail": "明确分派任务、审核代码变更、创建检查点以及安全恢复。",
+            "tone": "amber"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "chapter": "三道安全防线流程",
+        "title": "创建检查点 → 局部修改 → 验证与恢复",
+        "bullets": [
+          {
+            "label": "独立目录 (moc-studio-claude)",
+            "detail": "切勿直接在真实的网站目录中进行实操演练。",
+            "tone": "coral"
+          },
+          {
+            "label": "Checkpoint-v1",
+            "detail": "在让 AI 进行修改之前，务必备份当前运行良好的版本。",
+            "tone": "teal"
+          },
+          {
+            "label": "自主验证",
+            "detail": "亲自点击 CTA 按钮 #lien-he 并将屏幕缩小至 390px / 320px 进行测试。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ]
+  },
+  "lam-landing-page-moc-studio-voi-codex-tren-windows": {
+    "title": "使用 Codex 在 Windows 上制作 Moc Studio 落地页",
+    "excerpt": "在 Windows 上使用 OpenAI Codex 恢复标准化实战练习：初始化干净的目录，布置 2 个 HTML/CSS 文件任务，检查 390px/320px 响应式，创建并恢复检查点。",
+    "prerequisites": "已在 Windows 上配置的 Codex 应用或 CLI，具备使用权限的账号以及一个具有写入权限的新目录。使用原生 PowerShell 命令。",
+    "readTime": "阅读 7 分钟 · 实战 25 分钟",
+    "level": "基础 · 离线",
+    "author": {
+      "name": "陈清松 (Tran Thanh Tung)",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "steps": [
+      {
+        "title": "第 1-3 步：准备 OpenAI Codex，创建 moc-studio-codex 目录并审核方案",
+        "description": "在 Windows 上隔离干净的目录，布置 Moc Studio 任务（原生 HTML/CSS）并在生成代码前仔细阅读方案。"
+      },
+      {
+        "title": "第 4-5 步：检查实际文件并测试 390px / 320px",
+        "description": "在浏览器中直接打开 index.html，点击 #lien-he 按钮，并检查窄屏下是否没有横向溢出。"
+      },
+      {
+        "title": "第 6-8 步：创建 checkpoint-v1，修改 1 个 H1 标签并恢复",
+        "description": "使用 PowerShell 备份基准版本，修改恰好 1 个 H1 标题同时保留 CSS，然后练习回滚到初始基准版本。"
+      }
+    ],
+    "homeChecklist": [
+      "已安装 OpenAI Codex 并检查了账号访问权限。",
+      "Windows 机器支持原生 PowerShell（请勿将 PowerShell 命令粘贴到 Bash/WSL 中）。",
+      "准备好一个具有写入权限的空目录，使用 Moc Studio 虚构数据。"
+    ],
+    "validationNote": "已在 Windows PowerShell 5.1 & 7.6.5 (2026年10月22日) 上对 Codex 输出重放进行测试：在 Edge 1440/390/320px 上进行页面检查，CTA 有效，修改 H1 但保持 CSS 不变，并从 checkpoint-v1 准确恢复字节。",
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "准备 OpenAI Codex",
+        "phase": "工具设置与审核模式",
+        "targetInput": "manual",
+        "inputSummary": "在 Windows 的独立作业目录下打开 Codex，并选择在写入文件或运行命令前进行审核的模式。",
+        "agentActions": "读取干净的目录背景，提出包含 2 个文件的计划并等待确认。",
+        "humanActions": "检查读写权限是否仅限于 moc-studio-codex 目录。",
+        "doneSignal": "Codex 正确识别 Windows 作业目录路径并准备接收任务。",
+        "troubleshooting": [
+          {
+            "symptom": "Codex 建议创建额外的 Node 脚本或辅助配置文件",
+            "cause": "该工具默认习惯创建现代 Web 项目。",
+            "fix": "明确提醒仅创建可通过 file:/// 直接打开的 index.html 和 style.css。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "在 Windows 上创建独立作业目录",
+        "phase": "环境隔离",
+        "targetInput": "powershell",
+        "promptTitle": "创建干净目录的 PowerShell 命令块（请粘贴至 PowerShell，勿粘贴至 AI）",
+        "promptTemplate": "& {\n$ErrorActionPreference = 'Stop'\nNew-Item -ItemType Directory -Name moc-studio-codex -ErrorAction Stop\nSet-Location -LiteralPath .\\moc-studio-codex\nGet-Location\n}",
+        "inputSummary": "在专用于学习的空目录下打开原生 PowerShell，并运行创建独立目录的命令块。",
+        "agentActions": "此步骤尚未使用 AI。",
+        "humanActions": "将刚创建的 moc-studio-codex 目录设为 OpenAI Codex 中的工作目录。",
+        "doneSignal": "路径以 moc-studio-codex 结尾。若名称已存在，命令将立即停止且不会覆盖。",
+        "commandsSeen": [
+          "New-Item -ItemType Directory",
+          "Set-Location",
+          "Get-Location"
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "布置任务与审批方案",
+        "phase": "可控代码生成",
+        "targetInput": "agent-chat",
+        "promptTitle": "Moc Studio 任务布置 Prompt（纯 HTML + CSS）",
+        "formulaTags": [
+          "背景",
+          "输出",
+          "约束",
+          "控制"
+        ],
+        "promptTemplate": "我刚开始学习，目前在 Windows 系统上空的 moc-studio-codex 目录中。\n请为虚构的产品摄影服务商 Moc Studio 简要提出一个 landing page 方案；在编写代码前请等待我同意。\n页面代码仅包含 index.html 和 style.css，UTF-8 编码，lang=zh，可直接在浏览器中打开。\n包含首屏海报（hero）、核心优势、3 项服务、3 步骤流程以及演示用的联系区域。\nH1: \"用镜头让产品说话\"。CTA 按钮 \"查看联系方式\" 链接至 #lien-he。\n明确标注此为演示信息，暂不接受预约。切勿捏造客户、价格、评价或承诺。\n禁止使用 JavaScript、表单、外部图片/字体、第三方库、API、analytics、package 或部署。\n仅允许读写练习目录。如有 checkpoint-v1，请勿修改或删除。\n在我批准后，创建这两个文件，然后解释如何打开并进行自测。在未实际运行前，切勿声称已运行测试。",
+        "inputSummary": "将 Prompt 粘贴到 agent 的对话框中。Landing page 是一个聚焦于单一目标的介绍页面。",
+        "agentActions": "先简要提出方案，等待你同意后再创建 index.html 和 style.css。",
+        "humanActions": "仔细阅读 Codex 的计划，确保没有安装 npm package 或生成超出要求的额外 JavaScript。",
+        "doneSignal": "方案仅包含 2 个文件，各模块齐全，不含登录、购买、框架或外部服务。",
+        "troubleshooting": [
+          {
+            "symptom": "Agent 未等待方案审批就直接编写代码",
+            "cause": "Agent 忽略了等待确认的要求，或者开启了自动接受模式。",
+            "fix": "点击停止，检查已创建的文件，并要求其在继续之前先展示方案。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "④",
+        "title": "检查实际文件并在浏览器中打开",
+        "phase": "验证实际输出",
+        "targetInput": "powershell",
+        "promptTitle": "检查同一目录下是否存在 2 个文件",
+        "promptTemplate": "Get-Item -LiteralPath .\\index.html, .\\style.css",
+        "inputSummary": "检查磁盘上的实际文件（不只是看聊天框里的代码片段），并用浏览器打开。",
+        "agentActions": "完成将文件写入正确的练习目录。",
+        "humanActions": "在 File Explorer 中双击 index.html。检查地址是否以 file:/// 开头，且文件名没有变成 index.html.txt。",
+        "doneSignal": "看到标题“用镜头让产品说话”，色彩和 CSS 布局正常生效。",
+        "troubleshooting": [
+          {
+            "symptom": "页面显示纯文本，没有 CSS 颜色/布局",
+            "cause": "style.css 文件名错误、目录不对或 index.html 中缺少 <link> 标签。",
+            "fix": "检查这两个文件是否在同一目录下，并要求 agent 修正 style.css 的正确路径。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "⑤",
+        "title": "自行测试 CTA 链接与窄屏（390px / 320px）",
+        "phase": "视觉测试",
+        "targetInput": "manual",
+        "inputSummary": "不要将 AI 的“已完成”说辞当作页面正常运行的证据，请在浏览器中亲自点击测试。",
+        "agentActions": "若发现错误，等待反馈。",
+        "humanActions": "点击“查看联系方式”，检查 URL 是否包含 #lien-he 并滚动到正确区域；将窗口缩小至 390px 和 320px，检查是否有横向溢出。",
+        "doneSignal": "CTA 正确滚动到 #lien-he，联系区域清晰标注了演示信息，无数据提交表单，且在 320px 宽度下无横向溢出。"
+      },
+      {
+        "stepNumber": "⑥",
+        "title": "在修改前保留 checkpoint-v1 里程碑版本",
+        "phase": "创建安全回滚点",
+        "targetInput": "powershell",
+        "promptTitle": "将 2 个原始文件复制到 checkpoint-v1 目录",
+        "promptTemplate": "& {\n$ErrorActionPreference = 'Stop'\nNew-Item -ItemType Directory -Name checkpoint-v1 -ErrorAction Stop\nCopy-Item -LiteralPath .\\index.html, .\\style.css -Destination .\\checkpoint-v1\\ -ErrorAction Stop\nGet-ChildItem -LiteralPath .\\checkpoint-v1\n}",
+        "inputSummary": "在要求 AI 修改任何细节之前，先创建里程碑版本。",
+        "agentActions": "请勿触碰 checkpoint-v1 目录。",
+        "humanActions": "在练习目录中运行完整的 PowerShell 代码块。",
+        "doneSignal": "checkpoint-v1 目录下包含完整的 index.html 和 style.css。"
+      },
+      {
+        "stepNumber": "⑦",
+        "title": "要求进行小型修改（仅修改 H1）",
+        "phase": "精准控制修改范围",
+        "targetInput": "agent-chat",
+        "promptTitle": "限定范围的修改 Prompt",
+        "promptTemplate": "仅将 index.html 中的 h1 修改为 \"用精致影像为您的产品代言\"。保持 style.css、各个链接以及 checkpoint-v1 不变。请勿安装额外依赖或进行部署。说明修改了哪个文件以及如何进行验证。",
+        "inputSummary": "尝试分配一个受限的小型修改任务，并检查 AI 是否会波及并修改其他文件。",
+        "agentActions": "仅修改 index.html 中的 <h1> 标签，保持 style.css 和 checkpoint-v1 原样不动。",
+        "humanActions": "在批准前查看 diff，然后在浏览器中按 Ctrl+R 自行观察新标题。",
+        "doneSignal": "仅 H1 标题发生更改，CSS 和 checkpoint-v1 保持完整无缺。"
+      },
+      {
+        "stepNumber": "⑧",
+        "title": "尝试回滚至 checkpoint-v1 版本",
+        "phase": "恢复实操",
+        "targetInput": "powershell",
+        "promptTitle": "从 checkpoint-v1 恢复原状",
+        "promptTemplate": "&\n{\n$ErrorActionPreference = 'Stop'\nGet-Item -LiteralPath .\\checkpoint-v1\\index.html, .\\checkpoint-v1\\style.css -ErrorAction Stop | Out-Null\nCopy-Item -LiteralPath .\\checkpoint-v1\\index.html -Destination .\\index.html -Force -ErrorAction Stop\nCopy-Item -LiteralPath .\\checkpoint-v1\\style.css -Destination .\\style.css -Force -ErrorAction Stop\nGet-Item -LiteralPath .\\index.html, .\\style.css\n}",
+        "inputSummary": "仅在想要放弃步骤 ⑦ 中的更改并返回初始基准版本时运行。",
+        "agentActions": "不进行干预。",
+        "humanActions": "在正确的练习目录下运行代码块，然后在浏览器中按 Ctrl+R 重新检查。",
+        "doneSignal": "页面恢复为旧标题 \"用精美摄影展现品牌魅力\"，CTA 和布局保持不变。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "入门课程目标",
+        "title": "使用 OpenAI Codex 制作 Moc Studio 落地页",
+        "bullets": [
+          {
+            "label": "轻量输出",
+            "detail": "仅包含 index.html 和 style.css 两个文件，可直接在浏览器中打开。",
+            "tone": "teal"
+          },
+          {
+            "label": "无需服务器",
+            "detail": "无需安装 Node.js，无需数据库，无需网络部署。",
+            "tone": "navy"
+          },
+          {
+            "label": "核心技能",
+            "detail": "明确分工、审核更改、创建版本节点以及安全恢复。",
+            "tone": "amber"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "chapter": "三步安全循环",
+        "title": "创建节点 → 局部修改 → 验证与恢复",
+        "bullets": [
+          {
+            "label": "独立目录 (moc-studio-codex)",
+            "detail": "切勿直接在真实的网站目录中进行实操。",
+            "tone": "coral"
+          },
+          {
+            "label": "Checkpoint-v1",
+            "detail": "在让 AI 进行修改之前，务必备份当前运行良好的版本。",
+            "tone": "teal"
+          },
+          {
+            "label": "自我验证",
+            "detail": "主动点击 CTA #lien-he 并将屏幕缩小至 390px / 320px 进行测试。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ]
+  },
+  "huong-dan-chay-thu": {
+    "title": "使用 AI Agent 实践时的平台安全原则",
+    "excerpt": "区分 Chatbot 与 Agent、4 级权限（Request Review → Turbo）、目录隔离规则、模拟数据（Fixture）、Token/Security Rules 安全以及实践后的清理工作。",
+    "prerequisites": "适合所有在打开任何 Coding Agent 工具（Antigravity、Claude Code、Codex）之前的新手。",
+    "readTime": "8 分钟阅读",
+    "level": "安全基础",
+    "author": {
+      "name": "陈清松 (Tran Thanh Tung)",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "steps": [
+      {
+        "title": "第一步：选择正确的权限级别（Request Review / Default / Auto / Turbo）",
+        "description": "明确 4 级权限的区别：新手建议使用 Manual/Auto；仅在正确隔离了一个空目录且始终监控屏幕时才使用 Turbo。"
+      },
+      {
+        "title": "第二步：目录隔离与使用模拟数据（Fixture）",
+        "description": "将目录放在无变音符号、无空格、不在 OneDrive 中的路径下；绝对不要使用真实数据或支付账户。"
+      },
+      {
+        "title": "第三步：及时停止并安全回滚",
+        "description": "如果发现 rm/del、--force、git reset --hard 或启用计费建议，请立即点击 Stop。使用 git revert 或 checkpoint-v1 代替删除历史记录。"
+      }
+    ],
+    "goldenRules": [
+      {
+        "title": "Chatbot 负责回答 — Agent 自主完成多步骤",
+        "detail": "对于 Chatbot，你需要自己复制并运行。对于 Agent，你只需分配目标，Agent 会自动读写文件并运行命令——你的角色是审批计划并进行目测检查。"
+      },
+      {
+        "title": "绝不要将密码、OTP 或 Token 粘贴到聊天框中",
+        "detail": "所有登录操作必须在官方浏览器（GitHub、Google、Vercel）上进行。如果不小心将 Token 粘贴到聊天中，请立即吊销并删除该 Token。"
+      },
+      {
+        "title": "使用模拟数据（Fixture）并保留回退路径",
+        "detail": "仅打开练习目录（不要打开根盘或真实网站）。使用虚拟订单信息，如“测试用户 (Alex Tester), 0900000000”，并在修改前始终保留 checkpoint 或 git commit。"
+      }
+    ],
+    "validationNote": "根据 VibeLab Viet 安全实践标准及教材 v2.3（2026 年 11 月 17 日）更新。",
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "在点击运行前了解 Agent 的 4 种权限级别",
+        "phase": "执行风险控制",
+        "targetInput": "manual",
+        "inputSummary": "IDE 中的每个新对话都可以重置默认权限级别。发送 prompt 前请务必检查权限级别选择器。",
+        "agentActions": "在 Request Review 模式下：所有命令均需询问。Default：需要联网时询问。Auto：自行评估风险。Turbo：自动运行所有命令，不再询问。",
+        "humanActions": "如果发现 Agent 准备删除作业目录以外的文件、使用 --force，或者要求升级付费套餐 -> 请立即点击 Stop 按钮。",
+        "doneSignal": "你清楚知道自己当前在哪个权限级别下运行，以及用于要求解释的安全停止命令。",
+        "promptTitle": "点击 Stop 后立即发送的 prompt",
+        "promptTemplate": "停下。请解释你打算做什么以及原因，是否有删除或覆盖文件的操作。在我同意之前，请勿执行。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "区分公开信息与真正的机密",
+        "phase": "将代码推送到 GitHub 时的安全性",
+        "targetInput": "manual",
+        "inputSummary": "正确理解 Firebase Web Config 的 apiKey 和 GitHub 的 Personal Access Token。",
+        "agentActions": "在 commit 之前检查 .gitignore，以阻止 .env 或私钥文件。",
+        "humanActions": "如果 GitHub 警告网页代码中包含 Firebase apiKey，请不要惊慌（因为 Firebase 受 Security Rules 保护），但绝对不要在同一个项目中启用付费的 Gemini API。",
+        "doneSignal": "Security Rules 仅允许在所需的 collection 中创建新文档；禁止从浏览器进行读取/修改/删除操作。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "清理共用计算机上的登录会话",
+        "phase": "课后安全",
+        "targetInput": "powershell",
+        "promptTitle": "在机房完成实战后登出 CLI",
+        "promptTemplate": "gh auth logout\nvercel logout\nfirebase logout",
+        "inputSummary": "如果在机房或借用的计算机上进行实战，请务必在课结束时清除内置浏览器的 Cookie 并登出 CLI。",
+        "agentActions": "协助运行登出 CLI 的命令。",
+        "humanActions": "点击内置浏览器地址栏旁边的锁形图标 -> 选择“删除 Cookie 和网站数据”(Delete cookies and site data)，针对 github.com、vercel.com 和 google.com 进行清理。",
+        "doneSignal": "共用计算机上不再残留任何个人登录会话。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "安全基石",
+        "title": "AI Agent 的 4 个权限级别",
+        "bullets": [
+          {
+            "label": "Request Review",
+            "detail": "执行每个命令前均需人工确认 —— 对新手最安全。",
+            "tone": "navy"
+          },
+          {
+            "label": "Default",
+            "detail": "自动执行读取操作，仅在需要网络连接时才进行询问。",
+            "tone": "teal"
+          },
+          {
+            "label": "Auto",
+            "detail": "自行评估风险，仅在准备执行可能导致数据丢失的操作时询问。",
+            "tone": "amber"
+          },
+          {
+            "label": "Turbo",
+            "detail": "自动运行所有命令且不经询问 —— 必须隔离单个目录并监控屏幕。",
+            "tone": "coral"
+          }
+        ]
+      }
+    ]
+  }
+}

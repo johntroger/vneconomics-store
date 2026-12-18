@@ -19,6 +19,9 @@ export interface Resource {
   coreDomains?: string[];
   /** Mã băm nội dung, dùng cho đường dẫn /data/content/<slug>.<hash>.json. */
   contentHash?: string;
+  /** Mã băm nội dung tiếng Anh / Trung (nếu có). */
+  contentHashEn?: string;
+  contentHashZh?: string;
 }
 
 export interface GuideTroubleItem {

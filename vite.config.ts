@@ -30,6 +30,18 @@ export default defineConfig({
               return 'vendor-firebase';
             }
           }
+          if (id.includes('resources.en.json')) {
+            return 'locale-resources-en';
+          }
+          if (id.includes('resources.zh.json')) {
+            return 'locale-resources-zh';
+          }
+          if (id.includes('guides.en.json')) {
+            return 'locale-guides-en';
+          }
+          if (id.includes('guides.zh.json')) {
+            return 'locale-guides-zh';
+          }
           if (id.includes('src/data/')) {
             return 'library-database';
           }

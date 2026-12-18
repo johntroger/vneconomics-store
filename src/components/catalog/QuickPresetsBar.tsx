@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles } from 'lucide-react';
 import { QUICK_PRESETS, QuickPreset, CatalogFilterState } from '../../hooks/useResourceCatalog';
+import { useTranslation, getPresetLabel, getPresetDesc } from '../../core/i18n';
 
 interface QuickPresetsBarProps {
   state: CatalogFilterState;
@@ -8,6 +9,8 @@ interface QuickPresetsBarProps {
 }
 
 export const QuickPresetsBar: React.FC<QuickPresetsBarProps> = ({ state, onApplyPreset }) => {
+  const { lang, tx } = useTranslation();
+
   const isPresetActive = (preset: QuickPreset): boolean => {
     const a = preset.apply;
     if (a.category && state.category !== a.category) return false;
@@ -29,7 +32,7 @@ export const QuickPresetsBar: React.FC<QuickPresetsBarProps> = ({ state, onApply
     <div className="bg-white border border-slate-200/90 rounded-xl px-3.5 py-2.5 shadow-2xs flex items-center gap-2 overflow-x-auto no-scrollbar">
       <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-ink-500 shrink-0 pr-1">
         <Sparkles className="w-3.5 h-3.5 text-brand-600" />
-        <span>Gợi ý nhanh:</span>
+        <span>{tx({ vi: 'Gợi ý nhanh:', en: 'Quick picks:', zh: '快捷筛选:' })}</span>
       </span>
       <div className="flex items-center gap-1.5 shrink-0">
         {QUICK_PRESETS.map((preset) => {
@@ -38,7 +41,7 @@ export const QuickPresetsBar: React.FC<QuickPresetsBarProps> = ({ state, onApply
             <button
               key={preset.id}
               type="button"
-              title={preset.description}
+              title={getPresetDesc(preset.id, preset.description, lang)}
               onClick={() => onApplyPreset(preset)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap border ${
                 active
@@ -46,7 +49,7 @@ export const QuickPresetsBar: React.FC<QuickPresetsBarProps> = ({ state, onApply
                   : 'bg-slate-50 text-ink-700 border-slate-200 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700'
               }`}
             >
-              {preset.label}
+              {getPresetLabel(preset.id, preset.label, lang)}
             </button>
           );
         })}

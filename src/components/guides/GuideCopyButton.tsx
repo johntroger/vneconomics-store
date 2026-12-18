@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { useTranslation } from '../../core/i18n';
 
 interface GuideCopyButtonProps {
   text: string;
@@ -10,11 +11,15 @@ interface GuideCopyButtonProps {
 
 export const GuideCopyButton: React.FC<GuideCopyButtonProps> = ({
   text,
-  label = 'Sao chép',
-  copiedLabel = 'Đã chép',
+  label,
+  copiedLabel,
   className = '',
 }) => {
+  const { tx } = useTranslation();
   const [copied, setCopied] = useState(false);
+
+  const resolvedLabel = label ?? tx({ vi: 'Sao chép', en: 'Copy', zh: '复制' });
+  const resolvedCopied = copiedLabel ?? tx({ vi: 'Đã chép', en: 'Copied', zh: '已复制' });
 
   const handleCopy = async () => {
     try {
@@ -22,7 +27,6 @@ export const GuideCopyButton: React.FC<GuideCopyButtonProps> = ({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback for restricted clipboard contexts
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
@@ -47,7 +51,7 @@ export const GuideCopyButton: React.FC<GuideCopyButtonProps> = ({
       } ${className}`}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-      <span>{copied ? copiedLabel : label}</span>
+      <span>{copied ? resolvedCopied : resolvedLabel}</span>
     </button>
   );
 };

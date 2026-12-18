@@ -30,13 +30,24 @@ import { GuideSlideViewer } from '../components/guides/GuideSlideViewer';
 import { PromptStepCard } from '../components/guides/PromptStepCard';
 import { ClassroomSupportPanel } from '../components/guides/ClassroomSupportPanel';
 import { GuideDownloadsSection } from '../components/guides/GuideDownloadsSection';
+import {
+  useTranslation,
+  localizeGuide,
+  localizeResource,
+  formatDateLocalized,
+} from '../core/i18n';
 
 export const GuideDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { lang, tx, dataRev } = useTranslation();
 
-  const guide = useMemo(() => {
+  const baseGuide = useMemo(() => {
     return guides.find((g) => g.slug === slug || g.id === slug);
   }, [slug]);
+
+  const guide = useMemo(() => {
+    return baseGuide ? localizeGuide(baseGuide, lang) : undefined;
+  }, [baseGuide, lang, dataRev]);
 
   const [classroomMode, setClassroomMode] = useState<boolean>(() => {
     try {
@@ -74,23 +85,41 @@ export const GuideDetailPage: React.FC = () => {
     if (!guide?.relatedResourceSlugs?.length) return [];
     return guide.relatedResourceSlugs
       .map((s) => resources.find((r) => r.slug === s))
-      .filter((r): r is NonNullable<typeof r> => Boolean(r));
-  }, [guide]);
+      .filter((r): r is NonNullable<typeof r> => Boolean(r))
+      .map((r) => localizeResource(r, lang));
+  }, [guide, lang, dataRev]);
 
   const coverUrl = guide
     ? getProductCover({
         title: guide.title,
         category: 'Skills và phương pháp làm việc',
-        need: 'Hướng dẫn thực hành',
+        need: tx({
+          vi: 'Hướng dẫn thực hành',
+          en: 'Practice Guide',
+          zh: '实战指南',
+        }),
         stars: 5,
         slug: guide.slug,
       })
     : '';
 
-  // SEO, AEO & GEO Structured Data
+  const currencyCode = lang === 'en' ? 'USD' : lang === 'zh' ? 'CNY' : 'VND';
+
   useSEO({
-    title: guide ? `${guide.title} — Hướng Dẫn Thực Hành | VibeLab Việt` : 'Bài viết hướng dẫn',
-    description: guide?.excerpt || 'Hướng dẫn thực hành chi tiết từng bước, biên tập theo tiêu chí VibeLab.',
+    title: guide
+      ? tx({
+          vi: `${guide.title} — Hướng Dẫn Thực Hành | VibeLab Việt`,
+          en: `${guide.title} — Practice Guide | VibeLab Viet`,
+          zh: `${guide.title} — 实战指南 | VibeLab Viet`,
+        })
+      : tx({ vi: 'Bài viết hướng dẫn', en: 'Practice Guide', zh: '实战指南' }),
+    description:
+      guide?.excerpt ||
+      tx({
+        vi: 'Hướng dẫn thực hành chi tiết từng bước, biên tập theo tiêu chí VibeLab.',
+        en: 'Detailed step-by-step hands-on guide curated to VibeLab standards.',
+        zh: '遵循 VibeLab 标准编写的详细分步实战操作指南。',
+      }),
     canonicalUrl: guide
       ? `https://store.vneconomics.com/huong-dan/${guide.slug}`
       : 'https://store.vneconomics.com/huong-dan',
@@ -98,7 +127,12 @@ export const GuideDetailPage: React.FC = () => {
     ogType: 'article',
     publishedTime: guide?.updatedAt || '2026-11-17',
     keywords: guide
-      ? [guide.title, ...(guide.tools || []), 'hướng dẫn thực hành', 'VibeLab Việt']
+      ? [
+          guide.title,
+          ...(guide.tools || []),
+          tx({ vi: 'hướng dẫn thực hành', en: 'practice guide', zh: '实战指南' }),
+          tx({ vi: 'VibeLab Việt', en: 'VibeLab Viet', zh: 'VibeLab Viet' }),
+        ]
       : [],
     jsonLdSchemas: guide
       ? [
@@ -110,7 +144,7 @@ export const GuideDetailPage: React.FC = () => {
             image: coverUrl,
             estimatedCost: {
               '@type': 'MonetaryAmount',
-              currency: 'VND',
+              currency: currencyCode,
               value: '0',
             },
             step: (guide.stepDetails?.length ? guide.stepDetails : guide.steps).map((s, idx) => ({
@@ -127,13 +161,13 @@ export const GuideDetailPage: React.FC = () => {
               {
                 '@type': 'ListItem',
                 position: 1,
-                name: 'Trang chủ',
+                name: tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' }),
                 item: 'https://store.vneconomics.com/',
               },
               {
                 '@type': 'ListItem',
                 position: 2,
-                name: 'Hướng dẫn',
+                name: tx({ vi: 'Hướng dẫn', en: 'Guides', zh: '实战指南' }),
                 item: 'https://store.vneconomics.com/huong-dan',
               },
               {
@@ -151,16 +185,26 @@ export const GuideDetailPage: React.FC = () => {
   if (!guide) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold text-ink-900">Không tìm thấy bài hướng dẫn</h1>
+        <h1 className="text-2xl font-bold text-ink-900">
+          {tx({
+            vi: 'Không tìm thấy bài hướng dẫn',
+            en: 'Practice guide not found',
+            zh: '未找到该实战指南',
+          })}
+        </h1>
         <p className="mt-2 text-sm text-ink-500">
-          Bài hướng dẫn bạn đang tìm kiếm không tồn tại hoặc đã được chuyển vị trí.
+          {tx({
+            vi: 'Bài hướng dẫn bạn đang tìm kiếm không tồn tại hoặc đã được chuyển vị trí.',
+            en: 'The guide you are looking for does not exist or has moved.',
+            zh: '您查找的实战指南不存在或已被移动。',
+          })}
         </p>
         <Link
           to="/huong-dan"
           className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Về danh sách hướng dẫn</span>
+          <span>{tx({ vi: 'Về danh sách hướng dẫn', en: 'Back to all guides', zh: '返回指南列表' })}</span>
         </Link>
       </div>
     );
@@ -214,48 +258,60 @@ export const GuideDetailPage: React.FC = () => {
   const progressPct = totalSteps > 0 ? Math.round((doneSteps.length / totalSteps) * 100) : 0;
 
   const tocEntries = [
-    ...(guide.goldenRules?.length ? [{ id: 'quy-tac-an-toan', label: '3 Quy tắc An toàn' }] : []),
-    ...(guide.homeChecklist?.length ? [{ id: 'chuan-bi-truoc', label: 'Chuẩn bị trước khi làm' }] : []),
+    ...(guide.goldenRules?.length
+      ? [{ id: 'quy-tac-an-toan', label: tx({ vi: '3 Quy tắc An toàn', en: '3 Safety Rules', zh: '3 条安全守则' }) }]
+      : []),
+    ...(guide.homeChecklist?.length
+      ? [{ id: 'chuan-bi-truoc', label: tx({ vi: 'Chuẩn bị trước khi làm', en: 'Pre-lab Checklist', zh: '课前准备清单' }) }]
+      : []),
     ...stepsToRender.map((st, idx) => ({
       id: `step-${idx + 1}`,
-      label: `Bước ${st.stepNumber}: ${st.title}`,
+      label: `${tx({ vi: 'Bước', en: 'Step', zh: '步骤' })} ${st.stepNumber}: ${st.title}`,
     })),
-    ...(guide.rescuePrompts?.length ? [{ id: 'cuu-ho-khan-cap', label: 'Prompt cứu hộ khẩn cấp' }] : []),
-    ...(guide.optionalModules?.length ? [{ id: 'mo-rong-plugin', label: 'Plugin & /browser (Tùy chọn)' }] : []),
-    ...(guide.productionBridge ? [{ id: 'ban-hang-that', label: 'Muốn bán hàng thật?' }] : []),
-    ...(guide.glossary?.length ? [{ id: 'thuat-ngu', label: 'Thuật ngữ dễ hiểu' }] : []),
-    ...(guide.supportsClassroomMode && classroomMode && guide.classroomSupport
-      ? [{ id: 'ho-tro-lop-hoc', label: 'Hỗ trợ sinh viên trên lớp' }]
+    ...(guide.rescuePrompts?.length
+      ? [{ id: 'cuu-ho-khan-cap', label: tx({ vi: 'Prompt cứu hộ khẩn cấp', en: 'Emergency Rescue Prompts', zh: '紧急急救提示词' }) }]
       : []),
-    ...(guide.downloads?.length ? [{ id: 'tai-lieu-tai-ve', label: 'Tải tài liệu PDF' }] : []),
+    ...(guide.optionalModules?.length
+      ? [{ id: 'mo-rong-plugin', label: tx({ vi: 'Plugin & /browser (Tùy chọn)', en: 'Plugins & /browser (Optional)', zh: '插件与 /browser（可选）' }) }]
+      : []),
+    ...(guide.productionBridge
+      ? [{ id: 'ban-hang-that', label: tx({ vi: 'Muốn bán hàng thật?', en: 'Going to production?', zh: '上线真实商业环境？' }) }]
+      : []),
+    ...(guide.glossary?.length
+      ? [{ id: 'thuat-ngu', label: tx({ vi: 'Thuật ngữ dễ hiểu', en: 'Plain-English Glossary', zh: '通俗术语表' }) }]
+      : []),
+    ...(guide.supportsClassroomMode && classroomMode && guide.classroomSupport
+      ? [{ id: 'ho-tro-lop-hoc', label: tx({ vi: 'Hỗ trợ sinh viên trên lớp', en: 'In-class student support', zh: '课堂学生支持' }) }]
+      : []),
+    ...(guide.downloads?.length
+      ? [{ id: 'tai-lieu-tai-ve', label: tx({ vi: 'Tải tài liệu PDF', en: 'Download PDF Handbooks', zh: '下载 PDF 手册' }) }]
+      : []),
   ];
 
   return (
     <div className="bg-surface-100 min-h-screen pb-16 text-ink-900">
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-7 space-y-6">
-        {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-ink-500 no-print">
           <Link to="/" className="text-brand-600 hover:underline">
-            Trang chủ
+            {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-ink-400" />
           <Link to="/huong-dan" className="text-brand-600 hover:underline">
-            Hướng dẫn
+            {tx({ vi: 'Hướng dẫn', en: 'Guides', zh: '实战指南' })}
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-ink-400" />
           <span className="text-ink-800 font-semibold truncate max-w-md">{guide.title}</span>
         </nav>
 
-        {/* Header Card */}
         <header className="bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-8 shadow-soft space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="px-2.5 py-1 rounded-md font-bold bg-brand-50 text-brand-700 border border-brand-200">
-                {guide.level || 'Cẩm nang thực hành'}
+                {guide.level || tx({ vi: 'Cẩm nang thực hành', en: 'Practice Handbook', zh: '实战操作手册' })}
               </span>
               {guide.version && (
                 <span className="px-2.5 py-1 rounded-md font-mono font-bold bg-slate-100 text-ink-800">
-                  Bản {guide.version}
+                  {tx({ vi: `Bản ${guide.version}`, en: `Ver ${guide.version}`, zh: `版本 ${guide.version}` })}
                 </span>
               )}
               <span className="flex items-center gap-1 text-ink-500">
@@ -264,7 +320,8 @@ export const GuideDetailPage: React.FC = () => {
               </span>
               <span className="flex items-center gap-1 text-ink-500">
                 <Calendar className="w-3.5 h-3.5" />
-                Đối chiếu: {guide.updatedAt || '2026-11-17'}
+                {tx({ vi: 'Đối chiếu:', en: 'Verified:', zh: '核验日期:' })}{' '}
+                {formatDateLocalized(guide.updatedAt || '2026-11-17', lang)}
               </span>
             </div>
 
@@ -274,7 +331,9 @@ export const GuideDetailPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-700 hover:text-brand-600 transition-colors"
               >
                 <UserCheck className="w-4 h-4 text-emerald-600" />
-                <span>Biên soạn: {guide.author.name}</span>
+                <span>
+                  {tx({ vi: 'Biên soạn:', en: 'Author:', zh: '编撰:' })} {guide.author.name}
+                </span>
               </Link>
             )}
           </div>
@@ -288,15 +347,16 @@ export const GuideDetailPage: React.FC = () => {
             </p>
           </div>
 
-          {/* Prerequisites */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm text-ink-700 flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-support-600 shrink-0 mt-0.5" />
             <div>
-              <strong className="text-ink-900">Điều kiện chuẩn bị:</strong> {guide.prerequisites}
+              <strong className="text-ink-900">
+                {tx({ vi: 'Điều kiện chuẩn bị:', en: 'Prerequisites:', zh: '准备条件:' })}
+              </strong>{' '}
+              {guide.prerequisites}
             </div>
           </div>
 
-          {/* Action Toolbar: Self-study vs Classroom Mode, MSSV, Slide Viewer, Print PDF */}
           <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 no-print">
             <div className="flex flex-wrap items-center gap-2.5">
               {guide.supportsClassroomMode && (
@@ -313,8 +373,16 @@ export const GuideDetailPage: React.FC = () => {
                     <GraduationCap className="w-4 h-4" />
                     <span>
                       {classroomMode
-                        ? 'Chế độ: Dành cho sinh viên trên lớp (Bật)'
-                        : 'Chế độ: Tự học gọn nhẹ (Bật chế độ Lớp học)'}
+                        ? tx({
+                            vi: 'Chế độ: Dành cho sinh viên trên lớp (Bật)',
+                            en: 'Mode: In-Class Student (On)',
+                            zh: '模式：课堂学生模式（已开启）',
+                          })
+                        : tx({
+                            vi: 'Chế độ: Tự học gọn nhẹ (Bật chế độ Lớp học)',
+                            en: 'Mode: Compact Self-Study (Enable Classroom)',
+                            zh: '模式：精简自学（点击开启课堂模式）',
+                          })}
                     </span>
                   </button>
 
@@ -324,7 +392,11 @@ export const GuideDetailPage: React.FC = () => {
                         type="text"
                         value={mssv}
                         onChange={(e) => handleMssvChange(e.target.value)}
-                        placeholder="Nhập MSSV để điền sẵn (vd: 2211001234)"
+                        placeholder={tx({
+                          vi: 'Nhập MSSV để điền sẵn (vd: 2211001234)',
+                          en: 'Enter Student ID (e.g., 2211001234)',
+                          zh: '输入学号以自动填充（例：2211001234）',
+                        })}
                         className="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/50 text-xs text-ink-900 w-60 focus:outline-none focus:border-brand-500"
                       />
                     </div>
@@ -345,7 +417,15 @@ export const GuideDetailPage: React.FC = () => {
                   }`}
                 >
                   <Presentation className="w-4 h-4" />
-                  <span>{showSlides ? 'Ẩn Slide tóm tắt' : `Xem Slide tóm tắt (${guide.slides.length})`}</span>
+                  <span>
+                    {showSlides
+                      ? tx({ vi: 'Ẩn Slide tóm tắt', en: 'Hide Slides', zh: '隐藏摘要幻灯片' })
+                      : tx({
+                          vi: `Xem Slide tóm tắt (${guide.slides.length})`,
+                          en: `View Summary Slides (${guide.slides.length})`,
+                          zh: `查看摘要幻灯片 (${guide.slides.length})`,
+                        })}
+                  </span>
                 </button>
               )}
 
@@ -355,7 +435,13 @@ export const GuideDetailPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Tải bộ PDF ({guide.downloads.length})</span>
+                  <span>
+                    {tx({
+                      vi: `Tải bộ PDF (${guide.downloads.length})`,
+                      en: `Download PDFs (${guide.downloads.length})`,
+                      zh: `下载 PDF 手册 (${guide.downloads.length})`,
+                    })}
+                  </span>
                 </a>
               )}
 
@@ -365,16 +451,21 @@ export const GuideDetailPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition-colors cursor-pointer"
               >
                 <Printer className="w-4 h-4" />
-                <span>In / Lưu PDF Offline</span>
+                <span>
+                  {tx({ vi: 'In / Lưu PDF Offline', en: 'Print / Save PDF', zh: '打印 / 保存离线 PDF' })}
+                </span>
               </button>
             </div>
           </div>
 
-          {/* Progress Bar */}
           <div className="pt-2 space-y-1.5 no-print">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-ink-700">
-                Tiến độ thực hành của bạn: {doneSteps.length}/{totalSteps} bước
+                {tx({
+                  vi: `Tiến độ thực hành của bạn: ${doneSteps.length}/${totalSteps} bước`,
+                  en: `Your progress: ${doneSteps.length}/${totalSteps} steps`,
+                  zh: `您的实操进度: ${doneSteps.length}/${totalSteps} 步`,
+                })}
               </span>
               <span className="font-mono font-bold text-brand-700">{progressPct}%</span>
             </div>
@@ -387,7 +478,6 @@ export const GuideDetailPage: React.FC = () => {
           </div>
         </header>
 
-        {/* Optional Slide Deck Viewer */}
         {showSlides && guide.slides && (
           <GuideSlideViewer
             slides={guide.slides}
@@ -396,15 +486,13 @@ export const GuideDetailPage: React.FC = () => {
           />
         )}
 
-        {/* Main 2-Column Layout: Sticky TOC + Content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Sticky TOC Sidebar */}
           <aside className="lg:col-span-3 lg:sticky lg:top-24 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-soft space-y-4 no-print">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-500 flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 text-brand-600" />
-              <span>Mục lục bài học</span>
+              <span>{tx({ vi: 'Mục lục bài học', en: 'Table of Contents', zh: '课程目录' })}</span>
             </h2>
-            <nav aria-label="Mục lục bài hướng dẫn">
+            <nav aria-label={tx({ vi: 'Mục lục bài hướng dẫn', en: 'Guide Table of Contents', zh: '指南目录' })}>
               <ol className="space-y-1.5 text-xs">
                 {tocEntries.map((entry) => (
                   <li key={entry.id}>
@@ -422,7 +510,7 @@ export const GuideDetailPage: React.FC = () => {
             {relatedTools.length > 0 && (
               <div className="pt-3 border-t border-slate-100 space-y-2">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
-                  Công cụ trên sàn VibeLab
+                  {tx({ vi: 'Công cụ trên sàn VibeLab', en: 'Related Tools in Mall', zh: '商城关联工具' })}
                 </p>
                 <div className="space-y-1.5">
                   {relatedTools.map((tool) => (
@@ -431,7 +519,7 @@ export const GuideDetailPage: React.FC = () => {
                       to={`/san-pham/${tool.slug}`}
                       className="flex items-center justify-between p-2 rounded-lg bg-slate-50 hover:bg-brand-50 text-xs font-medium text-ink-800 hover:text-brand-700 transition-colors"
                     >
-                      <span className="truncate">{tool.title.split(':')[0]}</span>
+                      <span className="truncate">{tool.title.split(/[:：]/)[0]}</span>
                       <ExternalLink className="w-3 h-3 shrink-0 ml-1" />
                     </Link>
                   ))}
@@ -440,9 +528,7 @@ export const GuideDetailPage: React.FC = () => {
             )}
           </aside>
 
-          {/* Main Article Workstation */}
           <article className="lg:col-span-9 space-y-6">
-            {/* 3 Golden Rules */}
             {guide.goldenRules && guide.goldenRules.length > 0 && (
               <section
                 id="quy-tac-an-toan"
@@ -451,7 +537,11 @@ export const GuideDetailPage: React.FC = () => {
                 <div className="flex items-center gap-2 text-rose-700">
                   <ShieldAlert className="w-5 h-5" />
                   <h2 className="text-base sm:text-lg font-extrabold">
-                    3 Quy tắc An toàn trước khi bắt đầu
+                    {tx({
+                      vi: '3 Quy tắc An toàn trước khi bắt đầu',
+                      en: '3 Safety Rules Before You Start',
+                      zh: '开始前的 3 条安全守则',
+                    })}
                   </h2>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -468,7 +558,6 @@ export const GuideDetailPage: React.FC = () => {
               </section>
             )}
 
-            {/* Home Checklist & 6-item Self Check Prompt */}
             {guide.homeChecklist && guide.homeChecklist.length > 0 && (
               <section
                 id="chuan-bi-truoc"
@@ -478,11 +567,16 @@ export const GuideDetailPage: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <ListChecks className="w-5 h-5 text-brand-600" />
                     <h2 className="text-base sm:text-lg font-extrabold text-ink-900">
-                      Checklist chuẩn bị trước khi thực hành
+                      {tx({
+                        vi: 'Checklist chuẩn bị trước khi thực hành',
+                        en: 'Pre-Lab Preparation Checklist',
+                        zh: '实操前准备检查清单',
+                      })}
                     </h2>
                   </div>
                   <span className="text-xs font-semibold text-ink-500">
-                    {checkedHomeItems.length}/{guide.homeChecklist.length} mục
+                    {checkedHomeItems.length}/{guide.homeChecklist.length}{' '}
+                    {tx({ vi: 'mục', en: 'items', zh: '项' })}
                   </span>
                 </div>
 
@@ -513,7 +607,11 @@ export const GuideDetailPage: React.FC = () => {
                       </span>
                       <GuideCopyButton
                         text={guide.selfCheckPrompt.template}
-                        label="Copy lệnh tự kiểm tra"
+                        label={tx({
+                          vi: 'Copy lệnh tự kiểm tra',
+                          en: 'Copy self-check prompt',
+                          zh: '复制自检指令',
+                        })}
                         className="no-print"
                       />
                     </div>
@@ -521,14 +619,14 @@ export const GuideDetailPage: React.FC = () => {
                       {guide.selfCheckPrompt.template}
                     </pre>
                     <p className="text-[11px] text-emerald-300">
-                      <strong>Đạt khi:</strong> {guide.selfCheckPrompt.doneSignal}
+                      <strong>{tx({ vi: 'Đạt khi:', en: 'Pass signal:', zh: '通过标志:' })}</strong>{' '}
+                      {guide.selfCheckPrompt.doneSignal}
                     </p>
                   </div>
                 )}
               </section>
             )}
 
-            {/* Step-by-Step Interactive Cards */}
             {stepsToRender.length > 0 ? (
               <div className="space-y-5">
                 {stepsToRender.map((step, idx) => {
@@ -566,12 +664,10 @@ export const GuideDetailPage: React.FC = () => {
               </div>
             )}
 
-            {/* Classroom Mode Panel (Only shown when toggled ON) */}
             {guide.supportsClassroomMode && classroomMode && guide.classroomSupport && (
               <ClassroomSupportPanel support={guide.classroomSupport} mssv={mssv} />
             )}
 
-            {/* Rescue Prompts */}
             {guide.rescuePrompts && guide.rescuePrompts.length > 0 && (
               <section
                 id="cuu-ho-khan-cap"
@@ -580,7 +676,11 @@ export const GuideDetailPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <LifeBuoy className="w-5 h-5 text-amber-600" />
                   <h2 className="text-lg font-extrabold text-ink-900">
-                    Prompt cứu hộ khẩn cấp & Vòng cập nhật
+                    {tx({
+                      vi: 'Prompt cứu hộ khẩn cấp & Vòng cập nhật',
+                      en: 'Emergency Rescue & Update Prompts',
+                      zh: '紧急急救与增量更新提示词',
+                    })}
                   </h2>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -612,7 +712,6 @@ export const GuideDetailPage: React.FC = () => {
               </section>
             )}
 
-            {/* Optional Modules (Plugins & /browser) */}
             {guide.optionalModules && guide.optionalModules.length > 0 && (
               <section id="mo-rong-plugin" className="space-y-4">
                 {guide.optionalModules.map((mod) => (
@@ -679,7 +778,6 @@ export const GuideDetailPage: React.FC = () => {
               </section>
             )}
 
-            {/* Production Bridge (Vietnamese Legal & Security) */}
             {guide.productionBridge && (
               <section
                 id="ban-hang-that"
@@ -706,7 +804,6 @@ export const GuideDetailPage: React.FC = () => {
               </section>
             )}
 
-            {/* Glossary & Cleanup */}
             {guide.glossary && guide.glossary.length > 0 && (
               <section
                 id="thuat-ngu"
@@ -714,15 +811,17 @@ export const GuideDetailPage: React.FC = () => {
               >
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-brand-600" />
-                  <h2 className="text-lg font-extrabold text-ink-900">Thuật ngữ dễ hiểu</h2>
+                  <h2 className="text-lg font-extrabold text-ink-900">
+                    {tx({ vi: 'Thuật ngữ dễ hiểu', en: 'Plain-Language Glossary', zh: '通俗术语解释' })}
+                  </h2>
                 </div>
                 <div className="overflow-x-auto rounded-xl border border-slate-200">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead className="bg-slate-50 text-ink-700 border-b border-slate-200">
                       <tr>
-                        <th className="p-3 font-bold">Thuật ngữ</th>
-                        <th className="p-3 font-bold">Nghĩa đơn giản</th>
-                        <th className="p-3 font-bold">Gặp ở</th>
+                        <th className="p-3 font-bold">{tx({ vi: 'Thuật ngữ', en: 'Term', zh: '术语' })}</th>
+                        <th className="p-3 font-bold">{tx({ vi: 'Nghĩa đơn giản', en: 'Plain Meaning', zh: '通俗解释' })}</th>
+                        <th className="p-3 font-bold">{tx({ vi: 'Gặp ở', en: 'Used in', zh: '出现于' })}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -742,15 +841,19 @@ export const GuideDetailPage: React.FC = () => {
             {guide.cleanupChecklist && guide.cleanupChecklist.length > 0 && (
               <section className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
                 <h2 className="text-sm font-extrabold text-ink-900">
-                  Dọn dẹp an toàn sau buổi thực hành
+                  {tx({
+                    vi: 'Dọn dẹp an toàn sau buổi thực hành',
+                    en: 'Safe Cleanup After Your Practice Session',
+                    zh: '实操结束后的安全清理清单',
+                  })}
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {guide.cleanupChecklist.map((c) => (
                     <div key={c.timing} className="space-y-1.5 text-xs text-ink-700">
                       <p className="font-bold text-ink-900">{c.timing}</p>
                       <ul className="space-y-1 list-disc pl-4">
-                        {c.tasks.map((t, i) => (
-                          <li key={i}>{t}</li>
+                        {c.tasks.map((task, i) => (
+                          <li key={i}>{task}</li>
                         ))}
                       </ul>
                     </div>
@@ -763,14 +866,23 @@ export const GuideDetailPage: React.FC = () => {
               <GuideDownloadsSection items={guide.downloads} />
             )}
 
-            {/* Editorial Verification Note */}
             <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <p className="font-bold">Ghi chú kiểm chứng thực nghiệm</p>
+                <p className="font-bold">
+                  {tx({
+                    vi: 'Ghi chú kiểm chứng thực nghiệm',
+                    en: 'Hands-on Verification Note',
+                    zh: '实操验证说明',
+                  })}
+                </p>
                 <p className="leading-relaxed">
                   {guide.validationNote ||
-                    'Bài viết đã được thực nghiệm và xác nhận khả năng khôi phục nguyên trạng trước khi phát hành.'}
+                    tx({
+                      vi: 'Bài viết đã được thực nghiệm và xác nhận khả năng khôi phục nguyên trạng trước khi phát hành.',
+                      en: 'This guide has been tested end-to-end with verified rollback steps prior to publication.',
+                      zh: '本指南发布前已完整实测，并验证具备安全回滚能力。',
+                    })}
                 </p>
               </div>
             </div>

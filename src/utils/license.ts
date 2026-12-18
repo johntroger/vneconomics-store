@@ -1,5 +1,7 @@
+import { getLanguage, type SupportedLanguage } from '../core/i18n/i18nService';
+
 /**
- * Rút gọn chuỗi giấy phép (có thể là mã SPDX hoặc câu mô tả tiếng Việt)
+ * Rút gọn chuỗi giấy phép (có thể là mã SPDX hoặc câu mô tả)
  * thành nhãn ngắn để hiển thị trên thẻ công cụ.
  */
 const PATTERNS: [RegExp, string][] = [
@@ -26,11 +28,26 @@ const PATTERNS: [RegExp, string][] = [
   [/PostgreSQL/i, 'PostgreSQL'],
 ];
 
-export function shortLicense(license?: string | null): string {
-  const text = (license || '').trim();
-  if (!text) return 'Mã nguồn mở';
-  // Chuỗi SPDX ngắn (vd "MIT / Apache-2.0") thì giữ nguyên
-  if (text.length <= 18 && !/\s{2,}/.test(text) && !/Mã|miễn phí/i.test(text)) return text;
-  for (const [re, label] of PATTERNS) if (re.test(text)) return label;
+function openSourceFallback(lang: SupportedLanguage): string {
+  if (lang === 'en') return 'Open-source';
+  if (lang === 'zh') return '开源';
   return 'Mã nguồn mở';
+}
+
+export function shortLicense(
+  license?: string | null,
+  lang: SupportedLanguage = getLanguage()
+): string {
+  const text = (license || '').trim();
+  if (!text) return openSourceFallback(lang);
+  // Chuỗi SPDX ngắn (vd "MIT / Apache-2.0") thì giữ nguyên
+  if (
+    text.length <= 18 &&
+    !/\s{2,}/.test(text) &&
+    !/Mã|miễn phí|open[- ]?source|free|开源|免费/i.test(text)
+  ) {
+    return text;
+  }
+  for (const [re, label] of PATTERNS) if (re.test(text)) return label;
+  return openSourceFallback(lang);
 }

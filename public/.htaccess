@@ -9,31 +9,38 @@
     Header set X-XSS-Protection "1; mode=block"
   </IfModule>
 
-  # ===== Sàn công cụ /tai-nguyen (Claude Code phụ trách) =====
+  # ===== Sàn công cụ /tai-nguyen (đa ngôn ngữ VI / EN / ZH) =====
   # URL chi tiết chuẩn là /san-pham/<slug>; link cũ /tai-nguyen/<slug> chuyển hướng 301
   RewriteRule ^tai-nguyen/([^/]+)/?$ /san-pham/$1 [R=301,L]
+  RewriteRule ^(en|zh)/tai-nguyen/([^/]+)/?$ /$1/san-pham/$2 [R=301,L]
 
   # Slug cũ của các công cụ trùng lặp đã gộp (đồng bộ với src/data/resourceAliases.ts)
-  RewriteRule ^san-pham/tesseract\-ocr/?$ /san-pham/tesseract [R=301,L]
-  RewriteRule ^san-pham/trilium/?$ /san-pham/trilium-notes [R=301,L]
-  RewriteRule ^san-pham/lancedb/?$ /san-pham/ollama [R=301,L]
-  RewriteRule ^san-pham/anythingllm/?$ /san-pham/anything-llm [R=301,L]
-  RewriteRule ^san-pham/codex\-cli/?$ /san-pham/codex [R=301,L]
-  RewriteRule ^san-pham/quickwit/?$ /san-pham/faster-whisper [R=301,L]
-  RewriteRule ^san-pham/manim/?$ /san-pham/manim-ce [R=301,L]
-  RewriteRule ^san-pham/apache\-superset/?$ /san-pham/superset [R=301,L]
-  RewriteRule ^san-pham/apache\-echarts/?$ /san-pham/echarts [R=301,L]
-  RewriteRule ^san-pham/nextcloud\-server/?$ /san-pham/nextcloud [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/tesseract\-ocr/?$ /$1san-pham/tesseract [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/trilium/?$ /$1san-pham/trilium-notes [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/lancedb/?$ /$1san-pham/ollama [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/anythingllm/?$ /$1san-pham/anything-llm [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/codex\-cli/?$ /$1san-pham/codex [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/quickwit/?$ /$1san-pham/faster-whisper [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/manim/?$ /$1san-pham/manim-ce [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/apache\-superset/?$ /$1san-pham/superset [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/apache\-echarts/?$ /$1san-pham/echarts [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/nextcloud\-server/?$ /$1san-pham/nextcloud [R=301,L]
 
-  # Phục vụ HTML prerender (scripts/prerender-catalog.mjs) cho bot không chạy JavaScript
-  RewriteCond %{REQUEST_URI} ^/(tai-nguyen|san-pham|danh-muc|linh-vuc)(/|$)
+  # Phục vụ HTML prerender (scripts/prerender-catalog.mjs) cho bot không chạy JavaScript (VI / EN / ZH)
+  RewriteCond %{REQUEST_URI} ^/(?:(?:en|zh)/)?(tai-nguyen|san-pham|danh-muc|linh-vuc)(/|$)
   RewriteCond %{DOCUMENT_ROOT}/_pre%{REQUEST_URI}.html -f
   RewriteRule ^ _pre%{REQUEST_URI}.html [L]
   # ===== Hết phần sàn công cụ =====
 
-  # Trang chủ: HTML prerender có nội dung thật (dist/_pre/index.html) thay cho #root rỗng
+  # Trang chủ đa ngôn ngữ: HTML prerender có nội dung thật (dist/_pre/index.html, _pre/en/index.html, _pre/zh/index.html)
   RewriteCond %{DOCUMENT_ROOT}/_pre/index.html -f
   RewriteRule ^$ _pre/index.html [L]
+
+  RewriteCond %{DOCUMENT_ROOT}/_pre/en/index.html -f
+  RewriteRule ^en/?$ _pre/en/index.html [L]
+
+  RewriteCond %{DOCUMENT_ROOT}/_pre/zh/index.html -f
+  RewriteRule ^zh/?$ _pre/zh/index.html [L]
 
   # SPA Routing: Route non-existing files/directories to index.html
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -42,9 +49,7 @@
   RewriteRule ^ index.html [L]
 </IfModule>
 
-# ===== Cache (Claude Code, 09/12/2026) =====
-# HTML (index.html và bản prerender) luôn hỏi lại máy chủ, để sau mỗi lần deploy trình duyệt
-# không giữ HTML cũ trỏ tới file JS cũ. File JS/CSS và nội dung bài có mã băm trong tên nên cache lâu.
+# ===== Cache =====
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"

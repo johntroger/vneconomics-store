@@ -1,3 +1,6 @@
+import { getLanguage } from '../core/i18n/i18nService';
+import { getNeedLabel } from '../core/i18n/taxonomy';
+
 /**
  * Dynamic High-Quality SVG Cover Generator
  * Generates content-matching 16:9 (800x450) SVG covers for each software resource and guide.
@@ -29,7 +32,7 @@ const categoryPalettes: Record<string, { from: string; to: string; accent: strin
   'Giáo dục và nghiên cứu khoa học': { from: '#713f12', to: '#ca8a04', accent: '#fde047' },
 };
 
-const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif";
 
 /** Escape text for SVG. Always call AFTER truncating, so an entity is never cut in half. */
 function esc(text: string): string {
@@ -42,7 +45,7 @@ function clip(text: string, max: number): string {
 
 /** Tên ngắn của công cụ: phần trước dấu ":" / "—" / "(" trong tiêu đề biên tập. */
 export function shortToolName(title: string): string {
-  const head = title.split(/\s[—–-]\s|:|\(/)[0].trim();
+  const head = title.split(/\s[—–-]\s|[:：]|\(/)[0].trim();
   return head || title;
 }
 
@@ -65,16 +68,18 @@ function wrapName(name: string, perLine: number): string[] {
 }
 
 export function getProductCover({ title, category, need }: CoverOptions): string {
+  const lang = getLanguage();
   const palette = categoryPalettes[category] || { from: '#141d2c', to: '#2456b8', accent: '#60a5fa' };
   const name = shortToolName(title);
   const big = name.length <= 14;
   const fontSize = big ? 78 : 60;
   const lines = wrapName(name, big ? 14 : 20);
   const lineHeight = fontSize * 1.08;
-  // Khối chữ căn giữa theo chiều dọc (chừa chỗ cho nhãn trên/dưới của thẻ).
   const blockHeight = lines.length * lineHeight + 56;
   const top = Math.max(110, (450 - blockHeight) / 2 + fontSize * 0.8);
-  const needText = esc(clip(need || 'Công cụ số', 44));
+  const defaultNeed = lang === 'en' ? 'Digital Tool' : lang === 'zh' ? '数字工具' : 'Công cụ số';
+  const resolvedNeed = need ? getNeedLabel(need, lang) : defaultNeed;
+  const needText = esc(clip(resolvedNeed, 44));
   const initial = esc(name.replace(/[^\p{L}\p{N}]/gu, '').charAt(0).toUpperCase() || '•');
 
   const nameSvg = lines
