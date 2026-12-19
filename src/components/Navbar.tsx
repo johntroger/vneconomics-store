@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { resources } from '../data/resources';
-import { TECH_COMPANY_COUNT } from '../data/tech-companies/summary';
 import { searchResources } from '../utils/search';
 import {
   useTranslation,
@@ -58,7 +57,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const brandName = getBrandName(lang);
   const parentSiteUrl = getParentSiteUrl(lang);
   const totalFormatted = formatNumberLocalized(resources.length, lang);
-  const techCountFormatted = formatNumberLocalized(TECH_COMPANY_COUNT, lang);
 
   const localizedResources = useMemo(
     () => getLocalizedResources(resources, lang),
@@ -533,14 +531,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               {t('nav.homeUpper')}
             </Link>
             <Link to="/tai-nguyen" className="font-bold text-brand-600 hover:underline">
-              {t('nav.catalogUpper', { count: totalFormatted })}
+              {t('nav.catalogUpper')}
             </Link>
             <Link
               to="/san-cong-ty"
               className="font-bold text-indigo-700 hover:text-indigo-800 hover:underline flex items-center gap-1"
             >
               <Building2 className="w-3.5 h-3.5" />
-              <span>{t('nav.techHubUpper', { count: techCountFormatted })}</span>
+              <span>{t('nav.techHubUpper')}</span>
             </Link>
             <Link to="/danh-muc/chuyen-doi-tai-lieu" className="hover:text-brand-600 transition-colors">
               {t('nav.catDocConversion')}
@@ -625,7 +623,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-brand-600 font-bold"
           >
-            {t('nav.catalogUpper', { count: `${totalFormatted}+` })}
+            {t('nav.catalogUpper')}
           </Link>
           <Link
             to="/san-cong-ty"
@@ -633,7 +631,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
             className="flex items-center gap-1.5 py-2 text-indigo-700 font-bold"
           >
             <Building2 className="w-4 h-4" />
-            <span>{t('nav.techHubUpper', { count: techCountFormatted })}</span>
+            <span>{t('nav.techHubUpper')}</span>
           </Link>
           <Link
             to="/danh-muc/chuyen-doi-tai-lieu"
