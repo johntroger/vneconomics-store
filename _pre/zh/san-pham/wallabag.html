@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>wallabag — 一个干净无广告的自托管稍后阅读 (Read-it-later) 文章系统：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="下载并提取网页文章的核心内容，以便在浏览器和移动端应用中进行离线阅读，无广告且无弹窗干扰。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/wallabag" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/wallabag" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/wallabag" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/wallabag" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/wallabag" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/wallabag" />
+    <meta property="og:title" content="wallabag — 一个干净无广告的自托管稍后阅读 (Read-it-later) 文章系统：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="下载并提取网页文章的核心内容，以便在浏览器和移动端应用中进行离线阅读，无广告且无弹窗干扰。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="wallabag — 一个干净无广告的自托管稍后阅读 (Read-it-later) 文章系统：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="下载并提取网页文章的核心内容，以便在浏览器和移动端应用中进行离线阅读，无广告且无弹窗干扰。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"wallabag — 一个干净无广告的自托管稍后阅读 (Read-it-later) 文章系统","description":"下载并提取网页文章的核心内容，以便在浏览器和移动端应用中进行离线阅读，无广告且无弹窗干扰。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/wallabag","applicationCategory":"笔记与个人知识管理","operatingSystem":"Docker（或 PHP 8.1+ 配合 PostgreSQL/MySQL/SQLite 数据库）；附带 Android、iOS 应用以及 wallabagger 浏览器扩展","license":"MIT","sameAs":"https://github.com/wallabag/wallabag","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"wallabag","url":"https://github.com/wallabag/wallabag"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"笔记与个人知识管理","item":"https://store.vneconomics.com/zh/danh-muc/ghi-chu-va-tri-thuc-ca-nhan"},{"@type":"ListItem","position":3,"name":"wallabag — 一个干净无广告的自托管稍后阅读 (Read-it-later) 文章系统","item":"https://store.vneconomics.com/zh/san-pham/wallabag"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"wallabag — 一个干净无广告的自托管稍后阅读 (Read-it-later) 文章系统 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"下载并提取网页文章的核心内容，以便在浏览器和移动端应用中进行离线阅读，无广告且无弹窗干扰。 主要适用场景：笔记整理。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Docker（或 PHP 8.1+ 配合 PostgreSQL/MySQL/SQLite 数据库）；附带 Android、iOS 应用以及 wallabagger 浏览器扩展"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/ghi-chu-va-tri-thuc-ca-nhan">笔记与个人知识管理</a></p>
+<h1>wallabag — 一个干净无广告的自托管稍后阅读 (Read-it-later) 文章系统</h1>
+<p>下载并提取网页文章的核心内容，以便在浏览器和移动端应用中进行离线阅读，无广告且无弹窗干扰。</p>
+<ul><li>适用场景: 笔记整理</li><li>许可证: MIT</li><li>13.0k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/wallabag/wallabag" rel="noopener">https://github.com/wallabag/wallabag</a></li></ul>
+<p><strong>运行与安装条件:</strong> Docker（或 PHP 8.1+ 配合 PostgreSQL/MySQL/SQLite 数据库）；附带 Android、iOS 应用以及 wallabagger 浏览器扩展</p>
+<section><p><strong>快速摘要：</strong> wallabag 是一个开源的网页应用（MIT 许可证），可完全替代 Pocket 或 Instapaper，允许你保存互联网上的任何长篇文章，自动过滤布局垃圾并保留完整副本以供空闲时阅读。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>如果只是将好文章保存在浏览器书签中，短短几个月后该链接就很容易失效（链接腐烂）或者变成付费文章，同时手机上的阅读界面满是到处乱跳的广告横幅。wallabag 直接将文章的文本和图片下载到你的个人存储库中，将其重新排版得像电子书一样整洁，允许高亮标记精彩段落并添加主题分类标签。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>全文存档防止文章丢失（Archival Reading）：</strong> 支持将文章导出为 ePub、Mobi、PDF、JSON，或直接同步推送到 Kobo 和 Koreader 电子书阅读设备。</li>
+  <li><strong>完善的客户端生态与浏览器插件：</strong> 支持一键保存的 Chrome/Firefox <code>wallabagger</code> 插件，并附带官方的 Android 和 iOS 应用，即使在没有网络的飞机上也能阅读。</li>
+  <li><strong>通过 REST API、RSS 和自动标签扩展：</strong> 支持根据源域名或预计阅读时间创建自动为文章加标签的规则，并同步到 Notion/Obsidian。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>深度读者、研究人员、记者和软件工程师，他们经常收集长篇参考资料以便在周末集中阅读。</li>
+  <li>喜欢自托管个人服务（HomeLab）并希望终身掌控自己收集的文章库的用户。</li>
+</ul>
+<h3>4. 开源与快速开始</h3>
+<p>使用 SQLite/PostgreSQL 配置快速部署 Docker 容器，详见 <a href="https://github.com/wallabag/wallabag" target="_blank" rel="noopener noreferrer">wallabag/wallabag</a> 上的官方文档：</p>
+<pre><code>docker pull wallabag/wallabag:latest</code></pre></section>
+<section><h2>常见问题解答</h2><h3>wallabag — 一个干净无广告的自托管稍后阅读 (Read-it-later) 文章系统 主要用于什么？</h3><p>下载并提取网页文章的核心内容，以便在浏览器和移动端应用中进行离线阅读，无广告且无弹窗干扰。 主要适用场景：笔记整理。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Docker（或 PHP 8.1+ 配合 PostgreSQL/MySQL/SQLite 数据库）；附带 Android、iOS 应用以及 wallabagger 浏览器扩展</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/appflowy">AppFlowy：可替代 Notion 的开源工作区与项目管理工具</a> <small>(77.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/affine">AFFiNE：融合白板、笔记与智能文档的工作区</a> <small>(73.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/joplin">Joplin：可替代 Evernote 的端到端加密安全笔记应用</a> <small>(56.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/siyuan">SiYuan：基于私密安全区块的个人知识管理空间</a> <small>(46.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/logseq">Logseq：基于网络结构的双链笔记与个人知识管理软件</a> <small>(45.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/open-notebook">Open Notebook: 自主可控的开源 NotebookLM 替代方案 (MIT)</a> <small>(42.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/outline">Outline: 高安全性个人知识管理与笔记应用</a> <small>(41.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/trilium-notes">Trilium Notes：高安全性的个人笔记与知识管理应用</a> <small>(38.5k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

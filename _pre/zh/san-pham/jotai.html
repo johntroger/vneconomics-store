@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Jotai — 专为 React 打造的超轻量原子状态管理 (Atomic State) 库：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="受 Recoil 启发的状态管理库 (核心 gzip 后仅约 ~2KB)，使用不可变的原子 (atom) 代替嵌套的 Context，无需字符串 key，并对 Async/TypeScript 提供流畅支持。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/jotai" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/jotai" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/jotai" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/jotai" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/jotai" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/jotai" />
+    <meta property="og:title" content="Jotai — 专为 React 打造的超轻量原子状态管理 (Atomic State) 库：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="受 Recoil 启发的状态管理库 (核心 gzip 后仅约 ~2KB)，使用不可变的原子 (atom) 代替嵌套的 Context，无需字符串 key，并对 Async/TypeScript 提供流畅支持。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Jotai — 专为 React 打造的超轻量原子状态管理 (Atomic State) 库：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="受 Recoil 启发的状态管理库 (核心 gzip 后仅约 ~2KB)，使用不可变的原子 (atom) 代替嵌套的 Context，无需字符串 key，并对 Async/TypeScript 提供流畅支持。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Jotai — 专为 React 打造的超轻量原子状态管理 (Atomic State) 库","description":"受 Recoil 启发的状态管理库 (核心 gzip 后仅约 ~2KB)，使用不可变的原子 (atom) 代替嵌套的 Context，无需字符串 key，并对 Async/TypeScript 提供流畅支持。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/jotai","applicationCategory":"设计与图像创作","operatingSystem":"React 18/19, TypeScript (兼容 Next.js、React Native、Vite)","license":"MIT","sameAs":"https://github.com/pmndrs/jotai","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"pmndrs","url":"https://github.com/pmndrs/jotai"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"设计与图像创作","item":"https://store.vneconomics.com/zh/danh-muc/thiet-ke-va-hinh-anh"},{"@type":"ListItem","position":3,"name":"Jotai — 专为 React 打造的超轻量原子状态管理 (Atomic State) 库","item":"https://store.vneconomics.com/zh/san-pham/jotai"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Jotai — 专为 React 打造的超轻量原子状态管理 (Atomic State) 库 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"受 Recoil 启发的状态管理库 (核心 gzip 后仅约 ~2KB)，使用不可变的原子 (atom) 代替嵌套的 Context，无需字符串 key，并对 Async/TypeScript 提供流畅支持。 主要适用场景：视觉内容设计。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"React 18/19, TypeScript (兼容 Next.js、React Native、Vite)"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/thiet-ke-va-hinh-anh">设计与图像创作</a></p>
+<h1>Jotai — 专为 React 打造的超轻量原子状态管理 (Atomic State) 库</h1>
+<p>受 Recoil 启发的状态管理库 (核心 gzip 后仅约 ~2KB)，使用不可变的原子 (atom) 代替嵌套的 Context，无需字符串 key，并对 Async/TypeScript 提供流畅支持。</p>
+<ul><li>适用场景: 视觉内容设计</li><li>许可证: MIT</li><li>21.3k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/pmndrs/jotai" rel="noopener">https://github.com/pmndrs/jotai</a></li></ul>
+<p><strong>运行与安装条件:</strong> React 18/19, TypeScript (兼容 Next.js、React Native、Vite)</p>
+<section><p><strong>快速摘要：</strong>Jotai（日语意为“状态”）由 Daishi Kato 和 Poimandres 团队共同开发，是面向 React 的自下而上原子化状态管理库（bottom-up atomic state），它提供了与 <code>useState</code> 相当的简洁性，但可进行全局共享而不会引起多余的重新渲染。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>当应用程序拥有许多相互交互的状态片段（如图形编辑器、复杂的表格筛选器、多步骤交叉依赖表单）时，将所有状态汇集到一个大型 React Context 中会导致每次某个小单元发生变化时整个 UI 树都被重新渲染，而旧的 Recoil 则要求设置在热重载时容易重复的唯一 <code>key</code> 字符串。Jotai 使用 <code>atom()</code> 对象引用作为键，因此完全可以自动垃圾回收且轻量小巧。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>极其灵活的原子（Atoms）与派生原子（Derived Atoms）模型：</strong>通过 <code>const countAtom = atom(0)</code> 轻松创建状态，通过 <code>useAtom(countAtom)</code> 读取/写入，就像 <code>useState</code> 一样，可轻松组合成自动更新的计算原子，并完全支持 Async Promise / React Suspense。</li>
+  <li><strong>无需强制使用 Provider 且核心仅 ~2KB：</strong>无需包裹应用根目录即可直接使用（当需要隔离各个 workspace 或 Next.js SSR 时可使用 <code>Provider</code>）。</li>
+  <li><strong>丰富的扩展工具包（<code>jotai/utils</code> 与集成）：</strong>原生支持 <code>atomWithStorage</code>（保存至 localStorage）、<code>atomWithReset</code>，并可连接 TanStack Query、Immer、tRPC 和 Redux DevTools。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>构建创意工具、图形画布、包含大量相互依赖的交互筛选器的 Dashboard 的 React 和 Next.js 开发者。</li>
+  <li>希望区分并选择合适工具的技术团队：针对集中式 top-down store 模型选择 Zustand，或针对根据各个 UI 组件进行原子化的 bottom-up 模型选择 Jotai。</li>
+</ul>
+<h3>4. 开源与快速开始</h3>
+<p>通过 npm 安装 Jotai 并查看官方指导文档，地址见 <a href="https://github.com/pmndrs/jotai" target="_blank" rel="noopener noreferrer">pmndrs/jotai</a>：</p>
+<pre><code>npm install jotai</code></pre></section>
+<section><h2>常见问题解答</h2><h3>Jotai — 专为 React 打造的超轻量原子状态管理 (Atomic State) 库 主要用于什么？</h3><p>受 Recoil 启发的状态管理库 (核心 gzip 后仅约 ~2KB)，使用不可变的原子 (atom) 代替嵌套的 Context，无需字符串 key，并对 Async/TypeScript 提供流畅支持。 主要适用场景：视觉内容设计。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>React 18/19, TypeScript (兼容 Next.js、React Native、Vite)</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/comfyui">ComfyUI：全球最强大的节点式（Node-Based）AI 图文与视频生成引擎</a> <small>(144.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/excalidraw">Excalidraw: 具有自然手绘风格的创意草图与架构图绘制白板</a> <small>(134.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/shadcn-ui">shadcn/ui: 专为 Vibe Coder 打造的可直接复制源码到项目中的 UI 组件库</a> <small>(127.2k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-design-md">Awesome DESIGN.md: 面向 AI Coding Agent 与 Vibe Coding 的界面设计规范库</a> <small>(125.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/godot">Godot Engine: 100% 开源的跨平台 2D 与 3D 游戏开发工具包</a> <small>(119.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/threejs">Three.js: 网页浏览器的 WebGL 与 WebGPU 3D 图形库黄金标准</a> <small>(117.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/open-design">Open Design: 专为数字产品优化的开源资源与设计系统</a> <small>(105.6k GitHub 星标)</small></li><li><a href="/zh/san-pham/tailwindcss">Tailwind CSS: 顶级的 Utility-First CSS 网页界面设计框架</a> <small>(98.1k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

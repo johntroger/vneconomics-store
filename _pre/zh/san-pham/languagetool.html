@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LanguageTool — 自托管的多语言语法与文风检查工具：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="为 25 种以上语言提供基于上下文的拼写错误检测、语法错误修复和表达建议，支持运行内部 API 服务器以确保文档隐私。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/languagetool" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/languagetool" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/languagetool" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/languagetool" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/languagetool" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/languagetool" />
+    <meta property="og:title" content="LanguageTool — 自托管的多语言语法与文风检查工具：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="为 25 种以上语言提供基于上下文的拼写错误检测、语法错误修复和表达建议，支持运行内部 API 服务器以确保文档隐私。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="LanguageTool — 自托管的多语言语法与文风检查工具：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="为 25 种以上语言提供基于上下文的拼写错误检测、语法错误修复和表达建议，支持运行内部 API 服务器以确保文档隐私。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LanguageTool — 自托管的多语言语法与文风检查工具","description":"为 25 种以上语言提供基于上下文的拼写错误检测、语法错误修复和表达建议，支持运行内部 API 服务器以确保文档隐私。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/languagetool","applicationCategory":"文档处理与办公效率","operatingSystem":"Java 17+（如果从源码/JAR 运行服务器）或 Docker；可选下载额外的 n-gram 数据包（几 GB）以提高上下文准确性","license":"LGPL-2.1","sameAs":"https://github.com/languagetool-org/languagetool","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"languagetool-org","url":"https://github.com/languagetool-org/languagetool"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"文档处理与办公效率","item":"https://store.vneconomics.com/zh/danh-muc/tai-lieu-va-cong-viec-van-phong"},{"@type":"ListItem","position":3,"name":"LanguageTool — 自托管的多语言语法与文风检查工具","item":"https://store.vneconomics.com/zh/san-pham/languagetool"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"LanguageTool — 自托管的多语言语法与文风检查工具 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"为 25 种以上语言提供基于上下文的拼写错误检测、语法错误修复和表达建议，支持运行内部 API 服务器以确保文档隐私。 主要适用场景：文档转换。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Java 17+（如果从源码/JAR 运行服务器）或 Docker；可选下载额外的 n-gram 数据包（几 GB）以提高上下文准确性"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"LGPL-2.1"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/tai-lieu-va-cong-viec-van-phong">文档处理与办公效率</a></p>
+<h1>LanguageTool — 自托管的多语言语法与文风检查工具</h1>
+<p>为 25 种以上语言提供基于上下文的拼写错误检测、语法错误修复和表达建议，支持运行内部 API 服务器以确保文档隐私。</p>
+<ul><li>适用场景: 文档转换</li><li>许可证: LGPL-2.1</li><li>15.2k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/languagetool-org/languagetool" rel="noopener">https://github.com/languagetool-org/languagetool</a></li></ul>
+<p><strong>运行与安装条件:</strong> Java 17+（如果从源码/JAR 运行服务器）或 Docker；可选下载额外的 n-gram 数据包（几 GB）以提高上下文准确性</p>
+<section><p><strong>快速摘要：</strong>LanguageTool 是一个开源的拼写、语法和写作风格检查引擎（采用 LGPL 2.1+ 核心许可证），支持英语、法语、德语、西班牙语、日语等 25 种以上的语言，并且支持自行部署为私有服务器。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>浏览器默认的拼写检查器只能识别拼写错误的单词，却无法发现同音不同义的语法错误（如 <em>their/there</em> 或主谓不一致），而商业云端纠错服务则需要将机密文本发送到外部服务器。LanguageTool 通过数千条基于 XML 语言模式的语法规则结合 n-gram 概率模型，完全在本地运行来解决这一问题。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>作为内部 HTTP API 服务器运行：</strong> 返回错误位置、错误类型以及 JSON 格式的替换建议，可轻松与浏览器插件、Obsidian、VS Code 或 LibreOffice 进行集成。</li>
+  <li><strong>深度语境与文风分析：</strong> 对重复词汇、标点符号的冗余或缺失、冗长繁琐的短语以及英式英语与美式英语的不一致发出警告（在用于越南语之前，请先检查具体支持的语言列表）。</li>
+  <li><strong>直接嵌入 JVM 应用或 Docker：</strong> 作为 Java 库直接在源码中使用，或者快速打包为自动文本审核微服务。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>研究人员、国际学术论文作者、英语/德语/法语文档编辑，希望在本地安全地校对草稿。</li>
+  <li>希望将自托管语法纠错功能集成到编辑器、CMS 或内部文档审核流程中的开发者。</li>
+</ul>
+<h3>4. 开源与快速开始</h3>
+<p>克隆代码库，或在 <a href="https://github.com/languagetool-org/languagetool" target="_blank" rel="noopener noreferrer">languagetool-org/languagetool</a> 查看 HTTP 服务器配置指南和支持的语言列表：</p>
+<pre><code>git clone https://github.com/languagetool-org/languagetool.git</code></pre></section>
+<section><h2>常见问题解答</h2><h3>LanguageTool — 自托管的多语言语法与文风检查工具 主要用于什么？</h3><p>为 25 种以上语言提供基于上下文的拼写错误检测、语法错误修复和表达建议，支持运行内部 API 服务器以确保文档隐私。 主要适用场景：文档转换。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Java 17+（如果从源码/JAR 运行服务器）或 Docker；可选下载额外的 n-gram 数据包（几 GB）以提高上下文准确性</p><h3>开源许可证与费用情况如何？</h3><p>LGPL-2.1</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/markitdown">MarkItDown: 将 Word、PDF、Excel 文档转换为 Markdown 格式以适配 AI</a> <small>(192.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/prompts-chat">Prompts.chat：适用于 ChatGPT 和 AI 助手的标准提示词（Prompts）库</a> <small>(174.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/stirling-pdf">Stirling-PDF：支持本地离线运行的一站式 PDF 处理工具箱</a> <small>(94.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/paddleocr">PaddleOCR: PDF/图片文字与表格识别 OCR 工具包 (支持 100+ 种语言)</a> <small>(93.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/crawl4ai">Crawl4AI: 针对 AI/LLM 优化的极速网页抓取与数据提取库</a> <small>(86.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/hoppscotch">Hoppscotch：可替代 Postman 的超轻量级 API 测试与开发平台</a> <small>(80.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/ppt-master">PPT Master: 通过 AI 将文档转化为原生 PowerPoint 幻灯片文件 (.pptx)</a> <small>(79.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/tesseract">Tesseract OCR — 多语言光学字符识别引擎</a> <small>(77.3k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

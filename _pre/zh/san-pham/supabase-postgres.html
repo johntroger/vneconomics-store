@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Supabase Postgres：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="未修改核心的（unmodified）PostgreSQL 打包版本，附带精选的各类实用工具（pgvector、PostGIS、pg_cron、pg_graphql、加密、队列），支持通过 Docker 或 Nix 进行自托管。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/supabase-postgres" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/supabase-postgres" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/supabase-postgres" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/supabase-postgres" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/supabase-postgres" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/supabase-postgres" />
+    <meta property="og:title" content="Supabase Postgres：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="未修改核心的（unmodified）PostgreSQL 打包版本，附带精选的各类实用工具（pgvector、PostGIS、pg_cron、pg_graphql、加密、队列），支持通过 Docker 或 Nix 进行自托管。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Supabase Postgres：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="未修改核心的（unmodified）PostgreSQL 打包版本，附带精选的各类实用工具（pgvector、PostGIS、pg_cron、pg_graphql、加密、队列），支持通过 Docker 或 Nix 进行自托管。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Supabase Postgres: 内置各类 Extension 的原生 PostgreSQL 发行版","description":"未修改核心的（unmodified）PostgreSQL 打包版本，附带精选的各类实用工具（pgvector、PostGIS、pg_cron、pg_graphql、加密、队列），支持通过 Docker 或 Nix 进行自托管。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/supabase-postgres","applicationCategory":"数据架构与应用界面","operatingSystem":"Docker 或 Nix（使用预建容器镜像或根据仓库结构自行构建 PostgreSQL 15/17/OrioleDB）","license":"PostgreSQL","sameAs":"https://github.com/supabase/postgres","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"supabase","url":"https://github.com/supabase/postgres"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"数据架构与应用界面","item":"https://store.vneconomics.com/zh/danh-muc/du-lieu-va-giao-dien-ung-dung"},{"@type":"ListItem","position":3,"name":"Supabase Postgres: 内置各类 Extension 的原生 PostgreSQL 发行版","item":"https://store.vneconomics.com/zh/san-pham/supabase-postgres"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Supabase Postgres 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"未修改核心的（unmodified）PostgreSQL 打包版本，附带精选的各类实用工具（pgvector、PostGIS、pg_cron、pg_graphql、加密、队列），支持通过 Docker 或 Nix 进行自托管。 主要适用场景：应用与数据构建。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Docker 或 Nix（使用预建容器镜像或根据仓库结构自行构建 PostgreSQL 15/17/OrioleDB）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/du-lieu-va-giao-dien-ung-dung">数据架构与应用界面</a></p>
+<h1>Supabase Postgres: 内置各类 Extension 的原生 PostgreSQL 发行版</h1>
+<p>未修改核心的（unmodified）PostgreSQL 打包版本，附带精选的各类实用工具（pgvector、PostGIS、pg_cron、pg_graphql、加密、队列），支持通过 Docker 或 Nix 进行自托管。</p>
+<ul><li>适用场景: 应用与数据构建</li><li>许可证: PostgreSQL</li><li>1.8k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/supabase/postgres" rel="noopener">https://github.com/supabase/postgres</a></li></ul>
+<p><strong>运行与安装条件:</strong> Docker 或 Nix（使用预建容器镜像或根据仓库结构自行构建 PostgreSQL 15/17/OrioleDB）</p>
+<section><div class="bg-slate-50 border-l-4 border-blue-600 p-4 mb-6 rounded-r-md"><p class="font-semibold text-slate-800 mb-1">快速摘要</p><p class="text-slate-700 text-sm">Supabase Postgres 是一个未修改核心源码的 PostgreSQL 发行版，打包了数十个经过编译和兼容性测试的实战扩展，可帮助快速部署多功能的自托管数据库。</p></div>
+<h2>1. 实际问题与解决方案</h2>
+<p>原版 PostgreSQL 凭借其生态系统扩展而非常强大，但自行寻找、编译 C/Rust 依赖项以及在单台服务器上配置 <code>pgvector</code>、<code>PostGIS</code>、<code>pg_cron</code>、<code>pgsodium</code> 或 <code>pg_graphql</code> 之间的冲突，在进行重大版本升级时需要花费大量的维护工作。</p>
+<p><strong>Supabase Postgres</strong> 100% 保持了 PostgreSQL 的标准兼容性（不进行 fork 或修改内核），同时精选、预编译并提供稳定的 Docker 镜像（支持 PostgreSQL 15、17 以及测试版 OrioleDB-17），并针对备份、安全性和性能进行了合理的默认设置。</p>
+<h2>2. 核心亮点与优势</h2>
+<ul>
+  <li><strong>预装备所有流行扩展：</strong> 为 AI 向量搜索（pgvector）、地理空间（PostGIS）、时序数据、内部调度（pg_cron）、GraphQL、消息队列（pgmq）和数据加密做好准备。</li>
+  <li><strong>无供应商锁定（No Vendor Lock-in）：</strong> 由于使用的是纯净且未经修改的 PostgreSQL 内核，任何标准的 dump 文件或 Postgres 管理工具都可以正常工作。</li>
+  <li><strong>配置透明 &amp; 使用 Nix/Ansible 复现构建：</strong> 允许基础设施团队在投入生产之前，精确检查每个组件及其附带许可证的打包方式。</li>
+</ul>
+<h2>3. 适合哪些人群使用？</h2>
+<ul>
+    <li>在开发或自托管时需要开箱即用 <code>pgvector</code> 和 <code>pg_cron</code> 的“一体化”Docker Postgres 镜像的全栈开发人员和 AI 工程师。</li>
+    <li>按照 Supabase 自托管模型构建内部数据平台的 DevOps 团队。</li>
+</ul>
+<h2>4. 开源与快速开始</h2>
+<p>使用 Docker 拉取集成 Supabase 扩展的 PostgreSQL 镜像进行测试：</p>
+<pre><code>docker pull supabase/postgres:17.2.1.000</code></pre>
+<p>在 <a href="https://github.com/supabase/postgres" target="_blank" rel="noopener noreferrer">github.com/supabase/postgres</a> 查看完整的版本和编译扩展列表。</p></section>
+<section><h2>常见问题解答</h2><h3>Supabase Postgres 主要用于什么？</h3><p>未修改核心的（unmodified）PostgreSQL 打包版本，附带精选的各类实用工具（pgvector、PostGIS、pg_cron、pg_graphql、加密、队列），支持通过 Docker 或 Nix 进行自托管。 主要适用场景：应用与数据构建。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Docker 或 Nix（使用预建容器镜像或根据仓库结构自行构建 PostgreSQL 15/17/OrioleDB）</p><h3>开源许可证与费用情况如何？</h3><p>PostgreSQL</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/firecrawl">Firecrawl: 将整个网站转化为适合 AI 和 RAG 的纯净 Markdown 数据</a> <small>(198.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/supabase">Supabase: 全面替代 Firebase 的开源 Postgres 数据库平台</a> <small>(114.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/d3">D3.js: 基于文档、支持网页无限自定义的数据可视化库</a> <small>(113.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/ant-design">Ant Design: 领先的企业级后台管理界面设计系统与组件库</a> <small>(100.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/material-ui">Material UI (MUI): 顶尖的遵循 Google Material Design 标准的 React 组件库</a> <small>(99.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/svelte">Svelte: 无 Virtual DOM 的超高速编译型 Web 界面框架</a> <small>(88.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/strapi">Strapi: 灵活自定义 API 的开源 Headless CMS 系统</a> <small>(73.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/scrapy">Scrapy — 基于 Python 的异步网络数据抓取 (Web Scraping) 框架</a> <small>(65.2k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Security Headers
+  <IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+  </IfModule>
+
+  # ===== Sàn công cụ /tai-nguyen (đa ngôn ngữ VI / EN / ZH) =====
+  # URL chi tiết chuẩn là /san-pham/<slug>; link cũ /tai-nguyen/<slug> chuyển hướng 301
+  RewriteRule ^tai-nguyen/([^/]+)/?$ /san-pham/$1 [R=301,L]
+  RewriteRule ^(en|zh)/tai-nguyen/([^/]+)/?$ /$1/san-pham/$2 [R=301,L]
+
+  # Slug cũ của các công cụ trùng lặp đã gộp (đồng bộ với src/data/resourceAliases.ts)
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/tesseract\-ocr/?$ /$1san-pham/tesseract [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/trilium/?$ /$1san-pham/trilium-notes [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/lancedb/?$ /$1san-pham/ollama [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/anythingllm/?$ /$1san-pham/anything-llm [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/codex\-cli/?$ /$1san-pham/codex [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/quickwit/?$ /$1san-pham/faster-whisper [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/manim/?$ /$1san-pham/manim-ce [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/apache\-superset/?$ /$1san-pham/superset [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/apache\-echarts/?$ /$1san-pham/echarts [R=301,L]
+  RewriteRule ^((?:(?:en|zh)/)?)san-pham/nextcloud\-server/?$ /$1san-pham/nextcloud [R=301,L]
+
+  # Phục vụ HTML prerender (scripts/prerender-catalog.mjs) cho bot không chạy JavaScript (VI / EN / ZH)
+  RewriteCond %{REQUEST_URI} ^/(?:(?:en|zh)/)?(tai-nguyen|san-pham|danh-muc|linh-vuc)(/|$)
+  RewriteCond %{DOCUMENT_ROOT}/_pre%{REQUEST_URI}.html -f
+  RewriteRule ^ _pre%{REQUEST_URI}.html [L]
+  # ===== Hết phần sàn công cụ =====
+
+  # ===== Sàn công ty công nghệ /san-cong-ty (đa ngôn ngữ VI / EN / ZH) =====
+  RewriteCond %{REQUEST_URI} ^/(?:(?:en|zh)/)?san-cong-ty(/|$)
+  RewriteCond %{DOCUMENT_ROOT}/_pre%{REQUEST_URI}.html -f
+  RewriteRule ^ _pre%{REQUEST_URI}.html [L]
+  # ===== Hết phần sàn công ty công nghệ =====
+
+  # Trang chủ đa ngôn ngữ: HTML prerender có nội dung thật (dist/_pre/index.html, _pre/en/index.html, _pre/zh/index.html)
+  RewriteCond %{DOCUMENT_ROOT}/_pre/index.html -f
+  RewriteRule ^$ _pre/index.html [L]
+
+  RewriteCond %{DOCUMENT_ROOT}/_pre/en/index.html -f
+  RewriteRule ^en/?$ _pre/en/index.html [L]
+
+  RewriteCond %{DOCUMENT_ROOT}/_pre/zh/index.html -f
+  RewriteRule ^zh/?$ _pre/zh/index.html [L]
+
+  # SPA Routing: Route non-existing files/directories to index.html
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# ===== Cache =====
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.[0-9a-f]{10}\.json$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Chặn truy cập trực tiếp file nhạy cảm
+<FilesMatch "(\.env|\.sql|\.jsonl|_store\.json|config\.php)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>

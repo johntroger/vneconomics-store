@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Matter.js — 采用 JavaScript 精确实现的 2D 刚体物理模拟引擎：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="面向网页浏览器的开源 2D 物理库，支持凸/凹多边形、关节组合体、弹性碰撞、重力以及内置的 canvas 渲染器。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/matter-js" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/matter-js" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/matter-js" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/matter-js" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/matter-js" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/matter-js" />
+    <meta property="og:title" content="Matter.js — 采用 JavaScript 精确实现的 2D 刚体物理模拟引擎：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="面向网页浏览器的开源 2D 物理库，支持凸/凹多边形、关节组合体、弹性碰撞、重力以及内置的 canvas 渲染器。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Matter.js — 采用 JavaScript 精确实现的 2D 刚体物理模拟引擎：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="面向网页浏览器的开源 2D 物理库，支持凸/凹多边形、关节组合体、弹性碰撞、重力以及内置的 canvas 渲染器。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Matter.js — 采用 JavaScript 精确实现的 2D 刚体物理模拟引擎","description":"面向网页浏览器的开源 2D 物理库，支持凸/凹多边形、关节组合体、弹性碰撞、重力以及内置的 canvas 渲染器。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/matter-js","applicationCategory":"设计与图像创作","operatingSystem":"支持 HTML5 Canvas 的网页浏览器，或 Node.js（用于服务端无头计算模拟）","license":"MIT","sameAs":"https://github.com/liabru/matter-js","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"liabru","url":"https://github.com/liabru/matter-js"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"设计与图像创作","item":"https://store.vneconomics.com/zh/danh-muc/thiet-ke-va-hinh-anh"},{"@type":"ListItem","position":3,"name":"Matter.js — 采用 JavaScript 精确实现的 2D 刚体物理模拟引擎","item":"https://store.vneconomics.com/zh/san-pham/matter-js"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Matter.js — 采用 JavaScript 精确实现的 2D 刚体物理模拟引擎 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"面向网页浏览器的开源 2D 物理库，支持凸/凹多边形、关节组合体、弹性碰撞、重力以及内置的 canvas 渲染器。 主要适用场景：视觉内容设计。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"支持 HTML5 Canvas 的网页浏览器，或 Node.js（用于服务端无头计算模拟）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/thiet-ke-va-hinh-anh">设计与图像创作</a></p>
+<h1>Matter.js — 采用 JavaScript 精确实现的 2D 刚体物理模拟引擎</h1>
+<p>面向网页浏览器的开源 2D 物理库，支持凸/凹多边形、关节组合体、弹性碰撞、重力以及内置的 canvas 渲染器。</p>
+<ul><li>适用场景: 视觉内容设计</li><li>许可证: MIT</li><li>18.6k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/liabru/matter-js" rel="noopener">https://github.com/liabru/matter-js</a></li></ul>
+<p><strong>运行与安装条件:</strong> 支持 HTML5 Canvas 的网页浏览器，或 Node.js（用于服务端无头计算模拟）</p>
+<section><p><strong>快速摘要：</strong> Matter.js 是一个完全用 JavaScript 编写的 2D 刚体物理模拟引擎，有助于将逼真的下落、碰撞、反弹、摩擦力和机械连接等效果引入 HTML5 游戏以及网页端交互图形中。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>从头开始编写多边形碰撞处理数学逻辑、旋转力矩计算、摩擦力以及弹簧摆锤约束不仅极其耗费精力，而且在可变帧率下极易出现穿模（物体穿透）错误。Matter.js 提供了具有清晰面向对象 API 的刚体机械模拟核心，并将物理计算层与图形渲染层相分离，因此可以与任何绘图库无缝结合。</p>
+<h3>2. 核心亮点 » 核心亮点与优势</h3>
+<ul>
+  <li><strong>丰富的几何形状支持：</strong> 能够很好地处理方块、圆圈、凸多边形以及复杂的凹多边形（通过三角剖分）、复合对象（compound）和关节约束对象（constraints）。</li>
+  <li><strong>直观的物理参数：</strong> 允许精细调整质量、密度、空气阻力、弹性系数（restitution）以及触发碰撞事件的传感器。</li>
+  <li><strong>在浏览器和 Node.js 中保持一致：</strong> 内置渲染器 demo，并且与 p5.js、PixiJS、Phaser 或 Three.js 2.5D 结合使用时完全兼容。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>旨在打造具有物理交互的落地页（landing page）、文字块掉落特效或生动直观视觉实验的创意网页设计师和前端开发者。</li>
+  <li>网页端 2D 游戏开发者以及在线制作力学和基础物理模拟教案的讲师。</li>
+</ul>
+<h3>4. 开源与快速开始</h3>
+<p>通过 npm 安装并在 <a href="https://github.com/liabru/matter-js" target="_blank" rel="noopener noreferrer">liabru/matter-js</a> 体验直接交互的示例库：</p>
+<pre><code>npm install matter-js</code></pre></section>
+<section><h2>常见问题解答</h2><h3>Matter.js — 采用 JavaScript 精确实现的 2D 刚体物理模拟引擎 主要用于什么？</h3><p>面向网页浏览器的开源 2D 物理库，支持凸/凹多边形、关节组合体、弹性碰撞、重力以及内置的 canvas 渲染器。 主要适用场景：视觉内容设计。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>支持 HTML5 Canvas 的网页浏览器，或 Node.js（用于服务端无头计算模拟）</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/comfyui">ComfyUI：全球最强大的节点式（Node-Based）AI 图文与视频生成引擎</a> <small>(144.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/excalidraw">Excalidraw: 具有自然手绘风格的创意草图与架构图绘制白板</a> <small>(134.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/shadcn-ui">shadcn/ui: 专为 Vibe Coder 打造的可直接复制源码到项目中的 UI 组件库</a> <small>(127.2k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-design-md">Awesome DESIGN.md: 面向 AI Coding Agent 与 Vibe Coding 的界面设计规范库</a> <small>(125.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/godot">Godot Engine: 100% 开源的跨平台 2D 与 3D 游戏开发工具包</a> <small>(119.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/threejs">Three.js: 网页浏览器的 WebGL 与 WebGPU 3D 图形库黄金标准</a> <small>(117.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/open-design">Open Design: 专为数字产品优化的开源资源与设计系统</a> <small>(105.6k GitHub 星标)</small></li><li><a href="/zh/san-pham/tailwindcss">Tailwind CSS: 顶级的 Utility-First CSS 网页界面设计框架</a> <small>(98.1k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

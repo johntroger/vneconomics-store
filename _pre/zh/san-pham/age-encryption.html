@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>age — 现代、简单且安全的 GPG 替代文件加密工具：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="用 Go 语言编写的命令行文件加密实用工具，具有清晰的密码学设计（X25519、ChaCha20-Poly1305），无复杂配置文件，并支持直接使用 SSH 密钥加密。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/age-encryption" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/age-encryption" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/age-encryption" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/age-encryption" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/age-encryption" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/age-encryption" />
+    <meta property="og:title" content="age — 现代、简单且安全的 GPG 替代文件加密工具：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="用 Go 语言编写的命令行文件加密实用工具，具有清晰的密码学设计（X25519、ChaCha20-Poly1305），无复杂配置文件，并支持直接使用 SSH 密钥加密。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="age — 现代、简单且安全的 GPG 替代文件加密工具：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="用 Go 语言编写的命令行文件加密实用工具，具有清晰的密码学设计（X25519、ChaCha20-Poly1305），无复杂配置文件，并支持直接使用 SSH 密钥加密。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"age — 现代、简单且安全的 GPG 替代文件加密工具","description":"用 Go 语言编写的命令行文件加密实用工具，具有清晰的密码学设计（X25519、ChaCha20-Poly1305），无复杂配置文件，并支持直接使用 SSH 密钥加密。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/age-encryption","applicationCategory":"存储与个人实用工具","operatingSystem":"macOS、Linux 或 Windows（独立 Go 二进制文件）","license":"BSD-3-Clause","sameAs":"https://github.com/FiloSottile/age","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"FiloSottile","url":"https://github.com/FiloSottile/age"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"存储与个人实用工具","item":"https://store.vneconomics.com/zh/danh-muc/luu-tru-va-cong-cu-ca-nhan"},{"@type":"ListItem","position":3,"name":"age — 现代、简单且安全的 GPG 替代文件加密工具","item":"https://store.vneconomics.com/zh/san-pham/age-encryption"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"age — 现代、简单且安全的 GPG 替代文件加密工具 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"用 Go 语言编写的命令行文件加密实用工具，具有清晰的密码学设计（X25519、ChaCha20-Poly1305），无复杂配置文件，并支持直接使用 SSH 密钥加密。 主要适用场景：文件与应用管理。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"macOS、Linux 或 Windows（独立 Go 二进制文件）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"BSD-3-Clause"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/luu-tru-va-cong-cu-ca-nhan">存储与个人实用工具</a></p>
+<h1>age — 现代、简单且安全的 GPG 替代文件加密工具</h1>
+<p>用 Go 语言编写的命令行文件加密实用工具，具有清晰的密码学设计（X25519、ChaCha20-Poly1305），无复杂配置文件，并支持直接使用 SSH 密钥加密。</p>
+<ul><li>适用场景: 文件与应用管理</li><li>许可证: BSD-3-Clause</li><li>24.2k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/FiloSottile/age" rel="noopener">https://github.com/FiloSottile/age</a></li></ul>
+<p><strong>运行与安装条件:</strong> macOS、Linux 或 Windows（独立 Go 二进制文件）</p>
+<section><p><strong>快速摘要:</strong> <code>age</code> (Actually Good Encryption) 是由 Filippo Valsorda 及社区共同开发的现代文件加密工具和格式，它通过极简的界面和较少的选项，解决了 GPG 臭名昭著的复杂性，从而防止因错误配置而削弱安全性。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>传统的 GPG (GnuPG) 工具包含数百个陈旧的命令行参数、繁琐的密钥环 (keyring) 管理系统以及复杂的默认算法，使得加密数据库备份、机密 <code>.env</code> 文件或发给同事的文档时很容易出错。<code>age</code> 专注于做好一件事：使用紧凑的公钥、密码短语 (passphrase) 或现有的 SSH 密钥安全地加密和解密文件。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>现代密码学算法，无令人困惑的可选项:</strong> 固定使用经过验证的密码学原语（X25519、scrypt、ChaCha20-Poly1305、HMAC-SHA256），不依赖系统配置。</li>
+  <li><strong>直接支持 SSH 密钥 (<code>~/.ssh/id_ed25519.pub</code>) 与 YubiKey:</strong> 可以直接使用同事来自 GitHub 的 SSH 公钥为他们加密文件，或者与 SOPS (Mozilla SOPS) 集成，以加密安全存储在 Git 中的 YAML/ENV 文件。</li>
+  <li><strong>与 Unix Pipe 完美结合且体积小巧:</strong> 易于与 <code>tar</code> 结合，以流式传输 (streaming) 方式压缩和加密服务器备份。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>DevOps 工程师、需要在将环境变量 <code>.env</code>、证书和备份数据存储到云端或 Git 之前进行加密的开发者。</li>
+  <li>希望使用轻量级工具、清晰的文件格式和透明的开源代码来保护敏感文档的个人用户。</li>
+</ul>
+<h3>4. 开源与快速开始</h3>
+<p>通过 Homebrew 或 Winget 快速安装，详见 <a href="https://github.com/FiloSottile/age" target="_blank" rel="noopener noreferrer">FiloSottile/age</a>：</p>
+<pre><code>brew install age
+# 或在 Windows 上:
+winget install FiloSottile.age
+age-keygen -o key.txt</code></pre></section>
+<section><h2>常见问题解答</h2><h3>age — 现代、简单且安全的 GPG 替代文件加密工具 主要用于什么？</h3><p>用 Go 语言编写的命令行文件加密实用工具，具有清晰的密码学设计（X25519、ChaCha20-Poly1305），无复杂配置文件，并支持直接使用 SSH 密钥加密。 主要适用场景：文件与应用管理。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>macOS、Linux 或 Windows（独立 Go 二进制文件）</p><h3>开源许可证与费用情况如何？</h3><p>BSD-3-Clause</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/immich">Immich: 安全的个人存储、同步与系统管理工具</a> <small>(117.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/localsend">LocalSend: 无需互联网，在局域网设备间超速共享文件的工具</a> <small>(95.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/uptime-kuma">Uptime Kuma: 自托管网站运行状态（Uptime）监测工具</a> <small>(92.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/home-assistant">Home Assistant — 优先本地化的开源智能家居平台</a> <small>(91.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/syncthing">Syncthing: 安全的个人存储、同步与系统管理工具</a> <small>(89.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/fzf">fzf — 命令行超高速模糊查找器 (Fuzzy Finder)</a> <small>(84.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/moby">Moby — Docker 的开源容器架构框架项目</a> <small>(72.2k GitHub 星标)</small></li><li><a href="/zh/san-pham/vaultwarden">Vaultwarden: 完全兼容 Bitwarden 的自托管开源密码管理服务器</a> <small>(70.1k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

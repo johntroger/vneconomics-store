@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Grafana k6 — 使用 JavaScript 进行性能与压力测试 (Load Testing) 的工具：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="现代化的压测工具，运行在超轻量的 Go 核心上，但使用 JavaScript ES6 编写脚本，可轻松将 API 性能测试融入 CI/CD 流程。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/k6" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/k6" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/k6" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/k6" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/k6" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/k6" />
+    <meta property="og:title" content="Grafana k6 — 使用 JavaScript 进行性能与压力测试 (Load Testing) 的工具：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="现代化的压测工具，运行在超轻量的 Go 核心上，但使用 JavaScript ES6 编写脚本，可轻松将 API 性能测试融入 CI/CD 流程。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Grafana k6 — 使用 JavaScript 进行性能与压力测试 (Load Testing) 的工具：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="现代化的压测工具，运行在超轻量的 Go 核心上，但使用 JavaScript ES6 编写脚本，可轻松将 API 性能测试融入 CI/CD 流程。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Grafana k6 — 使用 JavaScript 进行性能与压力测试 (Load Testing) 的工具","description":"现代化的压测工具，运行在超轻量的 Go 核心上，但使用 JavaScript ES6 编写脚本，可轻松将 API 性能测试融入 CI/CD 流程。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/k6","applicationCategory":"Coding Agent 与项目开发","operatingSystem":"macOS、Linux、Windows 或 Docker（独立的 Go 二进制文件）","license":"AGPL-3.0","sameAs":"https://github.com/grafana/k6","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"grafana","url":"https://github.com/grafana/k6"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Coding Agent 与项目开发","item":"https://store.vneconomics.com/zh/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"Grafana k6 — 使用 JavaScript 进行性能与压力测试 (Load Testing) 的工具","item":"https://store.vneconomics.com/zh/san-pham/k6"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Grafana k6 — 使用 JavaScript 进行性能与压力测试 (Load Testing) 的工具 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"现代化的压测工具，运行在超轻量的 Go 核心上，但使用 JavaScript ES6 编写脚本，可轻松将 API 性能测试融入 CI/CD 流程。 主要适用场景：使用 Coding Agent。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"macOS、Linux、Windows 或 Docker（独立的 Go 二进制文件）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"AGPL-3.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/coding-agent-va-cach-lam-du-an">Coding Agent 与项目开发</a></p>
+<h1>Grafana k6 — 使用 JavaScript 进行性能与压力测试 (Load Testing) 的工具</h1>
+<p>现代化的压测工具，运行在超轻量的 Go 核心上，但使用 JavaScript ES6 编写脚本，可轻松将 API 性能测试融入 CI/CD 流程。</p>
+<ul><li>适用场景: 使用 Coding Agent</li><li>许可证: AGPL-3.0</li><li>32.1k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/grafana/k6" rel="noopener">https://github.com/grafana/k6</a></li></ul>
+<p><strong>运行与安装条件:</strong> macOS、Linux、Windows 或 Docker（独立的 Go 二进制文件）</p>
+<section><p><strong>快速摘要：</strong>Grafana k6 是一款遵循“测试即代码”(Testing as Code) 理念的开源负载与性能测试 (Load &amp; Performance Testing) 工具，它将 Go 生成数万并发虚拟用户 (VUs) 的速度与 JavaScript/TypeScript 的熟悉度完美结合。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>诸如 JMeter 之类的传统压测工具需要通过沉重的 XML 界面进行配置，难以在 Git 上进行审查，并且在模拟高负载时会消耗大量的 JVM 内存。k6 允许开发者使用 JavaScript 编写简洁的测试脚本，设置通过/失败阈值（Thresholds —— 例如 p95 &lt; 200ms），以便在每次部署时自动运行。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>卓越的 Go 性能：</strong>单台个人电脑运行 k6 即可模拟从数千到数万个并发连接，且内存占用降到最低。</li>
+  <li><strong>多协议支持与浏览器测试：</strong>支持 HTTP/1.1、HTTP/2、WebSockets、gRPC、GraphQL，甚至通过 <code>k6/browser</code> 模块支持真实浏览器性能测试。</li>
+  <li><strong>集成 Grafana 生态与 CI/CD：</strong>将实时指标直接推送到 Prometheus、InfluxDB 和 Grafana，以直观绘制 p95/p99 延迟图表。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>需要在大促前测试 API 和电商系统承载极限（压力测试/尖峰测试/稳定性测试/Stress/Spike/Soak test）的后端、DevOps/SRE 及 QA 性能工程师。</li>
+  <li>希望在 GitHub Actions 中建立自动化性能衰退检查关卡的开发团队。</li>
+</ul>
+<h3>4. 源码与快速开始</h3>
+<p>通过 Homebrew、Winget 或 Docker 安装 k6 并运行示例脚本，详见 <a href="https://github.com/grafana/k6" target="_blank" rel="noopener noreferrer">grafana/k6</a>：</p>
+<pre><code>brew install k6
+# 或者在 Windows 上：
+winget install k6 --source winget
+k6 run script.js</code></pre></section>
+<section><h2>常见问题解答</h2><h3>Grafana k6 — 使用 JavaScript 进行性能与压力测试 (Load Testing) 的工具 主要用于什么？</h3><p>现代化的压测工具，运行在超轻量的 Go 核心上，但使用 JavaScript ES6 编写脚本，可轻松将 API 性能测试融入 CI/CD 流程。 主要适用场景：使用 Coding Agent。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>macOS、Linux、Windows 或 Docker（独立的 Go 二进制文件）</p><h3>开源许可证与费用情况如何？</h3><p>AGPL-3.0</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/opencode">OpenCode: 支持编程和软件开发的智能 AI 助手</a> <small>(221.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/vscode">Visual Studio Code: 微软全球最受欢迎的开源代码编辑器</a> <small>(194.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/flutter">Flutter: 谷歌跨平台框架，通过单一代码库构建移动、网页与桌面应用</a> <small>(181.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/github-gitignore">GitHub gitignore: 适用于所有编程语言的标准 .gitignore 模板合集</a> <small>(176.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/hf-transformers">Hugging Face Transformers: 面向 AI 模型与 LLM 的全球标准库</a> <small>(168.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/claude-code">Claude Code: 来自 Anthropic 的官方 coding agent 助手，直接在终端中运行</a> <small>(153.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/langchain">LangChain: 将 AI 模型与外部数据及自动化工具连接的架构框架</a> <small>(148.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-llm-apps">Awesome LLM Apps: 包含源代码的实战 AI、RAG 与 Multi-Agent 应用库</a> <small>(143.8k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

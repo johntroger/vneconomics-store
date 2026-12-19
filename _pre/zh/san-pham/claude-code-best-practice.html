@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Claude Code Best Practice：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="开源的 CLAUDE.md、Skills、Subagents 和 Hooks 指南及配置模板，帮助充分挖掘 Claude Code 及现代编码代理的强大潜力。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/claude-code-best-practice" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/claude-code-best-practice" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/claude-code-best-practice" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/claude-code-best-practice" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/claude-code-best-practice" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/claude-code-best-practice" />
+    <meta property="og:title" content="Claude Code Best Practice：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="开源的 CLAUDE.md、Skills、Subagents 和 Hooks 指南及配置模板，帮助充分挖掘 Claude Code 及现代编码代理的强大潜力。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Claude Code Best Practice：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="开源的 CLAUDE.md、Skills、Subagents 和 Hooks 指南及配置模板，帮助充分挖掘 Claude Code 及现代编码代理的强大潜力。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Claude Code Best Practice: AI 编码代理（Coding Agent）最佳实战指南","description":"开源的 CLAUDE.md、Skills、Subagents 和 Hooks 指南及配置模板，帮助充分挖掘 Claude Code 及现代编码代理的强大潜力。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/claude-code-best-practice","applicationCategory":"Skills 技能与工作方法论","operatingSystem":"Claude Code CLI、Codex CLI 或支持 CLAUDE.md / Skills 的编程代理工具","license":"MIT","sameAs":"https://github.com/shanraisshan/claude-code-best-practice","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"shanraisshan","url":"https://github.com/shanraisshan/claude-code-best-practice"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Skills 技能与工作方法论","item":"https://store.vneconomics.com/zh/danh-muc/skills-va-phuong-phap-lam-viec"},{"@type":"ListItem","position":3,"name":"Claude Code Best Practice: AI 编码代理（Coding Agent）最佳实战指南","item":"https://store.vneconomics.com/zh/san-pham/claude-code-best-practice"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Claude Code Best Practice 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"开源的 CLAUDE.md、Skills、Subagents 和 Hooks 指南及配置模板，帮助充分挖掘 Claude Code 及现代编码代理的强大潜力。 主要适用场景：选择技能与流程。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Claude Code CLI、Codex CLI 或支持 CLAUDE.md / Skills 的编程代理工具"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/skills-va-phuong-phap-lam-viec">Skills 技能与工作方法论</a></p>
+<h1>Claude Code Best Practice: AI 编码代理（Coding Agent）最佳实战指南</h1>
+<p>开源的 CLAUDE.md、Skills、Subagents 和 Hooks 指南及配置模板，帮助充分挖掘 Claude Code 及现代编码代理的强大潜力。</p>
+<ul><li>适用场景: 选择技能与流程</li><li>许可证: MIT</li><li>68.5k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/shanraisshan/claude-code-best-practice" rel="noopener">https://github.com/shanraisshan/claude-code-best-practice</a></li></ul>
+<p><strong>运行与安装条件:</strong> Claude Code CLI、Codex CLI 或支持 CLAUDE.md / Skills 的编程代理工具</p>
+<section><div class="summary-box">
+  <p><strong>快速摘要：</strong>Claude Code Best Practice 是一个社区资源库，汇集了在实际工作中使用 AI Coding Agent 最有效的方法（超过 68,000⭐）。该文档重点介绍了如何设计项目记忆文件（<code>CLAUDE.md</code>）、通过 Subagents 拆分流程、管理上下文窗口（Context Management）、通过 Hooks 自动化测试，以及如何分配工作以使 AI 达到高级工程师的生产力而不会偏离方向。</p>
+</div>
+
+### 1. 实际问题与解决方案</h3>
+<p>许多开发人员在使用 AI Coding Agent 时采用“将一个模糊的指令丢给一个巨大的任务”的模式，导致 AI 内存上下文溢出、忘记项目规则或擅自破坏正常运行的代码。该手册系统化地总结了实战解决方案：</p>
+<ul>
+  <li><strong>编写简洁的 CLAUDE.md / AGENTS.md 的艺术：</strong>只提供核心架构规则、标准测试命令和禁止触碰的边界，以确保 agent 始终走在正确的轨道上。</li>
+  <li><strong>Explore -> Plan -> Code -> Verify 流程：</strong>在修改任何文件之前，强制 agent 读取源码并制定清晰的计划。</li>
+  <li><strong>主动进行 Context 管理：</strong>了解何时使用 <code>/compact</code> 命令或将调查任务分流给 Subagent，以保持主思维流始终敏锐。</li>
+</ul>
+
+### 2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>实用的 Hooks 与 Slash Commands 配置模板：</strong>每当 agent 完成文件的修改时，自动运行 linter/formatter 或安全检查。</li>
+  <li><strong>MCP Servers 的工作策略：</strong>指导有选择地连接必要的 MCP 服务器，以避免浪费数万个声明冗余工具的 token。</li>
+  <li><strong>清晰的前后对照示例：</strong>易于立即应用到个人和整个技术团队的日常工作流中。</li>
+</ul>
+
+### 3. 适合哪些人群使用？</h3>
+<ul>
+  <li><strong>使用 Claude Code、Codex CLI、Cursor、Cline 的开发者：</strong>提高单次运行成功率（one-shot success rate）并降低 token 成本。</li>
+  <li><strong>技术经理（Engineering Managers）：</strong>为全公司构建安全使用 AI 编码的规范。</li>
+</ul>
+
+### 4. 源码与快速开始</h3>
+<p>克隆文档仓库以参考随时可用的配置模板：</p>
+<pre><code class="language-bash">git clone https://github.com/shanraisshan/claude-code-best-practice.git</code></pre>
+<p>在 <a href="https://github.com/shanraisshan/claude-code-best-practice" target="_blank" rel="noopener">GitHub: shanraisshan/claude-code-best-practice</a> 查看完整指南。</p></section>
+<section><h2>常见问题解答</h2><h3>Claude Code Best Practice 主要用于什么？</h3><p>开源的 CLAUDE.md、Skills、Subagents 和 Hooks 指南及配置模板，帮助充分挖掘 Claude Code 及现代编码代理的强大潜力。 主要适用场景：选择技能与流程。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Claude Code CLI、Codex CLI 或支持 CLAUDE.md / Skills 的编程代理工具</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/public-apis">Public APIs: 全球最大的免费公共 API 存储库</a> <small>(495.6k GitHub 星标)</small></li><li><a href="/zh/san-pham/freecodecamp">freeCodeCamp: 100% 免费且全面的开源编程学习平台</a> <small>(458.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/free-programming-books">Free Programming Books: 全球最大的免费编程图书库</a> <small>(400.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/mattpocock-skills">Matt Pocock Agent Skills: 面向 AI Coding Agent 的实战技能与规范套件</a> <small>(310.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/superpowers">Superpowers: AI 与编程的标准化资源与工作方法库</a> <small>(304.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/project-based-learning">Project-Based Learning: 通过真实项目进行深入编程学习</a> <small>(288.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/thealgorithms-python">TheAlgorithms - Python: 最完整的 Python 算法与数据结构库</a> <small>(225.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/anthropic-skills">Anthropic Skills: AI 与编程的标准化资源与工作方法库</a> <small>(183.5k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Jupyter Notebook — 用于交互式计算与分析的经典网页笔记本环境：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content=".ipynb 文档编辑器，在一个网页中结合了单元格执行代码、LaTeX 数学公式以及直观的结果图表，目前正基于 JupyterLab 开发 v7 版本。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/notebook" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/notebook" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/notebook" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/notebook" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/notebook" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/notebook" />
+    <meta property="og:title" content="Jupyter Notebook — 用于交互式计算与分析的经典网页笔记本环境：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content=".ipynb 文档编辑器，在一个网页中结合了单元格执行代码、LaTeX 数学公式以及直观的结果图表，目前正基于 JupyterLab 开发 v7 版本。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Jupyter Notebook — 用于交互式计算与分析的经典网页笔记本环境：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content=".ipynb 文档编辑器，在一个网页中结合了单元格执行代码、LaTeX 数学公式以及直观的结果图表，目前正基于 JupyterLab 开发 v7 版本。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Jupyter Notebook — 用于交互式计算与分析的经典网页笔记本环境","description":".ipynb 文档编辑器，在一个网页中结合了单元格执行代码、LaTeX 数学公式以及直观的结果图表，目前正基于 JupyterLab 开发 v7 版本。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/notebook","applicationCategory":"数据分析与商业智能 BI","operatingSystem":"Python 3.8+（可选基于 JupyterLab/Jupyter Server 构建的 Notebook v7，或需要兼容旧扩展时的 Classic v6）","license":"BSD-3-Clause","sameAs":"https://github.com/jupyter/notebook","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"jupyter","url":"https://github.com/jupyter/notebook"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"数据分析与商业智能 BI","item":"https://store.vneconomics.com/zh/danh-muc/phan-tich-du-lieu-va-bi"},{"@type":"ListItem","position":3,"name":"Jupyter Notebook — 用于交互式计算与分析的经典网页笔记本环境","item":"https://store.vneconomics.com/zh/san-pham/notebook"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Jupyter Notebook — 用于交互式计算与分析的经典网页笔记本环境 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":".ipynb 文档编辑器，在一个网页中结合了单元格执行代码、LaTeX 数学公式以及直观的结果图表，目前正基于 JupyterLab 开发 v7 版本。 主要适用场景：数据分析。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Python 3.8+（可选基于 JupyterLab/Jupyter Server 构建的 Notebook v7，或需要兼容旧扩展时的 Classic v6）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"BSD-3-Clause"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/phan-tich-du-lieu-va-bi">数据分析与商业智能 BI</a></p>
+<h1>Jupyter Notebook — 用于交互式计算与分析的经典网页笔记本环境</h1>
+<p>.ipynb 文档编辑器，在一个网页中结合了单元格执行代码、LaTeX 数学公式以及直观的结果图表，目前正基于 JupyterLab 开发 v7 版本。</p>
+<ul><li>适用场景: 数据分析</li><li>许可证: BSD-3-Clause</li><li>13.5k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/jupyter/notebook" rel="noopener">https://github.com/jupyter/notebook</a></li></ul>
+<p><strong>运行与安装条件:</strong> Python 3.8+（可选基于 JupyterLab/Jupyter Server 构建的 Notebook v7，或需要兼容旧扩展时的 Classic v6）</p>
+<section><p><strong>快速摘要:</strong> Jupyter Notebook 是数据科学和科学计算领域的标志性开源 Web 应用，允许作者在同一个 <code>.ipynb</code> 文件中交织编写直接运行的代码、Markdown 解释文本、LaTeX 公式以及结果图表。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>在定量研究或编程教学中，如果将源代码 (<code>.py</code>) 与分析报告 (<code>.docx</code>) 分离，当输入数据发生变化时，表格数据和图表很容易出现版本不一致的情况。Jupyter Notebook 将查询/计算语句直接绑定在每个单元格 (cell) 生成的结果上，有助于同事彻底核实和重现整个逐步推理的过程。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>基于 JupyterLab 的现代 Notebook 7 版本:</strong> 保持了用户熟悉且简单的集中式单文档界面，同时继承了深色模式、可视化调试器 (Visual Debugger)、自动目录以及来自 JupyterLab/Jupyter Server 的多语言翻译机制。</li>
+  <li><strong>清晰的升级兼容性警告:</strong> 项目并行维护两个主要分支（经典版 v6 和 v7）；为旧版 v5/v6 编写的扩展插件无法与 v7 直接兼容，因此建议旧插件用户采取合适的升级路线。</li>
+  <li><strong>全球通用的 <code>.ipynb</code> 开放格式:</strong> 可以通过 GitHub 轻松分享，使用 <code>nbconvert</code> 导出为 HTML/PDF，或者与 VS Code、Google Colab 和 JupyterLab 保持兼容打开。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>喜欢单独文档的轻量级工作空间、而不喜欢多窗口 IDE 的学生、大学讲师、经济学家和数据分析师。</li>
+  <li>为 AI、机器学习和应用统计学课程编写交互式教学资料的培训团队与作者。</li>
+</ul>
+<h3>4. 开源与快速开始</h3>
+<p>使用 <code>pip</code> 安装最新的 Notebook 7 版本，并根据 <a href="https://github.com/jupyter/notebook" target="_blank" rel="noopener noreferrer">jupyter/notebook</a> 上的文档启动本地服务器：</p>
+<pre><code>pip install notebook
+jupyter notebook</code></pre></section>
+<section><h2>常见问题解答</h2><h3>Jupyter Notebook — 用于交互式计算与分析的经典网页笔记本环境 主要用于什么？</h3><p>.ipynb 文档编辑器，在一个网页中结合了单元格执行代码、LaTeX 数学公式以及直观的结果图表，目前正基于 JupyterLab 开发 v7 版本。 主要适用场景：数据分析。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Python 3.8+（可选基于 JupyterLab/Jupyter Server 构建的 Notebook v7，或需要兼容旧扩展时的 Classic v6）</p><h3>开源许可证与费用情况如何？</h3><p>BSD-3-Clause</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/grafana">Grafana: 智能数据分析与可视化平台</a> <small>(77.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/superset">Apache Superset — 现代数据可视化与 BI 平台</a> <small>(75.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/dbeaver">DBeaver — 开源多功能数据库管理工具</a> <small>(52.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/pandas">pandas — Python 标准的表格数据分析与处理库</a> <small>(50.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/metabase">Metabase: 智能数据分析与可视化平台</a> <small>(49.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/streamlit">Streamlit: 极速将 Python 脚本转换为交互式 Web 应用的框架</a> <small>(46.2k GitHub 星标)</small></li><li><a href="/zh/san-pham/duckdb">DuckDB: 超高速嵌入式 SQL 分析数据库，专为数据科学打造</a> <small>(42.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/polars">Polars - 为 Python 和 Rust 编写的基于 Rust 的超高速多线程 DataFrame 库</a> <small>(40.3k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

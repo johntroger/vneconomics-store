@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hugging Face Tokenizers — 用 Rust 编写的高速 Token 分词库：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="Transformers 背后的核心分词器引擎，支持 BPE、WordPiece 和 Unigram，能够在 Rust、Python、Node.js 和 WebAssembly 中几秒钟内处理几 GB 的文本。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/tokenizers" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/tokenizers" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/tokenizers" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/tokenizers" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/tokenizers" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/tokenizers" />
+    <meta property="og:title" content="Hugging Face Tokenizers — 用 Rust 编写的高速 Token 分词库：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="Transformers 背后的核心分词器引擎，支持 BPE、WordPiece 和 Unigram，能够在 Rust、Python、Node.js 和 WebAssembly 中几秒钟内处理几 GB 的文本。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Hugging Face Tokenizers — 用 Rust 编写的高速 Token 分词库：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="Transformers 背后的核心分词器引擎，支持 BPE、WordPiece 和 Unigram，能够在 Rust、Python、Node.js 和 WebAssembly 中几秒钟内处理几 GB 的文本。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hugging Face Tokenizers — 用 Rust 编写的高速 Token 分词库","description":"Transformers 背后的核心分词器引擎，支持 BPE、WordPiece 和 Unigram，能够在 Rust、Python、Node.js 和 WebAssembly 中几秒钟内处理几 GB 的文本。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/tokenizers","applicationCategory":"本地 AI 与对话工作区","operatingSystem":"Python 3.8+、Node.js 或 Rust Cargo（为 Windows、Linux、macOS 预构建了二进制 wheel 包；目前项目正逐渐从 0.23 过渡到 v1.0.0 里程碑）","license":"Apache-2.0","sameAs":"https://github.com/huggingface/tokenizers","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"huggingface","url":"https://github.com/huggingface/tokenizers"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"本地 AI 与对话工作区","item":"https://store.vneconomics.com/zh/danh-muc/ai-tren-may-va-khong-gian-tro-chuyen"},{"@type":"ListItem","position":3,"name":"Hugging Face Tokenizers — 用 Rust 编写的高速 Token 分词库","item":"https://store.vneconomics.com/zh/san-pham/tokenizers"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Hugging Face Tokenizers — 用 Rust 编写的高速 Token 分词库 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"Transformers 背后的核心分词器引擎，支持 BPE、WordPiece 和 Unigram，能够在 Rust、Python、Node.js 和 WebAssembly 中几秒钟内处理几 GB 的文本。 主要适用场景：选择 AI 运行环境。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Python 3.8+、Node.js 或 Rust Cargo（为 Windows、Linux、macOS 预构建了二进制 wheel 包；目前项目正逐渐从 0.23 过渡到 v1.0.0 里程碑）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"Apache-2.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/ai-tren-may-va-khong-gian-tro-chuyen">本地 AI 与对话工作区</a></p>
+<h1>Hugging Face Tokenizers — 用 Rust 编写的高速 Token 分词库</h1>
+<p>Transformers 背后的核心分词器引擎，支持 BPE、WordPiece 和 Unigram，能够在 Rust、Python、Node.js 和 WebAssembly 中几秒钟内处理几 GB 的文本。</p>
+<ul><li>适用场景: 选择 AI 运行环境</li><li>许可证: Apache-2.0</li><li>11.2k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/huggingface/tokenizers" rel="noopener">https://github.com/huggingface/tokenizers</a></li></ul>
+<p><strong>运行与安装条件:</strong> Python 3.8+、Node.js 或 Rust Cargo（为 Windows、Linux、macOS 预构建了二进制 wheel 包；目前项目正逐渐从 0.23 过渡到 v1.0.0 里程碑）</p>
+<section><p><strong>快速摘要:</strong> Hugging Face Tokenizers 是一个用 Rust 编写的开源库（基于 Apache-2.0 许可证），为现代语言模型实现了极其快速的词表训练以及 token 拆分/合并步骤，并为 Python、Node.js 和 WebAssembly 提供了封装 API。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>在预训练（pre-training）流程或构建包含数百万文档的 RAG 检索系统时，纯 Python 编写的 token 拆分层往往会成为消耗数小时 CPU 并导致批处理数据加载时 GPU 拥堵的性能瓶颈。Tokenizers 在 Rust 线程上并行处理整个流水线（Normalizer、PreTokenizer、BPE/WordPiece/Unigram Model 和 PostProcessor），处理 1 GB 文本的分词速度可在 20 秒以内完成。</p>
+<h3>2. 核心技术亮点</h3>
+<ul>
+  <li><strong>跟踪原始字符位置（Alignment Tracking）：</strong>始终保持每个 token 的原始字符索引位置的准确映射，这对问答系统（提取式 QA）、命名实体识别（NER）以及源文本高亮显示至关重要。</li>
+  <li><strong>支持新模型训练与 Hub 标准加载：</strong>直接加载来自 Hugging Face Hub 数万个模型的合并 <code>tokenizer.json</code> 配置文件，并按批次执行自动填充（padding）与截断（truncation）。</li>
+  <li><strong>从服务器到浏览器的跨平台支持：</strong>可以像 Python <code>transformers</code> 的依赖库一样流畅使用，可嵌入 Node.js/Rust 服务中以便在发送 LLM API 之前精确计算 token 数量，亦可编译为 WebAssembly。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>预处理海量数据集或为越南语及专业领域数据专门训练自定义分词器的 AI 工程师与 NLP 研究人员。</li>
+  <li>为 RAG 系统构建上下文切片（chunking），或在客户端/Node.js 后端计算模型上下文窗口限制的开发者。</li>
+</ul>
+<h3>4. 源码与快速开始</h3>
+<p>安装标准的 Python 包，或在 <a href="https://github.com/huggingface/tokenizers" target="_blank" rel="noopener noreferrer">huggingface/tokenizers</a> 查看 Rust v1.0 crate 版本的升级文档：</p>
+<pre><code>pip install tokenizers</code></pre></section>
+<section><h2>常见问题解答</h2><h3>Hugging Face Tokenizers — 用 Rust 编写的高速 Token 分词库 主要用于什么？</h3><p>Transformers 背后的核心分词器引擎，支持 BPE、WordPiece 和 Unigram，能够在 Rust、Python、Node.js 和 WebAssembly 中几秒钟内处理几 GB 的文本。 主要适用场景：选择 AI 运行环境。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Python 3.8+、Node.js 或 Rust Cargo（为 Windows、Linux、macOS 预构建了二进制 wheel 包；目前项目正逐渐从 0.23 过渡到 v1.0.0 里程碑）</p><h3>开源许可证与费用情况如何？</h3><p>Apache-2.0</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/ollama">Ollama: 在个人电脑上流畅运行大语言模型 (LLM)</a> <small>(184.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/open-webui">Open WebUI: 顶级的、功能丰富的 AI 聊天界面，可替代 ChatGPT</a> <small>(156.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/langflow">Langflow: 运行和交互本地安全 AI 模型的解决方案</a> <small>(156.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/vllm">vLLM: 生产级超高吞吐量 LLM 推理服务器库</a> <small>(96.2k GitHub 星标)</small></li><li><a href="/zh/san-pham/ragflow">RAGFlow: 运行和交互本地安全 AI 模型的解决方案</a> <small>(92.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/unsloth">Unsloth: 提速 2 倍且节省 80% VRAM 的 LLM 微调工具包</a> <small>(79.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/gpt4all">GPT4All: 运行和交互本地安全 AI 模型的解决方案</a> <small>(77.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/mem0">Mem0: 面向 AI Agents 的个性化智能记忆层 (Memory Layer)</a> <small>(68.3k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

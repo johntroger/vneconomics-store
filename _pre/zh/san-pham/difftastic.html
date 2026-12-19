@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Difftastic — 基于 Rust 的结构化语法源码比对工具 (Structural Diff)：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="新一代 diff 工具，使用 Tree-sitter 解析器来对比 30 多种编程语言的 AST 语法树，自动忽略空白格式的差异并精准找出逻辑变更。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/difftastic" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/difftastic" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/difftastic" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/difftastic" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/difftastic" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/difftastic" />
+    <meta property="og:title" content="Difftastic — 基于 Rust 的结构化语法源码比对工具 (Structural Diff)：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="新一代 diff 工具，使用 Tree-sitter 解析器来对比 30 多种编程语言的 AST 语法树，自动忽略空白格式的差异并精准找出逻辑变更。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Difftastic — 基于 Rust 的结构化语法源码比对工具 (Structural Diff)：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="新一代 diff 工具，使用 Tree-sitter 解析器来对比 30 多种编程语言的 AST 语法树，自动忽略空白格式的差异并精准找出逻辑变更。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Difftastic — 基于 Rust 的结构化语法源码比对工具 (Structural Diff)","description":"新一代 diff 工具，使用 Tree-sitter 解析器来对比 30 多种编程语言的 AST 语法树，自动忽略空白格式的差异并精准找出逻辑变更。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/difftastic","applicationCategory":"Coding Agent 与项目开发","operatingSystem":"macOS、Linux 或 Windows (Rust `difft` 二进制文件)","license":"MIT","sameAs":"https://github.com/Wilfred/difftastic","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"Wilfred","url":"https://github.com/Wilfred/difftastic"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Coding Agent 与项目开发","item":"https://store.vneconomics.com/zh/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"Difftastic — 基于 Rust 的结构化语法源码比对工具 (Structural Diff)","item":"https://store.vneconomics.com/zh/san-pham/difftastic"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Difftastic — 基于 Rust 的结构化语法源码比对工具 (Structural Diff) 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"新一代 diff 工具，使用 Tree-sitter 解析器来对比 30 多种编程语言的 AST 语法树，自动忽略空白格式的差异并精准找出逻辑变更。 主要适用场景：使用 Coding Agent。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"macOS、Linux 或 Windows (Rust `difft` 二进制文件)"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/coding-agent-va-cach-lam-du-an">Coding Agent 与项目开发</a></p>
+<h1>Difftastic — 基于 Rust 的结构化语法源码比对工具 (Structural Diff)</h1>
+<p>新一代 diff 工具，使用 Tree-sitter 解析器来对比 30 多种编程语言的 AST 语法树，自动忽略空白格式的差异并精准找出逻辑变更。</p>
+<ul><li>适用场景: 使用 Coding Agent</li><li>许可证: MIT</li><li>26.1k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/Wilfred/difftastic" rel="noopener">https://github.com/Wilfred/difftastic</a></li></ul>
+<p><strong>运行与安装条件:</strong> macOS、Linux 或 Windows (Rust `difft` 二进制文件)</p>
+<section><p><strong>快速摘要：</strong>Difftastic（命令 <code>difft</code>）是一个基于 Tree-sitter 的代码文件语法结构差异比较工具（structural/AST diff），可帮助 Reviewer 立即识别逻辑上的真实变更，而不被换行或缩进更改所迷惑。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>当一段代码被 Prettier/Black 重新格式化行，或者添加了一个包装块 <code>if (...) { ... }</code> 导致内部整整上百行代码多缩进了 2 个空格时，常规按行比较的 <code>git diff</code> 就会将整个代码块标为红/绿色，尽管其内部逻辑毫无变化。Difftastic 将两个文件解析为 Tree-sitter 语法树并对照命令节点结构，仅突出显示真正发生变化的表达式部分。</p>
+<h3>2. 核心技术亮点</h3>
+<ul>
+  <li><strong>理解 30 多种编程语言的语法：</strong>借助 Tree-sitter 分析器，支持 TypeScript、JavaScript、Python、Rust、Go、Java、C/C++、C#、JSON、YAML、SQL、HTML 和 CSS。</li>
+  <li><strong>直接集成作为 Git 的外部 diff 工具（<code>git difftool</code>）：</strong>清晰地展示双列对照，且在注释或换行字符串处不会误报。</li>
+  <li><strong>明确的大小限制：</strong>由于解析 AST 树比纯文本 diff 消耗更多 CPU/RAM，因此工具会按照 README 中记录的警告，自动为过大的文件切换为文本 diff。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>经常需要 Review 重构（refactor）大函数或 AI Coding Agent 刚重新格式化后的 Pull Request 的程序员。</li>
+  <li>希望快速比较因重新排版而变得复杂的两个 JSON/YAML 文件之间结构差异的数据工程师。</li>
+</ul>
+<h3>4. 开源与快速开始</h3>
+<p>通过 Homebrew、Winget 或 Cargo 安装 Difftastic，并将其绑定为 Git 的 diff 工具，详情见 <a href="https://github.com/Wilfred/difftastic" target="_blank" rel="noopener noreferrer">Wilfred/difftastic</a>：</p>
+<pre><code>brew install difftastic
+# 或在 Windows 上：
+winget install Wilfred.Difftastic
+GIT_EXTERNAL_DIFF=difft git diff</code></pre></section>
+<section><h2>常见问题解答</h2><h3>Difftastic — 基于 Rust 的结构化语法源码比对工具 (Structural Diff) 主要用于什么？</h3><p>新一代 diff 工具，使用 Tree-sitter 解析器来对比 30 多种编程语言的 AST 语法树，自动忽略空白格式的差异并精准找出逻辑变更。 主要适用场景：使用 Coding Agent。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>macOS、Linux 或 Windows (Rust `difft` 二进制文件)</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/opencode">OpenCode: 支持编程和软件开发的智能 AI 助手</a> <small>(221.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/vscode">Visual Studio Code: 微软全球最受欢迎的开源代码编辑器</a> <small>(194.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/flutter">Flutter: 谷歌跨平台框架，通过单一代码库构建移动、网页与桌面应用</a> <small>(181.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/github-gitignore">GitHub gitignore: 适用于所有编程语言的标准 .gitignore 模板合集</a> <small>(176.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/hf-transformers">Hugging Face Transformers: 面向 AI 模型与 LLM 的全球标准库</a> <small>(168.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/claude-code">Claude Code: 来自 Anthropic 的官方 coding agent 助手，直接在终端中运行</a> <small>(153.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/langchain">LangChain: 将 AI 模型与外部数据及自动化工具连接的架构框架</a> <small>(148.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-llm-apps">Awesome LLM Apps: 包含源代码的实战 AI、RAG 与 Multi-Agent 应用库</a> <small>(143.8k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Loguru — 简洁美观且无需冗长配置的 Python 日志记录（Logging）库：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="用单一 logger 对象替代 Python 繁琐的 logging 模块：自动着色、日志文件轮转/压缩、线程安全并可打印直观的 traceback。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/loguru" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/loguru" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/loguru" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/loguru" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/loguru" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/loguru" />
+    <meta property="og:title" content="Loguru — 简洁美观且无需冗长配置的 Python 日志记录（Logging）库：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="用单一 logger 对象替代 Python 繁琐的 logging 模块：自动着色、日志文件轮转/压缩、线程安全并可打印直观的 traceback。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Loguru — 简洁美观且无需冗长配置的 Python 日志记录（Logging）库：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="用单一 logger 对象替代 Python 繁琐的 logging 模块：自动着色、日志文件轮转/压缩、线程安全并可打印直观的 traceback。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Loguru — 简洁美观且无需冗长配置的 Python 日志记录（Logging）库","description":"用单一 logger 对象替代 Python 繁琐的 logging 模块：自动着色、日志文件轮转/压缩、线程安全并可打印直观的 traceback。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/loguru","applicationCategory":"Coding Agent 与项目开发","operatingSystem":"Python 3.5+","license":"MIT","sameAs":"https://github.com/Delgan/loguru","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"Delgan","url":"https://github.com/Delgan/loguru"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Coding Agent 与项目开发","item":"https://store.vneconomics.com/zh/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"Loguru — 简洁美观且无需冗长配置的 Python 日志记录（Logging）库","item":"https://store.vneconomics.com/zh/san-pham/loguru"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Loguru — 简洁美观且无需冗长配置的 Python 日志记录（Logging）库 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"用单一 logger 对象替代 Python 繁琐的 logging 模块：自动着色、日志文件轮转/压缩、线程安全并可打印直观的 traceback。 主要适用场景：使用 Coding Agent。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Python 3.5+"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/coding-agent-va-cach-lam-du-an">Coding Agent 与项目开发</a></p>
+<h1>Loguru — 简洁美观且无需冗长配置的 Python 日志记录（Logging）库</h1>
+<p>用单一 logger 对象替代 Python 繁琐的 logging 模块：自动着色、日志文件轮转/压缩、线程安全并可打印直观的 traceback。</p>
+<ul><li>适用场景: 使用 Coding Agent</li><li>许可证: MIT</li><li>24.2k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/Delgan/loguru" rel="noopener">https://github.com/Delgan/loguru</a></li></ul>
+<p><strong>运行与安装条件:</strong> Python 3.5+</p>
+<section><p><strong>快速摘要:</strong> Loguru 是 Python 社区中最受欢迎的日志记录 (logging) 库之一，它通过唯一的一句 <code>from loguru import logger</code>，彻底消除了标准库 <code>logging</code> 繁琐的 Handler、Formatter 和 Filter 配置模板代码。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>Python 标准的 <code>logging</code> 库以冗长的初始化方式著称，容易导致日志重复或消息丢失，迫使许多开发者退而求其次去使用缺乏时间戳和错误级别的 <code>print()</code>。Loguru 允许从第一行代码开始就记录带颜色、时间、文件名/行号的日志，并且只需调用一次 <code>logger.add()</code> 即可添加自动轮转 (rotating) 日志文件。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>单个 <code>logger.add()</code> 函数搞定一切:</strong> 根据大小（<code>"500 MB"</code>）或时间（<code>"00:00"</code>）自动轮转日志文件，按天保留历史记录（<code>retention</code>）并自动压缩为 <code>.zip</code>/<code>.gz</code>。</li>
+  <li><strong>结构化 JSON 输出与异步/多进程安全:</strong> 启用 <code>serialize=True</code> 将 JSON 日志推送到 Grafana Loki/ELK，并使用 <code>enqueue=True</code> 进行异步日志记录，从而不阻塞主进程。</li>
+  <li><strong>Exception Traceback 安全提示:</strong> 错误追踪表会清晰显示变量值，非常适合本地调试，但作者明确建议在 production 环境中关闭 <code>diagnose=False</code>，以避免将密码或机密 Token 误写入日志文件。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>构建 FastAPI API、自动化脚本、网络爬虫以及 AI/ML 训练流水线的 Python 开发者。</li>
+  <li>希望在开发时拥有一致且易读的日志系统、在服务器上易于导出 JSON 的开发团队。</li>
+</ul>
+<h3>4. 开源与快速开始</h3>
+<p>通过 pip 安装 Loguru，并阅读关于 production 环境配置 <code>diagnose=False</code> 的注意事项，详见 <a href="https://github.com/Delgan/loguru" target="_blank" rel="noopener noreferrer">Delgan/loguru</a>：</p>
+<pre><code>pip install loguru</code></pre></section>
+<section><h2>常见问题解答</h2><h3>Loguru — 简洁美观且无需冗长配置的 Python 日志记录（Logging）库 主要用于什么？</h3><p>用单一 logger 对象替代 Python 繁琐的 logging 模块：自动着色、日志文件轮转/压缩、线程安全并可打印直观的 traceback。 主要适用场景：使用 Coding Agent。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Python 3.5+</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/opencode">OpenCode: 支持编程和软件开发的智能 AI 助手</a> <small>(221.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/vscode">Visual Studio Code: 微软全球最受欢迎的开源代码编辑器</a> <small>(194.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/flutter">Flutter: 谷歌跨平台框架，通过单一代码库构建移动、网页与桌面应用</a> <small>(181.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/github-gitignore">GitHub gitignore: 适用于所有编程语言的标准 .gitignore 模板合集</a> <small>(176.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/hf-transformers">Hugging Face Transformers: 面向 AI 模型与 LLM 的全球标准库</a> <small>(168.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/claude-code">Claude Code: 来自 Anthropic 的官方 coding agent 助手，直接在终端中运行</a> <small>(153.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/langchain">LangChain: 将 AI 模型与外部数据及自动化工具连接的架构框架</a> <small>(148.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-llm-apps">Awesome LLM Apps: 包含源代码的实战 AI、RAG 与 Multi-Agent 应用库</a> <small>(143.8k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OpenSSF Scorecard：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="通过 CLI、GitHub Action、REST API 和 MCP server，对 GitHub/GitLab 上的项目安全实践（分支保护、固定依赖项、模糊测试、代码审查等）进行分析并给出 0–10 分的评分。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/scorecard" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/scorecard" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/scorecard" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/scorecard" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/scorecard" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/scorecard" />
+    <meta property="og:title" content="OpenSSF Scorecard：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="通过 CLI、GitHub Action、REST API 和 MCP server，对 GitHub/GitLab 上的项目安全实践（分支保护、固定依赖项、模糊测试、代码审查等）进行分析并给出 0–10 分的评分。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="OpenSSF Scorecard：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="通过 CLI、GitHub Action、REST API 和 MCP server，对 GitHub/GitLab 上的项目安全实践（分支保护、固定依赖项、模糊测试、代码审查等）进行分析并给出 0–10 分的评分。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenSSF Scorecard：用于自动评估开源软件供应链安全等级的工具","description":"通过 CLI、GitHub Action、REST API 和 MCP server，对 GitHub/GitLab 上的项目安全实践（分支保护、固定依赖项、模糊测试、代码审查等）进行分析并给出 0–10 分的评分。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/scorecard","applicationCategory":"Coding Agent 与项目开发","operatingSystem":"在通过 CLI 远程扫描代码库时需要 GitHub 个人访问令牌（GITHUB_AUTH_TOKEN）；支持 CLI、GitHub Action 和 Docker","license":"Apache-2.0","sameAs":"https://github.com/ossf/scorecard","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"ossf","url":"https://github.com/ossf/scorecard"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Coding Agent 与项目开发","item":"https://store.vneconomics.com/zh/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"OpenSSF Scorecard：用于自动评估开源软件供应链安全等级的工具","item":"https://store.vneconomics.com/zh/san-pham/scorecard"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"OpenSSF Scorecard 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"通过 CLI、GitHub Action、REST API 和 MCP server，对 GitHub/GitLab 上的项目安全实践（分支保护、固定依赖项、模糊测试、代码审查等）进行分析并给出 0–10 分的评分。 主要适用场景：使用 Coding Agent。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"在通过 CLI 远程扫描代码库时需要 GitHub 个人访问令牌（GITHUB_AUTH_TOKEN）；支持 CLI、GitHub Action 和 Docker"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"Apache-2.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/coding-agent-va-cach-lam-du-an">Coding Agent 与项目开发</a></p>
+<h1>OpenSSF Scorecard：用于自动评估开源软件供应链安全等级的工具</h1>
+<p>通过 CLI、GitHub Action、REST API 和 MCP server，对 GitHub/GitLab 上的项目安全实践（分支保护、固定依赖项、模糊测试、代码审查等）进行分析并给出 0–10 分的评分。</p>
+<ul><li>适用场景: 使用 Coding Agent</li><li>许可证: Apache-2.0</li><li>5.8k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/ossf/scorecard" rel="noopener">https://github.com/ossf/scorecard</a></li></ul>
+<p><strong>运行与安装条件:</strong> 在通过 CLI 远程扫描代码库时需要 GitHub 个人访问令牌（GITHUB_AUTH_TOKEN）；支持 CLI、GitHub Action 和 Docker</p>
+<section><div class="bg-slate-50 border-l-4 border-blue-600 p-4 mb-6 rounded-r-md"><p class="font-semibold text-slate-800 mb-1">快速摘要</p><p class="text-slate-700 text-sm">OpenSSF Scorecard 在 0–10 分的量化标准下自动评估开源代码库的安全健康状况和开发习惯，帮助开发团队在将新库引入生产环境之前评估依赖风险。</p></div>
+<h2>1. 实际问题与解决方案</h2>
+<p>在决定将第三方库安装到核心产品之前，GitHub 的 star 数量尚不足以证明该项目是否具备主分支保护策略、强制代码审查（code review）机制，或在 CI/CD 中锁定依赖哈希值等安全保障。</p>
+<p><strong>OpenSSF Scorecard</strong> 在仓库上运行一系列定量检查（heuristics）——例如检查 <code>SECURITY.md</code> 安全策略、PR 审查率、使用 Dependabot/Renovate、发布签名（Signed-Releases）、最小权限令牌以及模糊测试（fuzzing）——然后返回包含具体修复建议的详细评分表。</p>
+<h2>2. 核心技术优势</h2>
+<ul>
+  <li><strong>各类别客观评分 0 到 10 分：</strong> 提供预先生成的公开数据 REST API（遵循 CDLA Permissive 2.0 许可证），以便快速查询数百万个仓库，而无需重新自行扫描。</li>
+  <li><strong>集成 GitHub Action &amp; 直观徽章：</strong> 在主分支的每次提交后自动重新运行，将 SARIF 结果发布到 Security 选项卡并在 README 上附加 OpenSSF 徽章。</li>
+  <li><strong>支持命令行 &amp; MCP Server：</strong> 允许直接对内部代码库运行检查，或通过 MCP 协议连接 AI 辅助代理以支持库的评估审查。</li>
+</ul>
+<h2>3. 适合哪些人群使用？</h2>
+<ul>
+  <li>构建企业开源库准入审核网关的 AppSec/DevSecOps 团队。</li>
+  <li>希望提升安全标准并增强企业用户信任的开源项目作者。</li>
+</ul>
+<h2>4. 源码与快速开始</h2>
+<p>通过 Homebrew 安装 Scorecard CLI 并运行评估 GitHub 上的公共代码库：</p>
+<pre><code>brew install scorecard
+GITHUB_AUTH_TOKEN=ghp_xxx scorecard --repo=github.com/ossf/scorecard</code></pre>
+<p>在 <a href="https://github.com/ossf/scorecard" target="_blank" rel="noopener noreferrer">github.com/ossf/scorecard</a> 查看每个评分标准的详细描述。</p></section>
+<section><h2>常见问题解答</h2><h3>OpenSSF Scorecard 主要用于什么？</h3><p>通过 CLI、GitHub Action、REST API 和 MCP server，对 GitHub/GitLab 上的项目安全实践（分支保护、固定依赖项、模糊测试、代码审查等）进行分析并给出 0–10 分的评分。 主要适用场景：使用 Coding Agent。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>在通过 CLI 远程扫描代码库时需要 GitHub 个人访问令牌（GITHUB_AUTH_TOKEN）；支持 CLI、GitHub Action 和 Docker</p><h3>开源许可证与费用情况如何？</h3><p>Apache-2.0</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/opencode">OpenCode: 支持编程和软件开发的智能 AI 助手</a> <small>(221.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/vscode">Visual Studio Code: 微软全球最受欢迎的开源代码编辑器</a> <small>(194.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/flutter">Flutter: 谷歌跨平台框架，通过单一代码库构建移动、网页与桌面应用</a> <small>(181.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/github-gitignore">GitHub gitignore: 适用于所有编程语言的标准 .gitignore 模板合集</a> <small>(176.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/hf-transformers">Hugging Face Transformers: 面向 AI 模型与 LLM 的全球标准库</a> <small>(168.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/claude-code">Claude Code: 来自 Anthropic 的官方 coding agent 助手，直接在终端中运行</a> <small>(153.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/langchain">LangChain: 将 AI 模型与外部数据及自动化工具连接的架构框架</a> <small>(148.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-llm-apps">Awesome LLM Apps: 包含源代码的实战 AI、RAG 与 Multi-Agent 应用库</a> <small>(143.8k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

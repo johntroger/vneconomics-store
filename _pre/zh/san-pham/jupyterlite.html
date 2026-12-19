@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JupyterLite：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="在 Web Worker（Pyodide/Xeus Python）中运行 Python 内核并通过 IndexedDB 存储的 JupyterLab 和 Notebook 环境，作为静态网站部署，无需后端服务器。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/jupyterlite" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/jupyterlite" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/jupyterlite" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/jupyterlite" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/jupyterlite" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/jupyterlite" />
+    <meta property="og:title" content="JupyterLite：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="在 Web Worker（Pyodide/Xeus Python）中运行 Python 内核并通过 IndexedDB 存储的 JupyterLab 和 Notebook 环境，作为静态网站部署，无需后端服务器。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="JupyterLite：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="在 Web Worker（Pyodide/Xeus Python）中运行 Python 内核并通过 IndexedDB 存储的 JupyterLab 和 Notebook 环境，作为静态网站部署，无需后端服务器。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JupyterLite: 完全在浏览器上通过 WebAssembly 运行的 JupyterLab 发行版","description":"在 Web Worker（Pyodide/Xeus Python）中运行 Python 内核并通过 IndexedDB 存储的 JupyterLab 和 Notebook 环境，作为静态网站部署，无需后端服务器。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/jupyterlite","applicationCategory":"Skills 技能与工作方法论","operatingSystem":"现代网页浏览器（在客户端运行）；仅在自行构建和自定义发布到 GitHub Pages/CDN 的静态网站时需要 Python/Node.js","license":"BSD-3-Clause","sameAs":"https://github.com/jupyterlite/jupyterlite","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"jupyterlite","url":"https://github.com/jupyterlite/jupyterlite"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Skills 技能与工作方法论","item":"https://store.vneconomics.com/zh/danh-muc/skills-va-phuong-phap-lam-viec"},{"@type":"ListItem","position":3,"name":"JupyterLite: 完全在浏览器上通过 WebAssembly 运行的 JupyterLab 发行版","item":"https://store.vneconomics.com/zh/san-pham/jupyterlite"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"JupyterLite 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"在 Web Worker（Pyodide/Xeus Python）中运行 Python 内核并通过 IndexedDB 存储的 JupyterLab 和 Notebook 环境，作为静态网站部署，无需后端服务器。 主要适用场景：选择技能与流程。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"现代网页浏览器（在客户端运行）；仅在自行构建和自定义发布到 GitHub Pages/CDN 的静态网站时需要 Python/Node.js"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"BSD-3-Clause"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/skills-va-phuong-phap-lam-viec">Skills 技能与工作方法论</a></p>
+<h1>JupyterLite: 完全在浏览器上通过 WebAssembly 运行的 JupyterLab 发行版</h1>
+<p>在 Web Worker（Pyodide/Xeus Python）中运行 Python 内核并通过 IndexedDB 存储的 JupyterLab 和 Notebook 环境，作为静态网站部署，无需后端服务器。</p>
+<ul><li>适用场景: 选择技能与流程</li><li>许可证: BSD-3-Clause</li><li>4.9k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/jupyterlite/jupyterlite" rel="noopener">https://github.com/jupyterlite/jupyterlite</a></li></ul>
+<p><strong>运行与安装条件:</strong> 现代网页浏览器（在客户端运行）；仅在自行构建和自定义发布到 GitHub Pages/CDN 的静态网站时需要 Python/Node.js</p>
+<section><div class="bg-slate-50 border-l-4 border-blue-600 p-4 mb-6 rounded-r-md"><p class="font-semibold text-slate-800 mb-1">快速摘要</p><p class="text-slate-700 text-sm">JupyterLite 是一个通过 WebAssembly 和 Web Worker（如 Pyodide 或 Xeus-Python）100% 在浏览器端运行的 JupyterLab 和 Jupyter Notebook 发行版，允许以零成本将 Python 实战环境发布为静态网站。</p></div>
+<h2>1. 实际问题与解决方案</h2>
+<p>为了让学生或博客读者能够在技术文档中运行交互式的 Python 代码单元，学校或作者通常需要维护消耗 CPU/RAM 成本的 JupyterHub 服务器集群，并操心远程代码执行的安全性问题。</p>
+<p><strong>JupyterLite</strong> 利用 WebAssembly 将整个计算过程下沉到学习者的浏览器中：Python 代码在 Web Worker 中安全运行，notebook 文件直接保存在本地 IndexedDB 中，内容创作者只需将静态 HTML/JS 文件托管到 GitHub Pages、Netlify 或 Nginx 上即可。（请注意，与传统服务器端 Jupyter 相比，某些沉重的 C 语言库或操作系统级多线程无法在 WebAssembly 中运行。）</p>
+<h2>2. 核心亮点与优势</h2>
+<ul>
+  <li><strong>无需后端或 Docker：</strong> 作为普通静态网站部署，通过 CDN 轻松承受数万并发访问。</li>
+  <li><strong>支持主流可视化库：</strong> 兼容 <code>matplotlib</code>、<code>plotly</code>、<code>altair</code>、<code>bqplot</code>、<code>ipywidgets</code>，并通过构建配置预先打包了可选的 Python 库列表。</li>
+  <li><strong>几分钟内构建自定义页面：</strong> 支持预嵌入示例练习、配置 JupyterLab 扩展以及轻松下载/本地保存。</li>
+</ul>
+<h2>3. 适合哪些人群使用？</h2>
+<ul>
+  <li>希望附带打开链接即可运行的 Python 沙盒的讲师、数据科学图书作者和技术文档编写者。</li>
+  <li>希望将轻量级 notebook 环境集成到学习门户或开源库文档页面的开发者。</li>
+</ul>
+<h2>4. 开源与快速开始</h2>
+<p>从源码库或本地 Python 环境安装 JupyterLite 静态页面构建 CLI 工具：</p>
+<pre><code>pip install jupyterlite-core jupyterlite-pyodide-kernel
+jupyter lite build --contents ./notebooks</code></pre>
+<p>请在 <a href="https://github.com/jupyterlite/jupyterlite" target="_blank" rel="noopener noreferrer">github.com/jupyterlite/jupyterlite</a> 查看免费发布到 GitHub Pages 的指南。</p></section>
+<section><h2>常见问题解答</h2><h3>JupyterLite 主要用于什么？</h3><p>在 Web Worker（Pyodide/Xeus Python）中运行 Python 内核并通过 IndexedDB 存储的 JupyterLab 和 Notebook 环境，作为静态网站部署，无需后端服务器。 主要适用场景：选择技能与流程。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>现代网页浏览器（在客户端运行）；仅在自行构建和自定义发布到 GitHub Pages/CDN 的静态网站时需要 Python/Node.js</p><h3>开源许可证与费用情况如何？</h3><p>BSD-3-Clause</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/public-apis">Public APIs: 全球最大的免费公共 API 存储库</a> <small>(495.6k GitHub 星标)</small></li><li><a href="/zh/san-pham/freecodecamp">freeCodeCamp: 100% 免费且全面的开源编程学习平台</a> <small>(458.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/free-programming-books">Free Programming Books: 全球最大的免费编程图书库</a> <small>(400.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/mattpocock-skills">Matt Pocock Agent Skills: 面向 AI Coding Agent 的实战技能与规范套件</a> <small>(310.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/superpowers">Superpowers: AI 与编程的标准化资源与工作方法库</a> <small>(304.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/project-based-learning">Project-Based Learning: 通过真实项目进行深入编程学习</a> <small>(288.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/thealgorithms-python">TheAlgorithms - Python: 最完整的 Python 算法与数据结构库</a> <small>(225.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/anthropic-skills">Anthropic Skills: AI 与编程的标准化资源与工作方法库</a> <small>(183.5k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

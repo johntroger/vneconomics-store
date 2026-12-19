@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>zk：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="用 Go 语言编写的命令行工具，用于管理带快速生成模板、[[Wikilinks]] 链接、#hashtag、通过 fzf 进行交互式搜索的 Markdown 笔记库，并集成 Neovim/Emacs/VS Code 的 LSP 服务器。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/zk" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/zk" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/zk" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/zk" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/zk" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/zk" />
+    <meta property="og:title" content="zk：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="用 Go 语言编写的命令行工具，用于管理带快速生成模板、[[Wikilinks]] 链接、#hashtag、通过 fzf 进行交互式搜索的 Markdown 笔记库，并集成 Neovim/Emacs/VS Code 的 LSP 服务器。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="zk：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="用 Go 语言编写的命令行工具，用于管理带快速生成模板、[[Wikilinks]] 链接、#hashtag、通过 fzf 进行交互式搜索的 Markdown 笔记库，并集成 Neovim/Emacs/VS Code 的 LSP 服务器。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"zk: 运行在终端中、自带 LSP 的纯文本 Zettelkasten 笔记管理助手","description":"用 Go 语言编写的命令行工具，用于管理带快速生成模板、[[Wikilinks]] 链接、#hashtag、通过 fzf 进行交互式搜索的 Markdown 笔记库，并集成 Neovim/Emacs/VS Code 的 LSP 服务器。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/zk","applicationCategory":"笔记与个人知识管理","operatingSystem":"macOS、Linux 或 Windows（在 Windows 上建议使用 Go 1.21+ 自行编译，以避免因未签名二进制文件而被杀毒软件误报）","license":"GPL-3.0","sameAs":"https://github.com/zk-org/zk","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"zk-org","url":"https://github.com/zk-org/zk"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"笔记与个人知识管理","item":"https://store.vneconomics.com/zh/danh-muc/ghi-chu-va-tri-thuc-ca-nhan"},{"@type":"ListItem","position":3,"name":"zk: 运行在终端中、自带 LSP 的纯文本 Zettelkasten 笔记管理助手","item":"https://store.vneconomics.com/zh/san-pham/zk"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"zk 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"用 Go 语言编写的命令行工具，用于管理带快速生成模板、[[Wikilinks]] 链接、#hashtag、通过 fzf 进行交互式搜索的 Markdown 笔记库，并集成 Neovim/Emacs/VS Code 的 LSP 服务器。 主要适用场景：笔记整理。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"macOS、Linux 或 Windows（在 Windows 上建议使用 Go 1.21+ 自行编译，以避免因未签名二进制文件而被杀毒软件误报）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"GPL-3.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/ghi-chu-va-tri-thuc-ca-nhan">笔记与个人知识管理</a></p>
+<h1>zk: 运行在终端中、自带 LSP 的纯文本 Zettelkasten 笔记管理助手</h1>
+<p>用 Go 语言编写的命令行工具，用于管理带快速生成模板、[[Wikilinks]] 链接、#hashtag、通过 fzf 进行交互式搜索的 Markdown 笔记库，并集成 Neovim/Emacs/VS Code 的 LSP 服务器。</p>
+<ul><li>适用场景: 笔记整理</li><li>许可证: GPL-3.0</li><li>2.9k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/zk-org/zk" rel="noopener">https://github.com/zk-org/zk</a></li></ul>
+<p><strong>运行与安装条件:</strong> macOS、Linux 或 Windows（在 Windows 上建议使用 Go 1.21+ 自行编译，以避免因未签名二进制文件而被杀毒软件误报）</p>
+<section><div class="bg-slate-50 border-l-4 border-blue-600 p-4 mb-6 rounded-r-md"><p class="font-semibold text-slate-800 mb-1">快速摘要</p><p class="text-slate-700 text-sm"><code>zk</code> 是一个针对纯 Markdown 文件的 Zettelkasten 方法个人知识管理工具，它提供索引、通过链接搜索，并通过 LSP 协议直接集成到你喜爱的编辑器中。</p></div>
+<h2>1. 实际问题与解决方案</h2>
+<p>当 Markdown 笔记库增长到数千个文件时，记住文件名、按照统一模式创建标题以及查找相关笔记变得非常缓慢；然而，许多图形应用程序却将用户锁在与日常代码编辑器脱节的沉重界面中。</p>
+<p><strong>zk</strong> 扮演着智能 SQLite 索引器的角色，并结合了轻量级的终端实用程序——它不强迫你更换编辑器，而是提供 Language Server Protocol (LSP) 服务器以及 <code>fzf</code> 过滤工具，让你能够继续在 Neovim、Emacs 或 VS Code 中直接输入，并具备 <code>[[Wikilinks]]</code> 自动补全和反向链接 (backlinks) 查询功能。</p>
+<h2>2. 核心技术亮点</h2>
+<ul>
+  <li><strong>兼容可持续的开放标准：</strong> 灵活支持标准 Markdown 链接、<code>[[Wikilinks]]</code>、<code>#hashtag</code> 标签以及 YAML frontmatter 元数据，打造永不绑定平台的纯文本库。</li>
+  <li><strong>内置 Language Server Protocol (LSP)：</strong> 将链接建议、跳转到定义 (go-to-definition) 以及反向链接直接带入 Neovim (<code>zk-nvim</code>)、Emacs 和 VS Code 中。</li>
+  <li><strong>对自动化友好的设计：</strong> 支持 Git 风格的别名、导出 JSON 以及按图谱上下文进行高级搜索（孤儿笔记、两步连接）。</li>
+</ul>
+<h2>3. 适合哪些人群使用？</h2>
+<ul>
+  <li>坚持使用终端环境（Vim/Neovim/Emacs）并应用 Zettelkasten 方法的程序员、研究人员和学生。</li>
+  <li>想要 100% 使用轻量级纯 Markdown 文件保存个人 wiki 或工作日志的人。</li>
+</ul>
+<h2>4. 源码与快速开始</h2>
+<p>通过 Homebrew 在 macOS/Linux 上快速安装（Windows 用户请参见代码库中推荐的通过 <code>go install</code> 编译方式）：</p>
+<pre><code>brew install zk
+zk init my-notes &amp;&amp; cd my-notes
+zk new --title "Ghi chu dau tien"</code></pre>
+<p>在 <a href="https://github.com/zk-org/zk" target="_blank" rel="noopener noreferrer">github.com/zk-org/zk</a> 阅读模板配置和编辑器集成文档。</p></section>
+<section><h2>常见问题解答</h2><h3>zk 主要用于什么？</h3><p>用 Go 语言编写的命令行工具，用于管理带快速生成模板、[[Wikilinks]] 链接、#hashtag、通过 fzf 进行交互式搜索的 Markdown 笔记库，并集成 Neovim/Emacs/VS Code 的 LSP 服务器。 主要适用场景：笔记整理。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>macOS、Linux 或 Windows（在 Windows 上建议使用 Go 1.21+ 自行编译，以避免因未签名二进制文件而被杀毒软件误报）</p><h3>开源许可证与费用情况如何？</h3><p>GPL-3.0</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/appflowy">AppFlowy：可替代 Notion 的开源工作区与项目管理工具</a> <small>(77.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/affine">AFFiNE：融合白板、笔记与智能文档的工作区</a> <small>(73.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/joplin">Joplin：可替代 Evernote 的端到端加密安全笔记应用</a> <small>(56.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/siyuan">SiYuan：基于私密安全区块的个人知识管理空间</a> <small>(46.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/logseq">Logseq：基于网络结构的双链笔记与个人知识管理软件</a> <small>(45.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/open-notebook">Open Notebook: 自主可控的开源 NotebookLM 替代方案 (MIT)</a> <small>(42.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/outline">Outline: 高安全性个人知识管理与笔记应用</a> <small>(41.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/trilium-notes">Trilium Notes：高安全性的个人笔记与知识管理应用</a> <small>(38.5k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

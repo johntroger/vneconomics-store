@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>DSPy - 使用斯坦福算法自动编写和优化 Prompt 的框架：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="来自斯坦福 NLP 的 Python 库，将手动调整 Prompt 转化为可编译的模块化编程，并基于评估数据集进行自动优化。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/dspy" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/dspy" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/dspy" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/dspy" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/dspy" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/dspy" />
+    <meta property="og:title" content="DSPy - 使用斯坦福算法自动编写和优化 Prompt 的框架：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="来自斯坦福 NLP 的 Python 库，将手动调整 Prompt 转化为可编译的模块化编程，并基于评估数据集进行自动优化。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="DSPy - 使用斯坦福算法自动编写和优化 Prompt 的框架：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="来自斯坦福 NLP 的 Python 库，将手动调整 Prompt 转化为可编译的模块化编程，并基于评估数据集进行自动优化。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"DSPy - 使用斯坦福算法自动编写和优化 Prompt 的框架","description":"来自斯坦福 NLP 的 Python 库，将手动调整 Prompt 转化为可编译的模块化编程，并基于评估数据集进行自动优化。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/dspy","applicationCategory":"Coding Agent 与项目开发","operatingSystem":"Python 3.9+, LLM API Key (OpenAI, Anthropic, Gemini) 或本地 Ollama","license":"MIT","sameAs":"https://github.com/stanfordnlp/dspy","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"stanfordnlp","url":"https://github.com/stanfordnlp/dspy"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Coding Agent 与项目开发","item":"https://store.vneconomics.com/zh/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"DSPy - 使用斯坦福算法自动编写和优化 Prompt 的框架","item":"https://store.vneconomics.com/zh/san-pham/dspy"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"DSPy - 使用斯坦福算法自动编写和优化 Prompt 的框架 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"来自斯坦福 NLP 的 Python 库，将手动调整 Prompt 转化为可编译的模块化编程，并基于评估数据集进行自动优化。 主要适用场景：使用 Coding Agent。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Python 3.9+, LLM API Key (OpenAI, Anthropic, Gemini) 或本地 Ollama"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/coding-agent-va-cach-lam-du-an">Coding Agent 与项目开发</a></p>
+<h1>DSPy - 使用斯坦福算法自动编写和优化 Prompt 的框架</h1>
+<p>来自斯坦福 NLP 的 Python 库，将手动调整 Prompt 转化为可编译的模块化编程，并基于评估数据集进行自动优化。</p>
+<ul><li>适用场景: 使用 Coding Agent</li><li>许可证: MIT</li><li>38.9k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/stanfordnlp/dspy" rel="noopener">https://github.com/stanfordnlp/dspy</a></li></ul>
+<p><strong>运行与安装条件:</strong> Python 3.9+, LLM API Key (OpenAI, Anthropic, Gemini) 或本地 Ollama</p>
+<section><p><strong>快速摘要：</strong>DSPy（Declarative Self-improving Python）是斯坦福 NLP 团队开发的开源框架，它用声明式的 Python 模块替代了冗长且容易崩溃的复杂 prompt 编写方式，能够根据质量指标自动优化指令和 few-shot 示例。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>复杂的 AI 系统（多步 RAG、分析 agent）通常依赖于大量脆弱的手工编写 prompt 链：仅仅将模型从 GPT 切换到 Claude 或 Llama，整个 prompt 链的性能就会变差。DSPy 将处理流逻辑（<code>Signature</code>、<code>ChainOfThought</code>、<code>ReAct</code>）与 prompt 文字分离，然后使用优化器（如 MIPROv2 等 Optimizer）自动找出在你的测试集上获得最高基准评分的 prompt 和示例。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>用编程代替“盲目调试”prompt：</strong>通过 Pydantic/Signature 明确定义输入/输出类型，便于复用和单元测试。</li>
+  <li><strong>自动优化（Self-improving Optimizers）：</strong>自动生成并筛选 few-shot 示例，精细调整系统指令，甚至为在本地运行的小型模型微调权重。</li>
+  <li><strong>在 LLM 之间平滑迁移：</strong>当切换到更便宜或本地运行的新模型时，只需在评估集上重新运行 DSPy 编译器即可恢复准确率。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>构建具有可衡量准确率的 RAG 系统、文本分类、信息提取系统的 AI/ML 工程师。</li>
+  <li>希望标准化评估流程并通过 LLM 优化多步管道的 NLP 研究人员。</li>
+</ul>
+<h3>4. 代码库与快速开始</h3>
+<p>通过 pip 安装 DSPy，并参考斯坦福的指南文档 <a href="https://github.com/stanfordnlp/dspy" target="_blank" rel="noopener noreferrer">stanfordnlp/dspy</a>：</p>
+<pre><code>pip install -U dspy</code></pre></section>
+<section><h2>常见问题解答</h2><h3>DSPy - 使用斯坦福算法自动编写和优化 Prompt 的框架 主要用于什么？</h3><p>来自斯坦福 NLP 的 Python 库，将手动调整 Prompt 转化为可编译的模块化编程，并基于评估数据集进行自动优化。 主要适用场景：使用 Coding Agent。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Python 3.9+, LLM API Key (OpenAI, Anthropic, Gemini) 或本地 Ollama</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/opencode">OpenCode: 支持编程和软件开发的智能 AI 助手</a> <small>(221.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/vscode">Visual Studio Code: 微软全球最受欢迎的开源代码编辑器</a> <small>(194.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/flutter">Flutter: 谷歌跨平台框架，通过单一代码库构建移动、网页与桌面应用</a> <small>(181.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/github-gitignore">GitHub gitignore: 适用于所有编程语言的标准 .gitignore 模板合集</a> <small>(176.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/hf-transformers">Hugging Face Transformers: 面向 AI 模型与 LLM 的全球标准库</a> <small>(168.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/claude-code">Claude Code: 来自 Anthropic 的官方 coding agent 助手，直接在终端中运行</a> <small>(153.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/langchain">LangChain: 将 AI 模型与外部数据及自动化工具连接的架构框架</a> <small>(148.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-llm-apps">Awesome LLM Apps: 包含源代码的实战 AI、RAG 与 Multi-Agent 应用库</a> <small>(143.8k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

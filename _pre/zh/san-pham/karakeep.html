@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Karakeep (Hoarder)：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="现代化的自托管应用，帮助您存储网页链接、笔记、图片和 PDF；自动解析纯净内容、截图并利用 AI 进行智能标签分类。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/karakeep" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/karakeep" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/karakeep" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/karakeep" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/karakeep" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/karakeep" />
+    <meta property="og:title" content="Karakeep (Hoarder)：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="现代化的自托管应用，帮助您存储网页链接、笔记、图片和 PDF；自动解析纯净内容、截图并利用 AI 进行智能标签分类。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-08" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Karakeep (Hoarder)：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="现代化的自托管应用，帮助您存储网页链接、笔记、图片和 PDF；自动解析纯净内容、截图并利用 AI 进行智能标签分类。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Karakeep (Hoarder): 集成 AI 的智能稍后阅读与书签应用","description":"现代化的自托管应用，帮助您存储网页链接、笔记、图片和 PDF；自动解析纯净内容、截图并利用 AI 进行智能标签分类。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/karakeep","applicationCategory":"存储与个人实用工具","operatingSystem":"服务器或工作站上的 Docker Compose。可选择集成 Ollama 或 OpenAI API 以实现自动打标签。","license":"AGPL-3.0","sameAs":"https://github.com/karakeep-app/karakeep","dateModified":"2026-11-08","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"karakeep-app","url":"https://github.com/karakeep-app/karakeep"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"存储与个人实用工具","item":"https://store.vneconomics.com/zh/danh-muc/luu-tru-va-cong-cu-ca-nhan"},{"@type":"ListItem","position":3,"name":"Karakeep (Hoarder): 集成 AI 的智能稍后阅读与书签应用","item":"https://store.vneconomics.com/zh/san-pham/karakeep"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Karakeep (Hoarder) 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"现代化的自托管应用，帮助您存储网页链接、笔记、图片和 PDF；自动解析纯净内容、截图并利用 AI 进行智能标签分类。 主要适用场景：文件与应用管理。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"服务器或工作站上的 Docker Compose。可选择集成 Ollama 或 OpenAI API 以实现自动打标签。"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"AGPL-3.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-DM8ddX07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-ToSUnKJx.js">
+    <link rel="modulepreload" crossorigin href="/assets/library-database-CaciaVvX.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-DQJ1GzpF.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-nklo7eHq.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/luu-tru-va-cong-cu-ca-nhan">存储与个人实用工具</a></p>
+<h1>Karakeep (Hoarder): 集成 AI 的智能稍后阅读与书签应用</h1>
+<p>现代化的自托管应用，帮助您存储网页链接、笔记、图片和 PDF；自动解析纯净内容、截图并利用 AI 进行智能标签分类。</p>
+<ul><li>适用场景: 文件与应用管理</li><li>许可证: AGPL-3.0</li><li>30.3k GitHub 星标（核验于 2026年11月8日）</li><li>官方源码: <a href="https://github.com/karakeep-app/karakeep" rel="noopener">https://github.com/karakeep-app/karakeep</a></li></ul>
+<p><strong>运行与安装条件:</strong> 服务器或工作站上的 Docker Compose。可选择集成 Ollama 或 OpenAI API 以实现自动打标签。</p>
+<section>
+      <div class="space-y-6 text-sm text-ink-700 leading-relaxed">
+        <section class="bg-blue-50/60 border border-blue-200/80 p-4 rounded-xl">
+          <h3 class="font-bold text-blue-900 text-base mb-1.5 flex items-center gap-2">
+            <span>⚡ 快速摘要 & 核心价值</span>
+          </h3>
+          <p class="text-blue-950/90 leading-relaxed">
+            <strong>Karakeep</strong>（前身为 <strong>Hoarder</strong>）是当前最受欢迎的自托管链接和稍后阅读（Read-it-later & Bookmark）应用程序。Karakeep 的突破之处在于内置了人工智能（支持通过 Ollama 的本地 AI 模型以及 OpenAI API），能够准确地自动阅读理解网页、生成摘要并进行分类标签化（Auto-tagging）。
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">1. 实际问题与解决方案</h3>
+          <p>
+            互联网用户通常习惯在浏览器上保存数百个书签和好文章，但由于缺乏分类标签或原始链接失效（Link Rot），在需要时往往永远也找不到了。Karakeep 彻底解决了这个问题：保存完整的网页快照、剥离无广告的纯净文本，并井然有序地自动组织您的资料库。
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">2. 核心技术优势</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>AI 自动打标签与摘要：</strong> 保存链接时立即自动分类标签并生成核心内容摘要。</li>
+            <li><strong>多格式存储：</strong> 支持文章链接、快速文本文档、图片（具备 OCR 文字提取功能）以及 PDF 文件。</li>
+            <li><strong>Chrome/Firefox 浏览器扩展与移动端 App：</strong> 只需在浏览器或手机应用中点击一下即可保存文章。</li>
+            <li><strong>100% 数据安全：</strong> 所有数据都存储在您的个人服务器上，绝不会被收集浏览行为。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">3. 适合哪些人群使用？</h3>
+          <p>
+            专为研究人员、记者、程序员以及任何想要构建永久、便捷且智能的个人参考库的人士打造。
+          </p>
+        </section>
+
+        <section class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <h3 class="font-bold text-ink-900 text-base mb-2">4. 官方代码库 & 快速开始</h3>
+          <p class="mb-3">使用 Docker Compose 启动 Karakeep：</p>
+          <div class="bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto space-y-1">
+            <p className="text-slate-400"># 下载示例 docker-compose 配置：</p>
+            <p>curl -O https://raw.githubusercontent.com/karakeep-app/karakeep/main/docker/docker-compose.yml</p>
+            <p className="text-slate-400 mt-2"># 启动：</p>
+            <p>docker compose up -d</p>
+          </div>
+        </section>
+      </div>
+    </section>
+<section><h2>常见问题解答</h2><h3>Karakeep (Hoarder) 主要用于什么？</h3><p>现代化的自托管应用，帮助您存储网页链接、笔记、图片和 PDF；自动解析纯净内容、截图并利用 AI 进行智能标签分类。 主要适用场景：文件与应用管理。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>服务器或工作站上的 Docker Compose。可选择集成 Ollama 或 OpenAI API 以实现自动打标签。</p><h3>开源许可证与费用情况如何？</h3><p>AGPL-3.0</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/immich">Immich: 安全的个人存储、同步与系统管理工具</a> <small>(117.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/localsend">LocalSend: 无需互联网，在局域网设备间超速共享文件的工具</a> <small>(95.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/uptime-kuma">Uptime Kuma: 自托管网站运行状态（Uptime）监测工具</a> <small>(92.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/home-assistant">Home Assistant — 优先本地化的开源智能家居平台</a> <small>(91.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/syncthing">Syncthing: 安全的个人存储、同步与系统管理工具</a> <small>(89.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/fzf">fzf — 命令行超高速模糊查找器 (Fuzzy Finder)</a> <small>(84.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/moby">Moby — Docker 的开源容器架构框架项目</a> <small>(72.2k GitHub 星标)</small></li><li><a href="/zh/san-pham/vaultwarden">Vaultwarden: 完全兼容 Bitwarden 的自托管开源密码管理服务器</a> <small>(70.1k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>
