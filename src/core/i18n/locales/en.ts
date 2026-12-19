@@ -44,6 +44,8 @@ export const en: LocaleDictionary = {
     backToParent: 'VNEconomics Home',
     backToParentLong: 'Visit VNEconomics.com (EN)',
     backToParentTitle: 'Visit parent site VNEconomics.com (English)',
+    buyCoffee: 'Buy me a coffee',
+    buyCoffeeTitle: 'Support the author with a coffee on Ko-fi',
     googleAccount: 'Google Account',
     signIn: 'Sign in',
     signInGoogle: 'Sign in with Google',

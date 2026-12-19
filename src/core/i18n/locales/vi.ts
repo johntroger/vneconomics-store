@@ -42,6 +42,8 @@ export const vi = {
     backToParent: 'Về Vneconomics',
     backToParentLong: 'Về trang mẹ Vneconomics.com',
     backToParentTitle: 'Về trang mẹ Vneconomics.com',
+    buyCoffee: 'Mời tôi cà phê',
+    buyCoffeeTitle: 'Ủng hộ tác giả một ly cà phê qua Ko-fi',
     googleAccount: 'Tài khoản Google',
     signIn: 'Đăng nhập',
     signInGoogle: 'Đăng nhập với Google',

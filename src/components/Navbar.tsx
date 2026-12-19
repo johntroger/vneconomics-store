@@ -16,6 +16,7 @@ import {
   ArrowRight,
   ExternalLink,
   Building2,
+  Coffee,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { resources } from '../data/resources';
@@ -33,6 +34,8 @@ import {
 interface NavbarProps {
   onOpenSearch?: () => void;
 }
+
+const KOFI_URL = 'https://ko-fi.com/N0X82CP8UB';
 
 const LANG_BUTTONS: { code: SupportedLanguage; flag: string; label: string }[] = [
   { code: 'vi', flag: '🇻🇳', label: 'VI' },
@@ -187,6 +190,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
               <HelpCircle className="w-3.5 h-3.5 text-slate-400" />
               <span>{t('common.criteria')}</span>
             </Link>
+            <a
+              href={KOFI_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t('nav.buyCoffeeTitle')}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3b6fd4] hover:bg-[#2f5cb3] text-white font-bold text-[11px] shadow-2xs transition-colors shrink-0"
+            >
+              <Coffee className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="whitespace-nowrap">{t('nav.buyCoffee')}</span>
+            </a>
             {renderLanguageSwitcher(false)}
           </div>
         </div>
@@ -617,6 +630,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           >
             <span>{t('nav.backToParentLong')}</span>
             <ExternalLink className="w-4 h-4" />
+          </a>
+          <a
+            href={KOFI_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#3b6fd4] text-white font-bold"
+          >
+            <Coffee className="w-4 h-4" aria-hidden="true" />
+            <span>{t('nav.buyCoffee')}</span>
           </a>
           <Link
             to="/tai-nguyen"
