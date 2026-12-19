@@ -1011,42 +1011,66 @@ export const TechCompanyCatalogPage: React.FC = () => {
             )}
 
             {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="flex items-center justify-center gap-1.5 pt-4">
-                <button
-                  type="button"
-                  disabled={currentPage <= 1}
-                  onClick={() => setPage(currentPage - 1)}
-                  className="p-2 rounded-lg border border-slate-200 bg-white text-ink-700 hover:border-brand-500 disabled:opacity-40 disabled:cursor-not-allowed"
-                  aria-label="Previous page"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+            {totalPages > 1 && (() => {
+              const pageItems: (number | 'ellipsis-left' | 'ellipsis-right')[] = [];
+              if (totalPages <= 9) {
+                for (let p = 1; p <= totalPages; p += 1) pageItems.push(p);
+              } else {
+                pageItems.push(1);
+                const start = Math.max(2, currentPage - 2);
+                const end = Math.min(totalPages - 1, currentPage + 2);
+                if (start > 2) pageItems.push('ellipsis-left');
+                for (let p = start; p <= end; p += 1) pageItems.push(p);
+                if (end < totalPages - 1) pageItems.push('ellipsis-right');
+                pageItems.push(totalPages);
+              }
+              return (
+                <div className="flex flex-wrap items-center justify-center gap-1.5 pt-4">
                   <button
-                    key={p}
                     type="button"
-                    onClick={() => setPage(p)}
-                    className={`min-w-[36px] h-9 px-2.5 rounded-lg text-xs font-bold border transition-colors ${
-                      p === currentPage
-                        ? 'bg-brand-600 text-white border-brand-600'
-                        : 'bg-white text-ink-700 border-slate-200 hover:border-brand-400'
-                    }`}
+                    disabled={currentPage <= 1}
+                    onClick={() => setPage(currentPage - 1)}
+                    className="p-2 rounded-lg border border-slate-200 bg-white text-ink-700 hover:border-brand-500 disabled:opacity-40 disabled:cursor-not-allowed"
+                    aria-label="Previous page"
                   >
-                    {p}
+                    <ChevronLeft className="w-4 h-4" />
                   </button>
-                ))}
-                <button
-                  type="button"
-                  disabled={currentPage >= totalPages}
-                  onClick={() => setPage(currentPage + 1)}
-                  className="p-2 rounded-lg border border-slate-200 bg-white text-ink-700 hover:border-brand-500 disabled:opacity-40 disabled:cursor-not-allowed"
-                  aria-label="Next page"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            )}
+                  {pageItems.map((item) =>
+                    typeof item === 'number' ? (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => setPage(item)}
+                        className={`min-w-[36px] h-9 px-2.5 rounded-lg text-xs font-bold border transition-colors ${
+                          item === currentPage
+                            ? 'bg-brand-600 text-white border-brand-600'
+                            : 'bg-white text-ink-700 border-slate-200 hover:border-brand-400'
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    ) : (
+                      <span
+                        key={item}
+                        className="px-1.5 text-xs font-bold text-ink-400 select-none"
+                        aria-hidden="true"
+                      >
+                        …
+                      </span>
+                    )
+                  )}
+                  <button
+                    type="button"
+                    disabled={currentPage >= totalPages}
+                    onClick={() => setPage(currentPage + 1)}
+                    className="p-2 rounded-lg border border-slate-200 bg-white text-ink-700 hover:border-brand-500 disabled:opacity-40 disabled:cursor-not-allowed"
+                    aria-label="Next page"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              );
+            })()}
           </div>
         </div>
       </div>

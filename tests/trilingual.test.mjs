@@ -309,7 +309,7 @@ test('Translated data JSON files cover 100% of resources and guides with strict 
   }
 });
 
-test('Vietnam Tech Companies dataset has 100 unique valid entries and passes strict VI/EN/ZH purity', async () => {
+test('Vietnam Tech Companies dataset has 500 unique valid entries and passes strict VI/EN/ZH purity', async () => {
   const [techMod, summaryMod] = await Promise.all([
     importTsModule('src/data/techCompanies.ts'),
     importTsModule('src/data/tech-companies/summary.ts'),
@@ -320,7 +320,7 @@ test('Vietnam Tech Companies dataset has 100 unique valid entries and passes str
   const catSlugs = new Set(categories.map((c) => c.slug));
 
   assert.equal(companies.length, summaryMod.TECH_COMPANY_COUNT, 'Company count must match TECH_COMPANY_COUNT');
-  assert.equal(companies.length, 100, 'Expected 100 tech companies');
+  assert.equal(companies.length, 500, 'Expected 500 tech companies');
   assert.equal(categories.length, 10, 'Expected 10 tech company categories');
 
   for (const cat of categories) {
