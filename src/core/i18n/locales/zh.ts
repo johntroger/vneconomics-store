@@ -44,6 +44,8 @@ export const zh: LocaleDictionary = {
     backToParent: '返回 VNEconomics',
     backToParentLong: '访问主站 VNEconomics.com (中文)',
     backToParentTitle: '访问主站 VNEconomics.com (简体中文版)',
+    buyCoffee: '请我喝杯咖啡',
+    buyCoffeeTitle: '通过 Ko-fi 请作者喝杯咖啡，支持本站',
     googleAccount: 'Google 账号',
     signIn: '登录',
     signInGoogle: '使用 Google 登录',
