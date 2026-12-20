@@ -205,6 +205,111 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
         </div>
       </div>
 
+      {/* Mobile Top Bar: coffee + language + search */}
+      <div ref={mobileSearchRef} className="sm:hidden relative bg-brand-600 text-white">
+        <div className="flex items-center gap-1.5 px-3 py-2">
+          <a
+            href={KOFI_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={t('nav.buyCoffeeTitle')}
+            aria-label={t('nav.buyCoffee')}
+            className="inline-flex items-center gap-1.5 h-8 pl-1 pr-2.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 font-bold text-[11px] shrink-0 transition-colors"
+          >
+            <span className="w-6 h-6 rounded-full bg-white text-brand-600 flex items-center justify-center">
+              <Coffee className="w-3.5 h-3.5" aria-hidden="true" />
+            </span>
+            <span className="whitespace-nowrap max-[359px]:hidden">{t('nav.buyCoffee')}</span>
+          </a>
+
+          <div
+            role="group"
+            aria-label={t('nav.switchLangAria')}
+            className="inline-flex items-center h-8 rounded-full bg-white/15 border border-white/25 p-0.5 text-[11px] font-bold shrink-0"
+          >
+            {LANG_BUTTONS.map((btn) => {
+              const active = lang === btn.code;
+              return (
+                <button
+                  key={btn.code}
+                  type="button"
+                  onClick={() => setLanguage(btn.code)}
+                  aria-pressed={active}
+                  className={`h-full px-2 rounded-full transition-colors ${
+                    active ? 'bg-white text-brand-700 shadow-xs' : 'text-white/90 hover:bg-white/15'
+                  }`}
+                >
+                  {btn.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <form onSubmit={handleSearchSubmit} className="flex-1 min-w-0">
+            <div className="flex items-center h-8 bg-white rounded-full overflow-hidden pl-3 pr-1">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setIsSearchFocused(true);
+                }}
+                onFocus={() => setIsSearchFocused(true)}
+                placeholder={t('common.search')}
+                aria-label={t('nav.mobileSearchPlaceholder')}
+                className="w-full min-w-0 text-xs text-ink-900 placeholder:text-ink-400 focus:outline-none bg-transparent"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="p-1 text-slate-400"
+                  title={t('nav.clearSearch')}
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+              <button
+                type="submit"
+                className="p-1.5 text-ink-700 hover:text-brand-600"
+                aria-label={t('common.search')}
+              >
+                <Search className="w-4 h-4" />
+              </button>
+            </div>
+          </form>
+        </div>
+
+          {isSearchFocused && searchQuery.trim() && searchResults.length > 0 && (
+            <div className="absolute left-3 right-3 top-full mt-1 text-ink-900 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50 text-xs max-h-72 overflow-y-auto">
+              {searchResults.map((item) => (
+                <div
+                  key={item.id}
+                  onClick={() => handleSelectSuggestion(item.slug)}
+                  className="px-3 py-2 hover:bg-slate-50 cursor-pointer border-b border-slate-100 last:border-0"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-ink-900">{item.title}</span>
+                    <span className="text-[10px] text-amber-500 font-semibold">
+                      {item.stars ? `${(item.stars / 1000).toFixed(0)}k★` : '5★'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-ink-500 truncate mt-0.5">{item.excerpt}</p>
+                </div>
+              ))}
+              <div className="p-2 border-t border-slate-100">
+                <button
+                  type="button"
+                  onClick={(e) => handleSearchSubmit(e)}
+                  className="w-full py-1.5 bg-brand-50 text-brand-700 font-bold text-xs rounded text-center"
+                >
+                  {t('nav.viewCatalogResults')}
+                </button>
+              </div>
+            </div>
+          )}
+      </div>
+
       {/* Main Search & Logo Bar */}
       <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-3 pb-2.5">
         <div className="flex items-center justify-between gap-2 sm:gap-8">
@@ -386,7 +491,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
           {/* Right Actions: Language (mobile) + Parent Site + Auth + Inventory Pill + Mobile Toggle */}
           <div className="flex items-center gap-1.5 sm:gap-3">
-            <div className="md:hidden">{renderLanguageSwitcher(true)}</div>
+            <div className="hidden sm:block md:hidden">{renderLanguageSwitcher(true)}</div>
 
             <a
               href={parentSiteUrl}
@@ -472,68 +577,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
           </div>
         </div>
 
-        {/* Mobile Search Input */}
-        <div ref={mobileSearchRef} className="sm:hidden mt-2.5 relative">
-          <form onSubmit={handleSearchSubmit} className="relative">
-            <div className="flex items-center bg-white border border-brand-500 rounded-xl overflow-hidden shadow-2xs">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setIsSearchFocused(true);
-                }}
-                onFocus={() => setIsSearchFocused(true)}
-                placeholder={t('nav.mobileSearchPlaceholder')}
-                className="w-full px-3 py-2 text-xs text-ink-900 placeholder:text-ink-400 focus:outline-none"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="p-1 text-slate-400 mr-1"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              )}
-              <button
-                type="submit"
-                className="bg-brand-600 text-white px-3.5 py-2 font-semibold text-xs flex items-center justify-center"
-              >
-                <Search className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </form>
-
-          {isSearchFocused && searchQuery.trim() && searchResults.length > 0 && (
-            <div className="absolute left-0 right-0 top-full mt-1 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50 text-xs max-h-72 overflow-y-auto">
-              {searchResults.map((item) => (
-                <div
-                  key={item.id}
-                  onClick={() => handleSelectSuggestion(item.slug)}
-                  className="px-3 py-2 hover:bg-slate-50 cursor-pointer border-b border-slate-100 last:border-0"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-ink-900">{item.title}</span>
-                    <span className="text-[10px] text-amber-500 font-semibold">
-                      {item.stars ? `${(item.stars / 1000).toFixed(0)}k★` : '5★'}
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-ink-500 truncate mt-0.5">{item.excerpt}</p>
-                </div>
-              ))}
-              <div className="p-2 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={(e) => handleSearchSubmit(e)}
-                  className="w-full py-1.5 bg-brand-50 text-brand-700 font-bold text-xs rounded text-center"
-                >
-                  {t('nav.viewCatalogResults')}
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
       </div>
 
       {/* Category Navigation Ribbon */}
