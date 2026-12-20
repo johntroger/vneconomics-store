@@ -14,7 +14,7 @@ interface ProductCardProps {
   isCompared?: boolean;
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({
+export const ProductCard: React.FC<ProductCardProps> = React.memo(({
   product,
   onSelect,
   onQuickView,
@@ -169,4 +169,5 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
     </article>
   );
-};
+});
+ProductCard.displayName = 'ProductCard';

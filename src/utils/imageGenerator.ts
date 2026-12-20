@@ -67,8 +67,15 @@ function wrapName(name: string, perLine: number): string[] {
   return lines.map((l) => clip(l, perLine));
 }
 
+const coverCache = new Map<string, string>();
+const MAX_COVER_CACHE = 400;
+
 export function getProductCover({ title, category, need }: CoverOptions): string {
   const lang = getLanguage();
+  const cacheKey = `${lang}|${category}|${title}|${need || ''}`;
+  const cached = coverCache.get(cacheKey);
+  if (cached) return cached;
+
   const palette = categoryPalettes[category] || { from: '#141d2c', to: '#2456b8', accent: '#60a5fa' };
   const name = shortToolName(title);
   const big = name.length <= 14;
@@ -109,5 +116,11 @@ export function getProductCover({ title, category, need }: CoverOptions): string
     <text x="56" y="${needY}" font-family="${FONT}" font-size="26" font-weight="600" fill="#ffffff" opacity="0.88">${needText}</text>
   </svg>`;
 
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  const uri = `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+  if (coverCache.size >= MAX_COVER_CACHE) {
+    const firstKey = coverCache.keys().next().value;
+    if (firstKey !== undefined) coverCache.delete(firstKey);
+  }
+  coverCache.set(cacheKey, uri);
+  return uri;
 }
