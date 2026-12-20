@@ -43,7 +43,7 @@ const LANG_BUTTONS: { code: SupportedLanguage; flag: string; label: string }[] =
   { code: 'zh', flag: '🇨🇳', label: 'ZH' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
   const [searchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
@@ -51,6 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
   const { lang, setLanguage, t, tx, dataRev } = useTranslation();
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
@@ -106,9 +107,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
     navigate(`/san-pham/${slug}`);
   };
 
-  const searchResults = searchQuery.trim()
-    ? searchResources(localizedResources, searchQuery, 5)
-    : [];
+  // Debounce search query so typing doesn't rescan the entire index on every keystroke
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedQuery(searchQuery), 120);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
+
+  const searchResults = useMemo(() => {
+    if (!isSearchFocused || !debouncedQuery.trim()) return [];
+    return searchResources(localizedResources, debouncedQuery, 5);
+  }, [isSearchFocused, debouncedQuery, localizedResources]);
 
   const trendingTags = useMemo(
     () => [
@@ -367,6 +375,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
                     title={t('nav.clearSearch')}
                   >
                     <X className="w-4 h-4" />
+                  </button>
+                )}
+
+                {onOpenSearch && !searchQuery && (
+                  <button
+                    type="button"
+                    onClick={onOpenSearch}
+                    title={tx({
+                      vi: 'Tìm nhanh công cụ, hướng dẫn & công ty (Ctrl+K)',
+                      en: 'Quick search tools, guides & companies (Ctrl+K)',
+                      zh: '快速搜索工具、教程与企业 (Ctrl+K)',
+                    })}
+                    className="hidden lg:inline-flex items-center gap-1 px-2 py-1 mr-2 rounded-md border border-slate-200 bg-slate-50 text-[10px] font-mono font-semibold text-ink-500 hover:bg-slate-100 hover:text-ink-800 transition-colors shrink-0"
+                  >
+                    Ctrl K
                   </button>
                 )}
 

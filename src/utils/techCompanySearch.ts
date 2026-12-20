@@ -11,42 +11,51 @@ export function normalizeTechQuery(str: string): string {
     .trim();
 }
 
+interface NormalizedTechCompany {
+  exactName: string;
+  name: string;
+  tagline: string;
+  cat: string;
+  solutions: string;
+  meta: string;
+  full: string;
+}
+
+const normalizedCompanyCache = new WeakMap<TechCompany, NormalizedTechCompany>();
+
+function getNormalizedCompany(item: TechCompany): NormalizedTechCompany {
+  const cached = normalizedCompanyCache.get(item);
+  if (cached) return cached;
+
+  const exactName = normalizeTechQuery(item.name);
+  const name = normalizeTechQuery(`${item.name} ${item.nameEn || ''} ${item.nameZh || ''}`);
+  const tagline = normalizeTechQuery(`${item.tagline} ${item.taglineEn} ${item.taglineZh}`);
+  const cat = normalizeTechQuery(`${item.category} ${item.categoryEn} ${item.categoryZh}`);
+  const solutions = normalizeTechQuery(
+    `${item.solutions.join(' ')} ${item.solutionsEn.join(' ')} ${item.solutionsZh.join(' ')}`
+  );
+  const meta = normalizeTechQuery(
+    `${item.tags.join(' ')} ${item.techDomains.join(' ')} ${item.notableProductsOrClients.join(' ')} ${item.cities.join(' ')} ${item.headquarters} ${item.headquartersEn} ${item.headquartersZh} ${item.excerpt} ${item.excerptEn} ${item.excerptZh} ${item.companyType} ${item.parentGroup || ''} ${item.stockTicker || ''} ${item.slug}`
+  );
+  const entry: NormalizedTechCompany = {
+    exactName,
+    name,
+    tagline,
+    cat,
+    solutions,
+    meta,
+    full: `${name} ${tagline} ${cat} ${solutions} ${meta}`,
+  };
+  normalizedCompanyCache.set(item, entry);
+  return entry;
+}
+
 export function matchTechCompany(company: TechCompany, query: string): boolean {
   if (!query || !query.trim()) return true;
   const normQuery = normalizeTechQuery(query);
   if (!normQuery) return true;
 
-  const full = normalizeTechQuery(
-    [
-      company.name,
-      company.nameEn || '',
-      company.nameZh || '',
-      company.tagline,
-      company.taglineEn,
-      company.taglineZh,
-      company.excerpt,
-      company.excerptEn,
-      company.excerptZh,
-      company.category,
-      company.categoryEn,
-      company.categoryZh,
-      company.companyType,
-      company.cities.join(' '),
-      company.headquarters,
-      company.headquartersEn,
-      company.headquartersZh,
-      company.solutions.join(' '),
-      company.solutionsEn.join(' '),
-      company.solutionsZh.join(' '),
-      company.techDomains.join(' '),
-      company.notableProductsOrClients.join(' '),
-      company.parentGroup || '',
-      company.stockTicker || '',
-      company.tags.join(' '),
-      company.slug,
-    ].join(' ')
-  );
-
+  const { full } = getNormalizedCompany(company);
   if (full.includes(normQuery)) return true;
   const tokens = normQuery.split(/\s+/).filter(Boolean);
   return tokens.length > 1 && tokens.every((t) => full.includes(t));
@@ -64,38 +73,23 @@ export function searchTechCompanies(
   const scored: { item: TechCompany; score: number }[] = [];
 
   for (const item of items) {
-    const normName = normalizeTechQuery(
-      `${item.name} ${item.nameEn || ''} ${item.nameZh || ''}`
-    );
-    const normTagline = normalizeTechQuery(
-      `${item.tagline} ${item.taglineEn} ${item.taglineZh}`
-    );
-    const normCat = normalizeTechQuery(
-      `${item.category} ${item.categoryEn} ${item.categoryZh}`
-    );
-    const normSolutions = normalizeTechQuery(
-      `${item.solutions.join(' ')} ${item.solutionsEn.join(' ')} ${item.solutionsZh.join(' ')}`
-    );
-    const normMeta = normalizeTechQuery(
-      `${item.tags.join(' ')} ${item.techDomains.join(' ')} ${item.notableProductsOrClients.join(' ')} ${item.cities.join(' ')} ${item.parentGroup || ''} ${item.stockTicker || ''} ${item.slug}`
-    );
-    const full = `${normName} ${normTagline} ${normCat} ${normSolutions} ${normMeta}`;
+    const n = getNormalizedCompany(item);
 
     let score = 0;
-    if (normalizeTechQuery(item.name) === normQuery) score += 100;
-    else if (normName.startsWith(normQuery)) score += 65;
-    else if (normName.includes(normQuery)) score += 45;
+    if (n.exactName === normQuery) score += 100;
+    else if (n.name.startsWith(normQuery)) score += 65;
+    else if (n.name.includes(normQuery)) score += 45;
 
-    if (normMeta.includes(normQuery)) score += 30;
+    if (n.meta.includes(normQuery)) score += 30;
     if (
-      normCat.includes(normQuery) ||
-      normSolutions.includes(normQuery) ||
-      normTagline.includes(normQuery)
+      n.cat.includes(normQuery) ||
+      n.solutions.includes(normQuery) ||
+      n.tagline.includes(normQuery)
     ) {
       score += 20;
     }
 
-    if (score === 0 && tokens.length > 1 && tokens.every((t) => full.includes(t))) {
+    if (score === 0 && tokens.length > 1 && tokens.every((t) => n.full.includes(t))) {
       score += 18;
     }
 

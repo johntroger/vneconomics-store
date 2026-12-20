@@ -34,6 +34,9 @@ jobs:
       - name: 5. Build Vite SPA
         run: npm run build
 
+      - name: 5b. Verify trilingual data integrity
+        run: npm run test:trilingual
+
       - name: 6. Prepare Payload Info & Routing
         run: |
           cp public/.htaccess dist/.htaccess 2>/dev/null || true
@@ -54,4 +57,4 @@ jobs:
         env:
           PLESK_WEBHOOK: ${{ secrets.PLESK_GIT_WEBHOOK_URL }}
         run: |
-          curl -k -X POST "$PLESK_WEBHOOK" || echo "Webhook trigger completed"
+          curl --fail --silent --show-error --retry 2 --max-time 30 -X POST "$PLESK_WEBHOOK"

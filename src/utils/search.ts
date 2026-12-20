@@ -51,6 +51,46 @@ export function expandQueryWithSynonyms(normQuery: string): string[] {
   return Array.from(expanded);
 }
 
+interface NormalizedResourceFields {
+  lang: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  need: string;
+  req: string;
+  repo: string;
+  slug: string;
+  baseContent: string;
+}
+
+const normalizedResourceCache = new WeakMap<Resource, NormalizedResourceFields>();
+
+function getNormalizedResource(item: Resource, lang: ReturnType<typeof getLanguage>): NormalizedResourceFields {
+  const cached = normalizedResourceCache.get(item);
+  if (cached && cached.lang === lang) return cached;
+
+  const title = normalizeVietnamese(item.title);
+  const excerpt = normalizeVietnamese(item.excerpt);
+  const category = normalizeVietnamese(`${item.category} ${getCategoryLabel(item.category, lang)}`);
+  const need = normalizeVietnamese(`${item.need} ${getNeedLabel(item.need, lang)}`);
+  const req = normalizeVietnamese(item.requirements);
+  const repo = normalizeVietnamese(item.repo_id);
+  const slug = normalizeVietnamese(item.slug);
+  const entry: NormalizedResourceFields = {
+    lang,
+    title,
+    excerpt,
+    category,
+    need,
+    req,
+    repo,
+    slug,
+    baseContent: `${title} ${excerpt} ${category} ${need} ${req} ${repo} ${slug}`,
+  };
+  normalizedResourceCache.set(item, entry);
+  return entry;
+}
+
 /**
  * Score a single enriched resource against a search query.
  * Returns 0 if no match, or positive relevance score (> 0) if matched.
@@ -63,35 +103,29 @@ export function scoreEnrichedResource(enriched: EnrichedResource, query: string)
   const normQuery = normalizeVietnamese(query);
   if (!normQuery) return 1;
 
-  const normTitle = normalizeVietnamese(item.title);
-  const normExcerpt = normalizeVietnamese(item.excerpt);
-  const normCategory = normalizeVietnamese(`${item.category} ${getCategoryLabel(item.category, lang)}`);
-  const normNeed = normalizeVietnamese(`${item.need} ${getNeedLabel(item.need, lang)}`);
-  const normReq = normalizeVietnamese(item.requirements);
-  const normRepo = normalizeVietnamese(item.repo_id);
-  const normSlug = normalizeVietnamese(item.slug);
-  const normMeta = `${normTitle} ${normExcerpt} ${normCategory} ${normNeed} ${normReq} ${normRepo} ${normSlug} ${enriched.subTags.join(' ')} ${enriched.platforms.join(' ')} ${enriched.languages.join(' ')} ${enriched.topics.join(' ').replace(/-/g, ' ')} ${enriched.licenseShort.toLowerCase()}`;
+  const n = getNormalizedResource(item, lang);
+  const normMeta = `${n.baseContent} ${enriched.subTags.join(' ')} ${enriched.platforms.join(' ')} ${enriched.languages.join(' ')} ${enriched.topics.join(' ').replace(/-/g, ' ')} ${enriched.licenseShort.toLowerCase()}`;
 
   let score = 0;
 
-  if (normTitle === normQuery) {
+  if (n.title === normQuery) {
     score += 120;
-  } else if (normTitle.startsWith(normQuery)) {
+  } else if (n.title.startsWith(normQuery)) {
     score += 75;
-  } else if (normTitle.includes(normQuery)) {
+  } else if (n.title.includes(normQuery)) {
     score += 50;
   }
 
-  if (normSlug.includes(normQuery) || normRepo.includes(normQuery)) {
+  if (n.slug.includes(normQuery) || n.repo.includes(normQuery)) {
     score += 35;
   }
-  if (normCategory.includes(normQuery) || normNeed.includes(normQuery)) {
+  if (n.category.includes(normQuery) || n.need.includes(normQuery)) {
     score += 25;
   }
-  if (normExcerpt.includes(normQuery)) {
+  if (n.excerpt.includes(normQuery)) {
     score += 20;
   }
-  if (normReq.includes(normQuery)) {
+  if (n.req.includes(normQuery)) {
     score += 12;
   }
 
@@ -156,15 +190,8 @@ export function matchResource(item: Resource, query: string): boolean {
     return true;
   }
 
-  const normTitle = normalizeVietnamese(item.title);
-  const normExcerpt = normalizeVietnamese(item.excerpt);
-  const normCategory = normalizeVietnamese(`${item.category} ${locCat}`);
-  const normNeed = normalizeVietnamese(`${item.need} ${locNeed}`);
-  const normRequirements = normalizeVietnamese(item.requirements);
-  const normRepo = normalizeVietnamese(item.repo_id);
-  const normSlug = normalizeVietnamese(item.slug);
-
-  const fullNormalizedContent = `${normTitle} ${normExcerpt} ${normCategory} ${normNeed} ${normRequirements} ${normRepo} ${normSlug}`;
+  const n = getNormalizedResource(item, lang);
+  const fullNormalizedContent = n.baseContent;
 
   if (fullNormalizedContent.includes(normQuery)) {
     return true;
@@ -192,32 +219,28 @@ export function searchResources(items: Resource[], query: string, limit = 8): Re
   const scored: { item: Resource; score: number }[] = [];
 
   for (const item of items) {
-    const normTitle = normalizeVietnamese(item.title);
-    const normExcerpt = normalizeVietnamese(item.excerpt);
-    const normCategory = normalizeVietnamese(`${item.category} ${getCategoryLabel(item.category, lang)}`);
-    const normNeed = normalizeVietnamese(`${item.need} ${getNeedLabel(item.need, lang)}`);
-    const normRepo = normalizeVietnamese(item.repo_id);
-    const fullNormalizedContent = `${normTitle} ${normExcerpt} ${normCategory} ${normNeed} ${normRepo} ${item.slug}`;
+    const n = getNormalizedResource(item, lang);
+    const fullNormalizedContent = n.baseContent;
 
     let score = 0;
 
-    if (normTitle === normQuery) {
+    if (n.title === normQuery) {
       score += 100;
-    } else if (normTitle.startsWith(normQuery)) {
+    } else if (n.title.startsWith(normQuery)) {
       score += 60;
-    } else if (normTitle.includes(normQuery)) {
+    } else if (n.title.includes(normQuery)) {
       score += 40;
     }
 
-    if (normRepo.includes(normQuery) || item.slug.includes(normQuery)) {
+    if (n.repo.includes(normQuery) || n.slug.includes(normQuery)) {
       score += 30;
     }
 
-    if (normCategory.includes(normQuery) || normNeed.includes(normQuery)) {
+    if (n.category.includes(normQuery) || n.need.includes(normQuery)) {
       score += 25;
     }
 
-    if (normExcerpt.includes(normQuery)) {
+    if (n.excerpt.includes(normQuery)) {
       score += 15;
     }
 

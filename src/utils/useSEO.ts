@@ -20,6 +20,7 @@ export interface SEOProps {
   publishedTime?: string;
   modifiedTime?: string;
   jsonLdSchemas?: Record<string, any>[];
+  noindex?: boolean;
 }
 
 function upsertHreflang(hreflang: string, href: string): void {
@@ -59,6 +60,7 @@ export function useSEO({
   publishedTime,
   modifiedTime,
   jsonLdSchemas = [],
+  noindex = false,
 }: SEOProps) {
   useEffect(() => {
     const activeLang = getLanguage();
@@ -126,6 +128,14 @@ export function useSEO({
     setMetaTag('name', 'twitter:description', description);
     setMetaTag('name', 'twitter:image', ogImage);
 
+    // 6b. Robots meta (noindex for 404 or private pages)
+    if (noindex) {
+      setMetaTag('name', 'robots', 'noindex, follow');
+    } else {
+      const existingRobots = document.querySelector('meta[name="robots"]');
+      if (existingRobots) existingRobots.remove();
+    }
+
     // 7. Dynamic JSON-LD Structured Data
     const injectedScriptIds: string[] = [];
     document.querySelectorAll('script[data-dynamic-seo="true"]').forEach((el) => el.remove());
@@ -146,5 +156,5 @@ export function useSEO({
         if (el) el.remove();
       });
     };
-  }, [title, description, canonicalUrl, ogImage, ogType, publishedTime, modifiedTime, keywords, jsonLdSchemas]);
+  }, [title, description, canonicalUrl, ogImage, ogType, publishedTime, modifiedTime, keywords, jsonLdSchemas, noindex]);
 }

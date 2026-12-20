@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   collection,
   query,
   where,
-  onSnapshot,
+  limit,
+  getDocs,
   addDoc,
   serverTimestamp,
   Timestamp,
@@ -41,61 +42,53 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  useEffect(() => {
+  const fetchReviews = useCallback(async () => {
     setLoading(true);
     setErrorMessage(null);
-
     try {
       const reviewsRef = collection(db, 'reviews');
-      const q = query(reviewsRef, where('productSlug', '==', productSlug));
+      const q = query(reviewsRef, where('productSlug', '==', productSlug), limit(50));
+      const snapshot = await getDocs(q);
+      const items: Review[] = [];
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+        items.push({
+          id: doc.id,
+          productSlug: data.productSlug,
+          userId: data.userId,
+          userName: data.userName || tx({ vi: 'Người dùng ẩn danh', en: 'Anonymous User', zh: '匿名用户' }),
+          userAvatar: data.userAvatar || '',
+          rating: data.rating || 5,
+          comment: data.comment || '',
+          createdAt: data.createdAt || null,
+        });
+      });
 
-      const unsubscribe = onSnapshot(
-        q,
-        (snapshot) => {
-          const items: Review[] = [];
-          snapshot.forEach((doc) => {
-            const data = doc.data();
-            items.push({
-              id: doc.id,
-              productSlug: data.productSlug,
-              userId: data.userId,
-              userName: data.userName || tx({ vi: 'Người dùng ẩn danh', en: 'Anonymous User', zh: '匿名用户' }),
-              userAvatar: data.userAvatar || '',
-              rating: data.rating || 5,
-              comment: data.comment || '',
-              createdAt: data.createdAt || null,
-            });
-          });
+      items.sort((a, b) => {
+        const tA = a.createdAt?.toMillis
+          ? a.createdAt.toMillis()
+          : (a.createdAt as any)?.seconds
+          ? (a.createdAt as any).seconds * 1000
+          : 0;
+        const tB = b.createdAt?.toMillis
+          ? b.createdAt.toMillis()
+          : (b.createdAt as any)?.seconds
+          ? (b.createdAt as any).seconds * 1000
+          : 0;
+        return tB - tA;
+      });
 
-          items.sort((a, b) => {
-            const tA = a.createdAt?.toMillis
-              ? a.createdAt.toMillis()
-              : (a.createdAt as any)?.seconds
-              ? (a.createdAt as any).seconds * 1000
-              : 0;
-            const tB = b.createdAt?.toMillis
-              ? b.createdAt.toMillis()
-              : (b.createdAt as any)?.seconds
-              ? (b.createdAt as any).seconds * 1000
-              : 0;
-            return tB - tA;
-          });
-
-          setReviews(items);
-          setLoading(false);
-        },
-        (error) => {
-          console.warn('Firestore reviews fetch notice:', error.message);
-          setLoading(false);
-        }
-      );
-
-      return () => unsubscribe();
-    } catch (err: any) {
-      console.warn('Firestore setup error:', err);
+      setReviews(items);
+    } catch (error: any) {
+      console.warn('Firestore reviews fetch notice:', error?.message || error);
+    } finally {
       setLoading(false);
     }
   }, [productSlug, lang]);
+
+  useEffect(() => {
+    fetchReviews();
+  }, [fetchReviews]);
 
   const averageRating = useMemo(() => {
     if (reviews.length === 0) return 5.0;
@@ -125,6 +118,17 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
       return;
     }
 
+    if (commentText.trim().length > 2000) {
+      setErrorMessage(
+        tx({
+          vi: 'Nội dung đánh giá tối đa 2.000 ký tự.',
+          en: 'Review comment must be 2,000 characters or fewer.',
+          zh: '评价内容最多 2,000 个字符。',
+        })
+      );
+      return;
+    }
+
     setSubmitting(true);
     try {
       await addDoc(collection(db, 'reviews'), {
@@ -141,6 +145,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
       setCommentText('');
       setSubmitSuccess(true);
       setTimeout(() => setSubmitSuccess(false), 5000);
+      await fetchReviews();
     } catch (error: any) {
       console.error('Error adding review:', error);
       if (error.code === 'permission-denied' || error.message?.includes('permission')) {
@@ -259,6 +264,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
           <div className="mb-3">
             <textarea
               rows={3}
+              maxLength={2000}
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               placeholder={tx({

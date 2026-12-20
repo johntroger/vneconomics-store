@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-ro
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { Search, X, Star, BookOpen, Building2 } from 'lucide-react';
 import { resources } from './data/resources';
 import { guides } from './data/guides';
@@ -83,25 +85,28 @@ function ScrollToTop() {
   return null;
 }
 
-// Global Quick Search Dialog (Ctrl+K)
+// Global Quick Search Dialog (Ctrl+K) — chỉ mount nội dung khi đang mở
 function QuickSearchDialog({
-  isOpen,
   onClose,
 }: {
-  isOpen: boolean;
   onClose: () => void;
 }) {
   const [query, setQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [loadedCompanies, setLoadedCompanies] = useState<TechCompany[]>([]);
   const navigate = useNavigate();
   const { lang, t, dataRev } = useTranslation();
 
   useEffect(() => {
-    if (!isOpen || loadedCompanies.length > 0) return;
+    const timer = window.setTimeout(() => setDebouncedQuery(query), 120);
+    return () => window.clearTimeout(timer);
+  }, [query]);
+
+  useEffect(() => {
     import('./data/techCompanies')
       .then((mod) => setLoadedCompanies(mod.techCompanies))
       .catch(() => undefined);
-  }, [isOpen, loadedCompanies.length]);
+  }, []);
 
   const localizedResources = useMemo(
     () => getLocalizedResources(resources, lang),
@@ -114,34 +119,39 @@ function QuickSearchDialog({
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        onClose();
-      }
-      if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape') {
         onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [onClose]);
 
-  if (!isOpen) return null;
-
-  const filtered = query.trim() ? searchResources(localizedResources, query, 8) : [];
-  const filteredGuides = query.trim()
-    ? localizedGuides
-        .filter((g) =>
-          `${g.title} ${g.excerpt} ${(g.tools || []).join(' ')}`
-            .toLowerCase()
-            .includes(query.trim().toLowerCase())
-        )
-        .slice(0, 3)
-    : [];
-  const filteredCompanies =
-    query.trim() && loadedCompanies.length > 0
-      ? searchTechCompanies(loadedCompanies, query, 4)
-      : [];
+  const trimmed = debouncedQuery.trim();
+  const filtered = useMemo(
+    () => (trimmed ? searchResources(localizedResources, trimmed, 8) : []),
+    [localizedResources, trimmed]
+  );
+  const filteredGuides = useMemo(
+    () =>
+      trimmed
+        ? localizedGuides
+            .filter((g) =>
+              `${g.title} ${g.excerpt} ${(g.tools || []).join(' ')}`
+                .toLowerCase()
+                .includes(trimmed.toLowerCase())
+            )
+            .slice(0, 3)
+        : [],
+    [localizedGuides, trimmed]
+  );
+  const filteredCompanies = useMemo(
+    () =>
+      trimmed && loadedCompanies.length > 0
+        ? searchTechCompanies(loadedCompanies, trimmed, 4)
+        : [],
+    [loadedCompanies, trimmed]
+  );
 
   return (
     <div
@@ -278,6 +288,17 @@ function QuickSearchDialog({
 export function App() {
   const [searchOpen, setSearchOpen] = useState(false);
 
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
+
   return (
     <LanguageProvider>
       <BrowserRouter basename={getRouterBasename()}>
@@ -286,44 +307,45 @@ export function App() {
           <div className="flex flex-col min-h-screen">
             <Navbar onOpenSearch={() => setSearchOpen(true)} />
             <main className="flex-grow">
-              <Suspense fallback={<PageFallback />}>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/tai-nguyen" element={<CatalogPage />} />
+              <ErrorBoundary>
+                <Suspense fallback={<PageFallback />}>
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/tai-nguyen" element={<CatalogPage />} />
 
-                  {/* Mỗi category có URL riêng */}
-                  <Route path="/danh-muc/:slug" element={<CategoryPage />} />
+                    {/* Mỗi category có URL riêng */}
+                    <Route path="/danh-muc/:slug" element={<CategoryPage />} />
 
-                  {/* Mỗi lĩnh vực / ngành nghề có URL riêng chuẩn SEO */}
-                  <Route path="/linh-vuc/:slug" element={<DomainPage />} />
+                    {/* Mỗi lĩnh vực / ngành nghề có URL riêng chuẩn SEO */}
+                    <Route path="/linh-vuc/:slug" element={<DomainPage />} />
 
-                  {/* Mỗi sản phẩm / bài viết có URL riêng */}
-                  <Route path="/san-pham/:slug" element={<ProductDetailPage />} />
-                  <Route path="/tai-nguyen/:slug" element={<ProductDetailPage />} />
+                    {/* Mỗi sản phẩm / bài viết có URL riêng */}
+                    <Route path="/san-pham/:slug" element={<ProductDetailPage />} />
+                    <Route path="/tai-nguyen/:slug" element={<ProductDetailPage />} />
 
-                  {/* Mỗi cẩm nang có URL riêng */}
-                  <Route path="/huong-dan" element={<GuidesPage />} />
-                  <Route path="/huong-dan/:slug" element={<GuideDetailPage />} />
+                    {/* Mỗi cẩm nang có URL riêng */}
+                    <Route path="/huong-dan" element={<GuidesPage />} />
+                    <Route path="/huong-dan/:slug" element={<GuideDetailPage />} />
 
-                  {/* Tiêu chí tuyển chọn */}
-                  <Route path="/tieu-chi" element={<CriteriaPage />} />
+                    {/* Tiêu chí tuyển chọn */}
+                    <Route path="/tieu-chi" element={<CriteriaPage />} />
 
-                  {/* Sàn Công Ty Công Nghệ Việt Nam */}
-                  <Route path="/san-cong-ty" element={<TechCompanyCatalogPage />} />
-                  <Route path="/san-cong-ty/:slug" element={<TechCompanyDetailPage />} />
+                    {/* Sàn Công Ty Công Nghệ Việt Nam */}
+                    <Route path="/san-cong-ty" element={<TechCompanyCatalogPage />} />
+                    <Route path="/san-cong-ty/:slug" element={<TechCompanyDetailPage />} />
 
-                  {/* Admin / Founder */}
-                  <Route path="/founder" element={<FounderPage />} />
+                    {/* Admin / Founder */}
+                    <Route path="/founder" element={<FounderPage />} />
 
-                  <Route path="*" element={<HomePage />} />
-                </Routes>
-              </Suspense>
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </Suspense>
+              </ErrorBoundary>
             </main>
             <Footer />
-            <QuickSearchDialog
-              isOpen={searchOpen}
-              onClose={() => setSearchOpen(false)}
-            />
+            {searchOpen && (
+              <QuickSearchDialog onClose={() => setSearchOpen(false)} />
+            )}
           </div>
         </AuthProvider>
       </BrowserRouter>

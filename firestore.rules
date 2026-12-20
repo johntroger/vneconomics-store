@@ -1,0 +1,129 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Firebase Project: vibelab-store
+//
+// Collection: reviews
+// Document ID: auto-generated (via addDoc)
+// Access Pattern: Public read (queried by productSlug == ...);
+//                 authenticated create; owner-only update/delete.
+// Fields:
+//   - productSlug:  string (required, immutable, 1..200 chars) - Product slug identifier
+//   - productTitle: string (required, 1..300 chars) - Product display title snapshot
+//   - userId:       string (required, immutable, must equal request.auth.uid, 1..128 chars) - Author UID
+//   - userName:     string (required, 1..120 chars) - Author display name snapshot
+//   - userAvatar:   string (required, 0..500 chars, empty or http(s) URL) - Author avatar URL
+//   - rating:       int (required, 1..5) - Star rating
+//   - comment:      string (required, non-blank, 1..2000 chars) - Review text
+//   - createdAt:    timestamp (required, immutable, must equal request.time on create) - Creation time
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the existing document via userId field
+    function isDocOwner() {
+      return isAuthenticated() && resource.data.userId == request.auth.uid;
+    }
+
+    // Validate required fields exist on the resulting document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate the resulting document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string type and length bounds on a map field
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // Validate URL format (must start with https:// or http://)
+    function isValidUrl(url) {
+      return url is string &&
+        (url.matches('^https://.*') || url.matches('^http://.*'));
+    }
+
+    // Validate empty string or http(s) URL with max length
+    function isValidAvatarUrl(url, maxLen) {
+      return url is string &&
+        url.size() <= maxLen &&
+        (url.size() == 0 || isValidUrl(url));
+    }
+
+    // Ensure specified immutable fields are unchanged on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidReview(data) {
+      let allowedFields = [
+        'productSlug',
+        'productTitle',
+        'userId',
+        'userName',
+        'userAvatar',
+        'rating',
+        'comment',
+        'createdAt'
+      ];
+      return hasRequiredFields(allowedFields) &&
+        hasOnlyAllowedFields(allowedFields) &&
+        isValidString(data.productSlug, 1, 200) &&
+        isValidString(data.productTitle, 1, 300) &&
+        isValidString(data.userId, 1, 128) &&
+        isValidString(data.userName, 1, 120) &&
+        isValidAvatarUrl(data.userAvatar, 500) &&
+        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        data.comment is string &&
+        data.comment.trim().size() >= 1 &&
+        data.comment.size() <= 2000 &&
+        data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public product reviews (no PII stored; denormalized display name & avatar only)
+    match /reviews/{reviewId} {
+      allow read: if true;
+
+      allow create: if isAuthenticated() &&
+        isValidReview(request.resource.data) &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.createdAt == request.time;
+
+      allow update: if isDocOwner() &&
+        isValidReview(request.resource.data) &&
+        areImmutableFieldsUnchanged(['userId', 'productSlug', 'createdAt']);
+
+      allow delete: if isDocOwner();
+    }
+
+    // Default deny all other collections and paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
