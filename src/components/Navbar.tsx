@@ -558,7 +558,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch: _onOpenSearch }) =
 
             <Link
               to="/tai-nguyen"
-              className="relative p-2 sm:p-2.5 hover:bg-slate-100 rounded-xl transition-colors border border-slate-200/80 bg-white"
+              className="relative hidden sm:block p-2 sm:p-2.5 hover:bg-slate-100 rounded-xl transition-colors border border-slate-200/80 bg-white"
               title={t('nav.catalogTooltip')}
             >
               <ShoppingCart className="w-5 h-5 text-ink-700" />
