@@ -611,11 +611,12 @@ export const HomePage: React.FC = () => {
     ],
   });
 
+  // Mỗi số liệu là một lối vào: bấm để mở đúng danh sách tương ứng
   const stats = [
-    { value: total, label: tx({ vi: 'công cụ có bài tóm tắt', en: 'curated tools with briefs', zh: '款带摘要的工具' }) },
-    { value: String(categories.length), label: tx({ vi: 'chuyên mục theo nhu cầu', en: 'task-based categories', zh: '个任务需求分类' }) },
-    { value: formatNumberLocalized(data.active6m, lang), label: tx({ vi: 'cập nhật mã trong 6 tháng', en: 'updated in past 6 months', zh: '近 6 个月代码活跃' }) },
-    { value: String(guides.length), label: tx({ vi: 'hướng dẫn thực hành', en: 'hands-on practice guides', zh: '份实战指南' }) },
+    { value: total, label: tx({ vi: 'công cụ có bài tóm tắt', en: 'curated tools with briefs', zh: '款带摘要的工具' }), to: '/tai-nguyen' },
+    { value: formatNumberLocalized(data.active6m, lang), label: tx({ vi: 'cập nhật mã trong 6 tháng', en: 'updated in past 6 months', zh: '近 6 个月代码活跃' }), to: '/tai-nguyen?act=6m&sort=updated' },
+    { value: formatNumberLocalized(TECH_COMPANY_COUNT, lang), label: tx({ vi: 'công ty công nghệ Việt Nam', en: 'Vietnamese tech companies', zh: '家越南科技企业' }), to: '/san-cong-ty' },
+    { value: String(guides.length), label: tx({ vi: 'hướng dẫn thực hành', en: 'hands-on practice guides', zh: '份实战指南' }), to: '/huong-dan' },
   ];
 
   return (
@@ -677,9 +678,9 @@ export const HomePage: React.FC = () => {
                 }}
                 onKeyDown={onKeyDown}
                 placeholder={tx({
-                  vi: 'Bạn cần làm gì? Ví dụ: đọc PDF, ghi chú...',
-                  en: 'What do you need to do? e.g., parse PDF, notes, local AI...',
-                  zh: '您想完成什么任务？例如：解析 PDF、笔记、本地 AI...',
+                  vi: 'Bạn cần làm gì? VD: đọc PDF...',
+                  en: 'What do you need? e.g. parse PDF...',
+                  zh: '您想做什么？例如：解析 PDF...',
                 })}
                 className="w-full pl-12 pr-28 sm:pr-32 py-3.5 sm:py-4 rounded-2xl bg-white text-ink-900 text-sm sm:text-base placeholder:text-ink-400 shadow-xl focus:outline-none focus:ring-4 focus:ring-brand-500/40"
               />
@@ -746,15 +747,22 @@ export const HomePage: React.FC = () => {
             ))}
           </div>
 
-          <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
+          <ul className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
             {stats.map((s) => (
-              <div key={s.label} className="rounded-xl bg-white/5 border border-white/10 px-4 py-3">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="text-xl sm:text-2xl font-extrabold text-white">{s.value}</dd>
-                <dd className="text-[11px] sm:text-xs text-slate-400 mt-0.5">{s.label}</dd>
-              </div>
+              <li key={s.to}>
+                <Link
+                  to={s.to}
+                  className="group block h-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 hover:bg-white/10 hover:border-white/25 transition-colors"
+                >
+                  <span className="block text-xl sm:text-2xl font-extrabold text-white">{s.value}</span>
+                  <span className="flex items-center justify-center gap-1 text-[11px] sm:text-xs text-slate-400 group-hover:text-slate-200 mt-0.5">
+                    {s.label}
+                    <ChevronRight className="w-3 h-3 opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </section>
 
@@ -823,7 +831,7 @@ export const HomePage: React.FC = () => {
             <div
               role="tablist"
               aria-label={tx({ vi: 'Cách sắp xếp công cụ', en: 'Sort tools by', zh: '工具排序方式' })}
-              className="flex gap-1.5 overflow-x-auto -mx-1 px-1 pb-1"
+              className="grid grid-cols-2 sm:flex gap-1.5"
             >
               {tabs.map((tItem) => (
                 <button
@@ -833,7 +841,7 @@ export const HomePage: React.FC = () => {
                   aria-selected={tab === tItem.key}
                   aria-controls="home-showcase-panel"
                   onClick={() => setTab(tItem.key)}
-                  className={`whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
+                  className={`sm:whitespace-nowrap px-3 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
                     tab === tItem.key
                       ? 'bg-ink-900 text-white border-ink-900'
                       : 'bg-white text-ink-600 border-slate-200 hover:border-slate-300 hover:text-ink-900'

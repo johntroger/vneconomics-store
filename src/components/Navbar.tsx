@@ -346,7 +346,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
           </Link>
 
           {/* Desktop Search Box with Instant Autocomplete Dropdown */}
-          <div ref={searchContainerRef} className="flex-1 max-w-2xl hidden sm:block relative">
+          <div ref={searchContainerRef} className="flex-1 min-w-0 max-w-2xl hidden sm:block relative">
             <form onSubmit={handleSearchSubmit} className="relative">
               <div className="flex items-center bg-white border-2 border-brand-600 rounded-xl overflow-hidden shadow-2xs focus-within:border-brand-700 transition-colors">
                 <input
