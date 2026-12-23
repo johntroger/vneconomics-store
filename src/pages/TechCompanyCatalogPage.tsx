@@ -31,6 +31,7 @@ import {
   techCompanyCategories,
   getTechCompanyDisplayName,
 } from '../data/techCompanies';
+import { KEEP_SCROLL_STATE } from '../components/ScrollManager';
 import { resources } from '../data/resources';
 import { guides } from '../data/guides';
 import { useSEO } from '../utils/useSEO';
@@ -223,7 +224,7 @@ export const TechCompanyCatalogPage: React.FC = () => {
           if (!keepPage) next.delete('page');
           return next;
         },
-        { replace: true }
+        { replace: true, state: KEEP_SCROLL_STATE }
       );
     },
     [setSearchParams]
@@ -270,7 +271,7 @@ export const TechCompanyCatalogPage: React.FC = () => {
 
   const handleClearFilters = () => {
     setSearchInput('');
-    setSearchParams(sortBy === 'featured' ? {} : { sort: sortBy }, { replace: true });
+    setSearchParams(sortBy === 'featured' ? {} : { sort: sortBy }, { replace: true, state: KEEP_SCROLL_STATE });
   };
 
   const searchMap = useMemo(() => {
@@ -880,7 +881,7 @@ export const TechCompanyCatalogPage: React.FC = () => {
           </aside>
 
           {/* Right Results Area */}
-          <div className="flex-1 min-w-0 w-full space-y-4">
+          <div className="flex-1 min-w-0 [overflow-anchor:none] w-full space-y-4">
             {/* Sort & Mobile Filter Toolbar */}
             <div className="bg-white border border-slate-200/90 rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
               <div className="flex items-center gap-2.5">

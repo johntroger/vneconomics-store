@@ -10,6 +10,11 @@ on:
 permissions:
   contents: write
 
+# Mỗi lần chỉ một lượt phát hành chạy, để bản cũ không ghi đè bản mới khi merge sát nhau
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     name: Build & Sync to Plesk

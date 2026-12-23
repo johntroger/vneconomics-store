@@ -329,7 +329,7 @@ export const CategoryPage: React.FC = () => {
             </div>
           )}
 
-          <main className="flex-1 min-w-0 w-full space-y-4">
+          <main className="flex-1 min-w-0 [overflow-anchor:none] w-full space-y-4">
             {category.name === 'Marketing, CRM và chăm sóc khách hàng' && (
               <UseCaseChips
                 selected={state.useCases}

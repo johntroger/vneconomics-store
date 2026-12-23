@@ -23,3 +23,5 @@ jobs:
         run: npm run typecheck
       - name: Production build
         run: npm run build
+      - name: Trilingual data integrity
+        run: npm run test:trilingual
