@@ -1,0 +1,21 @@
+name: Firestore rules
+on:
+  pull_request:
+    paths:
+      - firestore.rules
+      - tests/firestore-rules.test.mjs
+      - .github/workflows/firestore-rules.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test rules on the Firestore emulator
+        run: npm run test:rules

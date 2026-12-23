@@ -1,0 +1,46 @@
+name: Refresh GitHub repo facts (weekly)
+# Lấy lại số sao, ngày cập nhật, giấy phép... của các công cụ, ghi vào nhánh data/repo-facts rồi phát hành lại web.
+# Không ghi vào main (main chỉ nhận PR); deploy-plesk.yml tự ghép số liệu mới lúc dựng web.
+on:
+  schedule:
+    - cron: '0 20 * * 0' # 3 giờ sáng thứ Hai, giờ Việt Nam
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: refresh-repo-facts
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Fetch facts from GitHub
+        run: |
+          cp src/data/repoFacts.json "$RUNNER_TEMP/committed.json"
+          npm run refresh:repos
+          cp src/data/repoFacts.json "$RUNNER_TEMP/repoFacts.json"
+          cp "$RUNNER_TEMP/committed.json" src/data/repoFacts.json
+          node scripts/merge-repo-facts.mjs "$RUNNER_TEMP/repoFacts.json" --check
+      - name: Save to data/repo-facts
+        run: |
+          mkdir "$RUNNER_TEMP/data" && cd "$RUNNER_TEMP/data"
+          cp ../repoFacts.json .
+          git init -q -b data/repo-facts
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add repoFacts.json
+          git commit -q -m "data: số liệu GitHub $(date -u +%F)"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data/repo-facts
+      - name: Redeploy website with new facts
+        run: gh workflow run deploy-plesk.yml --ref main

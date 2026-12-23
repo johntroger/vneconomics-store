@@ -4,8 +4,12 @@ import {
   query,
   where,
   limit,
+  getDoc,
   getDocs,
-  addDoc,
+  doc,
+  setDoc,
+  updateDoc,
+  writeBatch,
   serverTimestamp,
   Timestamp,
 } from 'firebase/firestore';
@@ -30,6 +34,52 @@ interface ReviewSectionProps {
   productTitle: string;
 }
 
+// Các giới hạn dưới đây phải khớp với firestore.rules (luật ở máy chủ mới là lớp chặn thật).
+const MIN_COMMENT = 5;
+const MAX_COMMENT = 2000;
+const MAX_REVIEWS_PER_DAY = 10;
+const WAIT_MS = 60_000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const LINK_PATTERN = /https?:\/\/|www\.|t\.me\/|zalo\.me\/|bit\.ly\//i;
+const AVATAR_PATTERN = /^https:\/\/[a-z0-9-]+\.googleusercontent\.com\//;
+
+const isPermissionDenied = (error: any) => error?.code === 'permission-denied';
+
+/**
+ * Lưu đánh giá mới. Trả về 'wait' nếu vừa gửi đánh giá khác chưa đủ 60 giây, 'daily' nếu đã đủ số lượng trong ngày.
+ * Đánh giá và bộ đếm reviewLimits/<uid> được ghi cùng lúc, đúng như firestore.rules yêu cầu.
+ */
+async function createReview(uid: string, slug: string, data: Record<string, unknown>): Promise<'ok' | 'wait' | 'daily'> {
+  const reviewId = `${uid}_${slug}`;
+  const reviewRef = doc(db, 'reviews', reviewId);
+  const limitRef = doc(db, 'reviewLimits', uid);
+  let limitData: any;
+  try {
+    limitData = (await getDoc(limitRef)).data();
+  } catch (error) {
+    if (!isPermissionDenied(error)) throw error;
+    // Firebase Console còn dùng bộ luật cũ (chưa có reviewLimits): vẫn mỗi người một đánh giá, chưa có giới hạn thời gian.
+    await setDoc(reviewRef, data);
+    return 'ok';
+  }
+
+  const now = Date.now();
+  const sameDay = limitData && now - limitData.dayStart.toMillis() <= DAY_MS;
+  if (limitData && now - limitData.lastAt.toMillis() <= WAIT_MS) return 'wait';
+  if (sameDay && limitData.dayCount >= MAX_REVIEWS_PER_DAY) return 'daily';
+
+  const batch = writeBatch(db);
+  batch.set(reviewRef, data);
+  batch.set(limitRef, {
+    lastAt: serverTimestamp(),
+    lastId: reviewId,
+    dayStart: sameDay ? limitData.dayStart : serverTimestamp(),
+    dayCount: sameDay ? limitData.dayCount + 1 : 1,
+  });
+  await batch.commit();
+  return 'ok';
+}
+
 export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, productTitle }) => {
   const { user, signInWithGoogle } = useAuth();
   const { lang, tx } = useTranslation();
@@ -41,6 +91,29 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const [ownReviewId, setOwnReviewId] = useState<string | null>(null);
+
+  // Đã đánh giá trang này rồi thì điền sẵn nội dung cũ để sửa, thay vì tạo thêm đánh giá thứ hai.
+  useEffect(() => {
+    setOwnReviewId(null);
+    if (!user) return;
+    let cancelled = false;
+    getDocs(
+      query(collection(db, 'reviews'), where('productSlug', '==', productSlug), where('userId', '==', user.uid), limit(1))
+    )
+      .then((snapshot) => {
+        const own = snapshot.docs[0];
+        if (cancelled || !own) return;
+        setOwnReviewId(own.id);
+        setSelectedRating(own.data().rating || 5);
+        setCommentText((current) => current || own.data().comment || '');
+      })
+      .catch((error) => console.warn('Không đọc được đánh giá của bạn:', error));
+    return () => {
+      cancelled = true;
+    };
+  }, [user, productSlug]);
 
   const fetchReviews = useCallback(async () => {
     setLoading(true);
@@ -113,17 +186,23 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
       return;
     }
 
-    if (!commentText.trim()) {
-      alert(tx({ vi: 'Vui lòng nhập nội dung đánh giá của bạn.', en: 'Please enter your review comment.', zh: '请输入您的评价内容。' }));
-      return;
-    }
-
-    if (commentText.trim().length > 2000) {
+    const comment = commentText.trim();
+    if (comment.length < MIN_COMMENT || comment.length > MAX_COMMENT) {
       setErrorMessage(
         tx({
-          vi: 'Nội dung đánh giá tối đa 2.000 ký tự.',
-          en: 'Review comment must be 2,000 characters or fewer.',
-          zh: '评价内容最多 2,000 个字符。',
+          vi: 'Nội dung đánh giá cần từ 5 đến 2.000 ký tự.',
+          en: 'Reviews must be between 5 and 2,000 characters.',
+          zh: '评价内容需为 5 至 2,000 个字符。',
+        })
+      );
+      return;
+    }
+    if (LINK_PATTERN.test(comment)) {
+      setErrorMessage(
+        tx({
+          vi: 'Để tránh quảng cáo, đánh giá không được chứa liên kết. Bạn bỏ liên kết rồi gửi lại nhé.',
+          en: 'To prevent spam, reviews cannot contain links. Please remove the link and try again.',
+          zh: '为防止垃圾广告，评价中不能包含链接。请删除链接后重新提交。',
         })
       );
       return;
@@ -131,40 +210,62 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
 
     setSubmitting(true);
     try {
-      await addDoc(collection(db, 'reviews'), {
-        productSlug,
-        productTitle,
-        userId: user.uid,
-        userName: user.displayName || user.email?.split('@')[0] || tx({ vi: 'Người dùng Google', en: 'Google User', zh: 'Google 用户' }),
-        userAvatar: user.photoURL || '',
-        rating: selectedRating,
-        comment: commentText.trim(),
-        createdAt: serverTimestamp(),
-      });
+      if (ownReviewId) {
+        await updateDoc(doc(db, 'reviews', ownReviewId), { rating: selectedRating, comment });
+      } else {
+        // Không lấy phần đầu email làm tên hiển thị vì đánh giá là công khai
+        const name = (user.displayName || '').trim().slice(0, 120);
+        const avatar = user.photoURL || '';
+        const result = await createReview(user.uid, productSlug, {
+          productSlug,
+          productTitle: productTitle.slice(0, 300),
+          userId: user.uid,
+          userName:
+            name && !LINK_PATTERN.test(name)
+              ? name
+              : tx({ vi: 'Người dùng Google', en: 'Google User', zh: 'Google 用户' }),
+          userAvatar: AVATAR_PATTERN.test(avatar) && avatar.length <= 500 ? avatar : '',
+          rating: selectedRating,
+          comment,
+          createdAt: serverTimestamp(),
+        });
+        if (result !== 'ok') {
+          setErrorMessage(
+            result === 'wait'
+              ? tx({
+                  vi: 'Bạn vừa gửi một đánh giá khác. Vui lòng chờ khoảng 1 phút rồi gửi tiếp.',
+                  en: 'You just posted another review. Please wait about a minute before posting again.',
+                  zh: '您刚刚提交过另一条评价，请等待约 1 分钟后再提交。',
+                })
+              : tx({
+                  vi: 'Bạn đã gửi đủ 10 đánh giá trong 24 giờ. Vui lòng quay lại vào ngày mai.',
+                  en: 'You have reached the limit of 10 reviews in 24 hours. Please come back tomorrow.',
+                  zh: '您在 24 小时内已提交 10 条评价，请明天再来。',
+                })
+          );
+          return;
+        }
+        setOwnReviewId(`${user.uid}_${productSlug}`);
+      }
 
-      setCommentText('');
       setSubmitSuccess(true);
       setTimeout(() => setSubmitSuccess(false), 5000);
       await fetchReviews();
     } catch (error: any) {
-      console.error('Error adding review:', error);
-      if (error.code === 'permission-denied' || error.message?.includes('permission')) {
-        setErrorMessage(
-          tx({
-            vi: 'Quyền truy cập Firestore chưa được bật: Vui lòng vào Firebase Console > Firestore Database > Rules và bật quyền tạo đánh giá cho người dùng đã đăng nhập.',
-            en: 'Firestore write permission is not enabled yet. Please check Firebase Console > Firestore Database > Rules.',
-            zh: 'Firestore 写入权限尚未开启：请前往 Firebase Console > Firestore Database > Rules 配置授权规则。',
-          })
-        );
-      } else {
-        setErrorMessage(
-          tx({
-            vi: `Lỗi gửi đánh giá (${error.code || 'error'}): ${error.message}`,
-            en: `Failed to submit review (${error.code || 'error'}): ${error.message}`,
-            zh: `提交评价失败 (${error.code || 'error'}): ${error.message}`,
-          })
-        );
-      }
+      console.error('Error saving review:', error);
+      setErrorMessage(
+        isPermissionDenied(error)
+          ? tx({
+              vi: 'Đánh giá chưa được chấp nhận. Vui lòng đăng nhập lại bằng Google, chờ một phút rồi thử lại.',
+              en: 'Your review was not accepted. Please sign in with Google again, wait a minute, and retry.',
+              zh: '评价未被接受。请重新使用 Google 登录，稍等一分钟后重试。',
+            })
+          : tx({
+              vi: 'Không gửi được đánh giá, có thể do kết nối mạng. Vui lòng thử lại.',
+              en: 'Could not submit your review, possibly due to a network issue. Please try again.',
+              zh: '评价提交失败，可能是网络问题，请重试。',
+            })
+      );
     } finally {
       setSubmitting(false);
     }
@@ -229,7 +330,11 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
 
       <div className="my-8 p-5 sm:p-6 bg-slate-50/70 border border-slate-200/80 rounded-xl">
         <h3 className="text-sm font-bold text-ink-900 mb-3 flex items-center gap-2">
-          <span>{tx({ vi: 'Gửi đánh giá của bạn', en: 'Write a review', zh: '提交您的评价' })}</span>
+          <span>
+            {ownReviewId
+              ? tx({ vi: 'Sửa đánh giá của bạn', en: 'Edit your review', zh: '修改您的评价' })
+              : tx({ vi: 'Gửi đánh giá của bạn', en: 'Write a review', zh: '提交您的评价' })}
+          </span>
           {user && (
             <span className="text-[11px] font-normal text-ink-500">
               ({tx({ vi: 'Đang đăng nhập với tên', en: 'Signed in as', zh: '当前登录账号' })}{' '}
@@ -272,7 +377,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
           <div className="mb-3">
             <textarea
               rows={3}
-              maxLength={2000}
+              maxLength={MAX_COMMENT}
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               placeholder={tx({
@@ -288,9 +393,9 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div className="text-[11px] text-ink-400">
               {tx({
-                vi: '* Hãy chia sẻ trải nghiệm thật khi dùng công cụ, tôn trọng cộng đồng. Bình luận quảng cáo hoặc không liên quan sẽ bị gỡ.',
-                en: '* Please share genuine hands-on feedback. Spam or off-topic promotional comments will be removed.',
-                zh: '* 请分享真实使用体验并尊重社区规范。广告或无关内容将被清理。',
+                vi: '* Hãy chia sẻ trải nghiệm thật, không chèn liên kết. Mỗi người một đánh giá cho mỗi trang. Bình luận quảng cáo hoặc không liên quan sẽ bị gỡ.',
+                en: '* Please share genuine hands-on feedback without links. One review per person per page. Spam or off-topic promotional comments will be removed.',
+                zh: '* 请分享真实使用体验，勿附链接。每人每页限一条评价。广告或无关内容将被清理。',
               })}
             </div>
 
@@ -304,7 +409,9 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
                 <span>
                   {submitting
                     ? tx({ vi: 'Đang gửi...', en: 'Submitting...', zh: '提交中...' })
-                    : tx({ vi: 'Đăng đánh giá', en: 'Submit review', zh: '发布评价' })}
+                    : ownReviewId
+                      ? tx({ vi: 'Cập nhật đánh giá', en: 'Update review', zh: '更新评价' })
+                      : tx({ vi: 'Đăng đánh giá', en: 'Submit review', zh: '发布评价' })}
                 </span>
               </button>
             ) : (
@@ -370,7 +477,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
               <div key={rev.id} className="py-4 first:pt-0 last:pb-0">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    {rev.userAvatar ? (
+                    {AVATAR_PATTERN.test(rev.userAvatar) ? (
                       <img
                         src={rev.userAvatar}
                         alt={rev.userName}
