@@ -33,6 +33,16 @@ jobs:
       - name: 3. Install dependencies
         run: npm ci
 
+      # Nhánh data/repo-facts do refresh-repo-facts.yml ghi hằng tuần; thiếu hoặc lỗi thì dùng số liệu trong main
+      - name: 3b. Use latest GitHub repo facts
+        run: |
+          if git fetch --depth 1 origin data/repo-facts; then
+            git show FETCH_HEAD:repoFacts.json > "$RUNNER_TEMP/repoFacts.json"
+            node scripts/merge-repo-facts.mjs "$RUNNER_TEMP/repoFacts.json"
+          else
+            echo "Chưa có nhánh data/repo-facts, dùng số liệu trong main."
+          fi
+
       - name: 4. Static typecheck
         run: npm run typecheck
 
@@ -42,10 +52,13 @@ jobs:
       - name: 5b. Verify trilingual data integrity
         run: npm run test:trilingual
 
+      - name: 5c. Test build on Apache with a real browser
+        run: npm run test:web
+
       - name: 6. Prepare Payload Info & Routing
         run: |
           cp public/.htaccess dist/.htaccess 2>/dev/null || true
-          echo "store.vneconomics.com SPA build completed at $(date -u)" > dist/build-info.txt
+          echo "store.vneconomics.com SPA build completed at $(date -u) from ${GITHUB_SHA}" > dist/build-info.txt
 
       - name: 7. Deploy to 'release-production' Branch (For Plesk Git Extension)
         run: |
@@ -63,3 +76,19 @@ jobs:
           PLESK_WEBHOOK: ${{ secrets.PLESK_GIT_WEBHOOK_URL }}
         run: |
           curl --fail --silent --show-error --retry 2 --max-time 30 -X POST "$PLESK_WEBHOOK"
+
+  # Chờ web thật chạy đúng bản vừa phát hành rồi kiểm trang chính, chuyển hướng, 404, tệp JS/CSS và dữ liệu.
+  # Lượt này báo đỏ nghĩa là web thật đang có lỗi (GitHub gửi email cho người merge).
+  verify-live:
+    name: Check live website
+    needs: build-and-deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-http.mjs https://store.vneconomics.com --sha="$GITHUB_SHA"

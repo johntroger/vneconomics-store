@@ -5,10 +5,30 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build } from 'vite';
-import { clip, readTemplate, render, write } from './lib/prerender-html.mjs';
+import { DIST, clip, readTemplate, render, write } from './lib/prerender-html.mjs';
+
+/** dist/404.html: Apache trả trang này kèm mã 404 (ErrorDocument trong public/.htaccess). */
+function write404(template) {
+  const html = template
+    .replace(/<title>[\s\S]*?<\/title>/, '<title>404 | VibeLab Việt</title>\n    <meta name="robots" content="noindex" />')
+    .replace(/\s*<meta\s+name="(description|keywords)"[^>]*>/g, '')
+    .replace(/\s*<meta\s+(property="og:|name="twitter:)[^>]*>/g, '')
+    .replace(
+      '<div id="root"></div>',
+      `<div id="root"><main style="max-width:32rem;margin:20vh auto;padding:0 1rem;text-align:center">
+      <h1>404</h1>
+      <p>Không tìm thấy trang. <a href="/">Về trang chủ</a></p>
+      <p lang="en">Page not found. <a href="/en/">Go to the homepage</a></p>
+      <p lang="zh-CN">页面未找到。<a href="/zh/">返回首页</a></p>
+    </main></div>`
+    );
+  if (!html.includes('noindex') || !html.includes('<h1>404</h1>')) throw new Error('Không tạo được 404.html');
+  fs.writeFileSync(path.join(DIST, '404.html'), html, 'utf8');
+}
 
 async function main() {
   const template = readTemplate();
+  write404(template);
   // Đặt trong node_modules để bản dựng tạm vẫn tìm thấy react, react-router-dom...
   const outDir = path.resolve('node_modules/.cache/vne-prerender');
   let count = 0;

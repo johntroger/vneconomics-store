@@ -25,3 +25,5 @@ jobs:
         run: npm run build
       - name: Trilingual data integrity
         run: npm run test:trilingual
+      - name: Test build on Apache with a real browser
+        run: npm run test:web

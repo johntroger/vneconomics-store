@@ -36,7 +36,7 @@ export const DeferredReviewSection: React.FC<{ productSlug: string; productTitle
     <div ref={containerRef} className="min-h-[120px]">
       {shouldLoad ? (
         <Suspense fallback={<div className="min-h-[120px]" aria-busy="true" />}>
-          <LazyReviewSection productSlug={productSlug} productTitle={productTitle} />
+          <LazyReviewSection key={productSlug} productSlug={productSlug} productTitle={productTitle} />
         </Suspense>
       ) : null}
     </div>

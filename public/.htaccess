@@ -55,12 +55,16 @@
   RewriteCond %{DOCUMENT_ROOT}/_pre/zh/index.html -f
   RewriteRule ^zh/?$ _pre/zh/index.html [L]
 
-  # SPA Routing: Route non-existing files/directories to index.html
-  RewriteCond %{REQUEST_FILENAME} !-f
+  # Bỏ dấu / thừa ở cuối (/huong-dan/ -> /huong-dan); /en/ và /zh/ đã xử lý ở trên, thư mục thật giữ nguyên
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_URI} !^/api/
-  RewriteRule ^ index.html [L]
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
 </IfModule>
+
+# ===== Trang không tồn tại =====
+# Mọi trang hợp lệ đều có HTML prerender ở trên, nên đường dẫn còn lại trả đúng mã 404.
+# 404.html (scripts/prerender-static-pages.mjs) vẫn nạp ứng dụng React để hiện trang 404 theo ngôn ngữ.
+# Thêm route mới trong src/App.tsx thì phải prerender và thêm luật ở trên, nếu không route đó sẽ là 404.
+ErrorDocument 404 /404.html
 
 # ===== Compression (Gzip / Brotli) =====
 <IfModule mod_brotli.c>

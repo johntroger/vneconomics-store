@@ -7,18 +7,26 @@ rules_version = '2';
 // Firebase Project: vibelab-store
 //
 // Collection: reviews
-// Document ID: auto-generated (via addDoc)
+// Document ID: <uid>_<productSlug> (mỗi người một đánh giá cho mỗi trang; đánh giá cũ có ID ngẫu nhiên vẫn đọc/sửa/xóa được)
 // Access Pattern: Public read (queried by productSlug == ...);
-//                 authenticated create; owner-only update/delete.
+//                 create bằng tài khoản Google, kèm cập nhật reviewLimits trong cùng một lần ghi;
+//                 owner-only update (chỉ rating, comment) và delete.
 // Fields:
-//   - productSlug:  string (required, immutable, 1..200 chars) - Product slug identifier
+//   - productSlug:  string (required, 1..200 chars, chữ thường/số/gạch nối) - Product slug identifier
 //   - productTitle: string (required, 1..300 chars) - Product display title snapshot
-//   - userId:       string (required, immutable, must equal request.auth.uid, 1..128 chars) - Author UID
-//   - userName:     string (required, 1..120 chars) - Author display name snapshot
-//   - userAvatar:   string (required, 0..500 chars, empty or http(s) URL) - Author avatar URL
+//   - userId:       string (required, must equal request.auth.uid) - Author UID
+//   - userName:     string (required, 1..120 chars, không chứa link) - Author display name snapshot
+//   - userAvatar:   string (required, empty hoặc ảnh trên googleusercontent.com) - Author avatar URL
 //   - rating:       int (required, 1..5) - Star rating
-//   - comment:      string (required, non-blank, 1..2000 chars) - Review text
-//   - createdAt:    timestamp (required, immutable, must equal request.time on create) - Creation time
+//   - comment:      string (required, 5..2000 chars, không chứa link) - Review text
+//   - createdAt:    timestamp (required, must equal request.time on create) - Creation time
+//
+// Collection: reviewLimits (chống spam: cách nhau 60 giây, tối đa 10 đánh giá mới trong 24 giờ)
+// Document ID: <uid>; chỉ chủ tài khoản đọc được, không ai xóa được.
+// Fields: lastAt (timestamp), lastId (ID đánh giá vừa tạo), dayStart (timestamp), dayCount (int)
+//
+// Tệp này KHÔNG tự phát hành cùng web: sau khi sửa phải dán vào Firebase Console > Firestore Database > Rules > Publish.
+// Kiểm tra: npm run test:rules
 //
 // ===============================================================
 
@@ -29,76 +37,49 @@ service cloud.firestore {
     // Helper Functions
     // ===============================================================
 
-    // Check if the request is from an authenticated user
-    function isAuthenticated() {
-      return request.auth != null;
+    // Chỉ nhận tài khoản Google như nút đăng nhập trên web (chặn tài khoản ẩn danh hoặc tạo hàng loạt bằng email)
+    function isGoogleUser() {
+      return request.auth != null &&
+        request.auth.token.firebase.sign_in_provider == 'google.com';
     }
 
-    // Check if the authenticated user owns the existing document via userId field
-    function isDocOwner() {
-      return isAuthenticated() && resource.data.userId == request.auth.uid;
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
     }
 
-    // Validate required fields exist on the resulting document
-    function hasRequiredFields(fields) {
-      return request.resource.data.keys().hasAll(fields);
-    }
-
-    // Validate the resulting document contains only allowed fields
-    function hasOnlyAllowedFields(fields) {
-      return request.resource.data.keys().hasOnly(fields);
-    }
-
-    // Validate string type and length bounds on a map field
     function isValidString(val, minLen, maxLen) {
       return val is string && val.size() >= minLen && val.size() <= maxLen;
     }
 
-    // Validate URL format (must start with https:// or http://)
-    function isValidUrl(url) {
-      return url is string &&
-        (url.matches('^https://.*') || url.matches('^http://.*'));
+    function hasLink(val) {
+      return val.matches('(?is).*(https?://|www[.]|t[.]me/|zalo[.]me/|bit[.]ly/).*');
     }
 
-    // Validate empty string or http(s) URL with max length
-    function isValidAvatarUrl(url, maxLen) {
-      return url is string &&
-        url.size() <= maxLen &&
-        (url.size() == 0 || isValidUrl(url));
+    function isValidOpinion(data) {
+      return data.rating is int && data.rating >= 1 && data.rating <= 5 &&
+        isValidString(data.comment, 5, 2000) &&
+        data.comment.trim().size() >= 5 &&
+        !hasLink(data.comment);
     }
 
-    // Ensure specified immutable fields are unchanged on update
-    function areImmutableFieldsUnchanged(fields) {
-      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
-    }
-
-    // ===============================================================
-    // Domain Validators (Used in BOTH create and update)
-    // ===============================================================
-
-    function isValidReview(data) {
-      let allowedFields = [
-        'productSlug',
-        'productTitle',
-        'userId',
-        'userName',
-        'userAvatar',
-        'rating',
-        'comment',
-        'createdAt'
-      ];
-      return hasRequiredFields(allowedFields) &&
-        hasOnlyAllowedFields(allowedFields) &&
-        isValidString(data.productSlug, 1, 200) &&
+    function isValidNewReview(reviewId, data) {
+      return data.keys().hasOnly(['productSlug', 'productTitle', 'userId', 'userName', 'userAvatar', 'rating', 'comment', 'createdAt']) &&
+        data.productSlug.matches('[a-z0-9][a-z0-9-]{0,199}') &&
         isValidString(data.productTitle, 1, 300) &&
-        isValidString(data.userId, 1, 128) &&
+        data.userId == request.auth.uid &&
+        reviewId == data.userId + '_' + data.productSlug &&
         isValidString(data.userName, 1, 120) &&
-        isValidAvatarUrl(data.userAvatar, 500) &&
-        data.rating is int && data.rating >= 1 && data.rating <= 5 &&
-        data.comment is string &&
-        data.comment.trim().size() >= 1 &&
-        data.comment.size() <= 2000 &&
-        data.createdAt is timestamp;
+        !hasLink(data.userName) &&
+        isValidString(data.userAvatar, 0, 500) &&
+        (data.userAvatar == '' || data.userAvatar.matches('https://[a-z0-9-]+[.]googleusercontent[.]com/.*')) &&
+        data.createdAt == request.time &&
+        isValidOpinion(data);
+    }
+
+    // Mỗi đánh giá mới phải đi cùng một lượt ghi reviewLimits hợp lệ mang đúng ID của nó
+    function consumesLimit(reviewId) {
+      let limit = getAfter(/databases/$(database)/documents/reviewLimits/$(request.auth.uid)).data;
+      return limit.lastAt == request.time && limit.lastId == reviewId;
     }
 
     // ===============================================================
@@ -109,16 +90,43 @@ service cloud.firestore {
     match /reviews/{reviewId} {
       allow read: if true;
 
-      allow create: if isAuthenticated() &&
-        isValidReview(request.resource.data) &&
-        request.resource.data.userId == request.auth.uid &&
-        request.resource.data.createdAt == request.time;
+      allow create: if isGoogleUser() &&
+        isValidNewReview(reviewId, request.resource.data) &&
+        consumesLimit(reviewId);
 
-      allow update: if isDocOwner() &&
-        isValidReview(request.resource.data) &&
-        areImmutableFieldsUnchanged(['userId', 'productSlug', 'createdAt']);
+      allow update: if isOwner(resource.data.userId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating', 'comment']) &&
+        isValidOpinion(request.resource.data);
 
-      allow delete: if isDocOwner();
+      allow delete: if isOwner(resource.data.userId);
+    }
+
+    match /reviewLimits/{uid} {
+      function isValidLimit(data) {
+        return data.keys().hasOnly(['lastAt', 'lastId', 'dayStart', 'dayCount']) &&
+          data.lastAt == request.time &&
+          isValidString(data.lastId, 1, 400);
+      }
+
+      function startsNewDay(data) {
+        return data.dayStart == request.time && data.dayCount == 1;
+      }
+
+      allow get: if isOwner(uid);
+
+      allow create: if isOwner(uid) &&
+        isValidLimit(request.resource.data) &&
+        startsNewDay(request.resource.data);
+
+      allow update: if isOwner(uid) &&
+        isValidLimit(request.resource.data) &&
+        request.time > resource.data.lastAt + duration.value(60, 's') &&
+        (
+          (request.time > resource.data.dayStart + duration.value(24, 'h') && startsNewDay(request.resource.data)) ||
+          (request.resource.data.dayStart == resource.data.dayStart &&
+            request.resource.data.dayCount == resource.data.dayCount + 1 &&
+            request.resource.data.dayCount <= 10)
+        );
     }
 
     // Default deny all other collections and paths
