@@ -884,11 +884,11 @@
             "prompts": [
               {
                 "label": "检查最近 5 个订单",
-                "prompt": "使用 Firebase 插件，读取 project [PROJECT_NAME] 的 donhang 集合中的最近 5 个订单，并将其总结成表格：订单号、客户姓名、商品数量、总金额、时间。仅读取，不修改，不删除。"
+                "text": "使用 Firebase 插件，读取 project [PROJECT_NAME] 的 donhang 集合中的最近 5 个订单，并将其总结成表格：订单号、客户姓名、商品数量、总金额、时间。仅读取，不修改，不删除。"
               },
               {
                 "label": "解释 Security Rules",
-                "prompt": "使用 Firebase 插件，查看 project [PROJECT_NAME] 当前的 Security Rules，并用中文解释：Rules 当前允许和禁止哪些操作。仅查看，不修改。"
+                "text": "使用 Firebase 插件，查看 project [PROJECT_NAME] 当前的 Security Rules，并用中文解释：Rules 当前允许和禁止哪些操作。仅查看，不修改。"
               }
             ],
             "caution": "如果 Agent 打算修改 Rules 来读取订单：立即点击停止并重申\"仅读取，不修改\"。"
@@ -900,7 +900,7 @@
             "prompts": [
               {
                 "label": "检查最近一次 deploy",
-                "prompt": "使用 Vercel 插件，告诉我 project [PROJECT_NAME] 最近一次 deploy 的状态和 production 链接。如果 deploy 报错，请读取 build log，用中文解释原因并提出修复建议。切勿自行修改。"
+                "text": "使用 Vercel 插件，告诉我 project [PROJECT_NAME] 最近一次 deploy 的状态和 production 链接。如果 deploy 报错，请读取 build log，用中文解释原因并提出修复建议。切勿自行修改。"
               }
             ]
           },
@@ -911,7 +911,7 @@
             "prompts": [
               {
                 "label": "创建 3 个新功能 Issue",
-                "prompt": "使用 GitHub 插件，在 repo [PROJECT_NAME] 中创建 3 个 issue：(1) 添加按名称搜索商品的输入框，(2) 添加 MOC10 优惠券，满 200,000d 减 10%，(3) 添加商店介绍页面。每个 issue 都要有简短的中文描述。"
+                "text": "使用 GitHub 插件，在 repo [PROJECT_NAME] 中创建 3 个 issue：(1) 添加按名称搜索商品的输入框，(2) 添加 MOC10 优惠券，满 200,000d 减 10%，(3) 添加商店介绍页面。每个 issue 都要有简短的中文描述。"
               }
             ],
             "caution": "切勿将 token 粘贴到聊天框中；期末时请前往 GitHub 删除 token。"

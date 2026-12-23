@@ -103,12 +103,15 @@ export function resourceSplitPlugin() {
   return {
     name: 'vne-resource-split',
     enforce: 'pre',
+    // Dùng chung chỉ mục đã phân loại với scripts/lib/vite-page-data.mjs
+    api: { loadData },
     configResolved(config) {
       sourceFile = path.resolve(config.root, 'src/data/resources.ts');
       classifierFile = path.resolve(config.root, 'src/utils/domainClassifier.ts');
       enContentFile = path.resolve(config.root, 'src/data/resources-content.en.json');
       zhContentFile = path.resolve(config.root, 'src/data/resources-content.zh.json');
-      isBuild = config.command === 'build';
+      // Bản dựng SSR (prerender-static-pages.mjs) không cần xuất file JSON
+      isBuild = config.command === 'build' && !config.build.ssr;
     },
     async load(id) {
       if (path.resolve(id.split('?')[0]) !== sourceFile) return null;

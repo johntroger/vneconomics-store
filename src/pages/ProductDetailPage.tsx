@@ -17,18 +17,18 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { DeferredReviewSection } from '../components/DeferredReviewSection';
-import { resources } from '../data/resources';
-import { guides } from '../data/guides';
+import { RESOURCE_COUNT } from 'virtual:vne-stats';
 import { categories } from '../data/categories';
 import { getProductCover } from '../utils/imageGenerator';
 import { ProductCard } from '../components/ProductCard';
 import { useSEO } from '../utils/useSEO';
 import { resourceSlugAliases } from '../data/resourceAliases';
 import { ResourceContent } from '../components/ResourceContent';
+import { PageLoadError } from '../components/PageLoadError';
+import { toolPages, usePageData } from '../utils/pageData';
+import { peekTool } from '../utils/lazyData';
 import {
   useTranslation,
-  localizeResource,
-  getLocalizedGuides,
   getLocalizedCategory,
   getNeedLabel,
   getBrandName,
@@ -40,39 +40,23 @@ import {
 const SITE = 'https://store.vneconomics.com';
 
 export const ProductDetailPage: React.FC = () => {
-  const { slug } = useParams<{ slug: string }>();
-  const { lang, tx, dataRev } = useTranslation();
+  const { slug = '' } = useParams<{ slug: string }>();
+  const { lang, tx } = useTranslation();
   const [selectedEnv, setSelectedEnv] = useState<'All' | 'Windows' | 'macOS' | 'Linux'>('All');
   const [isLiked, setIsLiked] = useState(false);
 
-  const rawProduct = useMemo(() => {
-    return resources.find((r) => r.slug === slug);
-  }, [slug]);
-
-  const product = useMemo(
-    () => (rawProduct ? localizeResource(rawProduct, lang) : undefined),
-    [rawProduct, lang, dataRev]
-  );
+  const { data, status, retry } = usePageData(toolPages, slug, lang);
+  // Đi từ sàn hoặc trang chủ sang: hiện ngay phần đã có trong bộ nhớ, phần còn lại tới sau
+  const inMemory = useMemo(() => peekTool(slug, lang), [slug, lang]);
+  const product = data?.resource ?? inMemory;
+  const relatedProducts = data?.related ?? [];
+  const relatedGuides = data?.guides ?? [];
 
   const categoryObj = useMemo(() => {
     if (!product) return null;
     const found = categories.find((c) => c.name.toLowerCase() === product.category.toLowerCase());
     return found ? getLocalizedCategory(found, lang) : null;
   }, [product, lang]);
-
-  const relatedProducts = useMemo(() => {
-    if (!product) return [];
-    return resources
-      .filter((r) => r.category === product.category && r.id !== product.id)
-      .slice(0, 5)
-      .map((r) => localizeResource(r, lang));
-  }, [product, lang, dataRev]);
-
-  const relatedGuides = useMemo(() => {
-    if (!product) return [];
-    const matched = guides.filter((g) => g.relatedResourceSlugs?.includes(product.slug));
-    return getLocalizedGuides(matched, lang);
-  }, [product, lang, dataRev]);
 
   const coverUrl = product
     ? getProductCover({
@@ -255,8 +239,10 @@ export const ProductDetailPage: React.FC = () => {
   });
 
   if (!product) {
-    const aliasTarget = slug ? resourceSlugAliases[slug] : undefined;
+    const aliasTarget = resourceSlugAliases[slug];
     if (aliasTarget) return <Navigate to={`/san-pham/${aliasTarget}`} replace />;
+    if (status === 'loading') return <div className="min-h-[70vh]" aria-busy="true" />;
+    if (status === 'error') return <PageLoadError onRetry={retry} />;
     return (
       <div className="bg-surface-100 min-h-[70vh] py-16">
         <div className="max-w-4xl mx-auto px-4 text-center">
@@ -620,7 +606,7 @@ export const ProductDetailPage: React.FC = () => {
                 {tx({ vi: 'Sản Phẩm', en: 'Catalog', zh: '收录规模' })}
               </span>
               <span className="font-bold text-brand-600 text-sm">
-                {formatNumberLocalized(resources.length, lang)}{' '}
+                {formatNumberLocalized(RESOURCE_COUNT, lang)}{' '}
                 {tx({ vi: 'công cụ', en: 'tools', zh: '款工具' })}
               </span>
             </div>

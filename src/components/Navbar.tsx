@@ -19,13 +19,13 @@ import {
   Coffee,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { resources } from '../data/resources';
+import { RESOURCE_COUNT } from 'virtual:vne-stats';
+import { resourceIndex, useLazyData } from '../utils/lazyData';
 import { searchResources } from '../utils/search';
 import {
   useTranslation,
   getBrandName,
   getParentSiteUrl,
-  getLocalizedResources,
   getCategoryLabel,
   formatNumberLocalized,
   type SupportedLanguage,
@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, signInWithGoogle, logout } = useAuth();
-  const { lang, setLanguage, t, tx, dataRev } = useTranslation();
+  const { lang, setLanguage, t, tx } = useTranslation();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
@@ -60,12 +60,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
 
   const brandName = getBrandName(lang);
   const parentSiteUrl = getParentSiteUrl(lang);
-  const totalFormatted = formatNumberLocalized(resources.length, lang);
+  const totalFormatted = formatNumberLocalized(RESOURCE_COUNT, lang);
 
-  const localizedResources = useMemo(
-    () => getLocalizedResources(resources, lang),
-    [lang, dataRev]
-  );
+  // Chỉ mục tìm kiếm khá nặng nên chỉ tải khi người dùng bấm vào ô tìm kiếm
+  const { data: searchIndex } = useLazyData(resourceIndex, lang, isSearchFocused);
 
   // Sync search input with URL query param if on /tai-nguyen
   useEffect(() => {
@@ -114,9 +112,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
   }, [searchQuery]);
 
   const searchResults = useMemo(() => {
-    if (!isSearchFocused || !debouncedQuery.trim()) return [];
-    return searchResources(localizedResources, debouncedQuery, 5);
-  }, [isSearchFocused, debouncedQuery, localizedResources]);
+    if (!isSearchFocused || !searchIndex || !debouncedQuery.trim()) return [];
+    return searchResources(searchIndex, debouncedQuery, 5);
+  }, [isSearchFocused, debouncedQuery, searchIndex]);
 
   const trendingTags = useMemo(
     () => [
@@ -586,7 +584,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             >
               <ShoppingCart className="w-5 h-5 text-ink-700" />
               <span className="absolute -top-1.5 -right-1.5 bg-brand-600 text-white text-[10px] font-black min-w-5 h-5 px-1 rounded-full flex items-center justify-center border-2 border-white shadow-2xs">
-                {resources.length}
+                {RESOURCE_COUNT}
               </span>
             </Link>
 

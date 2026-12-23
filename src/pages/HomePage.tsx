@@ -1,9 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ProductCard } from '../components/ProductCard';
-import { resources } from '../data/resources';
+import { GUIDE_COUNT, RESOURCE_COUNT } from 'virtual:vne-stats';
 import { categories } from '../data/categories';
-import { guides } from '../data/guides';
 import { techCompanyCategories } from '../data/tech-companies/categories';
 import {
   TECH_COMPANY_COUNT,
@@ -12,7 +11,7 @@ import {
 import { formatTechCity, formatTechCompanyType } from '../components/TechCompanyCard';
 import { useSEO } from '../utils/useSEO';
 import { searchResources } from '../utils/search';
-import { getRepoFact, REPO_FACTS_DATE } from '../utils/facetExtractor';
+import { homeData, requireData, resourceIndex, useLazyData } from '../utils/lazyData';
 import { DOMAIN_OPTIONS } from '../utils/domainClassifier';
 import { Resource } from '../types';
 import {
@@ -20,8 +19,6 @@ import {
   getBrandName,
   getParentSiteUrl,
   getLocaleCode,
-  getLocalizedResources,
-  getLocalizedGuides,
   getLocalizedCategory,
   getLocalizedDomain,
   getCategoryLabel,
@@ -101,17 +98,11 @@ const ICONS: Record<string, LucideIcon> = {
 
 type TabKey = 'featured' | 'updated' | 'new' | 'stars';
 
-const daysBetween = (from: string, to: string) => {
-  const a = Date.parse(from);
-  const b = Date.parse(to);
-  return Number.isFinite(a) && Number.isFinite(b) ? Math.round((b - a) / 86400000) : -1;
-};
-
 const shortName = (title: string) => title.split(/\s*[:：—–]\s*|\s+-\s+/)[0].trim();
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const { lang, tx, dataRev } = useTranslation();
+  const { lang, tx } = useTranslation();
   const [query, setQuery] = useState('');
   const [showSuggest, setShowSuggest] = useState(false);
   const [activeIdx, setActiveIdx] = useState(-1);
@@ -415,63 +406,27 @@ export const HomePage: React.FC = () => {
     [lang]
   );
 
-  const localizedResources = useMemo(
-    () => getLocalizedResources(resources, lang),
-    [lang, dataRev]
-  );
-
-  const localizedGuides = useMemo(
-    () => getLocalizedGuides(guides, lang),
-    [lang, dataRev]
-  );
-
+  // Số liệu và danh sách đã tính sẵn lúc build (src/data/build/pageData.ts)
   const data = useMemo(() => {
-    const byStars = [...localizedResources].sort((a, b) => (b.stars || 0) - (a.stars || 0));
-    const pushed = new Map<number, string>();
-    let active6m = 0;
-    for (const r of localizedResources) {
-      const f = getRepoFact(r);
-      if (f?.p) {
-        pushed.set(r.id, f.p);
-        const d = daysBetween(f.p, REPO_FACTS_DATE);
-        if (!f.a && d >= 0 && d <= 182) active6m++;
-      }
-    }
-
-    const catStats = categories.map((c) => {
-      const items = byStars.filter((r) => r.category === c.name);
-      return {
-        c: getLocalizedCategory(c, lang),
-        count: items.length,
-        top: items.slice(0, 3),
-      };
-    });
-
-    const featured = catStats.map((s) => s.top[0]).filter(Boolean).slice(0, 12) as Resource[];
-    const updated = localizedResources
-      .filter((r) => pushed.has(r.id) && !getRepoFact(r)?.a)
-      .sort(
-        (a, b) =>
-          (pushed.get(b.id) || '').localeCompare(pushed.get(a.id) || '') ||
-          (b.stars || 0) - (a.stars || 0)
-      )
-      .slice(0, 12);
-    const fresh = [...localizedResources]
-      .sort((a, b) => (b.observed_at || '').localeCompare(a.observed_at || '') || b.id - a.id)
-      .slice(0, 12);
-
-    const domainStats = DOMAIN_OPTIONS.map((d) => ({
-      d: getLocalizedDomain(d, lang),
-      count: localizedResources.filter((r) => r.domains?.includes(d.key)).length,
-    })).filter((x) => x.count > 0);
-
-    const latestObserved = localizedResources.reduce(
-      (m, r) => (r.observed_at > m ? r.observed_at : m),
-      ''
-    );
-
-    return { byStars, catStats, featured, updated, fresh, domainStats, active6m, latestObserved };
-  }, [localizedResources, lang]);
+    const home = requireData(homeData, lang);
+    const toolById = new Map(home.tools.map((r) => [r.id, r]));
+    const pick = (ids: number[]) => ids.map((id) => toolById.get(id)).filter(Boolean) as Resource[];
+    return {
+      ...home,
+      featured: pick(home.featured),
+      updated: pick(home.updated),
+      fresh: pick(home.fresh),
+      stars: pick(home.stars),
+      catStats: home.categories.flatMap(({ slug, count, top }) => {
+        const c = categories.find((x) => x.slug === slug);
+        return c ? [{ c: getLocalizedCategory(c, lang), count, top: pick(top) }] : [];
+      }),
+      domainStats: home.domains.flatMap(({ key, count }) => {
+        const d = DOMAIN_OPTIONS.find((x) => x.key === key);
+        return d ? [{ d: getLocalizedDomain(d, lang), count }] : [];
+      }),
+    };
+  }, [lang]);
 
   const tabs: { key: TabKey; label: string; hint: string; items: Resource[]; more: string }[] = [
     {
@@ -489,9 +444,9 @@ export const HomePage: React.FC = () => {
       key: 'updated',
       label: tx({ vi: 'Mới cập nhật mã', en: 'Recently Updated', zh: '近期代码更新' }),
       hint: tx({
-        vi: `Theo ngày đẩy mã gần nhất trên GitHub (dữ liệu ngày ${formatDateLocalized(REPO_FACTS_DATE, 'vi')})`,
-        en: `Ordered by latest GitHub push date (synced ${formatDateLocalized(REPO_FACTS_DATE, 'en')})`,
-        zh: `按 GitHub 最近代码提交日期排序（数据同步于 ${formatDateLocalized(REPO_FACTS_DATE, 'zh')}）`,
+        vi: `Theo ngày đẩy mã gần nhất trên GitHub (dữ liệu ngày ${formatDateLocalized(data.factsDate, 'vi')})`,
+        en: `Ordered by latest GitHub push date (synced ${formatDateLocalized(data.factsDate, 'en')})`,
+        zh: `按 GitHub 最近代码提交日期排序（数据同步于 ${formatDateLocalized(data.factsDate, 'zh')}）`,
       }),
       items: data.updated,
       more: '/tai-nguyen?sort=updated',
@@ -515,15 +470,17 @@ export const HomePage: React.FC = () => {
         en: 'Most popular across the GitHub open-source community',
         zh: 'GitHub 开源社区关注度最高的项目',
       }),
-      items: data.byStars.slice(0, 12),
+      items: data.stars,
       more: '/tai-nguyen?sort=stars',
     },
   ];
   const current = tabs.find((t) => t.key === tab) || tabs[0];
 
+  // Chỉ mục tìm kiếm chỉ tải khi người dùng bấm vào ô tìm kiếm
+  const { data: searchIndex } = useLazyData(resourceIndex, lang, showSuggest);
   const suggestions = useMemo(
-    () => (query.trim().length >= 2 ? searchResources(localizedResources, query, 6) : []),
-    [localizedResources, query]
+    () => (searchIndex && query.trim().length >= 2 ? searchResources(searchIndex, query, 6) : []),
+    [searchIndex, query]
   );
 
   const submitSearch = (e?: React.FormEvent) => {
@@ -551,7 +508,7 @@ export const HomePage: React.FC = () => {
     }
   };
 
-  const total = formatNumberLocalized(resources.length, lang);
+  const total = formatNumberLocalized(RESOURCE_COUNT, lang);
 
   useSEO({
     title: tx({
@@ -616,7 +573,7 @@ export const HomePage: React.FC = () => {
     { value: total, label: tx({ vi: 'công cụ có bài tóm tắt', en: 'curated tools with briefs', zh: '款带摘要的工具' }), to: '/tai-nguyen' },
     { value: formatNumberLocalized(data.active6m, lang), label: tx({ vi: 'cập nhật mã trong 6 tháng', en: 'updated in past 6 months', zh: '近 6 个月代码活跃' }), to: '/tai-nguyen?act=6m&sort=updated' },
     { value: formatNumberLocalized(TECH_COMPANY_COUNT, lang), label: tx({ vi: 'công ty công nghệ Việt Nam', en: 'Vietnamese tech companies', zh: '家越南科技企业' }), to: '/san-cong-ty' },
-    { value: String(guides.length), label: tx({ vi: 'hướng dẫn thực hành', en: 'hands-on practice guides', zh: '份实战指南' }), to: '/huong-dan' },
+    { value: String(GUIDE_COUNT), label: tx({ vi: 'hướng dẫn thực hành', en: 'hands-on practice guides', zh: '份实战指南' }), to: '/huong-dan' },
   ];
 
   return (
@@ -1104,7 +1061,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* 6. Practice Guides */}
-        {localizedGuides.length > 0 && (
+        {data.guides.length > 0 && (
           <section aria-labelledby="home-guides" className="bg-white rounded-2xl shadow-soft border border-slate-200 p-5 sm:p-6">
             <div className="flex items-end justify-between gap-3 mb-5">
               <div>
@@ -1124,7 +1081,7 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {localizedGuides.slice(0, 3).map((g) => (
+              {data.guides.map((g) => (
                 <Link
                   key={g.id}
                   to={`/huong-dan/${g.slug}`}
@@ -1142,7 +1099,7 @@ export const HomePage: React.FC = () => {
                     </span>
                     <span aria-hidden="true">•</span>
                     <span className="text-brand-600 font-medium">
-                      {g.stepDetails?.length || g.steps.length}{' '}
+                      {g.stepCount}{' '}
                       {tx({ vi: 'bước', en: 'steps', zh: '步' })}
                     </span>
                   </div>

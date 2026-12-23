@@ -8,7 +8,7 @@ import {
   toggleLanguage as toggleLangService,
   type SupportedLanguage,
 } from './i18nService';
-import { LOCALE_DATA_LOADED_EVENT, preloadLocaleData } from './localeDataService';
+import { LOCALE_DATA_LOADED_EVENT } from './localeDataService';
 
 interface LanguageContextValue {
   lang: SupportedLanguage;
@@ -32,9 +32,6 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     }
-    if (lang !== 'vi') {
-      void preloadLocaleData(lang);
-    }
     const onDataLoaded = () => setDataRev((r) => r + 1);
     window.addEventListener(LOCALE_DATA_LOADED_EVENT, onDataLoaded);
     const unsub = subscribeLanguage((next) => setLangState(next));
@@ -51,15 +48,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       isEn: lang === 'en',
       isZh: lang === 'zh',
       dataRev,
-      setLanguage: (next) => {
-        if (next !== 'vi') void preloadLocaleData(next);
-        setLangState(setLangService(next));
-      },
-      toggleLanguage: () => {
-        const next = toggleLangService();
-        if (next !== 'vi') void preloadLocaleData(next);
-        setLangState(next);
-      },
+      setLanguage: (next) => setLangState(setLangService(next)),
+      toggleLanguage: () => setLangState(toggleLangService()),
       t: (key, params, fallback) => translate(key, params, fallback),
       tx: (variants) => translateInline(variants),
     }),

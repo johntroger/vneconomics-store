@@ -24,7 +24,7 @@ Chủ dự án Tung Tran giao **Claude Code toàn quyền phụ trách mảng S�
 
 ## Vùng dùng chung (ghi vào HANDOFF trước khi sửa)
 
-`src/App.tsx`, `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/index.css`, `tailwind.config.js`, `src/types/index.ts`, `src/utils/useSEO.ts`, `src/main.tsx`, `index.html`, `vite.config.ts`, `scripts/generate-sitemap.mjs`, `public/*`, `package.json`, `package-lock.json`, `AGENTS.md`.
+`src/App.tsx`, `src/components/Navbar.tsx`, `src/components/Footer.tsx`, `src/index.css`, `tailwind.config.js`, `src/types/index.ts`, `src/utils/useSEO.ts`, `src/main.tsx`, `index.html`, `vite.config.ts`, `scripts/lib/vite-page-data.mjs`, `scripts/lib/prerender-html.mjs`, `src/data/build/pageData.ts`, `scripts/generate-sitemap.mjs`, `public/*`, `package.json`, `package-lock.json`, `AGENTS.md`.
 
 - Sửa nhỏ, commit riêng; chỉ **thêm** trường vào `src/types/index.ts`, không đổi tên/xóa trường đang dùng.
 - Không format lại cả file dùng chung.

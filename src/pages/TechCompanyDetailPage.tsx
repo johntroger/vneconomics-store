@@ -18,11 +18,9 @@ import {
   Cpu,
   TrendingUp,
 } from 'lucide-react';
-import {
-  techCompanies,
-  getTechCompanyBySlug,
-  getTechCompanyDisplayName,
-} from '../data/techCompanies';
+import { TECH_COMPANY_COUNT } from '../data/tech-companies/summary';
+import { companyPages, usePageData } from '../utils/pageData';
+import { PageLoadError } from '../components/PageLoadError';
 import {
   TechCompanyCard,
   TechCompanyLogo,
@@ -36,87 +34,27 @@ import { useTranslation, SITE_ORIGIN } from '../core/i18n';
 
 export const TechCompanyDetailPage: React.FC = () => {
   const { lang, tx } = useTranslation();
-  const { slug } = useParams<{ slug: string }>();
+  const { slug = '' } = useParams<{ slug: string }>();
 
-  const company = useMemo(() => (slug ? getTechCompanyBySlug(slug) : undefined), [slug]);
-
-  const relatedCompanies = useMemo(() => {
-    if (!company) return [];
-    const samePrimary = techCompanies.filter(
-      (c) => c.slug !== company.slug && c.categorySlug === company.categorySlug
-    );
-    if (samePrimary.length >= 4) return samePrimary.slice(0, 4);
-    const sameSecondary = techCompanies.filter(
-      (c) =>
-        c.slug !== company.slug &&
-        c.categorySlug !== company.categorySlug &&
-        c.secondaryCategories?.includes(company.categorySlug)
-    );
-    return [...samePrimary, ...sameSecondary].slice(0, 4);
-  }, [company]);
+  const { data, status, retry } = usePageData(companyPages, slug, lang);
+  const company = data?.company;
+  const relatedCompanies = data?.related ?? [];
 
   const canonicalUrl = company
     ? `${SITE_ORIGIN}/san-cong-ty/${company.slug}`
     : `${SITE_ORIGIN}/san-cong-ty`;
 
-  const displayName = company ? getTechCompanyDisplayName(company, lang) : '';
-
-  const categoryLabel = company
-    ? lang === 'zh'
-      ? company.categoryZh
-      : lang === 'en'
-        ? company.categoryEn
-        : company.category
-    : '';
-  const tagline = company
-    ? lang === 'zh'
-      ? company.taglineZh
-      : lang === 'en'
-        ? company.taglineEn
-        : company.tagline
-    : '';
-  const excerpt = company
-    ? lang === 'zh'
-      ? company.excerptZh
-      : lang === 'en'
-        ? company.excerptEn
-        : company.excerpt
-    : '';
-  const description = company
-    ? lang === 'zh'
-      ? company.descriptionZh
-      : lang === 'en'
-        ? company.descriptionEn
-        : company.description
-    : '';
-  const solutions = company
-    ? lang === 'zh'
-      ? company.solutionsZh
-      : lang === 'en'
-        ? company.solutionsEn
-        : company.solutions
-    : [];
-  const strengths = company
-    ? lang === 'zh'
-      ? company.strengthsZh
-      : lang === 'en'
-        ? company.strengthsEn
-        : company.strengths
-    : [];
-  const careerOpportunity = company
-    ? lang === 'zh'
-      ? company.careerOpportunityZh
-      : lang === 'en'
-        ? company.careerOpportunityEn
-        : company.careerOpportunity
-    : '';
-  const hq = company
-    ? lang === 'zh'
-      ? company.headquartersZh
-      : lang === 'en'
-        ? company.headquartersEn
-        : company.headquarters
-    : '';
+  const {
+    name: displayName = '',
+    category: categoryLabel = '',
+    tagline = '',
+    excerpt = '',
+    description = '',
+    solutions = [],
+    strengths = [],
+    careerOpportunity = '',
+    headquarters: hq = '',
+  } = company ?? {};
 
   const jsonLd = useMemo(() => {
     if (!company) return [];
@@ -197,6 +135,8 @@ export const TechCompanyDetailPage: React.FC = () => {
     jsonLdSchemas: jsonLd,
   });
 
+  if (status === 'loading') return <div className="min-h-[70vh]" aria-busy="true" />;
+  if (status === 'error') return <PageLoadError onRetry={retry} />;
   if (!company) {
     return (
       <div className="bg-surface-100 min-h-[60vh] flex items-center justify-center px-4 py-16">
@@ -609,9 +549,9 @@ export const TechCompanyDetailPage: React.FC = () => {
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>
                 {tx({
-                  vi: `Xem toàn bộ ${techCompanies.length} Công ty`,
-                  en: `Back to all ${techCompanies.length} Companies`,
-                  zh: `查看全部 ${techCompanies.length} 家企业`,
+                  vi: `Xem toàn bộ ${TECH_COMPANY_COUNT} Công ty`,
+                  en: `Back to all ${TECH_COMPANY_COUNT} Companies`,
+                  zh: `查看全部 ${TECH_COMPANY_COUNT} 家企业`,
                 })}
               </span>
             </Link>

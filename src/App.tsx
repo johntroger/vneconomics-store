@@ -7,48 +7,72 @@ import { ScrollManager } from './components/ScrollManager';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { Search, X, Star, BookOpen, Building2 } from 'lucide-react';
-import { resources } from './data/resources';
-import { guides } from './data/guides';
+import { RESOURCE_COUNT } from 'virtual:vne-stats';
 import { searchResources } from './utils/search';
 import { searchTechCompanies } from './utils/techCompanySearch';
 import { lazyPage } from './utils/lazyPage';
-import type { TechCompany } from './types';
+import {
+  companyList,
+  companySearch,
+  guideTools,
+  homeData,
+  resourceIndex,
+  useLazyData,
+} from './utils/lazyData';
+import { companyPages, toolPages } from './utils/pageData';
+import type { Guide } from './types';
 import {
   LanguageProvider,
   useTranslation,
   getRouterBasename,
   stripLocalePrefix,
-  getLocalizedResources,
+  getLanguage,
   getLocalizedGuides,
+  ensureGuidesLocaleLoaded,
   getCategoryLabel,
   getNeedLabel,
   formatNumberLocalized,
 } from './core/i18n';
 
+// Đổi ngôn ngữ là tải lại trang ở URL mới (/en/, /zh/), nên mỗi lần mở chỉ cần dữ liệu một ngôn ngữ
+const toolIndex = () => resourceIndex.load(getLanguage());
+const guideLocale = () => ensureGuidesLocaleLoaded(getLanguage());
+
 // Mỗi trang là một chunk riêng, chỉ tải khi người dùng mở trang đó (React.lazy)
-const HomePage = lazyPage(() => import('./pages/HomePage'), 'HomePage');
-const CatalogPage = lazyPage(() => import('./pages/CatalogPage'), 'CatalogPage');
-const CategoryPage = lazyPage(() => import('./pages/CategoryPage'), 'CategoryPage');
-const DomainPage = lazyPage(() => import('./pages/DomainPage'), 'DomainPage');
+const HomePage = lazyPage(() => import('./pages/HomePage'), 'HomePage', () =>
+  homeData.load(getLanguage())
+);
+const CatalogPage = lazyPage(() => import('./pages/CatalogPage'), 'CatalogPage', toolIndex);
+const CategoryPage = lazyPage(() => import('./pages/CategoryPage'), 'CategoryPage', toolIndex);
+const DomainPage = lazyPage(() => import('./pages/DomainPage'), 'DomainPage', toolIndex);
 const ProductDetailPage = lazyPage(() => import('./pages/ProductDetailPage'), 'ProductDetailPage');
-const GuidesPage = lazyPage(() => import('./pages/GuidesPage'), 'GuidesPage');
-const GuideDetailPage = lazyPage(() => import('./pages/GuideDetailPage'), 'GuideDetailPage');
+const GuidesPage = lazyPage(() => import('./pages/GuidesPage'), 'GuidesPage', guideLocale);
+const GuideDetailPage = lazyPage(() => import('./pages/GuideDetailPage'), 'GuideDetailPage', () =>
+  Promise.all([guideLocale(), guideTools.load(getLanguage())])
+);
 const CriteriaPage = lazyPage(() => import('./pages/CriteriaPage'), 'CriteriaPage');
 const FounderPage = lazyPage(() => import('./pages/FounderPage'), 'FounderPage');
 const TechCompanyCatalogPage = lazyPage(
   () => import('./pages/TechCompanyCatalogPage'),
-  'TechCompanyCatalogPage'
+  'TechCompanyCatalogPage',
+  () => companyList.load(getLanguage())
 );
 const TechCompanyDetailPage = lazyPage(
   () => import('./pages/TechCompanyDetailPage'),
   'TechCompanyDetailPage'
 );
 
-/** Tải trước chunk của trang đang mở, gọi trong main.tsx trước lần render đầu. */
+/** Tải trước mã và dữ liệu của trang đang mở, gọi trong main.tsx trước lần render đầu. */
 export function preloadRoute(pathname: string): Promise<unknown> {
   const p = stripLocalePrefix(pathname).replace(/\/+$/, '') || '/';
   if (p === '/tai-nguyen') return CatalogPage.preload();
-  if (/^\/(san-pham|tai-nguyen)\/[^/]+$/.test(p)) return ProductDetailPage.preload();
+  const tool = p.match(/^\/(?:san-pham|tai-nguyen)\/([^/]+)$/);
+  if (tool) {
+    return Promise.all([
+      ProductDetailPage.preload(),
+      toolPages.load(decodeSlug(tool[1]), getLanguage()),
+    ]);
+  }
   if (p.startsWith('/danh-muc/')) return CategoryPage.preload();
   if (p.startsWith('/linh-vuc/')) return DomainPage.preload();
   if (p === '/huong-dan') return GuidesPage.preload();
@@ -56,8 +80,22 @@ export function preloadRoute(pathname: string): Promise<unknown> {
   if (p === '/tieu-chi') return CriteriaPage.preload();
   if (p === '/founder') return FounderPage.preload();
   if (p === '/san-cong-ty') return TechCompanyCatalogPage.preload();
-  if (p.startsWith('/san-cong-ty/')) return TechCompanyDetailPage.preload();
+  const company = p.match(/^\/san-cong-ty\/([^/]+)$/);
+  if (company) {
+    return Promise.all([
+      TechCompanyDetailPage.preload(),
+      companyPages.load(decodeSlug(company[1]), getLanguage()),
+    ]);
+  }
   return HomePage.preload();
+}
+
+function decodeSlug(slug: string): string {
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
 }
 
 function PageFallback() {
@@ -93,9 +131,9 @@ function QuickSearchDialog({
 }) {
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
-  const [loadedCompanies, setLoadedCompanies] = useState<TechCompany[]>([]);
+  const [guides, setGuides] = useState<Guide[]>([]);
   const navigate = useNavigate();
-  const { lang, t, dataRev } = useTranslation();
+  const { lang, t, tx } = useTranslation();
 
   useEffect(() => {
     const timer = window.setTimeout(() => setDebouncedQuery(query), 120);
@@ -103,19 +141,14 @@ function QuickSearchDialog({
   }, [query]);
 
   useEffect(() => {
-    import('./data/techCompanies')
-      .then((mod) => setLoadedCompanies(mod.techCompanies))
+    let alive = true;
+    Promise.all([import('./data/guides'), ensureGuidesLocaleLoaded(lang)])
+      .then(([mod]) => alive && setGuides(getLocalizedGuides(mod.guides, lang)))
       .catch(() => undefined);
-  }, []);
-
-  const localizedResources = useMemo(
-    () => getLocalizedResources(resources, lang),
-    [lang, dataRev]
-  );
-  const localizedGuides = useMemo(
-    () => getLocalizedGuides(guides, lang),
-    [lang, dataRev]
-  );
+    return () => {
+      alive = false;
+    };
+  }, [lang]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -128,14 +161,26 @@ function QuickSearchDialog({
   }, [onClose]);
 
   const trimmed = debouncedQuery.trim();
+  const { data: tools, failed: toolsFailed } = useLazyData(resourceIndex, lang, true);
+  const { data: companies, failed: listFailed } = useLazyData(companyList, lang, Boolean(trimmed));
+  const { data: companyEntries, failed: searchFailed } = useLazyData(
+    companySearch,
+    lang,
+    Boolean(trimmed)
+  );
+  const isLoading =
+    query.trim() !== trimmed ||
+    (!tools && !toolsFailed) ||
+    (!companies && !listFailed) ||
+    (!companyEntries && !searchFailed);
   const filtered = useMemo(
-    () => (trimmed ? searchResources(localizedResources, trimmed, 8) : []),
-    [localizedResources, trimmed]
+    () => (trimmed && tools ? searchResources(tools, trimmed, 8) : []),
+    [tools, trimmed]
   );
   const filteredGuides = useMemo(
     () =>
       trimmed
-        ? localizedGuides
+        ? guides
             .filter((g) =>
               `${g.title} ${g.excerpt} ${(g.tools || []).join(' ')}`
                 .toLowerCase()
@@ -143,14 +188,14 @@ function QuickSearchDialog({
             )
             .slice(0, 3)
         : [],
-    [localizedGuides, trimmed]
+    [guides, trimmed]
   );
   const filteredCompanies = useMemo(
     () =>
-      trimmed && loadedCompanies.length > 0
-        ? searchTechCompanies(loadedCompanies, trimmed, 4)
+      trimmed && companies && companyEntries
+        ? searchTechCompanies(companies, companyEntries, trimmed, 4)
         : [],
-    [loadedCompanies, trimmed]
+    [companies, companyEntries, trimmed]
   );
 
   return (
@@ -184,18 +229,7 @@ function QuickSearchDialog({
 
         {filtered.length > 0 || filteredGuides.length > 0 || filteredCompanies.length > 0 ? (
           <div className="max-h-96 overflow-y-auto divide-y divide-slate-100">
-            {filteredCompanies.map((c) => {
-              const cName =
-                lang === 'zh'
-                  ? c.nameZh || c.nameEn || c.name
-                  : lang === 'en'
-                    ? c.nameEn || c.name
-                    : c.name;
-              const cCat =
-                lang === 'zh' ? c.categoryZh : lang === 'en' ? c.categoryEn : c.category;
-              const cTagline =
-                lang === 'zh' ? c.taglineZh : lang === 'en' ? c.taglineEn : c.tagline;
-              return (
+            {filteredCompanies.map((c) => (
                 <div
                   key={`qs-company-${c.slug}`}
                   onClick={() => {
@@ -210,14 +244,13 @@ function QuickSearchDialog({
                         <Building2 className="w-3 h-3" />
                         {t('search.companyBadge')}
                       </span>
-                      <span className="text-[10px] font-medium text-ink-500">{cCat}</span>
+                      <span className="text-[10px] font-medium text-ink-500">{c.category}</span>
                     </div>
-                    <h4 className="text-xs font-bold text-ink-900 line-clamp-1">{cName}</h4>
-                    <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{cTagline}</p>
+                    <h4 className="text-xs font-bold text-ink-900 line-clamp-1">{c.name}</h4>
+                    <p className="text-[11px] text-ink-500 line-clamp-1 mt-0.5">{c.tagline}</p>
                   </div>
                 </div>
-              );
-            })}
+            ))}
             {filteredGuides.map((g) => (
               <div
                 key={g.id}
@@ -272,11 +305,13 @@ function QuickSearchDialog({
           </div>
         ) : query.trim() ? (
           <div className="p-8 text-center text-xs text-ink-500">
-            {t('search.emptyResults', { query })}
+            {isLoading
+              ? tx({ vi: 'Đang tìm...', en: 'Searching...', zh: '正在搜索...' })
+              : t('search.emptyResults', { query })}
           </div>
         ) : (
           <div className="p-4 bg-slate-50 text-[11px] text-ink-400 flex items-center justify-between">
-            <span>{t('search.hint', { count: formatNumberLocalized(resources.length, lang) })}</span>
+            <span>{t('search.hint', { count: formatNumberLocalized(RESOURCE_COUNT, lang) })}</span>
             <span className="font-mono">{t('search.escToClose')}</span>
           </div>
         )}

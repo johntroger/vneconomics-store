@@ -2,10 +2,14 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 // Tách nội dung bài khỏi chỉ mục sàn /tai-nguyen (Claude Code phụ trách)
 import { resourceSplitPlugin } from './scripts/lib/vite-resource-split.mjs';
+// Gói dữ liệu nhỏ theo từng trang (trang chủ, chi tiết công cụ, công ty...)
+import { pageDataPlugin } from './scripts/lib/vite-page-data.mjs';
+
+const resourceSplit = resourceSplitPlugin();
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [resourceSplitPlugin(), react()],
+  plugins: [resourceSplit, pageDataPlugin(resourceSplit.api.loadData), react()],
   server: {
     host: '0.0.0.0',
     port: 3000,
@@ -42,16 +46,13 @@ export default defineConfig({
           if (id.includes('guides.zh.json')) {
             return 'locale-guides-zh';
           }
-          if (
-            (id.includes('src/data/tech-companies/') &&
-              !id.includes('summary.ts') &&
-              !id.includes('categories.ts')) ||
-            id.includes('src/data/techCompanies.ts')
-          ) {
-            return 'tech-companies-database';
+          // Chỉ mục đầy đủ: chỉ trang sàn công cụ và ô tìm kiếm (khi được bấm vào) mới tải.
+          // Không gom thêm src/data/ vào chung một chunk, nếu không mọi trang lại phải tải tất cả.
+          if (id.includes('src/data/resources.ts')) {
+            return 'resource-index';
           }
-          if (id.includes('src/data/')) {
-            return 'library-database';
+          if (id.includes('src/data/repoFacts.json')) {
+            return 'repo-facts';
           }
         },
       },

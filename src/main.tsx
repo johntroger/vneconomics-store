@@ -1,11 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App, { preloadRoute } from './App';
-import { getLanguage, stripLocalePrefix } from './core/i18n/i18nService';
-import { preloadLocaleData } from './core/i18n/localeDataService';
+import { stripLocalePrefix } from './core/i18n/i18nService';
 import './index.css';
 
-// Tải trước chunk của trang và gói dữ liệu ngôn ngữ hiện tại để lần render đầu không chớp trắng
+// Tải trước mã và dữ liệu của trang hiện tại để lần render đầu không chớp trắng
 // (HTML prerender vẫn hiện cho tới khi React sẵn sàng).
 const render = () =>
   ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
@@ -14,7 +13,4 @@ const render = () =>
     </React.StrictMode>
   );
 
-Promise.all([
-  preloadRoute(stripLocalePrefix(window.location.pathname)),
-  preloadLocaleData(getLanguage()),
-]).then(render, render);
+preloadRoute(stripLocalePrefix(window.location.pathname)).then(render, render);
