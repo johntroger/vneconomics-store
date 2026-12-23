@@ -3,6 +3,7 @@
 - Website đang chạy là SPA React + Vite (`src/`). Push/merge vào `main` là phát hành production qua `.github/workflows/deploy-plesk.yml`. Các mục R6/S00–S16 và WordPress bên dưới là lịch sử.
 - Hai agent cùng làm: **Claude Code** phụ trách toàn bộ mảng Sàn Công Cụ Số `/tai-nguyen` (kể cả SEO, sitemap, prerender của mảng này); **Antigravity** phụ trách trang chủ, `/huong-dan`, `/tieu-chi`, `/founder` và hạ tầng phát hành.
 - Ranh giới file, vùng dùng chung và quy trình: `docs/agents/PHAN-CONG.md`. Ghi việc và yêu cầu bàn giao vào `docs/agents/HANDOFF.md` trước khi sửa vùng dùng chung.
+- Mã WordPress cũ (`themes/`, `plugins/`, `prototype/`, `modules/`, các script S02–S16/R2–R7, `scripts/run-clean.mjs`, quy trình GitHub cũ) đã xóa ngày 23/12/2026 theo quyết định của chủ dự án; cần xem lại thì lấy từ commit `c5280dc`. Các lệnh nhắc tới chúng ở phần lịch sử bên dưới không còn chạy được. Lệnh hiện hành: xem `README.md`.
 - Không push thẳng lên `main`; làm trên nhánh riêng (`claude/*`, `antigravity/*`), `npm run typecheck` và `npm run build` đạt rồi mới mở PR.
 
 # Quyền tự động thực hiện và phát hành — chỉ đạo ngày 01/11/2026
