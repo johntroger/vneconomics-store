@@ -30,7 +30,7 @@ import {
   formatTechCompanyType,
   formatTechSize,
 } from '../components/TechCompanyCard';
-import { ReviewSection } from '../components/ReviewSection';
+import { DeferredReviewSection } from '../components/DeferredReviewSection';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation, SITE_ORIGIN } from '../core/i18n';
 
@@ -454,7 +454,7 @@ export const TechCompanyDetailPage: React.FC = () => {
             </section>
 
             {/* Community Reviews */}
-            <ReviewSection
+            <DeferredReviewSection
               productSlug={`company-${company.slug}`}
               productTitle={displayName}
             />

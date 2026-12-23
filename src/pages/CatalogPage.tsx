@@ -226,7 +226,7 @@ export const CatalogPage: React.FC = () => {
             </div>
           )}
 
-          <section className="flex-1 min-w-0 w-full space-y-3">
+          <section className="flex-1 min-w-0 [overflow-anchor:none] w-full space-y-3">
             <DomainPillsBar
               selectedDomain={state.domain}
               domainCounts={facetCounts.domains}

@@ -27,6 +27,7 @@ import {
 } from '../data/guides';
 import { GuideCopyButton } from '../components/guides/GuideCopyButton';
 import { GuideDownloadsSection } from '../components/guides/GuideDownloadsSection';
+import { KEEP_SCROLL_STATE } from '../components/ScrollManager';
 import { useSEO } from '../utils/useSEO';
 import { useTranslation, getLocalizedGuides } from '../core/i18n';
 
@@ -90,14 +91,14 @@ export const GuidesPage: React.FC = () => {
   const updateTab = (tab: HubTab) => {
     const next = new URLSearchParams(searchParams);
     next.set('tab', tab);
-    setSearchParams(next, { replace: true });
+    setSearchParams(next, { replace: true, state: KEEP_SCROLL_STATE });
   };
 
   const updateTrack = (track: TrackFilter) => {
     const next = new URLSearchParams(searchParams);
     if (track === 'all') next.delete('track');
     else next.set('track', track);
-    setSearchParams(next, { replace: true });
+    setSearchParams(next, { replace: true, state: KEEP_SCROLL_STATE });
   };
 
   const handleToggleClassroom = () => {

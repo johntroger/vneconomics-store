@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { KEEP_SCROLL_STATE } from '../components/ScrollManager';
 import { resources } from '../data/resources';
 import { categories } from '../data/categories';
 import {
@@ -251,7 +252,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
       if (next.perPage !== 20) params.set('perPage', String(next.perPage));
       if (next.page > 1) params.set('page', String(next.page));
 
-      setSearchParams(params, { replace });
+      setSearchParams(params, { replace, state: KEEP_SCROLL_STATE });
     },
     [state, lockedCategoryName, lockedDomainKey, setSearchParams]
   );
@@ -273,7 +274,7 @@ export function useResourceCatalog(options: UseResourceCatalogOptions = {}) {
     const params = new URLSearchParams();
     if (state.view !== 'grid') params.set('view', state.view);
     if (state.perPage !== 20) params.set('perPage', String(state.perPage));
-    setSearchParams(params);
+    setSearchParams(params, { state: KEEP_SCROLL_STATE });
   }, [state.view, state.perPage, setSearchParams]);
 
   const applyPreset = useCallback(

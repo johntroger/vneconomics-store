@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Search,
   X,
@@ -53,6 +53,33 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
 }) => {
   const { lang, tx } = useTranslation();
 
+  // Ô nhập giữ nguyên chữ đang gõ (kể cả dấu cách); URL và kết quả cập nhật sau khi ngừng gõ.
+  const [searchInput, setSearchInput] = useState(state.q);
+  const committedQuery = useRef<string | null>(null);
+  const latest = useRef({ state, onUpdateState });
+  latest.current = { state, onUpdateState };
+
+  useEffect(() => {
+    // Từ khóa do chính ô này vừa gửi lên URL thì bỏ qua; đổi từ nơi khác (xóa bộ lọc, Quay lại) thì đồng bộ.
+    if (committedQuery.current !== state.q) setSearchInput(state.q);
+    committedQuery.current = null;
+  }, [state.q]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const { state: current, onUpdateState: update } = latest.current;
+      const q = searchInput.trim();
+      if (q === current.q.trim()) return;
+      committedQuery.current = q;
+      update(
+        { q, sort: q ? 'relevance' : current.sort === 'relevance' ? 'stars' : current.sort },
+        true,
+        true
+      );
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [searchInput]);
+
   const sortOptions: { key: SortMode; label: string; show?: boolean }[] = [
     { key: 'relevance', label: tx({ vi: 'Phù hợp nhất', en: 'Best Match', zh: '最相关' }), show: Boolean(state.q.trim()) },
     { key: 'stars', label: tx({ vi: 'Nhiều sao nhất', en: 'Most Stars', zh: '最多星标' }), show: true },
@@ -71,18 +98,8 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            value={state.q}
-            onChange={(e) => {
-              const val = e.target.value;
-              onUpdateState(
-                {
-                  q: val,
-                  sort: val.trim() ? 'relevance' : state.sort === 'relevance' ? 'stars' : state.sort,
-                },
-                true,
-                true
-              );
-            }}
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
             placeholder={tx({
               vi: 'Tìm theo tên công cụ, nhu cầu (VD: đọc văn bản, OCR, offline, Zotero)...',
               en: 'Search by tool name or task (e.g., OCR, offline, Zotero, PDF)...',
@@ -90,12 +107,15 @@ export const CatalogToolbar: React.FC<CatalogToolbarProps> = ({
             })}
             className="w-full pl-9 pr-8 py-2 text-xs border border-slate-200 rounded-lg text-ink-900 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600"
           />
-          {state.q && (
+          {searchInput && (
             <button
               type="button"
-              onClick={() =>
-                onUpdateState({ q: '', sort: state.sort === 'relevance' ? 'stars' : state.sort })
-              }
+              onClick={() => {
+                setSearchInput('');
+                if (state.q) {
+                  onUpdateState({ q: '', sort: state.sort === 'relevance' ? 'stars' : state.sort });
+                }
+              }}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
               title={tx({ vi: 'Xóa từ khóa', en: 'Clear query', zh: '清除关键词' })}
             >

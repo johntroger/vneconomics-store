@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import {
   Star,
@@ -16,6 +16,7 @@ import {
   Store,
   MessageCircle,
 } from 'lucide-react';
+import { DeferredReviewSection } from '../components/DeferredReviewSection';
 import { resources } from '../data/resources';
 import { guides } from '../data/guides';
 import { categories } from '../data/categories';
@@ -37,48 +38,6 @@ import {
 } from '../core/i18n';
 
 const SITE = 'https://store.vneconomics.com';
-
-const LazyReviewSection = React.lazy(() =>
-  import('../components/ReviewSection').then((m) => ({ default: m.ReviewSection }))
-);
-
-const DeferredReviewSection: React.FC<{ productSlug: string; productTitle: string }> = ({
-  productSlug,
-  productTitle,
-}) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    if (shouldLoad) return;
-    const el = containerRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setShouldLoad(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShouldLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '300px' }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [shouldLoad]);
-
-  return (
-    <div ref={containerRef} className="min-h-[120px]">
-      {shouldLoad ? (
-        <Suspense fallback={<div className="min-h-[120px]" aria-busy="true" />}>
-          <LazyReviewSection productSlug={productSlug} productTitle={productTitle} />
-        </Suspense>
-      ) : null}
-    </div>
-  );
-};
 
 export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();

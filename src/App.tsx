@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-ro
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { ScrollManager } from './components/ScrollManager';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { Search, X, Star, BookOpen, Building2 } from 'lucide-react';
@@ -63,12 +64,11 @@ function PageFallback() {
   return <div className="min-h-[70vh]" aria-busy="true" />;
 }
 
-// Scroll to top on route change & track page view in Google Analytics
-function ScrollToTop() {
+// Track page view in Google Analytics
+function PageViewTracker() {
   const { pathname, search } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
     // Defer GA4 page_view until after child useSEO effects update document.title
     const timer = window.setTimeout(() => {
       if (typeof (window as unknown as { gtag?: Function }).gtag === 'function') {
@@ -303,7 +303,8 @@ export function App() {
     <LanguageProvider>
       <BrowserRouter basename={getRouterBasename()}>
         <AuthProvider>
-          <ScrollToTop />
+          <ScrollManager />
+          <PageViewTracker />
           <div className="flex flex-col min-h-screen">
             <Navbar onOpenSearch={() => setSearchOpen(true)} />
             <main className="flex-grow">

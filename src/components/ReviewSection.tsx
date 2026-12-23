@@ -91,7 +91,7 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
   }, [fetchReviews]);
 
   const averageRating = useMemo(() => {
-    if (reviews.length === 0) return 5.0;
+    if (reviews.length === 0) return null;
     const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
     return (sum / reviews.length).toFixed(1);
   }, [reviews]);
@@ -193,30 +193,38 @@ export const ReviewSection: React.FC<ReviewSectionProps> = ({ productSlug, produ
           </p>
         </div>
 
-        <div className="flex items-center gap-3 bg-amber-50/80 border border-amber-200/80 px-4 py-2 rounded-xl shrink-0">
-          <div className="text-2xl font-black text-amber-600">{averageRating}</div>
-          <div>
-            <div className="flex items-center gap-0.5">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star
-                  key={star}
-                  className={`w-3.5 h-3.5 ${
-                    star <= Math.round(Number(averageRating))
-                      ? 'fill-amber-400 text-amber-400'
-                      : 'text-slate-300'
-                  }`}
-                />
-              ))}
-            </div>
-            <div className="text-[11px] font-medium text-ink-500 mt-0.5">
-              {tx({
-                vi: `${reviews.length} lượt đánh giá thực tế`,
-                en: `${reviews.length} user reviews`,
-                zh: `${reviews.length} 条真实评价`,
-              })}
+        {averageRating !== null ? (
+          <div className="flex items-center gap-3 bg-amber-50/80 border border-amber-200/80 px-4 py-2 rounded-xl shrink-0">
+            <div className="text-2xl font-black text-amber-600">{averageRating}</div>
+            <div>
+              <div className="flex items-center gap-0.5">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <Star
+                    key={star}
+                    className={`w-3.5 h-3.5 ${
+                      star <= Math.round(Number(averageRating))
+                        ? 'fill-amber-400 text-amber-400'
+                        : 'text-slate-300'
+                    }`}
+                  />
+                ))}
+              </div>
+              <div className="text-[11px] font-medium text-ink-500 mt-0.5">
+                {tx({
+                  vi: `${reviews.length} lượt đánh giá thực tế`,
+                  en: `${reviews.length} user reviews`,
+                  zh: `${reviews.length} 条真实评价`,
+                })}
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="bg-slate-50 border border-slate-200 px-4 py-2 rounded-xl shrink-0 text-xs font-medium text-ink-500">
+            {loading
+              ? tx({ vi: 'Đang tải đánh giá...', en: 'Loading reviews...', zh: '正在加载评价...' })
+              : tx({ vi: 'Chưa có đánh giá', en: 'No reviews yet', zh: '暂无评价' })}
+          </div>
+        )}
       </div>
 
       <div className="my-8 p-5 sm:p-6 bg-slate-50/70 border border-slate-200/80 rounded-xl">

@@ -361,7 +361,7 @@ export const DomainPage: React.FC = () => {
             </div>
           )}
 
-          <main className="flex-1 min-w-0 w-full space-y-4">
+          <main className="flex-1 min-w-0 [overflow-anchor:none] w-full space-y-4">
             {domain.key === 'marketing-ban-hang' && (
               <UseCaseChips
                 selected={state.useCases}
