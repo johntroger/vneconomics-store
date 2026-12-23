@@ -22,7 +22,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { guides, resolveGuideTemplate } from '../data/guides';
-import { resources } from '../data/resources';
+import { guideTools, requireData } from '../utils/lazyData';
 import { useSEO } from '../utils/useSEO';
 import { getProductCover } from '../utils/imageGenerator';
 import { GuideCopyButton } from '../components/guides/GuideCopyButton';
@@ -33,7 +33,6 @@ import { GuideDownloadsSection } from '../components/guides/GuideDownloadsSectio
 import {
   useTranslation,
   localizeGuide,
-  localizeResource,
   formatDateLocalized,
 } from '../core/i18n';
 
@@ -84,10 +83,9 @@ export const GuideDetailPage: React.FC = () => {
   const relatedTools = useMemo(() => {
     if (!guide?.relatedResourceSlugs?.length) return [];
     return guide.relatedResourceSlugs
-      .map((s) => resources.find((r) => r.slug === s))
-      .filter((r): r is NonNullable<typeof r> => Boolean(r))
-      .map((r) => localizeResource(r, lang));
-  }, [guide, lang, dataRev]);
+      .map((s) => requireData(guideTools, lang)[s])
+      .filter(Boolean);
+  }, [guide, lang]);
 
   const coverUrl = guide
     ? getProductCover({

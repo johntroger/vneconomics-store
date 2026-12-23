@@ -9,12 +9,14 @@ import {
   Globe2,
   Building2,
 } from 'lucide-react';
-import { TechCompany, TechCompanyCity, TechCompanyType } from '../types';
+import { TechCompanyCity, TechCompanySize, TechCompanyType } from '../types';
+import type { TechCompanySummary } from '../types/pageData';
+import { companyPages } from '../utils/pageData';
 import { useTranslation } from '../core/i18n';
 import type { SupportedLanguage } from '../core/i18n';
 
 interface TechCompanyCardProps {
-  company: TechCompany;
+  company: TechCompanySummary;
 }
 
 const typeBadgeColors: Record<TechCompanyType, string> = {
@@ -80,7 +82,7 @@ export function formatTechCompanyType(
   return compact ? 'Product & Startup' : 'Công ty Sản phẩm & Startup';
 }
 
-export function formatTechSize(size: TechCompany['companySize'], lang: SupportedLanguage): string {
+export function formatTechSize(size: TechCompanySize, lang: SupportedLanguage): string {
   if (lang === 'en') return size;
   if (lang === 'zh') {
     if (size === 'Enterprise (1,000+)') return '大型集团 (1,000+ 人)';
@@ -147,19 +149,8 @@ export const TechCompanyCard: React.FC<TechCompanyCardProps> = ({ company }) => 
   const { lang, tx } = useTranslation();
   const detailPath = `/san-cong-ty/${company.slug}`;
 
-  const displayName =
-    lang === 'zh'
-      ? company.nameZh || company.nameEn || company.name
-      : lang === 'en'
-        ? company.nameEn || company.name
-        : company.name;
-
-  const categoryLabel =
-    lang === 'zh' ? company.categoryZh : lang === 'en' ? company.categoryEn : company.category;
-  const excerptText =
-    lang === 'zh' ? company.excerptZh : lang === 'en' ? company.excerptEn : company.excerpt;
-  const solutionsList =
-    lang === 'zh' ? company.solutionsZh : lang === 'en' ? company.solutionsEn : company.solutions;
+  const displayName = company.name;
+  const categoryLabel = company.category;
 
   const host = getHost(company.officialUrl).replace(/^www\./, '');
   const typeLabel = formatTechCompanyType(company.companyType, lang, true);
@@ -174,6 +165,7 @@ export const TechCompanyCard: React.FC<TechCompanyCardProps> = ({ company }) => 
           <h3 className="text-xs sm:text-sm font-extrabold text-ink-900 leading-snug line-clamp-2 group-hover:text-brand-600 transition-colors">
             <Link
               to={detailPath}
+              onPointerEnter={() => companyPages.prefetch(company.slug, lang)}
               className="after:absolute after:inset-0 after:rounded-xl focus:outline-none"
               title={displayName}
             >
@@ -187,11 +179,11 @@ export const TechCompanyCard: React.FC<TechCompanyCardProps> = ({ company }) => 
       </div>
 
       {/* Concise introduction */}
-      <p className="text-[11px] text-ink-600 line-clamp-3 leading-relaxed flex-1">{excerptText}</p>
+      <p className="text-[11px] text-ink-600 line-clamp-3 leading-relaxed flex-1">{company.excerpt}</p>
 
       {/* Top solutions pills (2 max) */}
       <div className="flex flex-wrap gap-1">
-        {solutionsList.slice(0, 2).map((srv) => (
+        {company.topSolutions.map((srv) => (
           <span
             key={srv}
             className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 text-ink-700 truncate max-w-[140px]"
@@ -199,9 +191,9 @@ export const TechCompanyCard: React.FC<TechCompanyCardProps> = ({ company }) => 
             {srv}
           </span>
         ))}
-        {solutionsList.length > 2 && (
+        {company.solutionCount > 2 && (
           <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-50 text-ink-500">
-            +{solutionsList.length - 2}
+            +{company.solutionCount - 2}
           </span>
         )}
       </div>

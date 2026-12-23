@@ -1,4 +1,5 @@
-import { TechCompany } from '../types';
+import type { TechCompany } from '../types';
+import type { TechCompanySearchEntry, TechCompanySummary } from '../types/pageData';
 
 export function normalizeTechQuery(str: string): string {
   if (!str) return '';
@@ -11,69 +12,67 @@ export function normalizeTechQuery(str: string): string {
     .trim();
 }
 
-interface NormalizedTechCompany {
-  exactName: string;
-  name: string;
-  tagline: string;
-  cat: string;
-  solutions: string;
-  meta: string;
-  full: string;
-}
-
-const normalizedCompanyCache = new WeakMap<TechCompany, NormalizedTechCompany>();
-
-function getNormalizedCompany(item: TechCompany): NormalizedTechCompany {
-  const cached = normalizedCompanyCache.get(item);
-  if (cached) return cached;
-
-  const exactName = normalizeTechQuery(item.name);
-  const name = normalizeTechQuery(`${item.name} ${item.nameEn || ''} ${item.nameZh || ''}`);
-  const tagline = normalizeTechQuery(`${item.tagline} ${item.taglineEn} ${item.taglineZh}`);
-  const cat = normalizeTechQuery(`${item.category} ${item.categoryEn} ${item.categoryZh}`);
-  const solutions = normalizeTechQuery(
-    `${item.solutions.join(' ')} ${item.solutionsEn.join(' ')} ${item.solutionsZh.join(' ')}`
-  );
-  const meta = normalizeTechQuery(
-    `${item.tags.join(' ')} ${item.techDomains.join(' ')} ${item.notableProductsOrClients.join(' ')} ${item.cities.join(' ')} ${item.headquarters} ${item.headquartersEn} ${item.headquartersZh} ${item.excerpt} ${item.excerptEn} ${item.excerptZh} ${item.companyType} ${item.parentGroup || ''} ${item.stockTicker || ''} ${item.slug}`
-  );
-  const entry: NormalizedTechCompany = {
-    exactName,
-    name,
-    tagline,
-    cat,
-    solutions,
-    meta,
-    full: `${name} ${tagline} ${cat} ${solutions} ${meta}`,
+/** Chạy lúc build: gom chữ của cả 3 ngôn ngữ để tìm được bằng tiếng nào cũng ra. */
+export function toSearchEntry(item: TechCompany): TechCompanySearchEntry {
+  return {
+    id: item.id,
+    exactName: normalizeTechQuery(item.name),
+    name: normalizeTechQuery(`${item.name} ${item.nameEn || ''} ${item.nameZh || ''}`),
+    tagline: normalizeTechQuery(`${item.tagline} ${item.taglineEn} ${item.taglineZh}`),
+    cat: normalizeTechQuery(`${item.category} ${item.categoryEn} ${item.categoryZh}`),
+    solutions: normalizeTechQuery(
+      `${item.solutions.join(' ')} ${item.solutionsEn.join(' ')} ${item.solutionsZh.join(' ')}`
+    ),
+    meta: normalizeTechQuery(
+      `${item.tags.join(' ')} ${item.techDomains.join(' ')} ${item.notableProductsOrClients.join(' ')} ${item.cities.join(' ')} ${item.headquarters} ${item.headquartersEn} ${item.headquartersZh} ${item.excerpt} ${item.excerptEn} ${item.excerptZh} ${item.companyType} ${item.parentGroup || ''} ${item.stockTicker || ''} ${item.slug}`
+    ),
   };
-  normalizedCompanyCache.set(item, entry);
-  return entry;
 }
 
-export function matchTechCompany(company: TechCompany, query: string): boolean {
-  if (!query || !query.trim()) return true;
+/** Dùng tạm khi gói tìm kiếm đầy đủ chưa tải xong (hoặc tải lỗi). */
+export function summaryToSearchEntry(item: TechCompanySummary): TechCompanySearchEntry {
+  const name = normalizeTechQuery(item.name);
+  return {
+    id: item.id,
+    exactName: name,
+    name,
+    tagline: normalizeTechQuery(item.tagline),
+    cat: normalizeTechQuery(item.category),
+    solutions: normalizeTechQuery(item.topSolutions.join(' ')),
+    meta: normalizeTechQuery(
+      `${item.cities.join(' ')} ${item.excerpt} ${item.companyType} ${item.slug}`
+    ),
+  };
+}
+
+const fullText = (n: TechCompanySearchEntry) =>
+  `${n.name} ${n.tagline} ${n.cat} ${n.solutions} ${n.meta}`;
+
+export function matchTechCompany(entry: TechCompanySearchEntry, query: string): boolean {
   const normQuery = normalizeTechQuery(query);
   if (!normQuery) return true;
 
-  const { full } = getNormalizedCompany(company);
+  const full = fullText(entry);
   if (full.includes(normQuery)) return true;
   const tokens = normQuery.split(/\s+/).filter(Boolean);
   return tokens.length > 1 && tokens.every((t) => full.includes(t));
 }
 
 export function searchTechCompanies(
-  items: TechCompany[],
+  items: TechCompanySummary[],
+  entries: TechCompanySearchEntry[],
   query: string,
   limit = 6
-): TechCompany[] {
-  if (!query || !query.trim()) return [];
+): TechCompanySummary[] {
   const normQuery = normalizeTechQuery(query);
   if (!normQuery) return [];
   const tokens = normQuery.split(/\s+/).filter(Boolean);
-  const scored: { item: TechCompany; score: number }[] = [];
+  const itemById = new Map(items.map((item) => [item.id, item]));
+  const scored: { item: TechCompanySummary; score: number }[] = [];
 
-  for (const item of items) {
-    const n = getNormalizedCompany(item);
+  for (const n of entries) {
+    const item = itemById.get(n.id);
+    if (!item) continue;
 
     let score = 0;
     if (n.exactName === normQuery) score += 100;
@@ -89,8 +88,9 @@ export function searchTechCompanies(
       score += 20;
     }
 
-    if (score === 0 && tokens.length > 1 && tokens.every((t) => n.full.includes(t))) {
-      score += 18;
+    if (score === 0 && tokens.length > 1) {
+      const full = fullText(n);
+      if (tokens.every((t) => full.includes(t))) score += 18;
     }
 
     if (score > 0) {

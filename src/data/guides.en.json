@@ -199,7 +199,10 @@
           "signal": "No Card",
           "meaning": "Practicing normally."
         },
-        "Yellow Card",
+        {
+          "signal": "Yellow Card",
+          "meaning": "Finished the current step and ready to help others in the 6-person group."
+        },
         {
           "signal": "Red Card",
           "meaning": "Passed 3 self-troubleshooting tiers but still stuck, support request submitted according to template."

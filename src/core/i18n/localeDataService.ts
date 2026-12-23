@@ -89,13 +89,6 @@ export function ensureGuidesLocaleLoaded(lang: SupportedLanguage): Promise<void>
   return loadingGuidesZh;
 }
 
-export function preloadLocaleData(lang: SupportedLanguage = getLanguage()): Promise<void> {
-  if (lang === 'vi') return Promise.resolve();
-  return Promise.all([ensureResourcesLocaleLoaded(lang), ensureGuidesLocaleLoaded(lang)]).then(
-    () => undefined
-  );
-}
-
 export function getResourceMetaMap(lang: SupportedLanguage = getLanguage()): ResourceMetaDict | null {
   if (lang === 'en') return cachedResourcesEn;
   if (lang === 'zh') return cachedResourcesZh;

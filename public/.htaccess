@@ -39,6 +39,12 @@
   RewriteRule ^ _pre%{REQUEST_URI}.html [L]
   # ===== Hết phần sàn công ty công nghệ =====
 
+  # ===== Hướng dẫn, Tiêu chí, Founder (scripts/prerender-static-pages.mjs, VI / EN / ZH) =====
+  RewriteCond %{REQUEST_URI} ^/(?:(?:en|zh)/)?(huong-dan|tieu-chi|founder)(/|$)
+  RewriteCond %{DOCUMENT_ROOT}/_pre%{REQUEST_URI}.html -f
+  RewriteRule ^ _pre%{REQUEST_URI}.html [L]
+  # ===== Hết phần Hướng dẫn, Tiêu chí, Founder =====
+
   # Trang chủ đa ngôn ngữ: HTML prerender có nội dung thật (dist/_pre/index.html, _pre/en/index.html, _pre/zh/index.html)
   RewriteCond %{DOCUMENT_ROOT}/_pre/index.html -f
   RewriteRule ^$ _pre/index.html [L]

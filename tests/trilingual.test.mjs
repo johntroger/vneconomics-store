@@ -113,12 +113,15 @@ test('trilingual policy rule and infrastructure wiring exist', () => {
   assert.match(indexHtml, /isZh/);
 
   const mainTsx = fs.readFileSync(path.resolve(ROOT, 'src/main.tsx'), 'utf8');
-  assert.match(mainTsx, /preloadLocaleData/);
+  assert.match(mainTsx, /preloadRoute/);
   assert.match(mainTsx, /stripLocalePrefix/);
 
   const appTsx = fs.readFileSync(path.resolve(ROOT, 'src/App.tsx'), 'utf8');
   assert.match(appTsx, /LanguageProvider/);
   assert.match(appTsx, /getRouterBasename/);
+  // Dữ liệu EN/ZH của trang phải tải xong trước khi hiển thị (tham số `data` của lazyPage)
+  assert.match(appTsx, /resourceIndex\.load\(getLanguage\(\)\)/);
+  assert.match(appTsx, /ensureGuidesLocaleLoaded\(getLanguage\(\)\)/);
 
   const seoTs = fs.readFileSync(path.resolve(ROOT, 'src/utils/useSEO.ts'), 'utf8');
   assert.match(seoTs, /zh-Hans/);
@@ -307,6 +310,30 @@ test('Translated data JSON files cover 100% of resources and guides with strict 
     const guideIssues = findPurityIssues(guideData, lang);
     assert.deepEqual(guideIssues.slice(0, 20), [], `Purity errors in guides.${lang}.json (${guideIssues.length} total)`);
   }
+});
+
+test('EN/ZH guides keep every non-empty field of the Vietnamese original', async () => {
+  const { guides } = await importTsModule('src/data/guides.ts');
+  const missing = [];
+  const compare = (vi, tr, at) => {
+    if (Array.isArray(vi)) {
+      if (!Array.isArray(tr) || tr.length !== vi.length) missing.push(`${at} (length)`);
+      else vi.forEach((item, i) => compare(item, tr[i], `${at}[${i}]`));
+    } else if (vi && typeof vi === 'object') {
+      for (const key of Object.keys(vi)) compare(vi[key], tr?.[key], `${at}.${key}`);
+    } else if (vi && typeof vi === 'string' && !tr) {
+      missing.push(at);
+    }
+  };
+  for (const lang of ['en', 'zh']) {
+    const dict = JSON.parse(fs.readFileSync(path.resolve(ROOT, `src/data/guides.${lang}.json`), 'utf8'));
+    for (const g of guides) {
+      for (const [key, value] of Object.entries(dict[g.slug])) {
+        if (g[key] !== undefined) compare(g[key], value, `${lang}:${g.slug}.${key}`);
+      }
+    }
+  }
+  assert.deepEqual(missing.slice(0, 20), []);
 });
 
 test('Vietnam Tech Companies dataset has 500 unique valid entries and passes strict VI/EN/ZH purity', async () => {

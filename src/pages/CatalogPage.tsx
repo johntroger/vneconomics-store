@@ -14,7 +14,7 @@ import { CompareDrawer } from '../components/catalog/CompareDrawer';
 import { useResourceCatalog } from '../hooks/useResourceCatalog';
 import { Resource } from '../types';
 import { useSEO } from '../utils/useSEO';
-import { resources } from '../data/resources';
+import { RESOURCE_COUNT } from 'virtual:vne-stats';
 import {
   useTranslation,
   getBrandName,
@@ -46,7 +46,7 @@ export const CatalogPage: React.FC = () => {
   } = useResourceCatalog();
 
   const brandName = getBrandName(lang);
-  const totalFormatted = formatNumberLocalized(resources.length, lang);
+  const totalFormatted = formatNumberLocalized(RESOURCE_COUNT, lang);
 
   const catalogSchemas = useMemo(
     () => [
@@ -63,7 +63,7 @@ export const CatalogPage: React.FC = () => {
         isPartOf: { '@type': 'WebSite', name: brandName, url: 'https://store.vneconomics.com/' },
         mainEntity: {
           '@type': 'ItemList',
-          numberOfItems: resources.length,
+          numberOfItems: RESOURCE_COUNT,
         },
       },
       {

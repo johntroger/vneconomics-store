@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { resources } from '../data/resources';
+import { RESOURCE_COUNT } from 'virtual:vne-stats';
 import { TECH_COMPANY_COUNT } from '../data/tech-companies/summary';
 import { Github, ShieldCheck, Heart, UserCheck } from 'lucide-react';
 import { useTranslation, getBrandName, formatNumberLocalized } from '../core/i18n';
@@ -8,7 +8,7 @@ import { useTranslation, getBrandName, formatNumberLocalized } from '../core/i18
 export const Footer: React.FC = () => {
   const { lang, t } = useTranslation();
   const brandName = getBrandName(lang);
-  const totalFormatted = formatNumberLocalized(resources.length, lang);
+  const totalFormatted = formatNumberLocalized(RESOURCE_COUNT, lang);
   const techCountFormatted = formatNumberLocalized(TECH_COMPANY_COUNT, lang);
 
   return (

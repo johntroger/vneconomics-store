@@ -26,18 +26,14 @@ import {
   formatTechCompanyType,
   formatTechSize,
 } from '../components/TechCompanyCard';
-import {
-  techCompanies,
-  techCompanyCategories,
-  getTechCompanyDisplayName,
-} from '../data/techCompanies';
+import { techCompanyCategories } from '../data/tech-companies/categories';
 import { KEEP_SCROLL_STATE } from '../components/ScrollManager';
-import { resources } from '../data/resources';
-import { guides } from '../data/guides';
+import { GUIDE_COUNT, RESOURCE_COUNT } from 'virtual:vne-stats';
+import { companyList, companySearch, requireData, useLazyData } from '../utils/lazyData';
 import { useSEO } from '../utils/useSEO';
-import { matchTechCompany } from '../utils/techCompanySearch';
+import { matchTechCompany, summaryToSearchEntry } from '../utils/techCompanySearch';
+import type { TechCompanySummary } from '../types/pageData';
 import {
-  TechCompany,
   TechCompanyCity,
   TechCompanySize,
   TechCompanyType,
@@ -89,15 +85,15 @@ const sizeRank = (s: TechCompanySize) =>
         ? 2
         : 3;
 
-function companyHasCategory(c: TechCompany, catSlug: string): boolean {
+function companyHasCategory(c: TechCompanySummary, catSlug: string): boolean {
   return (
     c.categorySlug === catSlug ||
-    Boolean(c.secondaryCategories?.includes(catSlug as TechCompany['categorySlug']))
+    Boolean(c.secondaryCategories?.includes(catSlug as TechCompanySummary['categorySlug']))
   );
 }
 
 function matchesFilters(
-  c: TechCompany,
+  c: TechCompanySummary,
   filters: Filters,
   searchOk: boolean,
   skip?: GroupKey
@@ -191,6 +187,7 @@ export const TechCompanyCatalogPage: React.FC = () => {
   const [showAllCats, setShowAllCats] = useState(false);
   const [copied, setCopied] = useState(false);
   const itemsPerPage = 24;
+  const techCompanies = requireData(companyList, lang);
 
   const filters: Filters = useMemo(
     () => ({
@@ -274,13 +271,16 @@ export const TechCompanyCatalogPage: React.FC = () => {
     setSearchParams(sortBy === 'featured' ? {} : { sort: sortBy }, { replace: true, state: KEEP_SCROLL_STATE });
   };
 
+  // Gói tìm kiếm (3 ngôn ngữ) chỉ tải khi có từ khóa; trong lúc chờ thì tìm trên danh sách đang có
+  const { data: searchEntries } = useLazyData(
+    companySearch,
+    lang,
+    Boolean(searchInput.trim() || filters.q)
+  );
   const searchMap = useMemo(() => {
-    const map = new Map<number, boolean>();
-    for (const c of techCompanies) {
-      map.set(c.id, matchTechCompany(c, filters.q));
-    }
-    return map;
-  }, [filters.q]);
+    const entries = searchEntries ?? techCompanies.map(summaryToSearchEntry);
+    return new Map(entries.map((entry) => [entry.id, matchTechCompany(entry, filters.q)]));
+  }, [filters.q, searchEntries, techCompanies]);
 
   const filteredCompanies = useMemo(() => {
     const list = techCompanies.filter((c) =>
@@ -289,8 +289,8 @@ export const TechCompanyCatalogPage: React.FC = () => {
     const sorted = [...list];
     if (sortBy === 'name') {
       sorted.sort((a, b) =>
-        getTechCompanyDisplayName(a, lang).localeCompare(
-          getTechCompanyDisplayName(b, lang),
+        a.name.localeCompare(
+          b.name,
           lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en' : 'vi'
         )
       );
@@ -300,8 +300,8 @@ export const TechCompanyCatalogPage: React.FC = () => {
       sorted.sort(
         (a, b) =>
           sizeRank(a.companySize) - sizeRank(b.companySize) ||
-          getTechCompanyDisplayName(a, lang).localeCompare(
-            getTechCompanyDisplayName(b, lang),
+          a.name.localeCompare(
+            b.name,
             lang === 'zh' ? 'zh-CN' : lang === 'en' ? 'en' : 'vi'
           )
       );
@@ -309,7 +309,7 @@ export const TechCompanyCatalogPage: React.FC = () => {
       sorted.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.id - b.id);
     }
     return sorted;
-  }, [filters, searchMap, sortBy, lang]);
+  }, [filters, searchMap, sortBy, lang, techCompanies]);
 
   const counts = useMemo(() => {
     const cat: Record<string, number> = {};
@@ -343,7 +343,7 @@ export const TechCompanyCatalogPage: React.FC = () => {
     }
 
     return { cat, city, type, size, featured, fresher };
-  }, [filters, searchMap]);
+  }, [filters, searchMap, techCompanies]);
 
   const totalPages = Math.max(1, Math.ceil(filteredCompanies.length / itemsPerPage));
   const currentPage = Math.min(Math.max(1, Number.isNaN(pageParam) ? 1 : pageParam), totalPages);
@@ -683,9 +683,9 @@ export const TechCompanyCatalogPage: React.FC = () => {
               <Wrench className="w-3.5 h-3.5 text-sky-200" />
               <span>
                 {tx({
-                  vi: `Sàn Công Cụ Số (${resources.length})`,
-                  en: `Digital Tool Mall (${resources.length})`,
-                  zh: `数字工具商城 (${resources.length})`,
+                  vi: `Sàn Công Cụ Số (${RESOURCE_COUNT})`,
+                  en: `Digital Tool Mall (${RESOURCE_COUNT})`,
+                  zh: `数字工具商城 (${RESOURCE_COUNT})`,
                 })}
               </span>
             </span>
@@ -708,9 +708,9 @@ export const TechCompanyCatalogPage: React.FC = () => {
               <BookOpen className="w-3.5 h-3.5 text-amber-300" />
               <span>
                 {tx({
-                  vi: `Hướng Dẫn Thực Hành (${guides.length})`,
-                  en: `Practice Guides (${guides.length})`,
-                  zh: `实战操作指南 (${guides.length})`,
+                  vi: `Hướng Dẫn Thực Hành (${GUIDE_COUNT})`,
+                  en: `Practice Guides (${GUIDE_COUNT})`,
+                  zh: `实战操作指南 (${GUIDE_COUNT})`,
                 })}
               </span>
             </span>

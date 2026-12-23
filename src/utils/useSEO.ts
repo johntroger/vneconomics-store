@@ -23,6 +23,9 @@ export interface SEOProps {
   noindex?: boolean;
 }
 
+/** Lúc dựng HTML tĩnh (src/prerender/), effect không chạy nên thông tin SEO được ghi lại ở đây. */
+export const ssrSeo: { current: SEOProps | null } = { current: null };
+
 function upsertHreflang(hreflang: string, href: string): void {
   const selector = `link[rel="alternate"][hreflang="${hreflang}"]`;
   let el = document.querySelector<HTMLLinkElement>(selector);
@@ -50,18 +53,21 @@ function extractBasePath(canonicalUrl?: string): string {
   return '/';
 }
 
-export function useSEO({
-  title,
-  description,
-  keywords,
-  canonicalUrl,
-  ogImage = `${SITE_ORIGIN}/logo.png`,
-  ogType = 'website',
-  publishedTime,
-  modifiedTime,
-  jsonLdSchemas = [],
-  noindex = false,
-}: SEOProps) {
+export function useSEO(props: SEOProps) {
+  if (import.meta.env.SSR) ssrSeo.current = props;
+  const {
+    title,
+    description,
+    keywords,
+    canonicalUrl,
+    ogImage = `${SITE_ORIGIN}/logo.png`,
+    ogType = 'website',
+    publishedTime,
+    modifiedTime,
+    jsonLdSchemas = [],
+    noindex = false,
+  } = props;
+
   useEffect(() => {
     const activeLang = getLanguage();
     const brandName = getBrandName(activeLang);
