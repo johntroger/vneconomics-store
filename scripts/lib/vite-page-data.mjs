@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 
 const LANGS = ['vi', 'en', 'zh'];
@@ -34,7 +35,7 @@ async function importBuilder(entryFile) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, result.outputFiles[0].text);
   try {
-    return await import(file);
+    return await import(pathToFileURL(file).href);
   } finally {
     fs.rmSync(file, { force: true });
   }
