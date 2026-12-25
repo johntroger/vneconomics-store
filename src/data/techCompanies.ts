@@ -14,6 +14,16 @@ import { batch2FintechInsurtechCompanies } from './tech-companies/batch2FintechI
 import { batch2AiDataCybersecurityCompanies } from './tech-companies/batch2AiDataCybersecurity';
 import { batch2ConsumerEdtechHealthPropCompanies } from './tech-companies/batch2ConsumerEdtechHealthProp';
 import { batch2GameWeb3HardwareRdCompanies } from './tech-companies/batch2GameWeb3HardwareRd';
+import { batch3OutsourcingHanoiCompanies } from './tech-companies/batch3OutsourcingHanoi';
+import { batch3OutsourcingHcmcCompanies } from './tech-companies/batch3OutsourcingHcmc';
+import { batch3OutsourcingCentralGlobalCompanies } from './tech-companies/batch3OutsourcingCentralGlobal';
+import { batch3EnterpriseSaasErpCompanies } from './tech-companies/batch3EnterpriseSaasErp';
+import { batch3CloudTelecomSiInfraCompanies } from './tech-companies/batch3CloudTelecomSiInfra';
+import { batch3FintechDigitalBankingCompanies } from './tech-companies/batch3FintechDigitalBanking';
+import { batch3AiDataSecurityCompanies } from './tech-companies/batch3AiDataSecurity';
+import { batch3ConsumerEcomLogisticsCompanies } from './tech-companies/batch3ConsumerEcomLogistics';
+import { batch3EdtechHealthtechProptechAgriCompanies } from './tech-companies/batch3EdtechHealthtechProptechAgri';
+import { batch3GameWeb3HardwareRdCompanies } from './tech-companies/batch3GameWeb3HardwareRd';
 
 export { techCompanyCategories };
 
@@ -31,6 +41,16 @@ export const techCompanies: TechCompany[] = [
   ...batch2AiDataCybersecurityCompanies,
   ...batch2ConsumerEdtechHealthPropCompanies,
   ...batch2GameWeb3HardwareRdCompanies,
+  ...batch3OutsourcingHanoiCompanies,
+  ...batch3OutsourcingHcmcCompanies,
+  ...batch3OutsourcingCentralGlobalCompanies,
+  ...batch3EnterpriseSaasErpCompanies,
+  ...batch3CloudTelecomSiInfraCompanies,
+  ...batch3FintechDigitalBankingCompanies,
+  ...batch3AiDataSecurityCompanies,
+  ...batch3ConsumerEcomLogisticsCompanies,
+  ...batch3EdtechHealthtechProptechAgriCompanies,
+  ...batch3GameWeb3HardwareRdCompanies,
 ];
 
 export function getTechCompanyBySlug(slug: string): TechCompany | undefined {

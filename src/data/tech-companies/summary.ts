@@ -17,7 +17,7 @@ export interface TechCompanyPreviewItem {
   officialUrl: string;
 }
 
-export const TECH_COMPANY_COUNT = 500;
+export const TECH_COMPANY_COUNT = 1000;
 
 export const FEATURED_TECH_COMPANIES_PREVIEW: TechCompanyPreviewItem[] = [
   {
