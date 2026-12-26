@@ -3,6 +3,7 @@ import { mocCafeAntigravityGuide } from './guides/moc-cafe-antigravity';
 import { n8nWorkflowGuide } from './guides/n8n-workflow-automation';
 import { documentMarkdownGuide } from './guides/document-markdown-automation';
 import { ollamaOfflineGuide } from './guides/ollama-offline-ai';
+import { officeBatch1Guides } from './guides/office-batch-1';
 import { mocStudioGuides } from './guides/moc-studio-guides';
 import { safetyFoundationGuide } from './guides/safety-foundation';
 import { getLanguage, type SupportedLanguage } from '../core/i18n/i18nService';
@@ -13,6 +14,7 @@ export const guides: Guide[] = [
   n8nWorkflowGuide,
   documentMarkdownGuide,
   ollamaOfflineGuide,
+  ...officeBatch1Guides,
   ...mocStudioGuides,
   safetyFoundationGuide,
 ];
