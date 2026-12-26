@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 const SITE = 'https://store.vneconomics.com';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const PAGES = ['/', '/tai-nguyen', '/san-pham/ollama', '/danh-muc/am-thanh-va-video', '/san-cong-ty', '/san-cong-ty/fpt-software', '/huong-dan', '/tieu-chi', '/founder'];
+const PAGES = ['/', '/tai-nguyen', '/san-pham/ollama', '/danh-muc/am-thanh-va-video', '/san-cong-ty', '/san-cong-ty/fpt-software', '/thi-truong-ai', '/huong-dan', '/tieu-chi', '/founder'];
 const LANGS = ['', '/en', '/zh'];
 const REDIRECTS = [
   ['/tai-nguyen/ollama', '/san-pham/ollama'],

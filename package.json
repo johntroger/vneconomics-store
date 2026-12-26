@@ -13,7 +13,8 @@
     "test:rules": "node --test tests/firestore-rules.test.mjs",
     "test:web": "node --test tests/web.test.mjs",
     "translate:trilingual": "node scripts/translate-trilingual-data.mjs",
-    "refresh:repos": "node scripts/refresh-repo-facts.mjs"
+    "refresh:repos": "node scripts/refresh-repo-facts.mjs",
+    "refresh:ai-models": "node scripts/refresh-ai-models.mjs"
   },
   "devDependencies": {
     "@types/react": "^18.3.31",

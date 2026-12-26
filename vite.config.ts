@@ -54,6 +54,9 @@ export default defineConfig({
           if (id.includes('src/data/repoFacts.json')) {
             return 'repo-facts';
           }
+          if (id.includes('src/data/aiModelsSnapshot.json')) {
+            return 'ai-models-snapshot';
+          }
         },
       },
     },
