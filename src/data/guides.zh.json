@@ -1678,5 +1678,553 @@
         ]
       }
     ]
+  },
+  "tu-dong-hoa-quy-trinh-voi-n8n-cho-nguoi-moi": {
+    "title": "使用 n8n 实现流程自动化：抓新闻、AI 摘要与晨报推送",
+    "excerpt": "零代码搭建 n8n 自动化工作流：每日定时读取 RSS/表单，调用 AI 自动总结与分类，并通过 Telegram 或电子邮件自动发送简报。",
+    "prerequisites": "安装有 Node.js LTS（或 Docker Desktop）的 Windows/macOS 电脑；免费 Telegram 账号或测试 Gmail；免费 AI API 密钥（Gemini/OpenRouter）或本地 Ollama。",
+    "readTime": "阅读 12 分钟 · 实战 30 分钟",
+    "level": "流程自动化",
+    "outcomeTag": "自动汇总并推送每日晨报的工作流",
+    "audience": [
+      "办公人员",
+      "电商店主",
+      "经管与营销专业学生"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "正式启用前先用示例数据测试",
+        "detail": "务必先用 1-2 条样例记录点击 Test Step 验证效果，切勿直接接入正式邮箱或大群。"
+      },
+      {
+        "title": "切勿将 API 密钥或 Bot Token 粘贴进提示词",
+        "detail": "所有密钥均应存放在 n8n 的 Credentials 中，禁止硬编码或推送至 GitHub。"
+      },
+      {
+        "title": "限制每次运行处理数量",
+        "detail": "测试阶段添加 Limit 节点（如最多 5 条），避免刷屏并节省免费 API 额度。"
+      }
+    ],
+    "homeChecklist": [
+      "已确认电脑安装 Node.js LTS（`node -v`）或已启动 Docker Desktop。",
+      "已通过 @BotFather 创建 Telegram 机器人（如需 Telegram 推送）并妥善保管 Token。",
+      "准备好 1 个公开 RSS 订阅链接或测试表单。",
+      "准备好免费 AI API 密钥或本地 Ollama 服务。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：在本地干净启动 n8n",
+        "description": "使用 npx 或 Docker 在 http://localhost:5678 启动 n8n，无需租用服务器。"
+      },
+      {
+        "title": "步骤 2：添加定时触发器与 RSS 读取",
+        "description": "将 Schedule Trigger（早上 8:00）连接至 RSS Read 与 Limit（最多 5 条）节点。"
+      },
+      {
+        "title": "步骤 3：接入 AI 摘要与分类节点",
+        "description": "使用四段式提示词模板，让 AI 输出简明结构化摘要。"
+      },
+      {
+        "title": "步骤 4：推送结果至 Telegram / 邮箱",
+        "description": "配置 Telegram 机器人（或 Gmail 节点），在手机接收排版整洁的简报。"
+      },
+      {
+        "title": "步骤 5：全链路测试、启用并备份 JSON",
+        "description": "检查 Executions 日志，导出工作流 JSON 备份并掌握常见报错处理。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "在本地启动 n8n (localhost)",
+        "phase": "基础准备",
+        "targetInput": "powershell",
+        "promptTitle": "使用 npx 快速启动 n8n（粘贴到 PowerShell）",
+        "promptTemplate": "npx n8n",
+        "inputSummary": "无需复杂部署，直接用 npx n8n 在个人电脑快速启动。",
+        "agentActions": "首次运行自动下载 n8n 并在 5678 端口启动本地服务。",
+        "humanActions": "浏览器打开 http://localhost:5678，创建本地管理员账号并跳过付费升级调查。",
+        "doneSignal": "看到空白 n8n 画布及 Create Workflow 按钮。",
+        "commandsSeen": [
+          "npx n8n",
+          "http://localhost:5678"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "Port 5678 is already in use",
+            "cause": "此前启动的 n8n 进程仍在后台运行。",
+            "fix": "直接打开 http://localhost:5678 或关闭旧终端窗口后重试。"
+          },
+          {
+            "symptom": "npx n8n 运行缓慢或提示缺少 Node.js",
+            "cause": "尚未安装 Node.js LTS 或版本过旧。",
+            "fix": "从官网安装 Node.js LTS 并重新打开终端检查 node -v。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "创建定时触发器并获取最新 5 条资讯",
+        "phase": "采集输入数据",
+        "targetInput": "manual",
+        "inputSummary": "新建工作流并连接 Schedule Trigger -> RSS Read -> Limit（5 条）。",
+        "agentActions": "此步无需 AI；n8n 自动提取结构化字段（title、link、contentSnippet）。",
+        "humanActions": "设置每天 08:00 触发（或手动点击测试），填入公开 RSS 地址并将 Limit 设为 5。",
+        "doneSignal": "点击 Limit 节点的 Test step 返回 5 条含标题与链接的记录。",
+        "troubleshooting": [
+          {
+            "symptom": "RSS Read 超时或报 403 错误",
+            "cause": "目标网站拦截自动读取或 RSS 地址错误。",
+            "fix": "换用其他公开有效的 .rss 或 /feed 订阅地址。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "接入 AI 节点执行摘要与分类",
+        "phase": "智能处理",
+        "targetInput": "agent-chat",
+        "promptTitle": "AI 节点提示词（Basic LLM Chain / HTTP Request / Ollama）",
+        "formulaTags": [
+          "角色",
+          "任务",
+          "格式",
+          "约束"
+        ],
+        "promptTemplate": "角色：精炼的数字经济与科技资讯助手。\n任务：阅读以下标题与摘要，归入 1 个分类（数字经济 / AI 与工具 / 营销 / 其他），并提炼最重要的 2 条要点。\n输出格式：\n- 分类：[分类名]\n- 原标题：{{ $json.title }}\n- 摘要：（2 条要点，不超过 40 字）\n- 链接：{{ $json.link }}\n约束：仅基于原文信息，不得编造数据。\n\n输入数据：\n标题：{{ $json.title }}\n内容：{{ $json.contentSnippet }}",
+        "inputSummary": "在 Limit 节点后接入 AI 节点（Gemini/OpenRouter 或本地 Ollama）。",
+        "agentActions": "逐条调用 AI 并返回结构化中文摘要。",
+        "humanActions": "在 n8n Credentials 中配置 API 密钥（勿写入提示词正文），先测试 1-2 条记录。",
+        "doneSignal": "每条输出均包含分类、原标题、2 条摘要与来源链接。",
+        "safetyAlert": "切勿将真实客户数据或机密文件发送至公共免费 API；敏感数据请改用本地 Ollama 节点。",
+        "troubleshooting": [
+          {
+            "symptom": "JSON 解析报错或输出多余文字",
+            "cause": "提示词未严格锁定输出格式。",
+            "fix": "先采用上方纯文本格式，稳定后再进阶使用 JSON。"
+          },
+          {
+            "symptom": "429 Too Many Requests / 触发限流",
+            "cause": "单秒调用免费 API 次数过多。",
+            "fix": "将 Limit 调小至 3 条或在节点间加入 Wait（2 秒）节点。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "④",
+        "title": "通过 Telegram 或 Gmail 自动推送简报",
+        "phase": "结果分发",
+        "targetInput": "manual",
+        "inputSummary": "在 AI 节点后连接 Telegram（Send a text message）或 Gmail 节点。",
+        "agentActions": "工作流完成后自动推送排版后的摘要。",
+        "humanActions": "通过 @BotFather 创建机器人，将 Token 存入 n8n Credentials，获取本人 Chat ID 后运行测试。",
+        "doneSignal": "手机收到包含来源链接的中文摘要简报。",
+        "troubleshooting": [
+          {
+            "symptom": "Bad Request: chat not found",
+            "cause": "尚未对新建的 Telegram 机器人点击 Start 或发送消息。",
+            "fix": "在 Telegram 打开机器人点击 Start 并发送“hi”，然后重试节点。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "⑤",
+        "title": "全链路测试、启用并导出备份",
+        "phase": "运维与备份",
+        "targetInput": "manual",
+        "inputSummary": "从触发器到推送跑通全流程，并导出工作流 JSON 备份。",
+        "agentActions": "只要本地电脑与 n8n 在线，每天 08:00 自动执行。",
+        "humanActions": "点击菜单 Workflow -> Download 保存 .json 备份文件，检查 Executions 确保无红色报错节点。",
+        "doneSignal": "Executions 显示绿色 Success 且已妥善保存 .json 备份。",
+        "fallbackRoute": {
+          "action": "如暂不创建 Telegram 机器人，可改用 Google Sheets（Append Row）节点将摘要写入表格。",
+          "tradeoff": "无手机弹窗提醒，但更便于筛选与团队共享。"
+        }
+      }
+    ],
+    "rescuePrompts": [
+      {
+        "id": "n8n-debug-expression",
+        "title": "让 AI 协助修复 n8n 中的 {{ $json... }} 表达式",
+        "when": "下游节点无法正确读取上游节点输出字段时",
+        "template": "我正在搭建 n8n 工作流：Schedule Trigger -> RSS Read -> AI Node -> Telegram。\n上游节点示例输出：[粘贴模拟 JSON]。\n下游节点报错：[粘贴报错信息]。\n请给出正确的 {{ $json... }} 表达式并简短解释原因。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "自动化思维",
+        "title": "所有 n8n 工作流的 3 模块公式",
+        "bullets": [
+          {
+            "label": "1. 触发器 (Trigger)",
+            "detail": "何时执行？（每日定时、新表单提交、新邮件到达）。",
+            "tone": "navy"
+          },
+          {
+            "label": "2. AI 处理",
+            "detail": "用锁定格式的提示词完成总结、分类与信息提取。",
+            "tone": "teal"
+          },
+          {
+            "label": "3. 执行动作 (Action)",
+            "detail": "发送 Telegram、草拟邮件或写入表格/CRM。",
+            "tone": "amber"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "chapter": "安全与配额",
+        "title": "AI 自动化的 3 条安全原则",
+        "bullets": [
+          {
+            "label": "限制处理条数",
+            "detail": "测试阶段将 Limit 控制在 3-5 条，防止刷屏和耗尽额度。",
+            "tone": "coral"
+          },
+          {
+            "label": "凭据独立存放",
+            "detail": "所有 Token 与 API 密钥均放在 n8n Credentials 中。",
+            "tone": "navy"
+          },
+          {
+            "label": "导出 JSON 备份",
+            "detail": "每次调试稳定后及时导出工作流 .json 留档。",
+            "tone": "teal"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 n8n 官方文档 (docs.n8n.io) 核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "chuyen-doi-hang-loat-pdf-word-sang-markdown-cho-ai": {
+    "title": "批量将 PDF、Word、Excel 转换为适合 AI 的纯净 Markdown",
+    "excerpt": "自动将数十份 PDF、DOCX、PPTX、XLSX 报告转换为保留表格结构的干净 Markdown 文件，便于 AI 精准分析——全程 100% 离线本地运行。",
+    "prerequisites": "安装有 Python 3.10+ 的 Windows/macOS 电脑（也可交由 AI 智能体检查安装）；准备 3-5 份非敏感示例文档。",
+    "readTime": "阅读 6 分钟 · 实战 15 分钟",
+    "level": "办公与研究",
+    "outcomeTag": "从数十份文档批量生成纯净 Markdown 知识库",
+    "audience": [
+      "办公人员",
+      "高校教师与学生",
+      "研究人员"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "绝不覆盖原始文档目录",
+        "detail": "始终区分两个目录：tai-lieu-raw（只读原文件）与 tai-lieu-md（转换输出）。"
+      },
+      {
+        "title": "100% 离线保护内部资料",
+        "detail": "MarkItDown 与 Docling 均在本地运行，不会向外部服务器上传合同或报告。"
+      },
+      {
+        "title": "核对表格与扫描件质量",
+        "detail": "对于扫描版图片 PDF（无法选中文字），需改用 OCR（PaddleOCR 或开启 OCR 的 Docling）。"
+      }
+    ],
+    "homeChecklist": [
+      "已安装 Python 3.10+（PowerShell 中可运行 `python --version`）。",
+      "准备好 1 份 PDF、1 份 Word (.docx) 和 1 份 Excel (.xlsx) 示例文件。",
+      "创建无中文空格的练习目录（例如 D:\\convert-docs）。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：创建 tai-lieu-raw 与 tai-lieu-md 目录",
+        "description": "将原件与输出完全隔离，确保源数据安全。"
+      },
+      {
+        "title": "步骤 2：在虚拟环境中安装 MarkItDown",
+        "description": "创建轻量 .venv 环境并安装多格式解析依赖。"
+      },
+      {
+        "title": "步骤 3：执行批量转换命令",
+        "description": "一条 PowerShell 循环自动扫描并转换所有文件为 .md。"
+      },
+      {
+        "title": "步骤 4：校验表格并交由 AI 综合分析",
+        "description": "抽检关键数字后，利用精简 Markdown 节省 Token 并提高准确率。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "创建分离的源文件夹与输出文件夹",
+        "phase": "安全准备",
+        "targetInput": "powershell",
+        "promptTitle": "在 PowerShell 创建两个目录",
+        "promptTemplate": "& {\n$ErrorActionPreference = 'Stop'\nNew-Item -ItemType Directory -Name tai-lieu-raw, tai-lieu-md -ErrorAction Stop\nGet-ChildItem\n}",
+        "inputSummary": "在空白练习目录打开 PowerShell 并建立两个子文件夹。",
+        "agentActions": "此步暂无需使用 AI。",
+        "humanActions": "将 3-5 份示例文件放入 tai-lieu-raw 目录。",
+        "doneSignal": "存在 tai-lieu-raw（含原文件）和 tai-lieu-md（为空）。",
+        "commandsSeen": [
+          "New-Item -ItemType Directory",
+          "Get-ChildItem"
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "在独立环境中安装 MarkItDown",
+        "phase": "安装转换工具",
+        "targetInput": "powershell",
+        "promptTitle": "安装 MarkItDown（也可交由 AI 智能体执行）",
+        "promptTemplate": "python -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npip install \"markitdown[all]\"",
+        "inputSummary": "创建 Python 虚拟环境 (.venv) 并安装全格式文档解析支持。",
+        "agentActions": "若交由 AI 智能体执行，其将自动检测 Python 并完成隔离安装。",
+        "humanActions": "等待安装完成且无红色报错。",
+        "doneSignal": "执行 markitdown --help 正常显示使用说明。",
+        "commandsSeen": [
+          "python -m venv .venv",
+          "pip install \"markitdown[all]\"",
+          "markitdown --help"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "运行 Activate.ps1 提示 running scripts is disabled",
+            "cause": "PowerShell 默认拦截本地脚本。",
+            "fix": "为当前用户开启安全执行策略后重新激活。",
+            "fixPrompt": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned"
+          },
+          {
+            "symptom": "提示 python is not recognized",
+            "cause": "尚未安装 Python 或未勾选加入 PATH。",
+            "fix": "重新安装 Python 3.11+ 并勾选 Add Python to PATH，重启 PowerShell。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "执行批量转换为 Markdown",
+        "phase": "批量自动化处理",
+        "targetInput": "powershell",
+        "promptTitle": "PowerShell 循环转换 tai-lieu-raw 中所有文件",
+        "promptTemplate": "Get-ChildItem -Path .\\tai-lieu-raw -File | ForEach-Object {\n  $outFile = Join-Path .\\tai-lieu-md ($_.BaseName + \".md\")\n  Write-Host \"Converting: $($_.Name)\"\n  markitdown $_.FullName -o $outFile\n}",
+        "inputSummary": "一条命令批量读取 PDF、DOCX、XLSX、PPTX 并输出对应 .md 文件。",
+        "agentActions": "面对复杂双栏论文或嵌套表格时，可切换使用 Docling。",
+        "humanActions": "观察终端打印的文件名并核对 tai-lieu-md 文件数量。",
+        "doneSignal": "tai-lieu-raw 中每个原文件均在 tai-lieu-md 生成了对应 .md 文件。",
+        "commandsSeen": [
+          "Get-ChildItem",
+          "ForEach-Object",
+          "markitdown $_.FullName -o $outFile"
+        ],
+        "fallbackRoute": {
+          "action": "针对扫描版 PDF 图片文档，改用 Docling 或 PaddleOCR 进行文字识别。",
+          "tradeoff": "耗时更长，但能准确识别扫描文字。"
+        }
+      },
+      {
+        "stepNumber": "④",
+        "title": "校验质量并使用提示词让 AI 汇总分析",
+        "phase": "成果分析",
+        "targetInput": "agent-chat",
+        "promptTitle": "让 AI 基于已转换 Markdown 生成对比表",
+        "formulaTags": [
+          "角色",
+          "任务",
+          "约束"
+        ],
+        "promptTemplate": "我已将报告批量转换为纯净 Markdown 文件并放在 tai-lieu-md 目录。\n请阅读全部 .md 文件，输出 4 列对比表：文档名称 - 核心数据/发现 - 风险/局限 - 建议行动。\n约束：仅提取文件内真实内容，每个数字后标注准确来源文件名，禁止猜测。",
+        "inputSummary": "相比直接上传庞大 PDF，纯净 .md 文件可减少 60-80% Token 消耗并显著提升理解准确度。",
+        "agentActions": "批量阅读 .md 文件并生成带出处的汇总对比表。",
+        "humanActions": "随机抽查表格中 2 个数字与原文件核对无误后再使用。",
+        "doneSignal": "表格数据准确、来源清晰、无乱码。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "为何先转成 Markdown？",
+        "title": "减少冗余噪音，节省 Token，提升表格解析准确率",
+        "bullets": [
+          {
+            "label": "原始 PDF/Word",
+            "detail": "体积大、易断行错乱，表格结构常被破坏。",
+            "tone": "coral"
+          },
+          {
+            "label": "纯净 Markdown (.md)",
+            "detail": "轻量且保留标题层级 (#) 与表格语法 (| 列 |)，AI 理解更准确。",
+            "tone": "teal"
+          },
+          {
+            "label": "100% 离线",
+            "detail": "使用 MarkItDown 或 Docling 在本地即可完成。",
+            "tone": "navy"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 MarkItDown 与 Docling 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "chay-ai-offline-bao-mat-du-lieu-voi-ollama": {
+    "title": "使用 Ollama + AnythingLLM / Open WebUI 部署离线隐私 AI",
+    "excerpt": "在个人笔记本电脑上部署本地 AI 助手，完全断网状态下安全问答合同、内部文档或机密研究数据——零字节数据外传。",
+    "prerequisites": "Windows/macOS 笔记本，至少 8 GB 内存（推荐 16 GB 以上），预留至少 8-10 GB 固态硬盘空间。",
+    "readTime": "阅读 10 分钟 · 实战 25 分钟",
+    "level": "离线 AI 与隐私保护",
+    "outcomeTag": "100% 离线本地文档问答助手",
+    "audience": [
+      "中小企业",
+      "研究人员",
+      "办公人员"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "根据内存容量选择模型尺寸",
+        "detail": "8 GB 内存选择 3B-4B 模型；16 GB 以上内存可流畅运行 7B-8B 模型。"
+      },
+      {
+        "title": "断开 Wi-Fi 验证真离线",
+        "detail": "模型下载完毕后关闭 Wi-Fi 发问测试，确保全部推理在本地完成。"
+      },
+      {
+        "title": "清理闲置模型释放硬盘",
+        "detail": "每个模型占用 2-5 GB，不需要时使用 ollama rm <模型名> 删除。"
+      }
+    ],
+    "homeChecklist": [
+      "已查看电脑内存容量并确认硬盘剩余空间 ≥ 10 GB。",
+      "准备 1 份示例 PDF 或 Word 文档用于测试本地 RAG 知识库。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：根据内存选择合适模型",
+        "description": "检测 RAM 以挑选流畅的多语言模型（8 GB 选 3B-4B，16 GB 选 7B-8B）。"
+      },
+      {
+        "title": "步骤 2：安装 Ollama 并拉取首个模型",
+        "description": "安装 Ollama 后运行 ollama run qwen2.5:3b 测试本地速度。"
+      },
+      {
+        "title": "步骤 3：接入友好桌面聊天界面",
+        "description": "搭配 AnythingLLM Desktop、Cherry Studio 或 Open WebUI 使用。"
+      },
+      {
+        "title": "步骤 4：导入内部文档构建本地 RAG",
+        "description": "上传 PDF/Markdown 文件至工作区，实现带引用的精准问答。"
+      },
+      {
+        "title": "步骤 5：断网实测并管理模型存储",
+        "description": "验证完全离线可用，掌握查看与清理闲置模型的命令。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "检查内存并挑选合适的模型尺寸",
+        "phase": "避免卡顿",
+        "targetInput": "powershell",
+        "promptTitle": "在 Windows PowerShell 查看总内存",
+        "promptTemplate": "[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)",
+        "inputSummary": "拉取模型前先确认系统内存，避免选择过大导致响应迟缓。",
+        "agentActions": "此步暂无需运行 AI。",
+        "humanActions": "12 GB 以下内存选 3B/4B（约 2-2.5 GB）；16 GB 及以上选 7B/8B（约 4.7 GB）。",
+        "doneSignal": "明确自身内存容量并选定目标模型版本。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "安装 Ollama 并测试首个多语言模型",
+        "phase": "本地推理引擎",
+        "targetInput": "powershell",
+        "promptTitle": "用 winget 安装 Ollama 并运行 qwen2.5:3b",
+        "promptTemplate": "winget install Ollama.Ollama\nollama run qwen2.5:3b",
+        "inputSummary": "安装官方 Ollama 并下载轻量多语言模型。",
+        "agentActions": "仅需首次联网下载模型权重。",
+        "humanActions": "出现 >>> 提示符后输入一个简短总结问题进行测试，输入 /bye 退出。",
+        "doneSignal": "无需 API 密钥或注册即可在终端流畅获得回答。",
+        "commandsSeen": [
+          "winget install Ollama.Ollama",
+          "ollama run qwen2.5:3b",
+          "ollama list"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "提示 ollama is not recognized",
+            "cause": "旧终端窗口尚未刷新环境变量。",
+            "fix": "关闭并重新打开 PowerShell 后执行 ollama --version。"
+          },
+          {
+            "symptom": "回答极慢（数秒才吐出一个字）",
+            "cause": "模型尺寸超出内存/CPU 流畅承载范围。",
+            "fix": "改用更小的模型（如 qwen2.5:1.5b）。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "接入图形聊天界面（AnythingLLM 或 Open WebUI）",
+        "phase": "类 ChatGPT 离线体验",
+        "targetInput": "manual",
+        "inputSummary": "将 Ollama 连接至易用的桌面图形界面。",
+        "agentActions": "自动检测本地 http://localhost:11434 处的 Ollama 服务。",
+        "humanActions": "安装 AnythingLLM Desktop（或 Cherry Studio），在 LLM Provider 选择 Ollama 并选中 qwen2.5:3b。",
+        "doneSignal": "在桌面聊天窗口发送问题并收到本地回复。"
+      },
+      {
+        "stepNumber": "④",
+        "title": "导入内部文件构建本地知识库问答 (Local RAG)",
+        "phase": "私有知识检索",
+        "targetInput": "manual",
+        "inputSummary": "将 PDF/DOCX/Markdown 上传至工作区，让回答严格基于你的文件。",
+        "agentActions": "在本地自动切片文档并建立向量索引。",
+        "humanActions": "新建 Workspace -> 上传示例文件 -> Move to Workspace -> Save and Embed，针对文件中具体数值提问验证。",
+        "doneSignal": "AI 准确回答数值并标注来源文件名。"
+      },
+      {
+        "stepNumber": "⑤",
+        "title": "关闭 Wi-Fi 验证真离线并清理旧模型",
+        "phase": "隐私验收与空间管理",
+        "targetInput": "powershell",
+        "promptTitle": "查看与删除闲置模型",
+        "promptTemplate": "ollama list\n# 需要释放空间时删除指定模型：\n# ollama rm qwen2.5:3b",
+        "inputSummary": "断开 Wi-Fi 后再次向工作区提问，确认 100% 离线隐私。",
+        "agentActions": "完全依赖本地 CPU/GPU 运行，无网络请求。",
+        "humanActions": "验证完成后恢复联网，并定期用 ollama list 清理闲置模型。",
+        "doneSignal": "断开 Wi-Fi 时 AI 仍能准确回答。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "何时选用离线 AI？",
+        "title": "为合同、薪资与研究数据提供最高级隐私保护",
+        "bullets": [
+          {
+            "label": "0 字节外传",
+            "detail": "适合禁止上传至公有云 AI 的内部机密资料。",
+            "tone": "teal"
+          },
+          {
+            "label": "零 API 费用",
+            "detail": "一次下载模型后即可无限次本地免费推理。",
+            "tone": "navy"
+          },
+          {
+            "label": "已知局限",
+            "detail": "小模型（3B-8B）擅长摘要与问答，但在超复杂推理上弱于云端大模型。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Ollama 与 AnythingLLM 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
   }
 }
