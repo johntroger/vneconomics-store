@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WP-CLI：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="WordPress 的标准 CLI 接口，允许从终端安装/更新核心与插件、配置多站点、在数据库中进行查找替换、清除暂存（transient）以及运行自动 cron。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/wp-cli" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/wp-cli" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/wp-cli" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/wp-cli" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/wp-cli" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/wp-cli" />
+    <meta property="og:title" content="WP-CLI：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="WordPress 的标准 CLI 接口，允许从终端安装/更新核心与插件、配置多站点、在数据库中进行查找替换、清除暂存（transient）以及运行自动 cron。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="WP-CLI：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="WordPress 的标准 CLI 接口，允许从终端安装/更新核心与插件、配置多站点、在数据库中进行查找替换、清除暂存（transient）以及运行自动 cron。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WP-CLI: 无需浏览器即可全面管理 WordPress 的官方命令行工具","description":"WordPress 的标准 CLI 接口，允许从终端安装/更新核心与插件、配置多站点、在数据库中进行查找替换、清除暂存（transient）以及运行自动 cron。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/wp-cli","applicationCategory":"数据架构与应用界面","operatingSystem":"UNIX 风格环境（Linux、macOS、FreeBSD）、PHP 7.2.24 或更高版本以及 WordPress 4.9 或更高版本","license":"MIT","sameAs":"https://github.com/wp-cli/wp-cli","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"wp-cli","url":"https://github.com/wp-cli/wp-cli"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"数据架构与应用界面","item":"https://store.vneconomics.com/zh/danh-muc/du-lieu-va-giao-dien-ung-dung"},{"@type":"ListItem","position":3,"name":"WP-CLI: 无需浏览器即可全面管理 WordPress 的官方命令行工具","item":"https://store.vneconomics.com/zh/san-pham/wp-cli"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"WP-CLI 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"WordPress 的标准 CLI 接口，允许从终端安装/更新核心与插件、配置多站点、在数据库中进行查找替换、清除暂存（transient）以及运行自动 cron。 主要适用场景：应用与数据构建。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"UNIX 风格环境（Linux、macOS、FreeBSD）、PHP 7.2.24 或更高版本以及 WordPress 4.9 或更高版本"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/du-lieu-va-giao-dien-ung-dung">数据架构与应用界面</a></p>
+<h1>WP-CLI: 无需浏览器即可全面管理 WordPress 的官方命令行工具</h1>
+<p>WordPress 的标准 CLI 接口，允许从终端安装/更新核心与插件、配置多站点、在数据库中进行查找替换、清除暂存（transient）以及运行自动 cron。</p>
+<ul><li>适用场景: 应用与数据构建</li><li>许可证: MIT</li><li>5.2k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/wp-cli/wp-cli" rel="noopener">https://github.com/wp-cli/wp-cli</a></li></ul>
+<p><strong>运行与安装条件:</strong> UNIX 风格环境（Linux、macOS、FreeBSD）、PHP 7.2.24 或更高版本以及 WordPress 4.9 或更高版本</p>
+<section><div class="bg-slate-50 border-l-4 border-blue-600 p-4 mb-6 rounded-r-md"><p class="font-semibold text-slate-800 mb-1">快速摘要</p><p class="text-slate-700 text-sm">WP-CLI 是官方的命令行工具，可帮助管理员和开发人员执行所有 WordPress 管理操作——从安装插件、备份数据库到查找替换 URL——比在 WP Admin 中点击快得多。</p></div>
+<h2>1. 实际问题与解决方案</h2>
+<p>通过 Web 界面管理几十个 WordPress 网站或在 staging 与 production 之间迁移域名通常很耗时，在运行大型任务时容易出现 PHP 超时错误，或者无法在部署管道中进行自动化。</p>
+<p><strong>WP-CLI</strong> 打包在单个 <code>wp-cli.phar</code> 可执行文件中，允许通过 PHP CLI 直接与 WordPress 核心进行交互：从批量激活插件、在 PHP serialized 数据上安全地运行 <code>wp search-replace</code>，到清理 <code>transient</code> 或协调浏览器无法完成的多站点。</p>
+<h2>2. 核心亮点与优势</h2>
+<ul>
+  <li><strong>安全查找和替换 Serialized 数据：</strong> 在修改 <code>wp_options</code> 和 <code>wp_postmeta</code> 表中的域名之前自动进行反序列化（unserialize），确保不会破坏主题/小工具配置。</li>
+  <li><strong>通过自动化脚本进行完全管理：</strong> 支持 Bash/Zsh 的 Tab 键补全，并提供 JSON/YAML/CSV 导出格式，以便在维护脚本或 CI/CD 中流畅组合。</li>
+  <li><strong>扩展的命令生态系统：</strong> 直接管理 WP-Cron、用户账户、对象缓存（object cache），并支持在私有插件/主题中编写自定义命令。</li>
+</ul>
+<h2>3. 适合哪些人群使用？</h2>
+<ul>
+  <li>Linux 服务器管理员（SysAdmin）、运营 WordPress 和 WooCommerce 托管基础设施的 DevOps 工程师。</li>
+  <li>需要快速操作本地测试环境或 Docker 的 WordPress 开发者和编码代理（coding agent）。</li>
+</ul>
+<h2>4. 开源与快速开始</h2>
+<p>下载官方 <code>wp-cli.phar</code> 文件，授予执行权限并放入 <code>PATH</code>：</p>
+<pre><code>curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+chmod +x wp-cli.phar
+sudo mv wp-cli.phar /usr/local/bin/wp
+wp --info</code></pre>
+<p>在 <a href="https://github.com/wp-cli/wp-cli" target="_blank" rel="noopener noreferrer">github.com/wp-cli/wp-cli</a> 查看标准命令和软件包文档的完整列表。</p></section>
+<section><h2>常见问题解答</h2><h3>WP-CLI 主要用于什么？</h3><p>WordPress 的标准 CLI 接口，允许从终端安装/更新核心与插件、配置多站点、在数据库中进行查找替换、清除暂存（transient）以及运行自动 cron。 主要适用场景：应用与数据构建。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>UNIX 风格环境（Linux、macOS、FreeBSD）、PHP 7.2.24 或更高版本以及 WordPress 4.9 或更高版本</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/firecrawl">Firecrawl: 将整个网站转化为适合 AI 和 RAG 的纯净 Markdown 数据</a> <small>(198.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/supabase">Supabase: 全面替代 Firebase 的开源 Postgres 数据库平台</a> <small>(114.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/d3">D3.js: 基于文档、支持网页无限自定义的数据可视化库</a> <small>(113.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/ant-design">Ant Design: 领先的企业级后台管理界面设计系统与组件库</a> <small>(100.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/material-ui">Material UI (MUI): 顶尖的遵循 Google Material Design 标准的 React 组件库</a> <small>(99.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/svelte">Svelte: 无 Virtual DOM 的超高速编译型 Web 界面框架</a> <small>(88.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/strapi">Strapi: 灵活自定义 API 的开源 Headless CMS 系统</a> <small>(73.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/scrapy">Scrapy — 基于 Python 的异步网络数据抓取 (Web Scraping) 框架</a> <small>(65.2k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

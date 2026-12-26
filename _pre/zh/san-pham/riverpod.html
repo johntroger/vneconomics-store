@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Riverpod：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="用于 Dart/Flutter 的类型安全状态与数据绑定框架（包含 riverpod、flutter_riverpod、hooks_riverpod），可自动处理异步加载/错误状态，将逻辑与 UI 分离且易于测试。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/riverpod" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/riverpod" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/riverpod" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/riverpod" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/riverpod" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/riverpod" />
+    <meta property="og:title" content="Riverpod：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="用于 Dart/Flutter 的类型安全状态与数据绑定框架（包含 riverpod、flutter_riverpod、hooks_riverpod），可自动处理异步加载/错误状态，将逻辑与 UI 分离且易于测试。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Riverpod：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="用于 Dart/Flutter 的类型安全状态与数据绑定框架（包含 riverpod、flutter_riverpod、hooks_riverpod），可自动处理异步加载/错误状态，将逻辑与 UI 分离且易于测试。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Riverpod: 针对 Dart & Flutter 的状态管理与响应式缓存（Reactive Caching）库","description":"用于 Dart/Flutter 的类型安全状态与数据绑定框架（包含 riverpod、flutter_riverpod、hooks_riverpod），可自动处理异步加载/错误状态，将逻辑与 UI 分离且易于测试。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/riverpod","applicationCategory":"数据架构与应用界面","operatingSystem":"Dart SDK 或 Flutter SDK（支持通过 @riverpod 注解生成代码）","license":"MIT","sameAs":"https://github.com/rrousselGit/riverpod","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"rrousselGit","url":"https://github.com/rrousselGit/riverpod"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"数据架构与应用界面","item":"https://store.vneconomics.com/zh/danh-muc/du-lieu-va-giao-dien-ung-dung"},{"@type":"ListItem","position":3,"name":"Riverpod: 针对 Dart & Flutter 的状态管理与响应式缓存（Reactive Caching）库","item":"https://store.vneconomics.com/zh/san-pham/riverpod"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Riverpod 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"用于 Dart/Flutter 的类型安全状态与数据绑定框架（包含 riverpod、flutter_riverpod、hooks_riverpod），可自动处理异步加载/错误状态，将逻辑与 UI 分离且易于测试。 主要适用场景：应用与数据构建。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Dart SDK 或 Flutter SDK（支持通过 @riverpod 注解生成代码）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/du-lieu-va-giao-dien-ung-dung">数据架构与应用界面</a></p>
+<h1>Riverpod: 针对 Dart &amp; Flutter 的状态管理与响应式缓存（Reactive Caching）库</h1>
+<p>用于 Dart/Flutter 的类型安全状态与数据绑定框架（包含 riverpod、flutter_riverpod、hooks_riverpod），可自动处理异步加载/错误状态，将逻辑与 UI 分离且易于测试。</p>
+<ul><li>适用场景: 应用与数据构建</li><li>许可证: MIT</li><li>7.4k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/rrousselGit/riverpod" rel="noopener">https://github.com/rrousselGit/riverpod</a></li></ul>
+<p><strong>运行与安装条件:</strong> Dart SDK 或 Flutter SDK（支持通过 @riverpod 注解生成代码）</p>
+<section><div class="bg-slate-50 border-l-4 border-blue-600 p-4 mb-6 rounded-r-md"><p class="font-semibold text-slate-800 mb-1">快速摘要</p><p class="text-slate-700 text-sm">Riverpod 是专为 Dart 和 Flutter 设计的响应式状态管理和数据缓存框架，消除了旧版 Provider 的运行时错误，并自动管理异步查询的加载/错误状态。</p></div>
+<h2>1. 实际问题与解决方案</h2>
+<p>在 Flutter 应用开发中，管理网络调用（Async/Future/Stream）、保持 <code>加载中</code> – <code>错误</code> – <code>有数据</code> 状态、处理下拉刷新（pull-to-refresh）或关闭屏幕时清除缓存，很容易导致 UI 组件层膨胀且难以编写单元测试。</p>
+<p><strong>Riverpod</strong>（由同一作者开发的 Provider 的变体拼写）通过编译时安全的 provider 将业务逻辑和数据获取完全从 Widget 树中分离出来，支持通过 <code>@riverpod</code> 注解生成代码，并使用 <code>AsyncValue</code> 机制将三种默认数据状态打包在一起。</p>
+<h2>2. 核心技术亮点</h2>
+<ul>
+  <li><strong>使用 AsyncValue 轻松处理异步：</strong> 无需在每个屏幕上重复编写 <code>try/catch</code> 代码或自行检查 loading 标志。</li>
+  <li><strong>编译期安全（Compile-safe）：</strong> 运行时不再遇到 <code>ProviderNotFoundException</code> 异常，并且可以自由组合互相依赖的 provider。</li>
+  <li><strong>功能齐全的实战特性：</strong> 内置自动释放 RAM 机制（<code>autoDispose</code>）、防抖（debounce）、缓存和流畅的数据下拉刷新。</li>
+  <li><strong>三个灵活的包：</strong> 纯 Dart/CLI 使用 <code>riverpod</code>，标准 Flutter 使用 <code>flutter_riverpod</code>，结合 Flutter Hooks 时使用 <code>hooks_riverpod</code>。</li>
+</ul>
+<h2>3. 适合哪些人群使用？</h2>
+<ul>
+  <li>构建中大型移动、Web、桌面应用的 Flutter 和 Dart 程序员，需要干净、易于维护和易于测试的架构。</li>
+  <li>希望选择流行且模板代码少的状态管理标准的 AI 辅写 Flutter 代码群组。</li>
+</ul>
+<h2>4. 源码与快速开始</h2>
+<p>从 pub.dev 将 <code>flutter_riverpod</code> 包添加到 Flutter 项目中：</p>
+<pre><code>flutter pub add flutter_riverpod</code></pre>
+<p>请访问 <code>riverpod.dev</code> 查看官方指南，并在 <a href="https://github.com/rrousselGit/riverpod" target="_blank" rel="noopener noreferrer">github.com/rrousselGit/riverpod</a> 查看源码仓库。</p></section>
+<section><h2>常见问题解答</h2><h3>Riverpod 主要用于什么？</h3><p>用于 Dart/Flutter 的类型安全状态与数据绑定框架（包含 riverpod、flutter_riverpod、hooks_riverpod），可自动处理异步加载/错误状态，将逻辑与 UI 分离且易于测试。 主要适用场景：应用与数据构建。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Dart SDK 或 Flutter SDK（支持通过 @riverpod 注解生成代码）</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/firecrawl">Firecrawl: 将整个网站转化为适合 AI 和 RAG 的纯净 Markdown 数据</a> <small>(198.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/supabase">Supabase: 全面替代 Firebase 的开源 Postgres 数据库平台</a> <small>(114.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/d3">D3.js: 基于文档、支持网页无限自定义的数据可视化库</a> <small>(113.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/ant-design">Ant Design: 领先的企业级后台管理界面设计系统与组件库</a> <small>(100.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/material-ui">Material UI (MUI): 顶尖的遵循 Google Material Design 标准的 React 组件库</a> <small>(99.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/svelte">Svelte: 无 Virtual DOM 的超高速编译型 Web 界面框架</a> <small>(88.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/strapi">Strapi: 灵活自定义 API 的开源 Headless CMS 系统</a> <small>(73.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/scrapy">Scrapy — 基于 Python 的异步网络数据抓取 (Web Scraping) 框架</a> <small>(65.2k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

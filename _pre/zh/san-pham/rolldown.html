@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rolldown — 使用 Rust 编写的新一代 JavaScript/TypeScript 打包工具：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="由 VoidZero 团队开发的高性能打包工具，将作为 Vite 未来的打包引擎，结合了类似 esbuild 的 Rust 多线程性能与 Rollup 插件的兼容性。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/rolldown" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/rolldown" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/rolldown" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/rolldown" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/rolldown" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/rolldown" />
+    <meta property="og:title" content="Rolldown — 使用 Rust 编写的新一代 JavaScript/TypeScript 打包工具：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="由 VoidZero 团队开发的高性能打包工具，将作为 Vite 未来的打包引擎，结合了类似 esbuild 的 Rust 多线程性能与 Rollup 插件的兼容性。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Rolldown — 使用 Rust 编写的新一代 JavaScript/TypeScript 打包工具：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="由 VoidZero 团队开发的高性能打包工具，将作为 Vite 未来的打包引擎，结合了类似 esbuild 的 Rust 多线程性能与 Rollup 插件的兼容性。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rolldown — 使用 Rust 编写的新一代 JavaScript/TypeScript 打包工具","description":"由 VoidZero 团队开发的高性能打包工具，将作为 Vite 未来的打包引擎，结合了类似 esbuild 的 Rust 多线程性能与 Rollup 插件的兼容性。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/rolldown","applicationCategory":"Coding Agent 与项目开发","operatingSystem":"Node.js 18+（提供适用于 Windows、macOS、Linux x64/ARM64 的预编译二进制包，无需在本地安装 Rust）","license":"MIT","sameAs":"https://github.com/rolldown/rolldown","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"rolldown","url":"https://github.com/rolldown/rolldown"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Coding Agent 与项目开发","item":"https://store.vneconomics.com/zh/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"Rolldown — 使用 Rust 编写的新一代 JavaScript/TypeScript 打包工具","item":"https://store.vneconomics.com/zh/san-pham/rolldown"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Rolldown — 使用 Rust 编写的新一代 JavaScript/TypeScript 打包工具 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"由 VoidZero 团队开发的高性能打包工具，将作为 Vite 未来的打包引擎，结合了类似 esbuild 的 Rust 多线程性能与 Rollup 插件的兼容性。 主要适用场景：使用 Coding Agent。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Node.js 18+（提供适用于 Windows、macOS、Linux x64/ARM64 的预编译二进制包，无需在本地安装 Rust）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/coding-agent-va-cach-lam-du-an">Coding Agent 与项目开发</a></p>
+<h1>Rolldown — 使用 Rust 编写的新一代 JavaScript/TypeScript 打包工具</h1>
+<p>由 VoidZero 团队开发的高性能打包工具，将作为 Vite 未来的打包引擎，结合了类似 esbuild 的 Rust 多线程性能与 Rollup 插件的兼容性。</p>
+<ul><li>适用场景: 使用 Coding Agent</li><li>许可证: MIT</li><li>14.0k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/rolldown/rolldown" rel="noopener">https://github.com/rolldown/rolldown</a></li></ul>
+<p><strong>运行与安装条件:</strong> Node.js 18+（提供适用于 Windows、macOS、Linux x64/ARM64 的预编译二进制包，无需在本地安装 Rust）</p>
+<section><p><strong>快速摘要:</strong> Rolldown 是一个高性能的 JavaScript 和 TypeScript 打包工具 (bundler)，完全用 Rust 基于 Oxc 生态系统编写，旨在成为 Vite 内部同时替代 esbuild 和 Rollup 的未来统一打包引擎。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>过去，许多前端工具（如 Vite）必须使用两个不同的引擎：用 Go 编写的 <code>esbuild</code>（在开发时速度极快）以及用 JavaScript 编写的 <code>Rollup</code>（在生产构建时提供丰富的功能来拆分 chunk），这导致了开发环境和发布版本之间的行为差异。Rolldown 通过单一的 Rust 核心解决了这个问题，它既能实现极快的多线程原生编译速度，又保留了 Rollup 熟悉的配置 API 和插件架构。</p>
+<h3>2. 核心亮点 &amp; 优势</h3>
+<ul>
+  <li><strong>与现有 Rollup 插件高度兼容:</strong> 直接支持常用 hook（<code>resolveId</code>、<code>load</code>、<code>transform</code> 等），帮助社区以极小的重写成本升级项目。</li>
+  <li><strong>用 Rust 深度集成 Oxc 工具链:</strong> 直接在同一原生内存中共享解析器、解析器 (resolver)、TypeScript/JSX 转换器和压缩器 (minifier)，无需在各个离散工具之间产生 AST 序列化的开销。</li>
+  <li><strong>针对大规模企业应用进行优化:</strong> 灵活控制高级分块 (Advanced Chunking)、严格的 Tree-shaking，并在眨眼间处理数万个模块。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>维护大型 TypeScript/React/Vue Web 系统且在 CI/CD 打包阶段遇到性能瓶颈的前端工程师团队。</li>
+  <li>关注 Vite 和 VoidZero 下一代统一 bundler 路线图的框架作者、npm 库作者和 Web 开发工具开发者。</li>
+</ul>
+<h3>4. 如何开始使用？</h3>
+<ul>
+  <li>在 Node.js 项目中尝试安装 CLI，或在 <a href="https://github.com/rolldown/rolldown" target="_blank" rel="noopener noreferrer">rolldown/rolldown</a> 查看 Rollup 插件兼容性路线图：</li>
+</ul>
+<pre><code>npm install -D rolldown
+npx rolldown src/index.ts --dir dist</code></pre></section>
+<section><h2>常见问题解答</h2><h3>Rolldown — 使用 Rust 编写的新一代 JavaScript/TypeScript 打包工具 主要用于什么？</h3><p>由 VoidZero 团队开发的高性能打包工具，将作为 Vite 未来的打包引擎，结合了类似 esbuild 的 Rust 多线程性能与 Rollup 插件的兼容性。 主要适用场景：使用 Coding Agent。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Node.js 18+（提供适用于 Windows、macOS、Linux x64/ARM64 的预编译二进制包，无需在本地安装 Rust）</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/opencode">OpenCode: 支持编程和软件开发的智能 AI 助手</a> <small>(221.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/vscode">Visual Studio Code: 微软全球最受欢迎的开源代码编辑器</a> <small>(194.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/flutter">Flutter: 谷歌跨平台框架，通过单一代码库构建移动、网页与桌面应用</a> <small>(181.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/github-gitignore">GitHub gitignore: 适用于所有编程语言的标准 .gitignore 模板合集</a> <small>(176.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/hf-transformers">Hugging Face Transformers: 面向 AI 模型与 LLM 的全球标准库</a> <small>(168.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/claude-code">Claude Code: 来自 Anthropic 的官方 coding agent 助手，直接在终端中运行</a> <small>(153.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/langchain">LangChain: 将 AI 模型与外部数据及自动化工具连接的架构框架</a> <small>(148.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-llm-apps">Awesome LLM Apps: 包含源代码的实战 AI、RAG 与 Multi-Agent 应用库</a> <small>(143.8k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

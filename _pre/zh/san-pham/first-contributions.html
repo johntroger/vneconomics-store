@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>First Contributions — 首次开源贡献实战指南：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="逐步的文档和练习教程，帮助新手在 5 分钟内熟悉 GitHub 上的 Fork、Branch、Commit 流程并创建第一个 Pull Request。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/first-contributions" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/first-contributions" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/first-contributions" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/first-contributions" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/first-contributions" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/first-contributions" />
+    <meta property="og:title" content="First Contributions — 首次开源贡献实战指南：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="逐步的文档和练习教程，帮助新手在 5 分钟内熟悉 GitHub 上的 Fork、Branch、Commit 流程并创建第一个 Pull Request。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="First Contributions — 首次开源贡献实战指南：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="逐步的文档和练习教程，帮助新手在 5 分钟内熟悉 GitHub 上的 Fork、Branch、Commit 流程并创建第一个 Pull Request。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"First Contributions — 首次开源贡献实战指南","description":"逐步的文档和练习教程，帮助新手在 5 分钟内熟悉 GitHub 上的 Fork、Branch、Commit 流程并创建第一个 Pull Request。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/first-contributions","applicationCategory":"Skills 技能与工作方法论","operatingSystem":"GitHub 账号、Git CLI 或 GitHub Desktop","license":"MIT","sameAs":"https://github.com/firstcontributions/first-contributions","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"firstcontributions","url":"https://github.com/firstcontributions/first-contributions"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Skills 技能与工作方法论","item":"https://store.vneconomics.com/zh/danh-muc/skills-va-phuong-phap-lam-viec"},{"@type":"ListItem","position":3,"name":"First Contributions — 首次开源贡献实战指南","item":"https://store.vneconomics.com/zh/san-pham/first-contributions"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"First Contributions — 首次开源贡献实战指南 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"逐步的文档和练习教程，帮助新手在 5 分钟内熟悉 GitHub 上的 Fork、Branch、Commit 流程并创建第一个 Pull Request。 主要适用场景：选择技能与流程。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"GitHub 账号、Git CLI 或 GitHub Desktop"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/skills-va-phuong-phap-lam-viec">Skills 技能与工作方法论</a></p>
+<h1>First Contributions — 首次开源贡献实战指南</h1>
+<p>逐步的文档和练习教程，帮助新手在 5 分钟内熟悉 GitHub 上的 Fork、Branch、Commit 流程并创建第一个 Pull Request。</p>
+<ul><li>适用场景: 选择技能与流程</li><li>许可证: MIT</li><li>56.7k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/firstcontributions/first-contributions" rel="noopener">https://github.com/firstcontributions/first-contributions</a></li></ul>
+<p><strong>运行与安装条件:</strong> GitHub 账号、Git CLI 或 GitHub Desktop</p>
+<section><p><strong>快速摘要：</strong>First Contributions 是 GitHub 上最著名的面向初学者的社区项目，它提供了一个安全的环境和多语言指南（包含越南语），帮助新手完整执行一次合法的 Pull Request。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>许多新手程序员在为大型开源项目做贡献时往往心存顾虑，担心弄坏主代码库，或者不熟悉包括 fork、clone、创建新分支、commit 和发起 Pull Request 在内的标准流程。First Contributions 通过具体的实战练习消除了这种心理障碍：你将自己的名字添加到贡献者列表中并提交 PR，供机器人或维护人员进行自动检查。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>易于理解的标准化流程：</strong>直观演示了使用 Git CLI、VS Code、GitHub Desktop 或纯网页浏览器的每一个步骤。</li>
+  <li><strong>支持 60 多种语言：</strong>提供详细的越南语翻译，并附带对新手友好的项目列表（good first issue），以便在练习后继续参与。</li>
+  <li><strong>安全的 Git 实践：</strong>帮助在参与实际项目之前熟悉远程 upstream、冲突和代码审查的概念。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>计算机专业学生、转行人员或希望掌握工业级 Git/GitHub 工作流程的新程序员。</li>
+  <li>将此项目用作团队协作课程启动实战练习的讲师和编程俱乐部。</li>
+</ul>
+<h3>4. 代码与快速开始</h3>
+<p>访问越南语指南并在 <a href="https://github.com/firstcontributions/first-contributions" target="_blank" rel="noopener noreferrer">firstcontributions/first-contributions</a> 执行 Fork 仓库操作：</p>
+<pre><code>git clone https://github.com/&lt;your-username&gt;/first-contributions.git
+cd first-contributions &amp;&amp; git checkout -b add-your-name</code></pre></section>
+<section><h2>常见问题解答</h2><h3>First Contributions — 首次开源贡献实战指南 主要用于什么？</h3><p>逐步的文档和练习教程，帮助新手在 5 分钟内熟悉 GitHub 上的 Fork、Branch、Commit 流程并创建第一个 Pull Request。 主要适用场景：选择技能与流程。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>GitHub 账号、Git CLI 或 GitHub Desktop</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/public-apis">Public APIs: 全球最大的免费公共 API 存储库</a> <small>(495.6k GitHub 星标)</small></li><li><a href="/zh/san-pham/freecodecamp">freeCodeCamp: 100% 免费且全面的开源编程学习平台</a> <small>(458.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/free-programming-books">Free Programming Books: 全球最大的免费编程图书库</a> <small>(400.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/mattpocock-skills">Matt Pocock Agent Skills: 面向 AI Coding Agent 的实战技能与规范套件</a> <small>(310.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/superpowers">Superpowers: AI 与编程的标准化资源与工作方法库</a> <small>(304.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/project-based-learning">Project-Based Learning: 通过真实项目进行深入编程学习</a> <small>(288.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/thealgorithms-python">TheAlgorithms - Python: 最完整的 Python 算法与数据结构库</a> <small>(225.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/anthropic-skills">Anthropic Skills: AI 与编程的标准化资源与工作方法库</a> <small>(183.5k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

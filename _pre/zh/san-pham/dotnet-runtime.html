@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>dotnet/runtime — .NET 生态系统的跨平台核心源码：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="面向 Windows、Linux 和 macOS 的 CLR 虚拟机、垃圾回收器 (GC)、JIT/AOT 编译器以及基础类库 (Base Class Libraries) 的官方代码库。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/dotnet-runtime" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/dotnet-runtime" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/dotnet-runtime" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/dotnet-runtime" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/dotnet-runtime" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/dotnet-runtime" />
+    <meta property="og:title" content="dotnet/runtime — .NET 生态系统的跨平台核心源码：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="面向 Windows、Linux 和 macOS 的 CLR 虚拟机、垃圾回收器 (GC)、JIT/AOT 编译器以及基础类库 (Base Class Libraries) 的官方代码库。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="dotnet/runtime — .NET 生态系统的跨平台核心源码：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="面向 Windows、Linux 和 macOS 的 CLR 虚拟机、垃圾回收器 (GC)、JIT/AOT 编译器以及基础类库 (Base Class Libraries) 的官方代码库。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"dotnet/runtime — .NET 生态系统的跨平台核心源码","description":"面向 Windows、Linux 和 macOS 的 CLR 虚拟机、垃圾回收器 (GC)、JIT/AOT 编译器以及基础类库 (Base Class Libraries) 的官方代码库。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/dotnet-runtime","applicationCategory":"Coding Agent 与项目开发","operatingSystem":"Windows、Linux 或 macOS（从源码自行编译时需要 CMake、C++ 工具链以及兼容的 .NET SDK）","license":"MIT","sameAs":"https://github.com/dotnet/runtime","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"dotnet","url":"https://github.com/dotnet/runtime"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Coding Agent 与项目开发","item":"https://store.vneconomics.com/zh/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"dotnet/runtime — .NET 生态系统的跨平台核心源码","item":"https://store.vneconomics.com/zh/san-pham/dotnet-runtime"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"dotnet/runtime — .NET 生态系统的跨平台核心源码 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"面向 Windows、Linux 和 macOS 的 CLR 虚拟机、垃圾回收器 (GC)、JIT/AOT 编译器以及基础类库 (Base Class Libraries) 的官方代码库。 主要适用场景：使用 Coding Agent。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Windows、Linux 或 macOS（从源码自行编译时需要 CMake、C++ 工具链以及兼容的 .NET SDK）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/coding-agent-va-cach-lam-du-an">Coding Agent 与项目开发</a></p>
+<h1>dotnet/runtime — .NET 生态系统的跨平台核心源码</h1>
+<p>面向 Windows、Linux 和 macOS 的 CLR 虚拟机、垃圾回收器 (GC)、JIT/AOT 编译器以及基础类库 (Base Class Libraries) 的官方代码库。</p>
+<ul><li>适用场景: 使用 Coding Agent</li><li>许可证: MIT</li><li>18.4k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/dotnet/runtime" rel="noopener">https://github.com/dotnet/runtime</a></li></ul>
+<p><strong>运行与安装条件:</strong> Windows、Linux 或 macOS（从源码自行编译时需要 CMake、C++ 工具链以及兼容的 .NET SDK）</p>
+<section><p><strong>快速摘要：</strong>dotnet/runtime 是由微软和社区维护的现代 .NET 平台的核心源代码库，其中包含完整的 CoreCLR 运行环境、系统标准库以及多架构 Native AOT 编译基础设施。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>在使用 C# 或 F# 开发大规模企业应用时，程序员需要深入了解异步流的运行方式、内存管理或在系统层优化 span/memory 分配，以诊断性能瓶颈。在 MIT 许可证下完全公开 <code>dotnet/runtime</code> 源代码，使工程师能够轻松检查系统 API 的实际行为、自行修复错误或直接为平台贡献改进。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>高性能与 Native AOT 支持：</strong>持续优化 SIMD 向量化、JIT 编译器（RyuJIT）以及无需预装运行时即可导出的独立二进制可执行文件能力。</li>
+  <li><strong>统一的标准库（BCL）：</strong>提供文件处理、HTTP/gRPC 网络、密码学、代码生成源 JSON（System.Text.Json）API，并在 x64、ARM64、Windows、Linux、macOS 和 WebAssembly 上均匀实现并行化。</li>
+  <li><strong>开发流程透明：</strong>公开完整的 API 设计提案、基准测试和系统级准确测试套件。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>希望深入研究 CLR 机制、垃圾回收器或为自己的平台自行编译自定义补丁的 .NET/C# 系统工程师。</li>
+  <li>普通应用用户，只需按照代码库中的链接说明下载官方 .NET SDK 安装包即可。</li>
+</ul>
+<h3>4. 代码与快速开始</h3>
+<p>参考内部架构文档、测试构建流程以及标准 .NET SDK 下载链接，详见 <a href="https://github.com/dotnet/runtime" target="_blank" rel="noopener noreferrer">dotnet/runtime</a>：</p>
+<pre><code>git clone https://github.com/dotnet/runtime.git</code></pre></section>
+<section><h2>常见问题解答</h2><h3>dotnet/runtime — .NET 生态系统的跨平台核心源码 主要用于什么？</h3><p>面向 Windows、Linux 和 macOS 的 CLR 虚拟机、垃圾回收器 (GC)、JIT/AOT 编译器以及基础类库 (Base Class Libraries) 的官方代码库。 主要适用场景：使用 Coding Agent。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Windows、Linux 或 macOS（从源码自行编译时需要 CMake、C++ 工具链以及兼容的 .NET SDK）</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/opencode">OpenCode: 支持编程和软件开发的智能 AI 助手</a> <small>(221.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/vscode">Visual Studio Code: 微软全球最受欢迎的开源代码编辑器</a> <small>(194.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/flutter">Flutter: 谷歌跨平台框架，通过单一代码库构建移动、网页与桌面应用</a> <small>(181.0k GitHub 星标)</small></li><li><a href="/zh/san-pham/github-gitignore">GitHub gitignore: 适用于所有编程语言的标准 .gitignore 模板合集</a> <small>(176.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/hf-transformers">Hugging Face Transformers: 面向 AI 模型与 LLM 的全球标准库</a> <small>(168.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/claude-code">Claude Code: 来自 Anthropic 的官方 coding agent 助手，直接在终端中运行</a> <small>(153.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/langchain">LangChain: 将 AI 模型与外部数据及自动化工具连接的架构框架</a> <small>(148.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-llm-apps">Awesome LLM Apps: 包含源代码的实战 AI、RAG 与 Multi-Agent 应用库</a> <small>(143.8k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

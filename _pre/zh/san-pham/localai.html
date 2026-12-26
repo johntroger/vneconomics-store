@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quickwit：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="用 Rust 编写的开源搜索引擎，用于替代 Elasticsearch，针对云端存储和 Grafana 仪表盘进行了优化。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/localai" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/localai" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/localai" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/localai" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/localai" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/localai" />
+    <meta property="og:title" content="Quickwit：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="用 Rust 编写的开源搜索引擎，用于替代 Elasticsearch，针对云端存储和 Grafana 仪表盘进行了优化。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-08" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Quickwit：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="用 Rust 编写的开源搜索引擎，用于替代 Elasticsearch，针对云端存储和 Grafana 仪表盘进行了优化。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Quickwit: 基于云存储的分布式全文检索与日志分析引擎","description":"用 Rust 编写的开源搜索引擎，用于替代 Elasticsearch，针对云端存储和 Grafana 仪表盘进行了优化。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/localai","applicationCategory":"数据架构与应用界面","operatingSystem":"Linux、macOS 或 Docker。需要 S3 存储桶、MinIO 或本地磁盘。","license":"Apache-2.0","sameAs":"https://github.com/quickwit-oss/quickwit","dateModified":"2026-11-08","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"quickwit-oss","url":"https://github.com/quickwit-oss/quickwit"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"数据架构与应用界面","item":"https://store.vneconomics.com/zh/danh-muc/du-lieu-va-giao-dien-ung-dung"},{"@type":"ListItem","position":3,"name":"Quickwit: 基于云存储的分布式全文检索与日志分析引擎","item":"https://store.vneconomics.com/zh/san-pham/localai"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Quickwit 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"用 Rust 编写的开源搜索引擎，用于替代 Elasticsearch，针对云端存储和 Grafana 仪表盘进行了优化。 主要适用场景：应用与数据构建。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Linux、macOS 或 Docker。需要 S3 存储桶、MinIO 或本地磁盘。"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"Apache-2.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/du-lieu-va-giao-dien-ung-dung">数据架构与应用界面</a></p>
+<h1>Quickwit: 基于云存储的分布式全文检索与日志分析引擎</h1>
+<p>用 Rust 编写的开源搜索引擎，用于替代 Elasticsearch，针对云端存储和 Grafana 仪表盘进行了优化。</p>
+<ul><li>适用场景: 应用与数据构建</li><li>许可证: Apache-2.0</li><li>11.8k GitHub 星标（核验于 2026年11月8日）</li><li>官方源码: <a href="https://github.com/quickwit-oss/quickwit" rel="noopener">https://github.com/quickwit-oss/quickwit</a></li></ul>
+<p><strong>运行与安装条件:</strong> Linux、macOS 或 Docker。需要 S3 存储桶、MinIO 或本地磁盘。</p>
+<section>
+      <div class="space-y-6 text-sm text-ink-700 leading-relaxed">
+        <section class="bg-blue-50/60 border border-blue-200/80 p-4 rounded-xl">
+          <h3 class="font-bold text-blue-900 text-base mb-1.5 flex items-center gap-2">
+            <span>⚡ 快速摘要</span>
+          </h3>
+          <p class="text-blue-950/90 leading-relaxed">
+            <strong>Quickwit</strong> 是一个用 Rust 编写的分布式搜索与数据分析引擎 (Distributed Search Engine)，专为直接在廉价云存储系统（Amazon S3、Cloudflare R2、MinIO）上运行而设计。Quickwit 是 Elasticsearch、OpenSearch 和 Datadog 的完美替代方案，可将基础设施成本降低高达 10 倍。
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">1. 实际问题与解决方案</h3>
+          <p>
+            运维 Elasticsearch 集群来存储和搜索数 TB 的事件日志、追踪数据 (traces) 以及文本是一项巨大的财务负担，因为它需要昂贵的 NVMe SSD 硬盘和全天候运行的大内存。Quickwit 将计算层 (Compute) 与存储层 (Storage) 完全解耦，允许将压缩数据直接索引到超低成本的对象存储库中，仅在有搜索查询时才激活 CPU 资源。
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">2. 核心技术亮点</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>顶级的 Rust 性能:</strong> 基于 Tantivy 搜索库（Rust 生态系统中的 Lucene）构建，在单个 CPU 核心上即可达到每秒数 MB 的索引速度。</li>
+            <li><strong>兼容 Elasticsearch 与 Jaeger 标准:</strong> 支持查询 OpenTelemetry traces、事件日志，并可立即与 Grafana 仪表盘集成，无需更改数据收集代理。</li>
+            <li><strong>支持内置向量搜索:</strong> 允许索引和查询结合文本的向量，以服务于大规模智能搜索应用。</li>
+            <li><strong>最低运维成本:</strong> 数据以不可变段 (immutable segments) 的形式存储在 S3/R2 上，消除了集群故障的风险，且不产生多余的存储费用。</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">3. 适合哪些人群使用？</h3>
+          <p>
+            非常适合 SRE 基础设施工程师、DevOps、信息安全团队 (SIEM) 以及需要以市场上最优的存储成本长期存储审计日志和微服务追踪数据的科技公司。
+          </p>
+        </section>
+
+        <section class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <h3 class="font-bold text-ink-900 text-base mb-2">4. 官方代码库与快速开始</h3>
+          <p class="mb-3">仅需 1 条命令即可通过 Docker 启动 Quickwit 服务器：</p>
+          <div class="bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto space-y-1">
+            <p class="text-slate-400"># 通过 Docker 运行 Quickwit 服务：</p>
+            <p>docker run -p 7280:7280 --name quickwit quickwit/quickwit run</p>
+          </div>
+        </section>
+      </div>
+</section>
+<section><h2>常见问题解答</h2><h3>Quickwit 主要用于什么？</h3><p>用 Rust 编写的开源搜索引擎，用于替代 Elasticsearch，针对云端存储和 Grafana 仪表盘进行了优化。 主要适用场景：应用与数据构建。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Linux、macOS 或 Docker。需要 S3 存储桶、MinIO 或本地磁盘。</p><h3>开源许可证与费用情况如何？</h3><p>Apache-2.0</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/firecrawl">Firecrawl: 将整个网站转化为适合 AI 和 RAG 的纯净 Markdown 数据</a> <small>(198.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/supabase">Supabase: 全面替代 Firebase 的开源 Postgres 数据库平台</a> <small>(114.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/d3">D3.js: 基于文档、支持网页无限自定义的数据可视化库</a> <small>(113.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/ant-design">Ant Design: 领先的企业级后台管理界面设计系统与组件库</a> <small>(100.1k GitHub 星标)</small></li><li><a href="/zh/san-pham/material-ui">Material UI (MUI): 顶尖的遵循 Google Material Design 标准的 React 组件库</a> <small>(99.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/svelte">Svelte: 无 Virtual DOM 的超高速编译型 Web 界面框架</a> <small>(88.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/strapi">Strapi: 灵活自定义 API 的开源 Headless CMS 系统</a> <small>(73.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/scrapy">Scrapy — 基于 Python 的异步网络数据抓取 (Web Scraping) 框架</a> <small>(65.2k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

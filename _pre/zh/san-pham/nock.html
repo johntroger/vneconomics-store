@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>nock — 适用于 Node.js 的 HTTP 服务器模拟与请求测试库：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="通过拦截并篡改 http.request 来隔离 Node.js 中的单元测试与集成测试，支持检查发出的 payload 并录制真实的 HTTP 脚本。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/nock" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/nock" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/nock" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/nock" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/nock" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/nock" />
+    <meta property="og:title" content="nock — 适用于 Node.js 的 HTTP 服务器模拟与请求测试库：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="通过拦截并篡改 http.request 来隔离 Node.js 中的单元测试与集成测试，支持检查发出的 payload 并录制真实的 HTTP 脚本。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="nock — 适用于 Node.js 的 HTTP 服务器模拟与请求测试库：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="通过拦截并篡改 http.request 来隔离 Node.js 中的单元测试与集成测试，支持检查发出的 payload 并录制真实的 HTTP 脚本。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"nock — 适用于 Node.js 的 HTTP 服务器模拟与请求测试库","description":"通过拦截并篡改 http.request 来隔离 Node.js 中的单元测试与集成测试，支持检查发出的 payload 并录制真实的 HTTP 脚本。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/nock","applicationCategory":"Skills 技能与工作方法论","operatingSystem":"Node.js 18+（安装到 `devDependencies`，可与 Jest、Vitest、Mocha 或 `node:test` 配合使用）","license":"MIT","sameAs":"https://github.com/nock/nock","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"nock","url":"https://github.com/nock/nock"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Skills 技能与工作方法论","item":"https://store.vneconomics.com/zh/danh-muc/skills-va-phuong-phap-lam-viec"},{"@type":"ListItem","position":3,"name":"nock — 适用于 Node.js 的 HTTP 服务器模拟与请求测试库","item":"https://store.vneconomics.com/zh/san-pham/nock"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"nock — 适用于 Node.js 的 HTTP 服务器模拟与请求测试库 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"通过拦截并篡改 http.request 来隔离 Node.js 中的单元测试与集成测试，支持检查发出的 payload 并录制真实的 HTTP 脚本。 主要适用场景：选择技能与流程。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Node.js 18+（安装到 `devDependencies`，可与 Jest、Vitest、Mocha 或 `node:test` 配合使用）"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/skills-va-phuong-phap-lam-viec">Skills 技能与工作方法论</a></p>
+<h1>nock — 适用于 Node.js 的 HTTP 服务器模拟与请求测试库</h1>
+<p>通过拦截并篡改 http.request 来隔离 Node.js 中的单元测试与集成测试，支持检查发出的 payload 并录制真实的 HTTP 脚本。</p>
+<ul><li>适用场景: 选择技能与流程</li><li>许可证: MIT</li><li>13.1k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/nock/nock" rel="noopener">https://github.com/nock/nock</a></li></ul>
+<p><strong>运行与安装条件:</strong> Node.js 18+（安装到 `devDependencies`，可与 Jest、Vitest、Mocha 或 `node:test` 配合使用）</p>
+<section><p><strong>快速摘要：</strong> nock 是一个专为 Node.js 环境设计的深度 HTTP 模拟（mocking）库，可帮助完全隔离测试调用外部 API 的模块（如支付网关、对象存储或 AI 服务），而无需发送真实的网络流量。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>如果 Node.js 测试直接通过网络调用外部 API，测试结果很容易因为连接断开、触发速率限制（rate limit）或每次 CI 运行产生重复的 API 费用而变得不稳定。nock 的工作原理是在 Node.js 的 <code>http.request</code> 和 <code>http.ClientRequest</code> 层进行深度拦截：它不仅能根据条件返回模拟响应，还能断言你的代码是否按预期发送了正确的路径、身份验证标头和 body 内容。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>灵活的查询条件匹配（Scope Expectations）：</strong> 支持精确匹配路径、正则表达式、查询参数、JSON body 或自定义断言函数，并配备 <code>scope.done()</code> 函数以确保没有任何遗漏的调用。</li>
+  <li><strong>录制并回放真实流量（Nock Recorder）：</strong> 允许将来自 staging 服务器的真实响应录制为脚本 fixture 文件，并在后续测试中进行离线回放。</li>
+  <li><strong>严格控制 CI 中的流量泄漏：</strong> <code>nock.disableNetConnect()</code> 命令会阻止所有未声明 mock 的外部 HTTP 连接，防止测试意外连接到互联网。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>编写集成第三方 API（Stripe、GitHub、AWS、OpenAI）SDK 的 Node.js 后端开发人员，需要 100% 确定性的回归测试套件。</li>
+  <li>需要测试重试状态、超时和 4xx/5xx 错误码的、处理标准 HTTP 级别 Node.js 请求/响应流的 npm 库工程师。</li>
+</ul>
+<h3>4. 开源与快速开始</h3>
+<p>将其安装到 Node.js 项目的开发依赖项中，并在 <a href="https://github.com/nock/nock" target="_blank" rel="noopener noreferrer">nock/nock</a> 查看完整指南：</p>
+<pre><code>npm install --save-dev nock</code></pre></section>
+<section><h2>常见问题解答</h2><h3>nock — 适用于 Node.js 的 HTTP 服务器模拟与请求测试库 主要用于什么？</h3><p>通过拦截并篡改 http.request 来隔离 Node.js 中的单元测试与集成测试，支持检查发出的 payload 并录制真实的 HTTP 脚本。 主要适用场景：选择技能与流程。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Node.js 18+（安装到 `devDependencies`，可与 Jest、Vitest、Mocha 或 `node:test` 配合使用）</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/public-apis">Public APIs: 全球最大的免费公共 API 存储库</a> <small>(495.6k GitHub 星标)</small></li><li><a href="/zh/san-pham/freecodecamp">freeCodeCamp: 100% 免费且全面的开源编程学习平台</a> <small>(458.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/free-programming-books">Free Programming Books: 全球最大的免费编程图书库</a> <small>(400.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/mattpocock-skills">Matt Pocock Agent Skills: 面向 AI Coding Agent 的实战技能与规范套件</a> <small>(310.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/superpowers">Superpowers: AI 与编程的标准化资源与工作方法库</a> <small>(304.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/project-based-learning">Project-Based Learning: 通过真实项目进行深入编程学习</a> <small>(288.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/thealgorithms-python">TheAlgorithms - Python: 最完整的 Python 算法与数据结构库</a> <small>(225.8k GitHub 星标)</small></li><li><a href="/zh/san-pham/anthropic-skills">Anthropic Skills: AI 与编程的标准化资源与工作方法库</a> <small>(183.5k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

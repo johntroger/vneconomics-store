@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>pg_cron: Features, Setup &amp; License | VibeLab Viet</title>
+    <meta name="description" content="A PostgreSQL extension (version 10 and above) that runs SQL statements periodically using a background worker based on standard cron syntax, respecting caller…" />
+    <link rel="canonical" href="https://store.vneconomics.com/en/san-pham/pg-cron" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/pg-cron" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/pg-cron" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/pg-cron" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/pg-cron" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/en/san-pham/pg-cron" />
+    <meta property="og:title" content="pg_cron: Features, Setup &amp; License | VibeLab Viet" />
+    <meta property="og:description" content="A PostgreSQL extension (version 10 and above) that runs SQL statements periodically using a background worker based on standard cron syntax, respecting caller…" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="pg_cron: Features, Setup &amp; License | VibeLab Viet" />
+    <meta name="twitter:description" content="A PostgreSQL extension (version 10 and above) that runs SQL statements periodically using a background worker based on standard cron syntax, respecting caller…" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"pg_cron: Cron-Based Job Scheduling Extension Inside PostgreSQL","description":"A PostgreSQL extension (version 10 and above) that runs SQL statements periodically using a background worker based on standard cron syntax, respecting caller permissions and protected by Row-Level Security.","inLanguage":"en-US","url":"https://store.vneconomics.com/en/san-pham/pg-cron","applicationCategory":"Data & App Interfaces","operatingSystem":"PostgreSQL 10+ (including PostgreSQL 18), permission to configure shared_preload_libraries in postgresql.conf","license":"PostgreSQL","sameAs":"https://github.com/citusdata/pg_cron","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"citusdata","url":"https://github.com/citusdata/pg_cron"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://store.vneconomics.com/en/"},{"@type":"ListItem","position":2,"name":"Data & App Interfaces","item":"https://store.vneconomics.com/en/danh-muc/du-lieu-va-giao-dien-ung-dung"},{"@type":"ListItem","position":3,"name":"pg_cron: Cron-Based Job Scheduling Extension Inside PostgreSQL","item":"https://store.vneconomics.com/en/san-pham/pg-cron"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is pg_cron used for?","acceptedAnswer":{"@type":"Answer","text":"A PostgreSQL extension (version 10 and above) that runs SQL statements periodically using a background worker based on standard cron syntax, respecting caller permissions and protected by Row-Level Security. Primary use case: App & Data Engineering."}},{"@type":"Question","name":"What are the setup requirements?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL 10+ (including PostgreSQL 18), permission to configure shared_preload_libraries in postgresql.conf"}},{"@type":"Question","name":"What is the license and cost?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="Navigation"><a href="/en/">Home</a> · <a href="/en/tai-nguyen">Digital Tool Mall</a> · <a href="/en/huong-dan">Guides</a> · <a href="/en/tieu-chi">Editorial Criteria</a></nav><main><article>
+<p><a href="/en/">Home</a> › <a href="/en/tai-nguyen">Tool Mall</a> › <a href="/en/danh-muc/du-lieu-va-giao-dien-ung-dung">Data &amp; App Interfaces</a></p>
+<h1>pg_cron: Cron-Based Job Scheduling Extension Inside PostgreSQL</h1>
+<p>A PostgreSQL extension (version 10 and above) that runs SQL statements periodically using a background worker based on standard cron syntax, respecting caller permissions and protected by Row-Level Security.</p>
+<ul><li>Use Case: App &amp; Data Engineering</li><li>License: PostgreSQL</li><li>3.9k GitHub stars (verified 2026-11-03)</li><li>Source: <a href="https://github.com/citusdata/pg_cron" rel="noopener">https://github.com/citusdata/pg_cron</a></li></ul>
+<p><strong>Requirements:</strong> PostgreSQL 10+ (including PostgreSQL 18), permission to configure shared_preload_libraries in postgresql.conf</p>
+<section><div class="bg-slate-50 border-l-4 border-blue-600 p-4 mb-6 rounded-r-md"><p class="font-semibold text-slate-800 mb-1">Quick Summary</p><p class="text-slate-700 text-sm"><code>pg_cron</code> is an open-source extension that enables scheduling the execution of SQL statements or PL/pgSQL functions using standard crontab syntax directly within the PostgreSQL engine, eliminating the need for external OS cron processes.</p></div>
+<h2>1. Real-World Problem &amp; Solution</h2>
+<p>Periodic database maintenance tasks—such as deleting logs older than 90 days, refreshing materialized views (<code>REFRESH MATERIALIZED VIEW</code>), running custom vacuums, or aggregating late-night reports—are often pushed to application server crontabs, introducing extra connection failure points and complicating database password management.</p>
+<p><strong>pg_cron</strong> registers a background worker running directly inside the PostgreSQL server to monitor schedules in the <code>cron.job</code> table. At the scheduled time, it opens a local connection to execute the task under the correct privileges of the schedule creator, keeping all data operations neatly consolidated in a single place (and natively supported across many cloud Postgres services like AWS RDS and Supabase).</p>
+<h2>2. Key Technical Highlights</h2>
+<ul>
+  <li><strong>Default Access Control Security:</strong> Applies Row-Level Security (RLS) on the schedule table so each user can only view and modify their own jobs, with an optional <code>cron.enable_superuser_jobs</code> setting to govern privileged tasks.</li>
+  <li><strong>Cross-Database Flexibility:</strong> Supports the <code>cron.schedule_in_database()</code> function to orchestrate tasks from a central administrative database to other databases within the same cluster.</li>
+  <li><strong>Clear Execution History Tracking:</strong> Records start times, end times, and success/failure statuses for every execution within an internal log table.</li>
+</ul>
+<h2>3. Who Should Use This?</h2>
+<ul>
+  <li>Database Administrators (DBAs) and Backend Engineers using PostgreSQL who need to automate data cleanup, table partitioning, and metrics aggregation.</li>
+  <li>Applications running on Supabase Postgres or self-hosted PostgreSQL that want to minimize auxiliary worker services.</li>
+</ul>
+<h2>4. Source Code &amp; Getting Started</h2>
+<p>Install the package corresponding to your PostgreSQL version (e.g., using the PGDG repository on Debian/Ubuntu) and configure <code>shared_preload_libraries = 'pg_cron'</code>:</p>
+<pre><code>sudo apt-get install postgresql-17-cron
+-- After restarting Postgres:
+CREATE EXTENSION pg_cron;</code></pre>
+<p>View installation guides for Windows, multi-database setups, and cloud providers at <a href="https://github.com/citusdata/pg_cron" target="_blank" rel="noopener noreferrer">github.com/citusdata/pg_cron</a>.</p></section>
+<section><h2>Frequently Asked Questions</h2><h3>What is pg_cron used for?</h3><p>A PostgreSQL extension (version 10 and above) that runs SQL statements periodically using a background worker based on standard cron syntax, respecting caller permissions and protected by Row-Level Security. Primary use case: App &amp; Data Engineering.</p><h3>What are the setup requirements?</h3><p>PostgreSQL 10+ (including PostgreSQL 18), permission to configure shared_preload_libraries in postgresql.conf</p><h3>What is the license and cost?</h3><p>PostgreSQL</p></section>
+<section><h2>Similar Tools in Category</h2><ul><li><a href="/en/san-pham/firecrawl">Firecrawl: Turn any website into clean Markdown data for AI and RAG</a> <small>(198.1k GitHub stars)</small></li><li><a href="/en/san-pham/supabase">Supabase: Open-Source Postgres Database Platform as a Comprehensive Firebase Alternative</a> <small>(114.5k GitHub stars)</small></li><li><a href="/en/san-pham/d3">D3.js: Infinitely Customizable Document-Based Data Visualization Library for the Web</a> <small>(113.9k GitHub stars)</small></li><li><a href="/en/san-pham/ant-design">Ant Design: Leading Design System &amp; Enterprise Admin UI Component Library</a> <small>(100.1k GitHub stars)</small></li><li><a href="/en/san-pham/material-ui">Material UI (MUI): Premier Material Design React UI Component Library</a> <small>(99.3k GitHub stars)</small></li><li><a href="/en/san-pham/svelte">Svelte: Ultra-Fast Virtual DOM-Free Compiler Web UI Framework</a> <small>(88.5k GitHub stars)</small></li><li><a href="/en/san-pham/strapi">Strapi: Flexible Open-Source Headless CMS with Customizable APIs</a> <small>(73.4k GitHub stars)</small></li><li><a href="/en/san-pham/scrapy">Scrapy - Asynchronous web scraping framework in Python</a> <small>(65.2k GitHub stars)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

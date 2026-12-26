@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Caddy：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="全球领先的现代化开源 Web 服务器：通过 Let's Encrypt 自动获取并续期免费的 SSL/TLS 证书，拥有超精简的 Caddyfile 语法并支持 HTTP/3。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/caddy" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/caddy" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/caddy" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/caddy" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/caddy" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/caddy" />
+    <meta property="og:title" content="Caddy：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="全球领先的现代化开源 Web 服务器：通过 Let's Encrypt 自动获取并续期免费的 SSL/TLS 证书，拥有超精简的 Caddyfile 语法并支持 HTTP/3。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-08" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Caddy：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="全球领先的现代化开源 Web 服务器：通过 Let's Encrypt 自动获取并续期免费的 SSL/TLS 证书，拥有超精简的 Caddyfile 语法并支持 HTTP/3。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Caddy: 使用 Go 语言编写的、能自动申请 HTTPS 证书且极快的 Reverse Proxy 与 Web 服务器","description":"全球领先的现代化开源 Web 服务器：通过 Let's Encrypt 自动获取并续期免费的 SSL/TLS 证书，拥有超精简的 Caddyfile 语法并支持 HTTP/3。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/caddy","applicationCategory":"工作流与可视化应用","operatingSystem":"Linux、macOS、Windows、BSD 或 Docker。采用 Go 编写的单二进制文件，不依赖外部库。","license":"Apache-2.0","sameAs":"https://github.com/caddyserver/caddy","dateModified":"2026-11-08","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"caddyserver","url":"https://github.com/caddyserver/caddy"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"工作流与可视化应用","item":"https://store.vneconomics.com/zh/danh-muc/workflow-va-ung-dung-truc-quan"},{"@type":"ListItem","position":3,"name":"Caddy: 使用 Go 语言编写的、能自动申请 HTTPS 证书且极快的 Reverse Proxy 与 Web 服务器","item":"https://store.vneconomics.com/zh/san-pham/caddy"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Caddy 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"全球领先的现代化开源 Web 服务器：通过 Let's Encrypt 自动获取并续期免费的 SSL/TLS 证书，拥有超精简的 Caddyfile 语法并支持 HTTP/3。 主要适用场景：工作流自动化。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Linux、macOS、Windows、BSD 或 Docker。采用 Go 编写的单二进制文件，不依赖外部库。"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"Apache-2.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/workflow-va-ung-dung-truc-quan">工作流与可视化应用</a></p>
+<h1>Caddy: 使用 Go 语言编写的、能自动申请 HTTPS 证书且极快的 Reverse Proxy 与 Web 服务器</h1>
+<p>全球领先的现代化开源 Web 服务器：通过 Let's Encrypt 自动获取并续期免费的 SSL/TLS 证书，拥有超精简的 Caddyfile 语法并支持 HTTP/3。</p>
+<ul><li>适用场景: 工作流自动化</li><li>许可证: Apache-2.0</li><li>78.7k GitHub 星标（核验于 2026年11月8日）</li><li>官方源码: <a href="https://github.com/caddyserver/caddy" rel="noopener">https://github.com/caddyserver/caddy</a></li></ul>
+<p><strong>运行与安装条件:</strong> Linux、macOS、Windows、BSD 或 Docker。采用 Go 编写的单二进制文件，不依赖外部库。</p>
+<section>
+      <div class="space-y-6 text-sm text-ink-700 leading-relaxed">
+        <section class="bg-blue-50/60 border border-blue-200/80 p-4 rounded-xl">
+          <h3 class="font-bold text-blue-900 text-base mb-1.5 flex items-center gap-2">
+            <span>⚡ 快速摘要 & 核心价值</span>
+          </h3>
+          <p class="text-blue-950/90 leading-relaxed">
+            <strong>Caddy</strong> 是使用 Go 语言编写的新一代 Web 服务器和反向代理。让 Caddy 声名大噪的突破性功能是 <strong>Automatic HTTPS</strong>：Caddy 是全球唯一的 Web 服务器，它在启动时就能自动申请、安装并自动续期免费的 SSL/TLS 安全证书（通过 Let's Encrypt 和 ZeroSSL），无需你动手配置 Certbot 或 cron 任务。
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">1. 实际问题与解决方案</h3>
+          <p>
+            为启用 HTTPS 的网站配置传统的 NGINX 或 Apache 需要数十行复杂的命令，容易发生证书过期错误导致用户被阻止访问。使用 Caddy，<strong>Caddyfile</strong> 配置文件只需要短短 2 行，你就能拥有一个支持标准 HTTPS 的安全反向代理，同时支持 Brotli 压缩、负载均衡以及新一代网络协议 HTTP/3。
+          </p>
+        </section>
+
+        <section>
+          <h3 class="font-bold text-ink-900 text-base mb-2">2. 突出的技术优势</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>默认 Automatic HTTPS：</strong> 自动为主域名和子域名颁发 SSL/TLS 证书（通过 DNS 挑战支持泛域名 SSL）。</li>
+            <li><strong>极简的 Caddyfile 语法：</strong> 比 NGINX 易读易懂数十倍；例如：<code class="bg-slate-100 px-1 py-0.5 rounded text-ink-800">example.com { reverse_proxy localhost:3000 }</code>。</li>
+            <li><strong>原生支持 HTTP/3 (QUIC)：</strong> 加快移动网络上的网页加载速度，并将网络握手延迟降到最低（0-RTT 握手）。</li>
+            <li><strong>动态 RESTful API：</strong> 允许实时更新路由配置，无需重启服务器（零停机配置重载）。</li>
+          </ul>
+        </section>
+
+        <section class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <h3 class="font-bold text-ink-900 text-base mb-2">3. 快速开始</h3>
+          <div class="bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto space-y-1">
+            <p className="text-slate-400"># 仅需 1 行命令运行反向代理：</p>
+            <p>caddy reverse-proxy --from store.example.com --to 127.0.0.1:8080</p>
+          </div>
+        </section>
+      </div>
+    </section>
+<section><h2>常见问题解答</h2><h3>Caddy 主要用于什么？</h3><p>全球领先的现代化开源 Web 服务器：通过 Let's Encrypt 自动获取并续期免费的 SSL/TLS 证书，拥有超精简的 Caddyfile 语法并支持 HTTP/3。 主要适用场景：工作流自动化。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Linux、macOS、Windows、BSD 或 Docker。采用 Go 编写的单二进制文件，不依赖外部库。</p><h3>开源许可证与费用情况如何？</h3><p>Apache-2.0</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/n8n">n8n: 替代 Zapier 的拖拽式工作流自动化平台</a> <small>(208.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/dify">Dify: 面向企业的全方位 AI 应用开发与虚拟助手平台</a> <small>(159.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/browser-use">Browser Use: 赋予 AI Agent 自主操控浏览器像真人一样工作的能力</a> <small>(119.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/netdata">Netdata: 秒级实时服务器性能监控平台</a> <small>(81.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/prometheus">Prometheus: 云原生标准的时间序列指标监控与告警系统</a> <small>(66.9k GitHub 星标)</small></li><li><a href="/zh/san-pham/traefik">Traefik: 能够自动识别微服务的 Reverse Proxy 与边缘路由器</a> <small>(65.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/nocodb">NocoDB: 免代码自动化与应用构建平台</a> <small>(65.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/flowise">Flowise: 免代码自动化与应用构建平台</a> <small>(55.5k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rapier：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="Dimforge 推出的刚体、关节及 2D/3D 碰撞模拟求解器（同时支持 f32 和 f64）；充分利用了 SIMD、rayon 并行计算，并集成 Bevy 以及 C、Python 和 JavaScript 绑定。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/rapier" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/rapier" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/rapier" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/rapier" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/rapier" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/rapier" />
+    <meta property="og:title" content="Rapier：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="Dimforge 推出的刚体、关节及 2D/3D 碰撞模拟求解器（同时支持 f32 和 f64）；充分利用了 SIMD、rayon 并行计算，并集成 Bevy 以及 C、Python 和 JavaScript 绑定。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Rapier：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="Dimforge 推出的刚体、关节及 2D/3D 碰撞模拟求解器（同时支持 f32 和 f64）；充分利用了 SIMD、rayon 并行计算，并集成 Bevy 以及 C、Python 和 JavaScript 绑定。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rapier：用 Rust 编写的 2D 和 3D 物理引擎，具备高速 SIMD 和多线程特性","description":"Dimforge 推出的刚体、关节及 2D/3D 碰撞模拟求解器（同时支持 f32 和 f64）；充分利用了 SIMD、rayon 并行计算，并集成 Bevy 以及 C、Python 和 JavaScript 绑定。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/rapier","applicationCategory":"设计与图像创作","operatingSystem":"Rust（rapier2d / rapier3d crate）或使用官方提供的 JavaScript/WebAssembly、Python 和 Bevy 绑定","license":"Apache-2.0","sameAs":"https://github.com/dimforge/rapier","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"dimforge","url":"https://github.com/dimforge/rapier"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"设计与图像创作","item":"https://store.vneconomics.com/zh/danh-muc/thiet-ke-va-hinh-anh"},{"@type":"ListItem","position":3,"name":"Rapier：用 Rust 编写的 2D 和 3D 物理引擎，具备高速 SIMD 和多线程特性","item":"https://store.vneconomics.com/zh/san-pham/rapier"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Rapier 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"Dimforge 推出的刚体、关节及 2D/3D 碰撞模拟求解器（同时支持 f32 和 f64）；充分利用了 SIMD、rayon 并行计算，并集成 Bevy 以及 C、Python 和 JavaScript 绑定。 主要适用场景：视觉内容设计。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Rust（rapier2d / rapier3d crate）或使用官方提供的 JavaScript/WebAssembly、Python 和 Bevy 绑定"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"Apache-2.0"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CD3LMVCO.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-D-x92zeC.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-jg4ja2lD.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/thiet-ke-va-hinh-anh">设计与图像创作</a></p>
+<h1>Rapier：用 Rust 编写的 2D 和 3D 物理引擎，具备高速 SIMD 和多线程特性</h1>
+<p>Dimforge 推出的刚体、关节及 2D/3D 碰撞模拟求解器（同时支持 f32 和 f64）；充分利用了 SIMD、rayon 并行计算，并集成 Bevy 以及 C、Python 和 JavaScript 绑定。</p>
+<ul><li>适用场景: 视觉内容设计</li><li>许可证: Apache-2.0</li><li>6.0k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/dimforge/rapier" rel="noopener">https://github.com/dimforge/rapier</a></li></ul>
+<p><strong>运行与安装条件:</strong> Rust（rapier2d / rapier3d crate）或使用官方提供的 JavaScript/WebAssembly、Python 和 Bevy 绑定</p>
+<section><div class="bg-slate-50 border-l-4 border-blue-600 p-4 mb-6 rounded-r-md"><p class="font-semibold text-slate-800 mb-1">快速摘要</p><p class="text-slate-700 text-sm">Rapier 是由 Dimforge 使用 Rust 编写的开源 2D 和 3D 物理引擎，专注于通过 SIMD 指令集和多线程运行能力实现高性能模拟，同时提供 WebAssembly/JS 和 Python 的绑定 (binding)。</p></div>
+<h2>1. 实际问题与解决方案</h2>
+<p>在浏览器和 Rust 中开发游戏、3D 动画或机器人仿真时，需要一个物理计算引擎（刚体碰撞、摩擦力、关节、射线投射），既要确保内存安全，又要足够轻量以打包成 WebAssembly 或在多人服务器上进行确定性 (deterministic) 运行。</p>
+<p><strong>Rapier</strong> 提供了充足的变体，包括 <code>rapier2d</code>、<code>rapier3d</code> 以及针对科学计算问题的双精度 <code>f64</code> 版本，充分利用约束求解器 (solver) 中自带的 SIMD，并支持通过 <code>rayon</code> 开启并行计算。</p>
+<h2>2. 核心技术亮点</h2>
+<ul>
+  <li><strong>SIMD 性能与多核并行：</strong>优化了对 CPU 缓存友好的数据结构，可同时支持数千个物体的交互。</li>
+  <li><strong>多生态系统支持：</strong>除了原生的 Rust crate 和 Bevy Engine 的官方插件外，该项目还维护着可在浏览器上直接运行的绑定（通过 WASM 的 JS/TS）、Node.js、Python 和 C。</li>
+  <li><strong>丰富的几何体形状与关节：</strong>具备完整的标准碰撞体（盒、球、胶囊体、三角网格、高度地形）、机械关节 (joint) 以及防止高速飞行物体穿透的连续碰撞检测 (CCD)。</li>
+</ul>
+<h2>3. 适合哪些人群使用？</h2>
+<ul>
+  <li>需要高性能 WASM 物理引擎的 Rust 游戏开发者（Bevy、Macroquad）和 Three.js/Babylon.js 网页游戏开发者。</li>
+  <li>需要连接 Rust 或 Python 的快速仿真环境的机器人、物理模拟和 AI 工程师。</li>
+</ul>
+<h2>4. 开源与快速开始</h2>
+<p>将 <code>rapier3d</code> crate 添加到 Rust 项目中，或在 npm 中使用 WebAssembly 版本：</p>
+<pre><code>cargo add rapier3d
+# 或在 Web / Three.js 项目中
+npm install @dimforge/rapier3d-compat</code></pre>
+<p>在 <a href="https://github.com/dimforge/rapier" target="_blank" rel="noopener noreferrer">github.com/dimforge/rapier</a> 查看交互式指南和示例代码。</p></section>
+<section><h2>常见问题解答</h2><h3>Rapier 主要用于什么？</h3><p>Dimforge 推出的刚体、关节及 2D/3D 碰撞模拟求解器（同时支持 f32 和 f64）；充分利用了 SIMD、rayon 并行计算，并集成 Bevy 以及 C、Python 和 JavaScript 绑定。 主要适用场景：视觉内容设计。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Rust（rapier2d / rapier3d crate）或使用官方提供的 JavaScript/WebAssembly、Python 和 Bevy 绑定</p><h3>开源许可证与费用情况如何？</h3><p>Apache-2.0</p></section>
+<section><h2>同分类相关工具</h2><ul><li><a href="/zh/san-pham/comfyui">ComfyUI：全球最强大的节点式（Node-Based）AI 图文与视频生成引擎</a> <small>(144.7k GitHub 星标)</small></li><li><a href="/zh/san-pham/excalidraw">Excalidraw: 具有自然手绘风格的创意草图与架构图绘制白板</a> <small>(134.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/shadcn-ui">shadcn/ui: 专为 Vibe Coder 打造的可直接复制源码到项目中的 UI 组件库</a> <small>(127.2k GitHub 星标)</small></li><li><a href="/zh/san-pham/awesome-design-md">Awesome DESIGN.md: 面向 AI Coding Agent 与 Vibe Coding 的界面设计规范库</a> <small>(125.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/godot">Godot Engine: 100% 开源的跨平台 2D 与 3D 游戏开发工具包</a> <small>(119.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/threejs">Three.js: 网页浏览器的 WebGL 与 WebGPU 3D 图形库黄金标准</a> <small>(117.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/open-design">Open Design: 专为数字产品优化的开源资源与设计系统</a> <small>(105.6k GitHub 星标)</small></li><li><a href="/zh/san-pham/tailwindcss">Tailwind CSS: 顶级的 Utility-First CSS 网页界面设计框架</a> <small>(98.1k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>
