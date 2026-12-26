@@ -5866,5 +5866,859 @@
       }
     ],
     "validationNote": "依据 KoboToolbox 与 LimeSurvey 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "tao-slide-bai-giang-tu-dong-tu-markdown-va-ai-voi-marp-va-slidev": {
+    "title": "使用 Marp 与 Slidev 从 Markdown 和 AI 自动生成美观课件幻灯片",
+    "excerpt": "借助 Marp（VS Code 插件）或 Slidev，几分钟内将纯文本教学大纲转化为字体、配色与版式完全统一的 PDF/PPTX 课件。",
+    "prerequisites": "已安装 VS Code 及“Marp for VS Code”扩展的电脑（使用 Slidev 需 Node.js）；1 份示例授课大纲。",
+    "readTime": "阅读 6 分钟 · 实操 20 分钟",
+    "level": "教学与课件",
+    "audience": [
+      "教师",
+      "学生",
+      "培训师"
+    ],
+    "outcomeTag": "由 Markdown 与 AI 生成、风格统一的 PDF/PPTX 课件",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Marp",
+      "Slidev",
+      "VS Code"
+    ],
+    "goldenRules": [
+      {
+        "title": "每页幻灯片只保留 1 个核心观点与 3–5 条简短要点",
+        "detail": "可让 AI 用 `---` 分页，但教师务必检查文字密度确保后排学生也能看清。"
+      }
+    ],
+    "homeChecklist": [
+      "在 VS Code 中安装“Marp for VS Code”扩展。",
+      "准备 1 份含 5–6 个要点的简短课程大纲。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：让 AI 将教学大纲转为 Marp Markdown",
+        "description": "自动生成 `marp: true` 头部、`---` 分页符及配图建议。"
+      },
+      {
+        "title": "步骤 ②：在 VS Code 实时预览并切换主题",
+        "description": "一键切换 `default`、`gaia`、`uncover` 主题统一整套 30 页样式。"
+      },
+      {
+        "title": "步骤 ③：同步导出 PDF 或可编辑 PowerPoint (.pptx)",
+        "description": "轻量 PDF 发给学生离线保存，保留 `.md` 源文件下学期轻松修改。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "从教学大纲生成 Markdown 课件草稿",
+        "phase": "内容编写",
+        "targetInput": "agent-chat",
+        "promptTitle": "生成简洁易讲授 Marp 课件的提示词",
+        "formulaTags": [
+          "角色",
+          "结构",
+          "约束"
+        ],
+        "promptTemplate": "请将以下授课大纲转换为 8 页标准 Marp Markdown 课件：\n[粘贴你的大纲]\n要求：\n- 顶部包含 YAML 头部：marp: true, theme: gaia, paginate: true。\n- 每页之间用 --- 分隔。\n- 每页最多 4 条要点，每条不超过 15 个字。",
+        "inputSummary": "将生成结果粘贴到新建文件 `lecture-01.md` 中。",
+        "agentActions": "自动规划教学节奏并生成清晰页标题。",
+        "humanActions": "在结尾页补充实际案例或课堂讨论问题。",
+        "doneSignal": "打开预览窗格可完整渲染每一页幻灯片。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "在 Marp for VS Code 中调整主题与布局",
+        "phase": "版式统一",
+        "targetInput": "manual",
+        "inputSummary": "点击 VS Code 右上角 Open Preview to the Side 边改文字边看成稿效果。",
+        "agentActions": "自动为整套课件应用统一字体、边距与页码。",
+        "humanActions": "可尝试切换 `theme: default` 或 `uncover` 匹配课程气质。",
+        "doneSignal": "没有任何一页文字溢出底部边界。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "导出 PDF/PPTX 发给学生",
+        "phase": "课件发布",
+        "targetInput": "manual",
+        "inputSummary": "点击工具栏 Marp 图标 → Export Slide Deck → 选择 PDF 或可编辑 PPTX。",
+        "agentActions": "将字体与图片打包为单一演示文件。",
+        "humanActions": "保留 `.md` 源文件以便来年快速修订。",
+        "doneSignal": "获得清晰美观的 PDF/PPTX 可直接课堂投影与上传 LMS。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "自动化课件",
+        "title": "用 Marp & AI 将备课做 PPT 效率提升 5 倍",
+        "bullets": [
+          {
+            "label": "内容优先",
+            "detail": "专注课程逻辑，不再耗时对齐文本框。",
+            "tone": "teal"
+          },
+          {
+            "label": "一行换主题",
+            "detail": "一处修改即可统一 30 页配色排版。",
+            "tone": "navy"
+          },
+          {
+            "label": "导出 PDF/PPTX",
+            "detail": "兼顾课堂放映与学生离线复习。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Marp 与 Slidev 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "quay-video-bai-giang-elearning-chuyen-nghiep-voi-obs-studio-va-handbrake": {
+    "title": "使用 OBS Studio 与 HandBrake 录制高清无水印教学视频并压缩上传 LMS",
+    "excerpt": "用免费开源 OBS Studio 同时录制课件屏幕与角落人像（画中画），再用 HandBrake 压缩 60–80% 体积同时保持幻灯片文字锐利清晰。",
+    "prerequisites": "已安装 OBS Studio 与 HandBrake 的 Windows/macOS 电脑；基础麦克风与摄像头（如需出镜）。",
+    "readTime": "6 分钟 · 实操 25 分钟",
+    "level": "教学与课件",
+    "audience": [
+      "教师",
+      "培训专员",
+      "课程创作者"
+    ],
+    "outcomeTag": "无水印、体积轻巧且文字清晰的可上传 LMS 教学 MP4 视频",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "OBS Studio",
+      "HandBrake",
+      "教学视频"
+    ],
+    "goldenRules": [
+      {
+        "title": "正式开讲前务必试录 15 秒检查麦克风音质",
+        "detail": "学生能容忍画质略低，但杂音或声音过小会严重影响完课率。"
+      }
+    ],
+    "homeChecklist": [
+      "从官网安装 OBS Studio 与 HandBrake。",
+      "打开课件并确认硬盘留有充足录制空间。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：搭建包含课件画面 + 摄像头 + 麦克风的场景",
+        "description": "一次配置完毕，后续每节课点击 Start Recording 即可开录。"
+      },
+      {
+        "title": "步骤 ②：使用 `.mkv` 安全录制并自动封装为 `.mp4`",
+        "description": "防止中途停电或软件崩溃导致整节课程白录。"
+      },
+      {
+        "title": "步骤 ③：用 HandBrake 深度压缩并保持文字清晰",
+        "description": "将 1 GB 视频压至约 150 MB，学生用移动流量也能流畅观看。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "在 OBS Studio 中配置教学 Scene",
+        "phase": "录制准备",
+        "targetInput": "manual",
+        "inputSummary": "在 Sources 点击“+”添加 Display Capture（或 Window Capture）与 Video Capture Device，将人像缩至右下角。",
+        "agentActions": "实时合成课件屏幕、讲师人像与麦克风声音。",
+        "humanActions": "给 Mic/Aux 添加 Noise Suppression 降噪滤镜消除风扇底噪。",
+        "doneSignal": "预览文字锐利、人像位置合适且音量条处于绿/黄健康区间。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "开启 MKV 录制与自动转封装 MP4",
+        "phase": "安全录制",
+        "targetInput": "manual",
+        "inputSummary": "打开 Settings → Output → Recording Format 设为 `mkv`；在 Advanced 勾选“Automatically remux to mp4”。",
+        "agentActions": "保障录制过程防损坏，停止录制后自动生成 `.mp4`。",
+        "humanActions": "试录 15 秒并回放确认声音清晰。",
+        "doneSignal": "`.mp4` 文件播放流畅且音画完全同步。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "上传 LMS 前用 HandBrake 压缩体积",
+        "phase": "发布优化",
+        "targetInput": "manual",
+        "inputSummary": "在 HandBrake 打开 `.mp4` → 选择预设 `Fast 1080p30`（静态课件可选 `720p30`）→ RF 设 24–26 → Start Encode。",
+        "agentActions": "去除静态幻灯片冗余帧，大幅缩减文件体积。",
+        "humanActions": "抽查压缩后视频确保小号文字依然清晰易读。",
+        "doneSignal": "获得轻巧 MP4 视频可快速上传 Moodle/LMS。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "微课制作",
+        "title": "清晰录制 + 智能压缩 = 丝滑在线学习体验",
+        "bullets": [
+          {
+            "label": "100% 免费",
+            "detail": "无水印、无录制时长限制。",
+            "tone": "teal"
+          },
+          {
+            "label": "MKV 防丢",
+            "detail": "即使突然断电也不会损坏已录片段。",
+            "tone": "navy"
+          },
+          {
+            "label": "HandBrake 瘦身",
+            "detail": "缩减 60–80% 体积且文字依旧清晰。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 OBS Studio 与 HandBrake 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "viet-bang-trang-va-cham-bai-pdf-truc-tiep-tren-man-hinh-voi-xournalpp-va-tldraw": {
+    "title": "使用 Xournal++ 与 tldraw 进行屏幕白板板书与 PDF 作业直接批改",
+    "excerpt": "告别打印成摞的作业纸：用 Xournal++ 在 PDF 上直接圈错、批注打分，配合 tldraw 在浏览器无限画布上实时开展课堂头脑风暴。",
+    "prerequisites": "已安装 Xournal++ 的 Windows/macOS/Linux 电脑；可访问 tldraw.com 的浏览器（用于在线协作板书）。",
+    "readTime": "5 分钟 · 实操 15 分钟",
+    "level": "教学与课堂",
+    "audience": [
+      "教师",
+      "助教",
+      "学生"
+    ],
+    "outcomeTag": "直观手写板书与清晰美观的 PDF 批改反馈稿",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Xournal++",
+      "tldraw",
+      "PDF 批改"
+    ],
+    "goldenRules": [
+      {
+        "title": "发回批改作业时务必导出全新的扁平 PDF",
+        "detail": "保留 `.xopp` 源文件便于复核改分，发送导出 PDF 确保学生在任意手机上都能完整看到批注。"
+      }
+    ],
+    "homeChecklist": [
+      "从官网安装 Xournal++。",
+      "准备 1 份待批改作业 PDF 或课件 PDF 用于练习。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：在 Xournal++ 中打开课件或作业 PDF",
+        "description": "在独立图层上书写手写批注，完全不破坏原始 PDF。"
+      },
+      {
+        "title": "步骤 ②：使用彩笔、荧光笔和几何工具批改讲解",
+        "description": "快速圈出错误、插入 LaTeX 公式或插入方格空白页演算。"
+      },
+      {
+        "title": "步骤 ③：导出批改 PDF 或在 tldraw 开展小组协作",
+        "description": "1 秒导出反馈 PDF，或将 tldraw 链接发给学生共同绘制思维图。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "导入 PDF 并按需插入演算草稿页",
+        "phase": "打开文档",
+        "targetInput": "manual",
+        "inputSummary": "打开 Xournal++ → File → Open 选择 PDF；点击 Page → Insert Page After 插入方格纸页面。",
+        "agentActions": "清晰渲染页面并支持数位笔压感（如有）。",
+        "humanActions": "预设 3 色画笔：红（扣分/错误）、蓝（提示）、黄（高亮重点）。",
+        "doneSignal": "PDF 页面流畅显示并可立即书写批注。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "板书讲解或圈画学生作业问题",
+        "phase": "讲解与批改",
+        "targetInput": "manual",
+        "inputSummary": "使用画笔、荧光笔、箭头与文本框在答案旁直接书写评语和分数。",
+        "agentActions": "所有笔迹存于独立图层，支持随时撤销修改。",
+        "humanActions": "保存 `.xopp` 源文件以备成绩复议修改。",
+        "doneSignal": "批改清晰易读，效果远胜模糊拍照扫描件。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "导出反馈 PDF 并用 tldraw 在线画图",
+        "phase": "课堂分享",
+        "targetInput": "manual",
+        "inputSummary": "在 Xournal++ 执行 File → Export as PDF；线上讨论时打开 tldraw.com 共享画板链接。",
+        "agentActions": "将全部批注合并进全平台兼容的标准 PDF。",
+        "humanActions": "按学号命名文件（如 `2400123-graded.pdf`）再发回学生。",
+        "doneSignal": "学生在电脑或手机上都能清晰查阅批改结果。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "可视化教学",
+        "title": "无纸化批改与流畅屏幕白板体验",
+        "bullets": [
+          {
+            "label": "直批 PDF",
+            "detail": "直接在答卷旁圈错、写评语并打分。",
+            "tone": "teal"
+          },
+          {
+            "label": "随时加白纸",
+            "detail": "在任意两页课件间插入方格演算页。",
+            "tone": "navy"
+          },
+          {
+            "label": "无限 tldraw",
+            "detail": "浏览器内快速完成小组示意图共创。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Xournal++ 与 tldraw 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "tao-ngan-hang-cau-hoi-trac-nghiem-va-nhap-hang-loat-vao-moodle-voi-ai": {
+    "title": "使用 AI 批量生成 Moodle GIFT/XML 选择题库并一键导入",
+    "excerpt": "告别在 LMS 里逐题手工录入：用 AI 按布鲁姆认知层次生成标准 GIFT (.txt) 题库，10 秒内向 Moodle 批量导入 30–50 道题。",
+    "prerequisites": "Moodle 教师账号（或支持 QTI 导入的 Canvas LMS）；1 份章节要点摘要作为出题依据。",
+    "readTime": "6 分钟 · 实操 20 分钟",
+    "level": "教学与评估",
+    "audience": [
+      "教师",
+      "助教",
+      "考务人员"
+    ],
+    "outcomeTag": "可直接向 Moodle 题库批量导入 30–50 题的 GIFT 文件",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Moodle",
+      "Canvas LMS",
+      "AI 出题"
+    ],
+    "goldenRules": [
+      {
+        "title": "开放测验前教师务必逐题核对标准答案",
+        "detail": "AI 擅长生成干扰项与 GIFT 语法，但学科准确性与难度把关始终由教师负责。"
+      }
+    ],
+    "homeChecklist": [
+      "准备 1–2 页本章核心内容摘要作为出题原文。",
+      "提前打开 Moodle 课程中的 Question Bank 页面。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：用 AI 生成符合 Moodle GIFT 语法的选择题",
+        "description": "明确认知层次（理解/应用）、题量及 `=` 正确 / `~` 干扰项标记。"
+      },
+      {
+        "title": "步骤 ②：人工审核答案并保存为 UTF-8 `.txt`",
+        "description": "核查专业准确性后以 UTF-8 纯文本保存确保字符无乱码。"
+      },
+      {
+        "title": "步骤 ③：一键批量导入 Moodle Question Bank",
+        "description": "基于导入题库创建随机抽题测验（Random Question）防作弊。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "用提示词生成规范 Moodle GIFT 题库",
+        "phase": "试题编写",
+        "targetInput": "agent-chat",
+        "promptTitle": "生成 10 道 Moodle GIFT 选择题的提示词",
+        "formulaTags": [
+          "来源",
+          "难度",
+          "GIFT 格式"
+        ],
+        "promptTemplate": "请严格依据下方章节摘要，生成 10 道单项选择题（4 选 1，兼顾理解与应用层次），并严格遵循 Moodle GIFT 格式：\n::Q01:: 题干内容 {\n=正确选项 #简短正确原因说明\n~干扰项 1 #简短提示\n~干扰项 2 #简短提示\n~干扰项 3 #简短提示\n}\n仅返回整洁的 GIFT 文本块。",
+        "inputSummary": "将章节摘要直接粘贴在提示词下方。",
+        "agentActions": "自动撰写合理干扰项、简短解析与标准 GIFT 标记。",
+        "humanActions": "逐题检查每题仅有一个 `=` 指向正确答案。",
+        "doneSignal": "获得专业准确且完全符合 GIFT 语法的试题集。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "保存为 UTF-8 编码的 `.txt` 文件",
+        "phase": "文件准备",
+        "targetInput": "manual",
+        "inputSummary": "将文本粘贴到记事本或 VS Code → 另存为 → 编码选 UTF-8 → 命名为 `chapter-01-gift.txt`。",
+        "agentActions": "完整保留多语言字符与清晰换行格式。",
+        "humanActions": "确认每道题之间恰好空出一行。",
+        "doneSignal": "得到可供上传的 `chapter-01-gift.txt`。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "批量导入 Moodle Question Bank",
+        "phase": "导入 LMS",
+        "targetInput": "manual",
+        "inputSummary": "进入 Moodle → Question Bank → Import → 选“GIFT format”→ 指定分类 → 上传 `.txt` → Import。",
+        "agentActions": "自动生成全部 10（或 50）道试题及解析反馈。",
+        "humanActions": "随机预览 2–3 题确认排版正确后再加入测验 Quiz。",
+        "doneSignal": "所有试题整齐归入对应章节分类。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "评估自动化",
+        "title": "10 秒钟向 Moodle 批量导入 50 道选择题",
+        "bullets": [
+          {
+            "label": "GIFT 语法简洁",
+            "detail": "用 = 与 ~ 标记清晰直观，几乎零报错。",
+            "tone": "teal"
+          },
+          {
+            "label": "自带解析反馈",
+            "detail": "学生交卷后立即可看简短解释。",
+            "tone": "navy"
+          },
+          {
+            "label": "教师终审把关",
+            "detail": "开考前务必复核每题标准答案。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Moodle GIFT format 与 Canvas LMS 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "to-chuc-thi-trac-nghiem-phong-may-chong-gian-lan-voi-safe-exam-browser": {
+    "title": "使用 Safe Exam Browser 在机房安全组织防作弊在线测验",
+    "excerpt": "考试期间将机房电脑锁定为单一答题界面：结合 Moodle Quiz 屏蔽 Google/ChatGPT 标签页、Alt+Tab 切屏、截屏与复制粘贴。",
+    "prerequisites": "已安装 Safe Exam Browser (SEB) 的 Windows/macOS 机房电脑；已在 Moodle 中建好的 Quiz 测验。",
+    "readTime": "6 分钟 · 实操 25 分钟",
+    "level": "教学与评估",
+    "audience": [
+      "教师",
+      "考务人员",
+      "LMS 管理员"
+    ],
+    "outcomeTag": "无需付费监考软件的安全锁定机房考试环境",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Safe Exam Browser",
+      "Moodle",
+      "数字考务"
+    ],
+    "goldenRules": [
+      {
+        "title": "务必设置退出密码（Quit Password）并在考前拿 1 台机器实测",
+        "detail": "完整跑通启动 → 提交 → 退出流程，避免 50 名学生同时开考时手忙脚乱。"
+      }
+    ],
+    "homeChecklist": [
+      "确认机房所有电脑均已安装同一版本的 Safe Exam Browser。",
+      "Moodle Quiz 已设置好开闭卷时间及题目/选项乱序。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：在 Moodle Quiz 设置中开启 Safe Exam Browser",
+        "description": "由 Moodle 自动生成轻巧的 `.seb` 考试配置文件。"
+      },
+      {
+        "title": "步骤 ②：设置退出密码并限制系统快捷键",
+        "description": "禁止切屏、截屏及打开无关浏览器标签页。"
+      },
+      {
+        "title": "步骤 ③：在 1 台学生机实测启动 → 交卷 → 退出全流程",
+        "description": "确认交卷后正常显示“Quit Safe Exam Browser”按钮。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "在 Moodle Quiz 中启用 SEB 集成",
+        "phase": "考卷配置",
+        "targetInput": "manual",
+        "inputSummary": "进入 Quiz Settings → “Safe Exam Browser” → 选择“Yes - Configure manually”。",
+        "agentActions": "自动生成“Launch Safe Exam Browser”按钮及 `.seb` 配置文件。",
+        "humanActions": "开启“Show Safe Exam Browser quit button”方便学生交卷后正常退出。",
+        "doneSignal": "测验页面提示须通过 Safe Exam Browser 启动。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "配置退出密码与屏幕安全限制",
+        "phase": "考场安全",
+        "targetInput": "manual",
+        "inputSummary": "设置仅监考教师掌握的“Quit password”用于应急处理，并禁用截屏权限。",
+        "agentActions": "锁定 Alt+Tab、Win 键、剪贴板复制粘贴及外部标签页。",
+        "humanActions": "考前将退出密码抄写在纸条或监考手机上妥善保管。",
+        "doneSignal": "双击 `.seb` 自动全屏锁定至指定考试登录页。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "考前在 1 台学生机执行完整演练",
+        "phase": "试运行",
+        "targetInput": "manual",
+        "inputSummary": "用测试学生账号登录 → Launch SEB → 试答 1 题 → 提交 → 点击 Quit。",
+        "agentActions": "退出 SEB 后立即恢复正常桌面环境。",
+        "humanActions": "在黑板写下 3 行简明操作指引方便考生上手。",
+        "doneSignal": "启动、作答、交卷与退出全流程顺畅无误。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "安全考试",
+        "title": "用 Safe Exam Browser 稳稳锁定机房测验",
+        "bullets": [
+          {
+            "label": "Moodle 原生集成",
+            "detail": "在测验设置中直接开启，无需额外部署。",
+            "tone": "teal"
+          },
+          {
+            "label": "屏蔽外部标签",
+            "detail": "有效阻止 AI 查询、切屏与屏幕截图。",
+            "tone": "navy"
+          },
+          {
+            "label": "考前必测",
+            "detail": "先测 1 台学生机并备好退出密码。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Safe Exam Browser 与 Moodle 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "xay-dung-trang-web-giao-trinh-va-bai-tap-mon-hoc-mien-phi-voi-mkdocs-material": {
+    "title": "使用 MkDocs Material 免费发布课程大纲、讲义与作业网站",
+    "excerpt": "将每周阅读、课程大纲、实验指南和课题要求整合成一个支持秒级搜索的精美课程网站，并免费托管在 GitHub Pages。",
+    "prerequisites": "已安装 Python 3.10+ 与 git 的电脑；免费 GitHub 账号（用于上线发布供学生访问）。",
+    "readTime": "7 分钟 · 实操 25 分钟",
+    "level": "教学与课件",
+    "audience": [
+      "教师",
+      "课程教学组",
+      "学生"
+    ],
+    "outcomeTag": "支持即时搜索、免费托管的课程讲义与作业网站",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "MkDocs Material",
+      "VitePress",
+      "GitHub Pages"
+    ],
+    "goldenRules": [
+      {
+        "title": "将每周课程整理为编号统一的 Markdown 文件（如 `week-01.md`）",
+        "detail": "整齐的文件命名让左侧导航清晰易读，下学期可直接复用。"
+      }
+    ],
+    "homeChecklist": [
+      "通过 pip 安装 `mkdocs-material`。",
+      "准备课程大纲及前 1–2 周的 Markdown 讲义草稿。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：1 分钟初始化 MkDocs Material 项目",
+        "description": "安装工具并执行 `mkdocs new` 自动生成标准 `docs/` 目录。"
+      },
+      {
+        "title": "步骤 ②：在 `mkdocs.yml` 配置课程目录导航",
+        "description": "设置课程标题、配色主题及按周划分的菜单链接。"
+      },
+      {
+        "title": "步骤 ③：本地预览并免费部署到 GitHub Pages",
+        "description": "全班只需收藏 1 个固定链接，告别零散群文件附件。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "安装并初始化课程网站项目",
+        "phase": "初始化",
+        "targetInput": "powershell",
+        "promptTitle": "安装 MkDocs Material 并创建课程站点",
+        "promptTemplate": "pip install mkdocs-material\nmkdocs new digital-economics-course\ncd digital-economics-course\nmkdocs serve",
+        "inputSummary": "在浏览器访问 `http://127.0.0.1:8000` 实时预览页面。",
+        "agentActions": "保存 Markdown 文件时自动热刷新浏览器预览。",
+        "humanActions": "在 `docs/` 下新增 `week-01.md`、`week-02.md` 和 `assignments.md`。",
+        "doneSignal": "课程网站在 localhost:8000 整洁显示。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "配置导航栏与 Material 主题",
+        "phase": "课程结构",
+        "targetInput": "manual",
+        "inputSummary": "编辑 `mkdocs.yml`，设置 `theme: { name: material }` 并在 `nav:` 中映射各周文件。",
+        "agentActions": "自动构建无需后端服务器的极速全文搜索框。",
+        "humanActions": "使用提示框（`!!! note`、`!!! tip`）醒目标注作业截止时间。",
+        "doneSignal": "左侧目录与搜索框在电脑和手机端均运行流畅。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "一键部署至 GitHub Pages",
+        "phase": "上线发布",
+        "targetInput": "powershell",
+        "promptTitle": "将课程网站发布至 GitHub Pages",
+        "promptTemplate": "mkdocs gh-deploy",
+        "inputSummary": "推送代码至 GitHub 后执行该命令即可免费编译上线。",
+        "agentActions": "生成高速静态 HTML 页面并推送至 `gh-pages` 分支。",
+        "humanActions": "将唯一课程网址置顶在 Moodle 或班级群公告。",
+        "doneSignal": "学生随时可在手机或电脑上检索大纲和作业。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "开放课程资料",
+        "title": "一个永久链接汇总整门课程内容",
+        "bullets": [
+          {
+            "label": "秒级搜索",
+            "detail": "学生输入关键词即可直达对应周次讲义。",
+            "tone": "teal"
+          },
+          {
+            "label": "免费托管",
+            "detail": "稳定运行在 GitHub Pages，零服务器费用。",
+            "tone": "navy"
+          },
+          {
+            "label": "轻松更新",
+            "detail": "改一行 Markdown 全班立即可见最新内容。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 MkDocs Material 与 VitePress 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "tao-giong-doc-thuyet-minh-bai-giang-tieng-viet-va-tieng-anh-voi-edge-tts-va-audacity": {
+    "title": "使用 Edge-TTS 与 Audacity 自动生成课程配音并降噪处理人声",
+    "excerpt": "用 Edge-TTS 将讲义文本转为自然流畅的 MP3 旁白并同步生成 `.srt` 字幕，或用 Audacity 一键消除真实录音中的环境底噪。",
+    "prerequisites": "已安装 Python/pip（运行 `edge-tts`）与免费 Audacity 的电脑；1 段简短课程旁白文稿。",
+    "readTime": "6 分钟 · 实操 20 分钟",
+    "level": "教学与课件",
+    "audience": [
+      "教师",
+      "微课制作者",
+      "学生"
+    ],
+    "outcomeTag": "清晰的 MP3 课程旁白及时间轴对齐的 `.srt` 字幕",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Edge-TTS",
+      "Audacity",
+      "课程音频"
+    ],
+    "goldenRules": [
+      {
+        "title": "在正式教学资料中清晰注明是否使用了合成配音",
+        "detail": "合理使用逗号、句号与换行能让神经语音停顿更自然。"
+      }
+    ],
+    "homeChecklist": [
+      "通过 pip 安装 `edge-tts` 并下载 Audacity。",
+      "准备约 100–200 字的示例旁白文本。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：安装 Edge-TTS 并查看可用语音列表",
+        "description": "挑选吐字清晰、符合学术授课氛围的自然音色。"
+      },
+      {
+        "title": "步骤 ②：同步导出 MP3 音频与 `.srt` 字幕文件",
+        "description": "剪辑微课视频时省去数小时手工打轴字幕的时间。"
+      },
+      {
+        "title": "步骤 ③：在 Audacity 中降噪并均衡音量",
+        "description": "使用 Noise Reduction 与 Normalize 让音频在耳机与教室音箱上都舒适悦耳。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "安装 edge-tts 并浏览神经语音",
+        "phase": "挑选音色",
+        "targetInput": "powershell",
+        "promptTitle": "安装 edge-tts 并列出中文语音",
+        "promptTemplate": "pip install edge-tts\nedge-tts --list-voices | findstr zh-CN",
+        "inputSummary": "将 `zh-CN` 替换为 `en-US` 或 `vi-VN` 即可浏览英文/越南语自然音色。",
+        "agentActions": "查询并输出 Edge-TTS 可用的神经语音名称。",
+        "humanActions": "记录适合课程风格的音色标识符。",
+        "doneSignal": "清晰输出对应的语音名称列表。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "将文稿转为 MP3 旁白与 SRT 字幕",
+        "phase": "合成旁白",
+        "targetInput": "powershell",
+        "promptTitle": "从文本文件生成 MP3 与同步 SRT",
+        "promptTemplate": "edge-tts --voice zh-CN-XiaoxiaoNeural --file script.txt --write-media narration.mp3 --write-subtitles narration.srt",
+        "inputSummary": "确保 `script.txt` 保存为 UTF-8 编码。",
+        "agentActions": "生成自然流畅的语音并在 `.srt` 中自动对齐时间戳。",
+        "humanActions": "试听一遍检查专业缩写与外文术语发音。",
+        "doneSignal": "生成时间轴完全同步的 `narration.mp3` 与 `narration.srt`。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "在 Audacity 中消除底噪并标准化响度",
+        "phase": "音频后期",
+        "targetInput": "manual",
+        "inputSummary": "针对真人录音：打开 Audacity → 选中 2 秒静音 → Effect → Noise Removal and Repair → Noise Reduction (Get Noise Profile) → 全选应用 → Normalize (-1 dB)。",
+        "agentActions": "消除风扇电流底噪并均匀提升说话响度。",
+        "humanActions": "导出最终音轨（File → Export Audio → MP3）导入视频编辑器。",
+        "doneSignal": "音质纯净明亮，在各类设备上播放清晰。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "微课音频",
+        "title": "一条命令搞定自然旁白与同步字幕",
+        "bullets": [
+          {
+            "label": "神经语音",
+            "detail": "支持多语言自然清晰音色，适合课程讲解。",
+            "tone": "teal"
+          },
+          {
+            "label": "自动生成 .srt",
+            "detail": "直接拖入剪辑软件免去手动打字幕。",
+            "tone": "navy"
+          },
+          {
+            "label": "Audacity 降噪",
+            "detail": "快速清除真人录音中的风扇与环境杂音。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Edge-TTS 与 Audacity 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "to-chuc-lop-hoc-truc-tuyen-va-chot-lich-huong-dan-sinh-vien-voi-jitsi-meet-va-rallly": {
+    "title": "使用 Jitsi Meet 与 Rallly 开展不限时线上课堂并快速敲定答疑时间",
+    "excerpt": "告别 40 分钟强制掉线和群里几十条约时间消息：用 Rallly 一键投票选出共同空闲时段，用 Jitsi Meet 浏览器直开不限时加密视频课堂。",
+    "prerequisites": "电脑或手机上的现代浏览器（参会无需强制安装应用或注册账号）。",
+    "readTime": "5 分钟 · 实操 15 分钟",
+    "level": "教学与课堂",
+    "audience": [
+      "教师",
+      "学生",
+      "科研团队"
+    ],
+    "outcomeTag": "不限时即开即用会议链接与清晰的团队时间投票表",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Jitsi Meet",
+      "Rallly",
+      "线上课堂"
+    ],
+    "goldenRules": [
+      {
+        "title": "务必使用不易猜测的房间名并开启 Lobby 等候室",
+        "detail": "避免使用 `class1` 等简单词，加上课程代码和日期防止无关人员误入。"
+      }
+    ],
+    "homeChecklist": [
+      "提前列出 3–4 个备选辅导时间段用于发起投票。",
+      "在浏览器中快速检查麦克风与屏幕共享权限。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：在 Rallly 发起时间投票",
+        "description": "仅发 1 个链接让全组成员勾选可参加时段。"
+      },
+      {
+        "title": "步骤 ②：创建不限时的 Jitsi Meet 加密房间",
+        "description": "学生点击链接即可在浏览器直接进入课堂。"
+      },
+      {
+        "title": "步骤 ③：善用屏幕共享、举手与聊天记录纪要",
+        "description": "开启 Lobby 等候室与一键全体静音保持讨论井然有序。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "用 Rallly 1 分钟敲定全组空闲时间",
+        "phase": "智能排期",
+        "targetInput": "manual",
+        "inputSummary": "打开 Rallly → Create a poll → 填写会议标题（如“第3组论文开题答疑”）→ 添加 3–5 个备选时段 → 发送链接。",
+        "agentActions": "自动统计每个时段的投票人数并高亮最优交集。",
+        "humanActions": "全员填写后点击确认最终会议时间。",
+        "doneSignal": "无需刷屏聊天即敲定所有人都能参加的时段。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "开启 Jitsi Meet 课堂并启用 Lobby 锁定",
+        "phase": "创建房间",
+        "targetInput": "manual",
+        "inputSummary": "访问 `meet.jit.si`（或学校私有 Jitsi）→ 输入唯一房间名（如 `Course-Group3-2612`）→ Security → Enable Lobby。",
+        "agentActions": "直接在浏览器内提供加密视频、文字聊天、举手与屏幕共享。",
+        "humanActions": "仅将房间链接发送给已确认参加的成员。",
+        "doneSignal": "所有成员均可从电脑或手机浏览器顺利入会。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "有序主持课堂并记录简短待办",
+        "phase": "会议运行",
+        "targetInput": "manual",
+        "inputSummary": "汇报期间使用“Mute everyone”，鼓励点击“Raise hand”，并在聊天区汇总要点。",
+        "agentActions": "动态均衡带宽并自动聚焦当前发言人画面。",
+        "humanActions": "散会前在聊天栏写下 3 条下次辅导前的待办事项。",
+        "doneSignal": "线上答疑准时结束，后续任务一目了然。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "线上教学与答疑",
+        "title": "告别 40 分钟掉线与混乱约时间群聊",
+        "bullets": [
+          {
+            "label": "Rallly 投票",
+            "detail": "一个链接替代几十条往返确认消息。",
+            "tone": "teal"
+          },
+          {
+            "label": "免装应用",
+            "detail": "浏览器直接进入 Jitsi 并共享屏幕。",
+            "tone": "navy"
+          },
+          {
+            "label": "Lobby 安全门禁",
+            "detail": "教师审核入会人员，轻松维持课堂秩序。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Jitsi Meet 与 Rallly 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
   }
 }

@@ -5854,5 +5854,859 @@
       }
     ],
     "validationNote": "Cross-checked against official KoboToolbox and LimeSurvey documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "tao-slide-bai-giang-tu-dong-tu-markdown-va-ai-voi-marp-va-slidev": {
+    "title": "Generate clean lecture slides automatically from Markdown & AI with Marp and Slidev",
+    "excerpt": "Turn a plain-text lesson outline into a consistent PDF or PowerPoint deck with unified fonts, colors, and layouts in minutes using Marp (inside VS Code) or Slidev.",
+    "prerequisites": "Windows/macOS with VS Code and the \"Marp for VS Code\" extension (or Node.js for Slidev); one sample lecture outline.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Teaching & Materials",
+    "audience": [
+      "Lecturers",
+      "Students",
+      "Trainers"
+    ],
+    "outcomeTag": "Style-consistent PDF/PPTX slide deck generated from Markdown & AI",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Marp",
+      "Slidev",
+      "VS Code"
+    ],
+    "goldenRules": [
+      {
+        "title": "Keep one main message and 3-5 short bullets per slide",
+        "detail": "Let AI split slides with `---`, then review text density so students in the back row can read easily."
+      }
+    ],
+    "homeChecklist": [
+      "Install the \"Marp for VS Code\" extension inside VS Code.",
+      "Prepare a short outline containing 5-6 core lecture points."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Ask AI to convert your outline into Marp Markdown",
+        "description": "Generate the `marp: true` header, `---` page breaks, and suggested visuals."
+      },
+      {
+        "title": "Step 2: Preview live in VS Code and pick a theme",
+        "description": "Switch themes (`default`, `gaia`, `uncover`) to restyle 30 slides instantly."
+      },
+      {
+        "title": "Step 3: Export PDF or editable PowerPoint (.pptx)",
+        "description": "Share a lightweight offline PDF with students and keep `.md` source for next semester."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Generate a Markdown slide draft from your outline",
+        "phase": "Content drafting",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt for crisp, teachable Marp slides",
+        "formulaTags": [
+          "Role",
+          "Structure",
+          "Constraint"
+        ],
+        "promptTemplate": "Convert the following lecture outline into 8 slides in Marp Markdown:\n[Paste your outline here]\nRequirements:\n- Include YAML header: marp: true, theme: gaia, paginate: true.\n- Separate each slide with ---.\n- Max 4 bullets per slide, each under 15 words.",
+        "inputSummary": "Paste the output into a new file named `lecture-01.md`.",
+        "agentActions": "Structures pacing and clear slide headings automatically.",
+        "humanActions": "Add real local case studies or a discussion prompt on the final slide.",
+        "doneSignal": "The `.md` file renders every slide inside the Preview pane."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Customize theme and layout inside Marp for VS Code",
+        "phase": "Consistent formatting",
+        "targetInput": "manual",
+        "inputSummary": "Click Open Preview to the Side in VS Code to inspect final visuals as you type.",
+        "agentActions": "Applies unified typography, margins, and page numbers across the entire deck.",
+        "humanActions": "Try switching `theme: default` or `uncover` to match your subject tone.",
+        "doneSignal": "No slide overflows past the bottom frame."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Export PDF/PPTX files for class",
+        "phase": "Material publishing",
+        "targetInput": "manual",
+        "inputSummary": "Click the Marp icon on the top-right toolbar -> Export Slide Deck -> pick PDF or editable PPTX.",
+        "agentActions": "Bundles fonts and graphics into one self-contained presentation file.",
+        "humanActions": "Keep the source `.md` file so future revisions take seconds.",
+        "doneSignal": "Crisp PDF/PPTX ready for classroom projection and LMS upload."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Automated slides",
+        "title": "Build lecture decks 5x faster with Marp & AI",
+        "bullets": [
+          {
+            "label": "Content first",
+            "detail": "Focus 100% on teaching logic instead of nudging text boxes.",
+            "tone": "teal"
+          },
+          {
+            "label": "One-line theming",
+            "detail": "Restyle 30 slides consistently in a single edit.",
+            "tone": "navy"
+          },
+          {
+            "label": "PDF/PPTX export",
+            "detail": "Easy offline handouts and classroom projection.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Marp and Slidev documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "quay-video-bai-giang-elearning-chuyen-nghiep-voi-obs-studio-va-handbrake": {
+    "title": "Record sharp e-learning lectures and compress files for LMS with OBS Studio & HandBrake",
+    "excerpt": "Capture slide screen plus webcam Picture-in-Picture with zero watermarks in OBS Studio, then shrink file sizes by 60-80% in HandBrake while keeping slide text crisp.",
+    "prerequisites": "Windows/macOS with free open-source OBS Studio and HandBrake installed; basic mic and webcam (if showing instructor video).",
+    "readTime": "6 min read · 25 min practice",
+    "level": "Teaching & Materials",
+    "audience": [
+      "Lecturers",
+      "Training specialists",
+      "Course creators"
+    ],
+    "outcomeTag": "Watermark-free, lightweight MP4 lecture video ready for LMS upload",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "OBS Studio",
+      "HandBrake",
+      "Lecture Video"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always record a 15-second mic test before teaching the full lesson",
+        "detail": "Students can tolerate modest video resolution, but harsh or quiet audio quickly disrupts learning."
+      }
+    ],
+    "homeChecklist": [
+      "Install OBS Studio and HandBrake from their official websites.",
+      "Open your slide deck and confirm enough free disk space for recordings."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Build a Scene combining Slides + Webcam + Mic",
+        "description": "Set it up once so every future lesson starts with a single Start Recording click."
+      },
+      {
+        "title": "Step 2: Record safely in `.mkv` and auto-remux to `.mp4`",
+        "description": "Protect long lessons from sudden power loss or application crashes."
+      },
+      {
+        "title": "Step 3: Compress with HandBrake while keeping slide text crisp",
+        "description": "Shrink a 1 GB file down to ~150 MB so students stream smoothly on mobile data."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Configure your teaching Scene in OBS Studio",
+        "phase": "Studio setup",
+        "targetInput": "manual",
+        "inputSummary": "Under Sources click \"+\" to add Display Capture (or Window Capture) and Video Capture Device; resize webcam neatly into the bottom-right corner.",
+        "agentActions": "Blends slides, instructor camera, and mic audio smoothly in real time.",
+        "humanActions": "Add a Noise Suppression filter on Mic/Aux to reduce fan or AC hum.",
+        "doneSignal": "Slide text looks sharp, webcam is tidy, and audio meters hit green/yellow."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Enable MKV recording with automatic MP4 remux",
+        "phase": "Safe recording",
+        "targetInput": "manual",
+        "inputSummary": "Open Settings -> Output -> Recording Format `mkv`; under Advanced check \"Automatically remux to mp4\".",
+        "agentActions": "Protects recordings mid-session and creates a playable `.mp4` right when you stop.",
+        "humanActions": "Record a 15-second test clip and play it back to verify clarity.",
+        "doneSignal": "Smooth `.mp4` playback with synchronized voice and screen."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Shrink file size with HandBrake before LMS upload",
+        "phase": "Upload optimization",
+        "targetInput": "manual",
+        "inputSummary": "Open the `.mp4` in HandBrake -> choose Preset `Fast 1080p30` (or `720p30` for static slides) -> set Video RF around 24-26 -> Start Encode.",
+        "agentActions": "Eliminates redundant frames on static slides, cutting file size dramatically.",
+        "humanActions": "Inspect the compressed video to confirm small slide text stays legible.",
+        "doneSignal": "Compact MP4 video ready for fast upload to Moodle or any LMS."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "E-learning production",
+        "title": "Sharp capture + smart compression = smooth student playback",
+        "bullets": [
+          {
+            "label": "100% Free",
+            "detail": "No watermarks and no recording time caps.",
+            "tone": "teal"
+          },
+          {
+            "label": "MKV safety",
+            "detail": "Zero lost lessons even during sudden power cuts.",
+            "tone": "navy"
+          },
+          {
+            "label": "HandBrake shrink",
+            "detail": "Cut file sizes 60-80% while preserving crisp text.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official OBS Studio and HandBrake documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "viet-bang-trang-va-cham-bai-pdf-truc-tiep-tren-man-hinh-voi-xournalpp-va-tldraw": {
+    "title": "Teach with a digital whiteboard and grade PDF assignments directly using Xournal++ & tldraw",
+    "excerpt": "Skip printing stacks of PDFs to grade by hand: write annotations, circle mistakes, and enter scores directly on PDFs with Xournal++ and sketch live diagrams in class on tldraw.",
+    "prerequisites": "Windows/macOS/Linux with Xournal++ installed; browser access to tldraw.com (optional collaborative board).",
+    "readTime": "5 min read · 15 min practice",
+    "level": "Teaching & Classroom",
+    "audience": [
+      "Lecturers",
+      "Teaching assistants",
+      "Students"
+    ],
+    "outcomeTag": "Clear handwritten lectures and clean graded PDFs returned to students",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Xournal++",
+      "tldraw",
+      "PDF Grading"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always export a flattened PDF when returning graded work",
+        "detail": "Keep the `.xopp` source file for grade adjustments, and send a fresh PDF so students can view feedback on any phone."
+      }
+    ],
+    "homeChecklist": [
+      "Install Xournal++ from its official website.",
+      "Prepare one sample PDF assignment or slide deck for live annotation."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Open lecture slides or student PDFs inside Xournal++",
+        "description": "Draw handwritten notes on a separate layer without altering the original PDF."
+      },
+      {
+        "title": "Step 2: Use colored pens, highlighters, and shapes to annotate",
+        "description": "Circle errors, insert LaTeX math, or add blank grid pages for worked examples."
+      },
+      {
+        "title": "Step 3: Export graded PDFs or brainstorm live in tldraw",
+        "description": "Export feedback PDFs in one second or share an infinite tldraw board with the class."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Load a PDF into Xournal++ and add scratch pages",
+        "phase": "Document open",
+        "targetInput": "manual",
+        "inputSummary": "Open Xournal++ -> File -> Open -> pick a PDF assignment or slide deck. Use Page -> Insert Page After for blank grid pages.",
+        "agentActions": "Renders sharp PDF pages with stylus pressure support when using a tablet pen.",
+        "humanActions": "Set up 3 quick colors: Red (errors), Blue (hints), Yellow (highlights).",
+        "doneSignal": "PDF displays cleanly and is ready for immediate annotation."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Annotate lectures or mark student mistakes",
+        "phase": "Teach & grade",
+        "targetInput": "manual",
+        "inputSummary": "Use pen, highlighter, arrow, and text shortcuts to write feedback and final scores right beside each answer.",
+        "agentActions": "Stores every stroke on a dedicated editable layer for effortless undo.",
+        "humanActions": "Save the `.xopp` file if you expect grade review requests later.",
+        "doneSignal": "Feedback is far clearer and cleaner than scanned handwritten sheets."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Export feedback PDF and sketch online with tldraw",
+        "phase": "Classroom sharing",
+        "targetInput": "manual",
+        "inputSummary": "In Xournal++ go to File -> Export as PDF. For live online group brainstorming, open tldraw.com and share the board link.",
+        "agentActions": "Flattens annotations into a universally readable PDF.",
+        "humanActions": "Include student ID in the filename (e.g., `2400123-graded.pdf`) before returning.",
+        "doneSignal": "Students open crisp graded PDFs smoothly on laptops and phones."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Visual teaching",
+        "title": "Paperless grading and fluid whiteboarding",
+        "bullets": [
+          {
+            "label": "Grade on PDF",
+            "detail": "Circle errors, add scores, and type comments directly.",
+            "tone": "teal"
+          },
+          {
+            "label": "Instant grid pages",
+            "detail": "Insert blank scratch paper between any two slides.",
+            "tone": "navy"
+          },
+          {
+            "label": "Infinite tldraw",
+            "detail": "Sketch quick diagrams together right in the browser.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Xournal++ and tldraw documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "tao-ngan-hang-cau-hoi-trac-nghiem-va-nhap-hang-loat-vao-moodle-voi-ai": {
+    "title": "Generate Moodle GIFT/XML multiple-choice question banks with AI and bulk-import",
+    "excerpt": "Stop typing quiz questions one by one into your LMS: ask AI to draft Bloom-aligned questions in clean GIFT (.txt) syntax and import 30-50 items into Moodle in 10 seconds.",
+    "prerequisites": "Instructor access in Moodle (or Canvas LMS for QTI import); one chapter summary to serve as the factual source.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Teaching & Assessment",
+    "audience": [
+      "Lecturers",
+      "Teaching assistants",
+      "Exam coordinators"
+    ],
+    "outcomeTag": "Clean GIFT file importing 30-50 questions into Moodle Question Bank",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Moodle",
+      "Canvas LMS",
+      "AI Quiz Drafting"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always review every correct answer before opening the quiz to students",
+        "detail": "AI excels at drafting distractors and GIFT syntax, yet the instructor owns academic accuracy and difficulty balance."
+      }
+    ],
+    "homeChecklist": [
+      "Prepare a 1-2 page summary of one lecture chapter as the source text.",
+      "Open your Moodle course Question Bank in advance."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Generate multiple-choice items in Moodle GIFT syntax",
+        "description": "Specify cognitive level (Understand/Apply), item count, and `=` correct / `~` distractor markers."
+      },
+      {
+        "title": "Step 2: Review answers and save as UTF-8 `.txt`",
+        "description": "Verify subject accuracy and save plain UTF-8 text so accents import cleanly."
+      },
+      {
+        "title": "Step 3: Bulk-import into Moodle Question Bank",
+        "description": "Build randomized quizzes directly from the imported question category."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Prompt AI for valid Moodle GIFT syntax",
+        "phase": "Question drafting",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt to create 10 GIFT-formatted multiple-choice items",
+        "formulaTags": [
+          "Source",
+          "Difficulty",
+          "GIFT format"
+        ],
+        "promptTemplate": "Based strictly on the chapter summary below, create 10 multiple-choice questions (4 options, 1 correct answer, balanced between Understand and Apply) in valid Moodle GIFT format:\n::Q01:: Question text {\n=Correct option #Short explanation why it is right\n~Distractor 1 #Brief hint\n~Distractor 2 #Brief hint\n~Distractor 3 #Brief hint\n}\nReturn only the clean GIFT text block.",
+        "inputSummary": "Paste your chapter summary directly beneath the prompt.",
+        "agentActions": "Drafts plausible distractors, short feedback lines, and valid GIFT markers.",
+        "humanActions": "Check every item to ensure exactly one `=` marks the true answer.",
+        "doneSignal": "Academically sound questions formatted strictly in GIFT syntax."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Save as a UTF-8 `.txt` file",
+        "phase": "File preparation",
+        "targetInput": "manual",
+        "inputSummary": "Paste the text into Notepad or VS Code -> Save As -> Encoding: UTF-8 -> name it `chapter-01-gift.txt`.",
+        "agentActions": "Preserves special characters and clean line spacing.",
+        "humanActions": "Verify there is one blank line separating each question block.",
+        "doneSignal": "Valid `chapter-01-gift.txt` ready to upload."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Import straight into Moodle Question Bank",
+        "phase": "LMS upload",
+        "targetInput": "manual",
+        "inputSummary": "In Moodle -> Question Bank -> Import -> pick \"GIFT format\" -> pick target Category -> upload `.txt` -> Import.",
+        "agentActions": "Creates all 10 (or 50) questions with feedback automatically.",
+        "humanActions": "Preview 2-3 random questions to confirm rendering before adding to a Quiz.",
+        "doneSignal": "Every question appears neatly inside the chosen Category."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Assessment automation",
+        "title": "Import 50 quiz questions into Moodle in 10 seconds",
+        "bullets": [
+          {
+            "label": "Clean GIFT syntax",
+            "detail": "Simple = and ~ markers minimize import errors.",
+            "tone": "teal"
+          },
+          {
+            "label": "Instant feedback",
+            "detail": "Students see brief explanations right after submission.",
+            "tone": "navy"
+          },
+          {
+            "label": "Instructor review",
+            "detail": "Always validate answer keys before publishing exams.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Moodle GIFT format and Canvas LMS documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "to-chuc-thi-trac-nghiem-phong-may-chong-gian-lan-voi-safe-exam-browser": {
+    "title": "Run secure computer-lab online exams with Safe Exam Browser",
+    "excerpt": "Lock lab computers into a single exam kiosk window: block Google/ChatGPT tabs, Alt+Tab, screenshots, and copy-paste when integrated directly with Moodle Quiz.",
+    "prerequisites": "Windows/macOS lab PCs with Safe Exam Browser (SEB) installed; an existing Quiz configured inside Moodle.",
+    "readTime": "6 min read · 25 min practice",
+    "level": "Teaching & Assessment",
+    "audience": [
+      "Lecturers",
+      "Exam officers",
+      "LMS admins"
+    ],
+    "outcomeTag": "Locked-down computer-lab exam without paid proctoring software",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Safe Exam Browser",
+      "Moodle",
+      "Digital Testing"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always set a Quit Password and test on one student PC before exam day",
+        "detail": "Running the full launch -> submit -> quit flow prevents panic when 50 students start at once."
+      }
+    ],
+    "homeChecklist": [
+      "Confirm lab computers share an up-to-date Safe Exam Browser version.",
+      "Enable open/close timing and question shuffling inside your Moodle Quiz."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Enable Safe Exam Browser in Moodle Quiz settings",
+        "description": "Let Moodle generate a lightweight `.seb` configuration automatically."
+      },
+      {
+        "title": "Step 2: Set the Quit Password and restrict system shortcuts",
+        "description": "Block app switching, screenshots, and external browser tabs."
+      },
+      {
+        "title": "Step 3: Dry-run launch -> submit -> quit on one lab machine",
+        "description": "Confirm the \"Quit Safe Exam Browser\" button appears cleanly after submission."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Activate SEB integration inside Moodle Quiz",
+        "phase": "Quiz setup",
+        "targetInput": "manual",
+        "inputSummary": "Open Quiz Settings -> \"Safe Exam Browser\" -> choose \"Yes - Configure manually\".",
+        "agentActions": "Generates the \"Launch Safe Exam Browser\" button and `.seb` config file automatically.",
+        "humanActions": "Enable \"Show Safe Exam Browser quit button\" so students exit smoothly after submitting.",
+        "doneSignal": "Quiz page displays the Safe Exam Browser requirement."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Configure Quit Password and screen restrictions",
+        "phase": "Exam security",
+        "targetInput": "manual",
+        "inputSummary": "Set a proctor-only \"Quit password\" (for troubleshooting stuck machines) and disable screen capture.",
+        "agentActions": "Locks Alt+Tab, Windows key, clipboard copy-paste, and unauthorized tabs.",
+        "humanActions": "Write down the Quit Password securely on paper or proctor phone before the exam.",
+        "doneSignal": "Launching `.seb` locks fullscreen strictly onto the exam login page."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Run a live test on one student workstation",
+        "phase": "Dry run",
+        "targetInput": "manual",
+        "inputSummary": "Log in as a test student -> Launch SEB -> answer 1 item -> submit -> click Quit.",
+        "agentActions": "Restores the normal desktop immediately upon exit.",
+        "humanActions": "Post 3 short launch instructions on the board for students.",
+        "doneSignal": "End-to-end launch, submit, and quit workflow succeeds smoothly."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Secure exams",
+        "title": "Lock down computer-lab quizzes with Safe Exam Browser",
+        "bullets": [
+          {
+            "label": "Native to Moodle",
+            "detail": "Configure straight inside Quiz settings with no extra server.",
+            "tone": "teal"
+          },
+          {
+            "label": "Blocks outside tabs",
+            "detail": "Stops AI lookups, switching apps, and screen capture.",
+            "tone": "navy"
+          },
+          {
+            "label": "Always dry-run",
+            "detail": "Test one PC first and keep the Quit Password handy.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Safe Exam Browser and Moodle documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "xay-dung-trang-web-giao-trinh-va-bai-tap-mon-hoc-mien-phi-voi-mkdocs-material": {
+    "title": "Publish a free course syllabus, textbook, and assignment site with MkDocs Material",
+    "excerpt": "Consolidate weekly readings, syllabus notes, lab guides, and project specs into one fast, searchable course website hosted free on GitHub Pages.",
+    "prerequisites": "Computer with Python 3.10+ and git; free GitHub account (to publish online for students).",
+    "readTime": "7 min read · 25 min practice",
+    "level": "Teaching & Materials",
+    "audience": [
+      "Lecturers",
+      "Course teams",
+      "Students"
+    ],
+    "outcomeTag": "Searchable course textbook & assignment site with free hosting",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "MkDocs Material",
+      "VitePress",
+      "GitHub Pages"
+    ],
+    "goldenRules": [
+      {
+        "title": "Organize each lecture as one numbered Markdown file (`week-01.md`)",
+        "detail": "Consistent filenames keep the left navigation tidy and easy to reuse across future semesters."
+      }
+    ],
+    "homeChecklist": [
+      "Install `mkdocs-material` via pip.",
+      "Prepare your course syllabus and 1-2 initial lesson files in Markdown."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Initialize an MkDocs Material project in 1 minute",
+        "description": "Install the package and run `mkdocs new` to scaffold the `docs/` folder."
+      },
+      {
+        "title": "Step 2: Configure navigation inside `mkdocs.yml`",
+        "description": "Set course title, accent colors, and weekly menu links."
+      },
+      {
+        "title": "Step 3: Preview locally and publish free on GitHub Pages",
+        "description": "Share one permanent link with the whole class instead of scattered attachments."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Install and scaffold your course site",
+        "phase": "Initialization",
+        "targetInput": "powershell",
+        "promptTitle": "Install MkDocs Material and create a course site",
+        "promptTemplate": "pip install mkdocs-material\nmkdocs new digital-economics-course\ncd digital-economics-course\nmkdocs serve",
+        "inputSummary": "Open `http://127.0.0.1:8000` in your browser to preview changes live.",
+        "agentActions": "Hot-reloads the browser automatically every time you save a Markdown file.",
+        "humanActions": "Add `week-01.md`, `week-02.md`, and `assignments.md` inside `docs/`.",
+        "doneSignal": "Course site renders cleanly on localhost:8000."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Configure navigation and Material theme",
+        "phase": "Course structure",
+        "targetInput": "manual",
+        "inputSummary": "Open `mkdocs.yml`, set `theme: { name: material }`, and map `nav:` entries to each week.",
+        "agentActions": "Generates instant client-side full-text search with zero backend servers.",
+        "humanActions": "Use admonition blocks (`!!! note`, `!!! tip`) to highlight assignment deadlines.",
+        "doneSignal": "Sidebar menu and instant search work smoothly on desktop and mobile."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Deploy live with GitHub Pages",
+        "phase": "Publishing",
+        "targetInput": "powershell",
+        "promptTitle": "Deploy course website to GitHub Pages",
+        "promptTemplate": "mkdocs gh-deploy",
+        "inputSummary": "After pushing the repository to GitHub, run this command to build and publish free.",
+        "agentActions": "Compiles static HTML pages optimized for speed and pushes to `gh-pages`.",
+        "humanActions": "Pin the single course URL at the top of Moodle or your class channel.",
+        "doneSignal": "Students browse syllabus and labs anytime from phone or laptop."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Open courseware",
+        "title": "One permanent link for your entire course with MkDocs Material",
+        "bullets": [
+          {
+            "label": "Instant search",
+            "detail": "Students jump to any topic in seconds.",
+            "tone": "teal"
+          },
+          {
+            "label": "Free hosting",
+            "detail": "Runs reliably on GitHub Pages at zero cost.",
+            "tone": "navy"
+          },
+          {
+            "label": "Easy updates",
+            "detail": "Edit one Markdown line and the whole class sees it.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official MkDocs Material and VitePress documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "tao-giong-doc-thuyet-minh-bai-giang-tieng-viet-va-tieng-anh-voi-edge-tts-va-audacity": {
+    "title": "Generate natural lecture voiceovers and clean mic noise with Edge-TTS & Audacity",
+    "excerpt": "Turn lecture scripts into natural MP3 narration with synced `.srt` subtitles using Edge-TTS, or remove background hum from real voice recordings using Audacity.",
+    "prerequisites": "Computer with Python/pip (for `edge-tts`) and free Audacity installed; one short lesson narration script.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Teaching & Materials",
+    "audience": [
+      "Lecturers",
+      "E-learning creators",
+      "Students"
+    ],
+    "outcomeTag": "Clean MP3 narration paired with time-synced `.srt` subtitles",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Edge-TTS",
+      "Audacity",
+      "Lecture Audio"
+    ],
+    "goldenRules": [
+      {
+        "title": "Disclose synthetic narration clearly in formal course materials",
+        "detail": "Proper punctuation (commas, periods, line breaks) makes neural speech pause naturally."
+      }
+    ],
+    "homeChecklist": [
+      "Install `edge-tts` via pip and download Audacity.",
+      "Prepare a 100-200 word sample narration script."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Install Edge-TTS and list available voices",
+        "description": "Pick a clear natural voice matching your academic lecture tone."
+      },
+      {
+        "title": "Step 2: Export MP3 audio and synced `.srt` subtitles together",
+        "description": "Save hours typing manual captions when editing e-learning videos."
+      },
+      {
+        "title": "Step 3: Reduce background noise and normalize in Audacity",
+        "description": "Apply Noise Reduction and Normalize so audio sounds balanced everywhere."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Install edge-tts and inspect neural voices",
+        "phase": "Voice selection",
+        "targetInput": "powershell",
+        "promptTitle": "Install edge-tts and list English voices",
+        "promptTemplate": "pip install edge-tts\nedge-tts --list-voices | findstr en-US",
+        "inputSummary": "Swap `en-US` for `vi-VN` to browse natural Vietnamese voices like `vi-VN-NamMinhNeural`.",
+        "agentActions": "Lists available neural speech voices from Edge-TTS.",
+        "humanActions": "Pick the voice name that fits your course style.",
+        "doneSignal": "Matching neural voice identifiers print cleanly."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Convert script text into MP3 + SRT subtitles",
+        "phase": "Narration synthesis",
+        "targetInput": "powershell",
+        "promptTitle": "Generate MP3 and synchronized SRT from a text file",
+        "promptTemplate": "edge-tts --voice en-US-AriaNeural --file script.txt --write-media narration.mp3 --write-subtitles narration.srt",
+        "inputSummary": "Ensure `script.txt` is saved with UTF-8 encoding.",
+        "agentActions": "Synthesizes clear audio and aligns timestamps automatically in `.srt`.",
+        "humanActions": "Listen once to check acronyms or technical terms.",
+        "doneSignal": "Synced `narration.mp3` and `narration.srt` files created."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Remove noise and normalize volume in Audacity",
+        "phase": "Audio polish",
+        "targetInput": "manual",
+        "inputSummary": "For live mic recordings: open in Audacity -> select 2 seconds of silence -> Effect -> Noise Removal and Repair -> Noise Reduction (Get Noise Profile) -> apply to full track -> Normalize (-1 dB).",
+        "agentActions": "Suppresses fan hum and balances speaking loudness consistently.",
+        "humanActions": "Export the final track (File -> Export Audio -> MP3) for your video editor.",
+        "doneSignal": "Clean, pleasant audio ready for headphones or classroom speakers."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "E-learning audio",
+        "title": "Natural narration + synced subtitles in one command",
+        "bullets": [
+          {
+            "label": "Neural voices",
+            "detail": "Clear multilingual voices suited for academic lessons.",
+            "tone": "teal"
+          },
+          {
+            "label": "Auto .srt file",
+            "detail": "Drop synced captions straight into video editors.",
+            "tone": "navy"
+          },
+          {
+            "label": "Audacity cleanup",
+            "detail": "Quickly strip fan noise from live recordings.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Edge-TTS and Audacity documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "to-chuc-lop-hoc-truc-tuyen-va-chot-lich-huong-dan-sinh-vien-voi-jitsi-meet-va-rallly": {
+    "title": "Host unlimited online classes & schedule student office hours with Jitsi Meet and Rallly",
+    "excerpt": "Stop getting kicked out after 40 minutes or trading dozens of messages to pick a meeting time: spin up instant browser rooms in Jitsi Meet and vote on open slots with Rallly.",
+    "prerequisites": "Modern web browser on laptop or phone (no mandatory app install or account needed to join).",
+    "readTime": "5 min read · 15 min practice",
+    "level": "Teaching & Classroom",
+    "audience": [
+      "Lecturers",
+      "Students",
+      "Research teams"
+    ],
+    "outcomeTag": "Unlimited instant meeting link and clear group availability poll",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Jitsi Meet",
+      "Rallly",
+      "Online Classroom"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always use unique room names and enable Lobby for large classes",
+        "detail": "Avoid generic names like `class1` or `meeting`; include course code and date to block stray guests."
+      }
+    ],
+    "homeChecklist": [
+      "Pick 3-4 candidate time slots for your next advising session.",
+      "Check microphone and screen-sharing permissions in your browser."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Create a quick scheduling poll on Rallly",
+        "description": "Share one link so students vote on every time slot they can attend."
+      },
+      {
+        "title": "Step 2: Launch a secure Jitsi Meet room with no time cap",
+        "description": "Students click the link and join straight from their browser."
+      },
+      {
+        "title": "Step 3: Use screen share, Raise Hand, and shared chat notes",
+        "description": "Enable Lobby and mute-all to keep thesis reviews calm and productive."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Find the best group slot in 1 minute using Rallly",
+        "phase": "Smart scheduling",
+        "targetInput": "manual",
+        "inputSummary": "Open Rallly -> Create a poll -> title the meeting (e.g., \"Group 3 Thesis Review\") -> pick 3-5 candidate slots -> send the link.",
+        "agentActions": "Tallies participant votes automatically to highlight the best overlap.",
+        "humanActions": "Confirm the winning time slot once everyone replies.",
+        "doneSignal": "Group meeting time finalized without endless chat threads."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Start a Jitsi Meet room with Lobby enabled",
+        "phase": "Room setup",
+        "targetInput": "manual",
+        "inputSummary": "Visit `meet.jit.si` (or your school Jitsi server) -> enter a unique name (e.g., `Course-Group3-2612`) -> Security -> Enable Lobby.",
+        "agentActions": "Starts encrypted video, chat, raise hand, and screen sharing right in the browser.",
+        "humanActions": "Send the exact room link only to confirmed participants.",
+        "doneSignal": "Everyone joins smoothly from laptop or mobile browser."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Facilitate smoothly and record quick action items",
+        "phase": "Live session",
+        "targetInput": "manual",
+        "inputSummary": "Use \"Mute everyone\" during presentations, encourage \"Raise hand\", and drop summary notes in chat.",
+        "agentActions": "Keeps bandwidth balanced and focuses video on the active speaker.",
+        "humanActions": "Write 3 next-step tasks in chat before ending the call.",
+        "doneSignal": "Session finishes on time with clear follow-ups."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Online teaching",
+        "title": "No more 40-minute cutoffs or messy scheduling chats",
+        "bullets": [
+          {
+            "label": "Rallly polls",
+            "detail": "One link replaces dozens of scheduling messages.",
+            "tone": "teal"
+          },
+          {
+            "label": "No app required",
+            "detail": "Join Jitsi directly in the browser with screen sharing.",
+            "tone": "navy"
+          },
+          {
+            "label": "Lobby security",
+            "detail": "Approve attendees and keep classroom order effortlessly.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Jitsi Meet and Rallly documentation, edited under VibeLab guidelines on 2026-12-26."
   }
 }
