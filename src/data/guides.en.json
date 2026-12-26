@@ -1666,5 +1666,553 @@
         ]
       }
     ]
+  },
+  "tu-dong-hoa-quy-trinh-voi-n8n-cho-nguoi-moi": {
+    "title": "Workflow Automation with n8n: Fetch News, AI Summary & Morning Report",
+    "excerpt": "Build a no-code automation workflow with n8n: schedule a daily RSS/Form read, summarize and categorize with AI, and deliver a clean briefing to Telegram or Email.",
+    "prerequisites": "Windows/macOS with Node.js LTS (or Docker Desktop); a free Telegram account or test Gmail; a free AI API key (Gemini/OpenRouter) or local Ollama.",
+    "readTime": "12 min read · 30 min practice",
+    "level": "Workflow Automation",
+    "outcomeTag": "Automated morning summary & briefing workflow",
+    "audience": [
+      "Office workers",
+      "Shop owners",
+      "Economics/Marketing students"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Test with sample data before activating",
+        "detail": "Always run Test Step with 1-2 sample records; never point directly to production inboxes or large group chats before verifying output."
+      },
+      {
+        "title": "Never paste API keys or Bot Tokens into prompts",
+        "detail": "Store all credentials (Telegram Bot Token, AI API Key) inside n8n Credentials rather than hardcoding them or pushing to GitHub."
+      },
+      {
+        "title": "Limit items per run",
+        "detail": "Add a Limit node (e.g., max 5 items) during testing to avoid message spam and preserve free API quotas."
+      }
+    ],
+    "homeChecklist": [
+      "Verified Node.js LTS (`node -v`) or Docker Desktop is available.",
+      "Created a Telegram Bot via @BotFather (if delivering via Telegram) and kept the token private.",
+      "Prepared 1 public RSS feed URL or a test Google Form.",
+      "Prepared a free AI API key or local Ollama instance."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Launch clean local n8n",
+        "description": "Open n8n at http://localhost:5678 via npx or Docker without renting a server."
+      },
+      {
+        "title": "Step 2: Add Schedule Trigger & feed reader",
+        "description": "Connect Schedule Trigger (08:00 AM) to RSS Read and a Limit node (max 5 items)."
+      },
+      {
+        "title": "Step 3: Attach AI summary & classification node",
+        "description": "Use a 4-part prompt template so AI returns concise, structured summaries."
+      },
+      {
+        "title": "Step 4: Deliver results to Telegram / Email",
+        "description": "Connect Telegram Bot (or Gmail node) to receive formatted briefings on your phone."
+      },
+      {
+        "title": "Step 5: Test end-to-end, activate & troubleshoot",
+        "description": "Verify Executions log, back up workflow JSON, and resolve common errors (port 5678, JSON, rate limits)."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Launch n8n locally (localhost)",
+        "phase": "Foundation setup",
+        "targetInput": "powershell",
+        "promptTitle": "Quick launch n8n with npx (paste in PowerShell)",
+        "promptTemplate": "npx n8n",
+        "inputSummary": "Use npx n8n to start n8n quickly on your personal machine without complex setup.",
+        "agentActions": "Downloads n8n on first run and starts the local server on port 5678.",
+        "humanActions": "Open http://localhost:5678, create a local admin account, and skip optional paid upgrade surveys.",
+        "doneSignal": "Blank n8n Canvas loads with the \"Create Workflow\" button.",
+        "commandsSeen": [
+          "npx n8n",
+          "http://localhost:5678"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "Port 5678 is already in use",
+            "cause": "A previous n8n process is still running in the background.",
+            "fix": "Open http://localhost:5678 directly or close the old terminal window and re-run."
+          },
+          {
+            "symptom": "npx n8n runs slowly or Node.js missing",
+            "cause": "Node.js LTS is not installed or outdated.",
+            "fix": "Install Node.js LTS from the official site, open a new terminal, and verify node -v."
+          }
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "Create Schedule Trigger & fetch latest 5 items",
+        "phase": "Input collection",
+        "targetInput": "manual",
+        "inputSummary": "Inside a new workflow, wire Schedule Trigger -> RSS Read -> Limit (5 items).",
+        "agentActions": "No AI needed here; n8n retrieves structured fields (title, link, contentSnippet).",
+        "humanActions": "Schedule daily at 08:00 (or trigger manually). Add RSS Read with a public RSS URL, then chain a Limit node set to Max Items = 5.",
+        "doneSignal": "Running \"Test step\" on Limit returns 5 records with title and link.",
+        "troubleshooting": [
+          {
+            "symptom": "RSS Read timeout or 403 error",
+            "cause": "Source blocks automated reads or RSS URL is invalid.",
+            "fix": "Retry with another public RSS URL ending in .rss or /feed."
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "Attach AI node to summarize & classify",
+        "phase": "AI processing",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt for the AI node (Basic LLM Chain / HTTP Request / Ollama)",
+        "formulaTags": [
+          "Role",
+          "Task",
+          "Format",
+          "Constraints"
+        ],
+        "promptTemplate": "ROLE: Concise economics and tech news assistant.\nTASK: Read the title and snippet below, classify into 1 group (Digital Economy / AI & Tools / Marketing / Other), and summarize the top 2 takeaways.\nOUTPUT FORMAT:\n- Group: [group name]\n- Original Title: {{ $json.title }}\n- Summary: (2 bullets, max 40 words)\n- Link: {{ $json.link }}\nCONSTRAINTS: Use only facts from the source text. Do not invent numbers.\n\nInput:\nTitle: {{ $json.title }}\nContent: {{ $json.contentSnippet }}",
+        "inputSummary": "Chain an AI node (Basic LLM Chain with Gemini/OpenRouter or local Ollama) right after Limit.",
+        "agentActions": "Processes each item via AI and returns a concise structured summary.",
+        "humanActions": "Store your API key in n8n Credentials (never in the prompt body) and run Test step on 1-2 records.",
+        "doneSignal": "Each output includes Group, Original Title, 2-bullet Summary, and Source Link.",
+        "safetyAlert": "Never send real customer records or confidential documents to public free AI APIs; switch to local Ollama for sensitive data.",
+        "troubleshooting": [
+          {
+            "symptom": "JSON parse error or extra text in AI output",
+            "cause": "Prompt format constraint was too loose.",
+            "fix": "Use plain text output as shown above before attempting strict JSON."
+          },
+          {
+            "symptom": "429 Too Many Requests / Rate limit",
+            "cause": "Too many free API calls sent in one second.",
+            "fix": "Lower Limit to 3 items or add a Wait node (2 seconds) between calls."
+          }
+        ]
+      },
+      {
+        "stepNumber": "④",
+        "title": "Deliver briefing via Telegram or Gmail",
+        "phase": "Distribution",
+        "targetInput": "manual",
+        "inputSummary": "Add a Telegram (Send a text message) or Gmail node after the AI node.",
+        "agentActions": "Automatically delivers the formatted briefing as soon as the workflow completes.",
+        "humanActions": "Create a bot via @BotFather, save the Bot Token in n8n Credentials, retrieve your own Chat ID, and run Test step.",
+        "doneSignal": "Your phone receives the formatted summary with source links.",
+        "troubleshooting": [
+          {
+            "symptom": "Bad Request: chat not found",
+            "cause": "You have not pressed Start or sent a message to the new Telegram bot yet.",
+            "fix": "Open Telegram, press Start on your bot, send \"hi\", and re-run the node."
+          }
+        ]
+      },
+      {
+        "stepNumber": "⑤",
+        "title": "Test end-to-end, activate & export backup",
+        "phase": "Operations & backup",
+        "targetInput": "manual",
+        "inputSummary": "Execute the entire workflow from Trigger to Telegram and export a JSON backup.",
+        "agentActions": "Runs automatically at 08:00 AM whenever your machine/n8n is online.",
+        "humanActions": "Select Workflow -> Download to save a .json backup. Inspect the Executions tab to confirm no red nodes remain.",
+        "doneSignal": "Executions tab shows green Success status and your .json backup is saved.",
+        "fallbackRoute": {
+          "action": "If you prefer not to create a Telegram bot, replace Telegram with Google Sheets (Append Row) to collect summaries in a spreadsheet.",
+          "tradeoff": "No mobile push notification, but easy to filter and share with your team."
+        }
+      }
+    ],
+    "rescuePrompts": [
+      {
+        "id": "n8n-debug-expression",
+        "title": "Ask AI to fix {{ $json... }} expressions in n8n",
+        "when": "Downstream node cannot read the expected field from the previous node",
+        "template": "I am building an n8n workflow: Schedule Trigger -> RSS Read -> AI Node -> Telegram.\nPrevious node sample output: [paste mock JSON].\nCurrent node error: [paste error message].\nShow the exact {{ $json... }} expression to use and explain briefly."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Automation Mindset",
+        "title": "The 3-block formula for every n8n flow",
+        "bullets": [
+          {
+            "label": "1. Trigger",
+            "detail": "When to run? (Daily schedule, new form submission, incoming email).",
+            "tone": "navy"
+          },
+          {
+            "label": "2. AI Processing",
+            "detail": "Summarize, classify, and extract using format-locked prompts.",
+            "tone": "teal"
+          },
+          {
+            "label": "3. Action",
+            "detail": "Send Telegram alerts, draft emails, or append rows to Sheets/CRM.",
+            "tone": "amber"
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "chapter": "Safety & Quota",
+        "title": "3 rules for safe AI automation",
+        "bullets": [
+          {
+            "label": "Limit volume",
+            "detail": "Always cap Limit to 3-5 items while testing to avoid spam and quota drain.",
+            "tone": "coral"
+          },
+          {
+            "label": "Separate credentials",
+            "detail": "Keep tokens and API keys strictly inside n8n Credentials.",
+            "tone": "navy"
+          },
+          {
+            "label": "Backup JSON",
+            "detail": "Export workflow .json files after every stable milestone.",
+            "tone": "teal"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official n8n documentation (docs.n8n.io), edited to VibeLab criteria on 2026-12-26."
+  },
+  "chuyen-doi-hang-loat-pdf-word-sang-markdown-cho-ai": {
+    "title": "Batch Convert PDF, Word & Excel to Clean Markdown for AI",
+    "excerpt": "Automatically convert dozens of PDF, DOCX, PPTX, and XLSX reports into clean Markdown with preserved tables for accurate AI analysis — 100% offline on your machine.",
+    "prerequisites": "Windows/macOS with Python 3.10+ (or let an AI agent check and install it); a folder with 3-5 non-sensitive sample PDF/Word/Excel files.",
+    "readTime": "6 min read · 15 min practice",
+    "level": "Office & Research",
+    "outcomeTag": "Clean Markdown archive from dozens of PDF/Word files",
+    "audience": [
+      "Office workers",
+      "Lecturers & students",
+      "Researchers"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Never overwrite original documents",
+        "detail": "Always keep two separate folders: tai-lieu-raw (read-only originals) and tai-lieu-md (converted output)."
+      },
+      {
+        "title": "100% offline — protect internal files",
+        "detail": "MarkItDown and Docling run locally on your machine without uploading contracts or reports to external servers."
+      },
+      {
+        "title": "Spot-check tables & characters",
+        "detail": "For scanned image PDFs (non-selectable text), use OCR (PaddleOCR or Docling OCR) instead of plain text extraction."
+      }
+    ],
+    "homeChecklist": [
+      "Python 3.10+ is installed (`python --version` works in PowerShell).",
+      "Prepared 1 sample PDF, 1 Word (.docx), and 1 Excel (.xlsx) file for testing.",
+      "Created a clean practice folder with an ASCII path (e.g., D:\\convert-docs)."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Create tai-lieu-raw and tai-lieu-md folders",
+        "description": "Separate original files from Markdown output to keep source data safe."
+      },
+      {
+        "title": "Step 2: Install MarkItDown in a virtual environment",
+        "description": "Create a lightweight .venv with multi-format support for PDF, Word, Excel, and PowerPoint."
+      },
+      {
+        "title": "Step 3: Run batch conversion",
+        "description": "A single PowerShell loop converts every source file into a clean .md file."
+      },
+      {
+        "title": "Step 4: Verify tables & feed AI for synthesis",
+        "description": "Cross-check numbers against originals and analyze clean Markdown with fewer tokens."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Create separated raw and output folders",
+        "phase": "Safe setup",
+        "targetInput": "powershell",
+        "promptTitle": "Create 2 folders in PowerShell",
+        "promptTemplate": "& {\n$ErrorActionPreference = 'Stop'\nNew-Item -ItemType Directory -Name tai-lieu-raw, tai-lieu-md -ErrorAction Stop\nGet-ChildItem\n}",
+        "inputSummary": "Open PowerShell in an empty practice folder and create two separate subfolders.",
+        "agentActions": "No AI needed yet.",
+        "humanActions": "Copy 3-5 sample files (.pdf, .docx, .xlsx, .pptx) into tai-lieu-raw.",
+        "doneSignal": "Both tai-lieu-raw (with sample files) and tai-lieu-md (empty) exist.",
+        "commandsSeen": [
+          "New-Item -ItemType Directory",
+          "Get-ChildItem"
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "Install MarkItDown in a clean environment",
+        "phase": "Tool installation",
+        "targetInput": "powershell",
+        "promptTitle": "Install MarkItDown (or ask an AI agent to run it)",
+        "promptTemplate": "python -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npip install \"markitdown[all]\"",
+        "inputSummary": "Create a Python virtual environment (.venv) and install MarkItDown with all document readers.",
+        "agentActions": "If delegated to an AI agent, it checks Python, creates .venv, and installs dependencies cleanly.",
+        "humanActions": "Wait for installation to complete with no red errors.",
+        "doneSignal": "Running markitdown --help displays usage instructions.",
+        "commandsSeen": [
+          "python -m venv .venv",
+          "pip install \"markitdown[all]\"",
+          "markitdown --help"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "running scripts is disabled on this system on Activate.ps1",
+            "cause": "PowerShell blocks local scripts by default.",
+            "fix": "Allow signed/local scripts for the current user and reactivate.",
+            "fixPrompt": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned"
+          },
+          {
+            "symptom": "'python' is not recognized",
+            "cause": "Python is not installed or missing from PATH.",
+            "fix": "Install Python 3.11+ with \"Add Python to PATH\" checked, then reopen PowerShell."
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "Run batch conversion to Markdown",
+        "phase": "Batch automation",
+        "targetInput": "powershell",
+        "promptTitle": "PowerShell loop converting all files in tai-lieu-raw",
+        "promptTemplate": "Get-ChildItem -Path .\\tai-lieu-raw -File | ForEach-Object {\n  $outFile = Join-Path .\\tai-lieu-md ($_.BaseName + \".md\")\n  Write-Host \"Converting: $($_.Name)\"\n  markitdown $_.FullName -o $outFile\n}",
+        "inputSummary": "One command converts every PDF, DOCX, XLSX, and PPTX file in tai-lieu-raw to a matching .md file.",
+        "agentActions": "For complex tables or 2-column academic papers, switch to Docling instead of MarkItDown.",
+        "humanActions": "Watch each filename print and check tai-lieu-md matches the expected file count.",
+        "doneSignal": "Every original file in tai-lieu-raw has a corresponding .md file in tai-lieu-md.",
+        "commandsSeen": [
+          "Get-ChildItem",
+          "ForEach-Object",
+          "markitdown $_.FullName -o $outFile"
+        ],
+        "fallbackRoute": {
+          "action": "For scanned image PDFs, use Docling or PaddleOCR to perform optical character recognition.",
+          "tradeoff": "Slower than MarkItDown, but reads scanned text accurately."
+        }
+      },
+      {
+        "stepNumber": "④",
+        "title": "Verify quality & prompt AI for synthesis",
+        "phase": "Analysis",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt AI to synthesize all converted Markdown files",
+        "formulaTags": [
+          "Role",
+          "Task",
+          "Constraints"
+        ],
+        "promptTemplate": "I have converted our reports into clean Markdown files inside tai-lieu-md.\nRead all .md files and build a 4-column comparison table: Document Name - Key Metrics/Findings - Risks/Limitations - Recommended Action.\nConstraints: Extract only facts present in the files and cite the exact source filename after every figure. Do not speculate.",
+        "inputSummary": "Clean .md files reduce noise and save 60-80% tokens compared to uploading heavy raw PDFs.",
+        "agentActions": "Reads all .md files together and compiles a cited comparison table.",
+        "humanActions": "Spot-check 2 figures from the table against the original files in tai-lieu-raw before publishing.",
+        "doneSignal": "Comparison table is accurate, cited by filename, and preserves formatting."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Why Convert to Markdown?",
+        "title": "Less noise, fewer tokens, cleaner tables for AI",
+        "bullets": [
+          {
+            "label": "Raw PDF/Word",
+            "detail": "Heavy files with broken line wraps and messy table structures.",
+            "tone": "coral"
+          },
+          {
+            "label": "Clean Markdown (.md)",
+            "detail": "Lightweight structured headings (#) and tables (| col |) for better AI accuracy.",
+            "tone": "teal"
+          },
+          {
+            "label": "100% Offline",
+            "detail": "Convert directly on your laptop with MarkItDown or Docling.",
+            "tone": "navy"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official MarkItDown & Docling documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "chay-ai-offline-bao-mat-du-lieu-voi-ollama": {
+    "title": "Run Private Offline AI with Ollama + AnythingLLM / Open WebUI",
+    "excerpt": "Install a local AI assistant on your laptop to query contracts, internal docs, or sensitive research data with Wi-Fi completely turned off — zero bytes leave your machine.",
+    "prerequisites": "Windows/macOS laptop with at least 8 GB RAM (16 GB+ recommended) and 8-10 GB free SSD space.",
+    "readTime": "10 min read · 25 min practice",
+    "level": "Offline AI & Privacy",
+    "outcomeTag": "100% offline document Q&A assistant",
+    "audience": [
+      "Small businesses",
+      "Researchers",
+      "Office workers"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Match model size to your RAM",
+        "detail": "Use 3B-4B models on 8 GB RAM laptops; 7B-8B models run comfortably on 16 GB+ RAM."
+      },
+      {
+        "title": "Disconnect Wi-Fi to prove offline privacy",
+        "detail": "After downloading the model once, turn off Wi-Fi and test a query to verify 100% local execution."
+      },
+      {
+        "title": "Remove unused models to save disk space",
+        "detail": "Each model takes 2-5 GB. Run ollama rm <model-name> when you no longer need it."
+      }
+    ],
+    "homeChecklist": [
+      "Checked RAM (Task Manager -> Performance -> Memory) and confirmed >= 10 GB free SSD space.",
+      "Prepared 1 sample PDF or Word file to load into a local RAG workspace."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Pick the right model size for RAM",
+        "description": "Check RAM to choose a smooth multilingual model (3B-4B for 8 GB, 7B-8B for 16 GB)."
+      },
+      {
+        "title": "Step 2: Install Ollama & pull your first model",
+        "description": "Install Ollama and run ollama run qwen2.5:3b to verify local speed."
+      },
+      {
+        "title": "Step 3: Connect a friendly desktop chat UI",
+        "description": "Use AnythingLLM Desktop or Cherry Studio (or Open WebUI) instead of typing in a terminal."
+      },
+      {
+        "title": "Step 4: Load internal documents (Local RAG)",
+        "description": "Upload PDF/Markdown files into a Workspace for grounded Q&A with citations."
+      },
+      {
+        "title": "Step 5: Verify offline with Wi-Fi off & clean up",
+        "description": "Confirm offline operation and learn how to list/remove unused models."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Check RAM & select an appropriate model size",
+        "phase": "Avoid slowdowns",
+        "targetInput": "powershell",
+        "promptTitle": "Check total RAM in Windows PowerShell",
+        "promptTemplate": "[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)",
+        "inputSummary": "Check system memory before pulling models so you pick a responsive variant.",
+        "agentActions": "No AI needed yet.",
+        "humanActions": "Under 12 GB RAM -> choose 3B/4B (~2-2.5 GB). 16 GB RAM+ -> choose 7B/8B (~4.7 GB).",
+        "doneSignal": "You know your RAM capacity and target model size."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Install Ollama & test your first model",
+        "phase": "Local AI engine",
+        "targetInput": "powershell",
+        "promptTitle": "Install Ollama with winget and run qwen2.5:3b",
+        "promptTemplate": "winget install Ollama.Ollama\nollama run qwen2.5:3b",
+        "inputSummary": "Install official Ollama and download a compact multilingual model.",
+        "agentActions": "Downloads the model weights once (Internet needed only for this download).",
+        "humanActions": "At the >>> prompt, ask a short summary question. Type /bye to exit.",
+        "doneSignal": "Model responds cleanly in the terminal with no API key or signup required.",
+        "commandsSeen": [
+          "winget install Ollama.Ollama",
+          "ollama run qwen2.5:3b",
+          "ollama list"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "'ollama' is not recognized",
+            "cause": "Old terminal does not have the updated PATH yet.",
+            "fix": "Close and reopen PowerShell, then check ollama --version."
+          },
+          {
+            "symptom": "Very slow responses (few words per second)",
+            "cause": "Model exceeds comfortable RAM/CPU limits.",
+            "fix": "Switch to a smaller model such as qwen2.5:1.5b."
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "Connect a friendly UI (AnythingLLM or Open WebUI)",
+        "phase": "ChatGPT-like local UX",
+        "targetInput": "manual",
+        "inputSummary": "Connect Ollama to a graphical desktop chat interface.",
+        "agentActions": "Automatically detects local Ollama running at http://localhost:11434.",
+        "humanActions": "Install AnythingLLM Desktop (or Cherry Studio). Under LLM Provider select Ollama and pick qwen2.5:3b.",
+        "doneSignal": "Send a prompt in the desktop app and receive a local response."
+      },
+      {
+        "stepNumber": "④",
+        "title": "Load internal files for grounded Q&A (Local RAG)",
+        "phase": "Private knowledge base",
+        "targetInput": "manual",
+        "inputSummary": "Add PDF/DOCX/Markdown documents to a Workspace so answers stay strictly grounded in your files.",
+        "agentActions": "Chunks documents and builds a local vector index on your SSD.",
+        "humanActions": "Create a Workspace -> Upload sample file -> Move to Workspace -> Save and Embed. Ask for a specific number inside the document.",
+        "doneSignal": "AI cites the correct number and references the uploaded filename."
+      },
+      {
+        "stepNumber": "⑤",
+        "title": "Test with Wi-Fi off & clean unused models",
+        "phase": "Privacy verification & storage",
+        "targetInput": "powershell",
+        "promptTitle": "List and remove unused models",
+        "promptTemplate": "ollama list\n# Remove a model to free disk space:\n# ollama rm qwen2.5:3b",
+        "inputSummary": "Turn off Wi-Fi and query your Workspace again to confirm 100% offline privacy.",
+        "agentActions": "Runs solely on local CPU/GPU with zero network access.",
+        "humanActions": "Turn Wi-Fi back on after testing and periodically prune unused models with ollama list.",
+        "doneSignal": "AI still answers accurately with Wi-Fi disconnected."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "When to Use Offline AI?",
+        "title": "Maximum privacy for contracts, payroll & research data",
+        "bullets": [
+          {
+            "label": "0 bytes leave device",
+            "detail": "Ideal for internal documents prohibited on public cloud AI.",
+            "tone": "teal"
+          },
+          {
+            "label": "Zero API cost",
+            "detail": "Unlimited local inference after a single model download.",
+            "tone": "navy"
+          },
+          {
+            "label": "Known trade-off",
+            "detail": "Small models (3B-8B) excel at Q&A and summaries but lag behind large cloud models on deep reasoning.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Ollama & AnythingLLM documentation, edited to VibeLab criteria on 2026-12-26."
   }
 }

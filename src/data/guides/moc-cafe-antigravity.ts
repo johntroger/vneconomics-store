@@ -11,6 +11,11 @@ export const mocCafeAntigravityGuide: Guide = {
   readTime: '25 phút đọc · 1 buổi thực hành',
   track: 'project',
   level: 'Thực hành dự án',
+  difficulty: 'beginner',
+  durationMinutes: 90,
+  runMode: 'hybrid',
+  audience: ['Sinh viên', 'Chủ shop', 'Người mới học AI'],
+  outcomeTag: 'Website bán hàng chạy thật trên Vercel + Firestore',
   version: 'v2.3',
   updatedAt: '2026-11-17',
   author: {
