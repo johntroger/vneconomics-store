@@ -4146,5 +4146,862 @@
       }
     ],
     "validationNote": "依据 yt-dlp 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "quan-ly-tai-lieu-tham-khao-va-trich-dan-tu-dong-voi-zotero": {
+    "title": "使用 Zotero 自动管理参考文献与 APA/IEEE 引用格式",
+    "excerpt": "在浏览器中一键保存学术论文，自动提取元数据（作者、年份、DOI），并在 Word 或 Google Docs 中直接插入符合 APA 7、IEEE 或 Harvard 规范的引用与参考文献列表。",
+    "prerequisites": "已安装 Zotero 桌面端及 Chrome/Edge 浏览器插件 Zotero Connector 的 Windows/macOS 电脑；Microsoft Word 或 Google Docs。",
+    "readTime": "阅读 6 分钟 · 实操 20 分钟",
+    "level": "科研与学术",
+    "audience": [
+      "学生",
+      "博士研究生",
+      "教师"
+    ],
+    "outcomeTag": "整齐的论文文献库与自动化参考文献列表生成",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Zotero",
+      "Better BibTeX",
+      "Word / Google Docs"
+    ],
+    "goldenRules": [
+      {
+        "title": "网页抓取后务必核对元数据",
+        "detail": "重点检查作者姓名、发表年份和标题大小写，避免出现 APA 7 格式错误。"
+      }
+    ],
+    "homeChecklist": [
+      "安装最新版 Zotero 桌面应用和浏览器 Zotero Connector 插件。",
+      "在 Google Scholar 或期刊网站打开 1 篇示例论文用于测试抓取。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：创建分类夹并一键保存论文",
+        "description": "使用浏览器 Zotero Connector 自动抓取元数据与开放获取 PDF。"
+      },
+      {
+        "title": "步骤 ②：标准化字段并安装 Better BibTeX",
+        "description": "为每篇论文生成稳定的 Citation Key，方便在 Word、Obsidian 或 LaTeX 中长期复用。"
+      },
+      {
+        "title": "步骤 ③：自动插入正文引用并生成参考文献列表",
+        "description": "在 Word/Google Docs 的 Zotero 选项卡中插入引文并一键导出参考文献。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "整理 Collection 并从浏览器抓取文献",
+        "phase": "收集文献",
+        "inputSummary": "按课题名称新建 Collection（如“论文-数字化转型”），打开论文页面并点击 Zotero Connector 图标。",
+        "agentActions": "自动解析 DOI、作者、期刊、年份，并下载可用的 PDF 附件至文献库。",
+        "humanActions": "导入后立即核对多部分作者姓名与发表年份。",
+        "doneSignal": "论文及其完整信息和 PDF 正确出现在目标 Collection 中。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "②",
+        "title": "核查 DOI 并用 Better BibTeX 生成 Citation Key",
+        "phase": "数据标准化",
+        "inputSummary": "在 Tools → Add-ons 中安装 Better BibTeX 插件（.xpi），生成固定格式的引用键（如 author2025）。",
+        "agentActions": "为每篇文献分配唯一引用键，并支持导出整洁的 .bib 文件供 LaTeX/Quarto/Obsidian 使用。",
+        "humanActions": "若 PDF 未自动下载，右键点击选择“Find Available PDFs”补抓。",
+        "doneSignal": "每篇文献均拥有不重复的 Citation Key 与完整著录字段。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "③",
+        "title": "插入正文引用并自动生成参考文献列表",
+        "phase": "学术写作",
+        "inputSummary": "在 Word/Google Docs 中将光标放在句末 → Zotero → Add/Edit Citation → 选择 APA 7th edition 或 IEEE。",
+        "agentActions": "自动编号、按字母排序，并在增删文献时同步更新全文。",
+        "humanActions": "在文末点击 Add/Edit Bibliography，1 秒生成标准参考文献目录。",
+        "doneSignal": "文末参考文献列表与正文引用保持 100% 同步。",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "规范学术引用",
+        "title": "用 Zotero 省下大量修改 APA 7 / IEEE 格式的时间",
+        "bullets": [
+          {
+            "label": "一键抓取",
+            "detail": "自动从 Google Scholar 拉取作者、年份、DOI 和 PDF。",
+            "tone": "teal"
+          },
+          {
+            "label": "秒换格式",
+            "detail": "只需切换一个选项即可将整篇论文从 APA 转为 IEEE。",
+            "tone": "navy"
+          },
+          {
+            "label": "绝不漏引",
+            "detail": "正文引用与文末参考文献始终一一对应。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Zotero 与 Better BibTeX 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "dich-song-ngu-bai-bao-pdf-giu-nguyen-cong-thuc-voi-pdfmathtranslate": {
+    "title": "使用 PDFMathTranslate 双语翻译科研 PDF 并保留公式与表格排版",
+    "excerpt": "将包含大量数学公式、图表与数据表的英文学术论文转换为双语对照 PDF，同时完整保留原页面排版结构。",
+    "prerequisites": "已安装 Python 3.10+（或 Docker/uv）的电脑；1 份英文科研 PDF 示例；可选翻译 API 或本地 Ollama。",
+    "readTime": "阅读 5 分钟 · 实操 15 分钟",
+    "level": "科研与学术",
+    "audience": [
+      "学生",
+      "博士研究生",
+      "教师"
+    ],
+    "outcomeTag": "保留原排版、表格与数学公式的双语对照 PDF",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "PDFMathTranslate",
+      "Zotero PDF Translate",
+      "PDF"
+    ],
+    "goldenRules": [
+      {
+        "title": "引用前务必核对英文原文",
+        "detail": "双语对照 PDF 可将阅读速度提升 3 倍，但引用专业术语或数字时请复核原文对应栏位。"
+      }
+    ],
+    "homeChecklist": [
+      "准备 1 份含公式或表格的英文学术 PDF。",
+      "在电脑上安装 uv 或 Python 3.10+。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：快速安装 PDFMathTranslate",
+        "description": "使用 uv 或 pip 在 1 分钟内完成官方开源工具安装。"
+      },
+      {
+        "title": "步骤 ②：运行保留排版的双语翻译命令",
+        "description": "同时生成译文单语 PDF 与双语对照 Dual PDF。"
+      },
+      {
+        "title": "步骤 ③：双语对照阅读或结合 Zotero 精读",
+        "description": "利用双语版快速把握核心论点并准确核对原始术语。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "通过 pip 或 uv 安装 pdf2zh",
+        "phase": "工具安装",
+        "promptTitle": "安装 PDFMathTranslate (pdf2zh)",
+        "promptTemplate": "pip install pdf2zh\npdf2zh --version",
+        "inputSummary": "在 PowerShell 中运行。若已安装 uv，可使用 `uv tool install pdf2zh` 保持环境整洁。",
+        "agentActions": "下载 pdf2zh 及其学术文档版面分析组件。",
+        "humanActions": "等待安装完成并确认版本号正常输出。",
+        "doneSignal": "运行 pdf2zh --version 输出有效版本号。",
+        "targetInput": "powershell"
+      },
+      {
+        "stepNumber": "②",
+        "title": "将论文翻译为双语对照 PDF",
+        "phase": "保排版翻译",
+        "promptTitle": "运行保留公式与表格的翻译命令",
+        "promptTemplate": "pdf2zh \"sample-paper.pdf\" -li en -lo zh -s google",
+        "inputSummary": "将 sample-paper.pdf 替换为你的文件名。如需离线私密翻译可切换为 `-s ollama`。",
+        "agentActions": "识别公式和表格坐标，保持原样并输出 `-mono.pdf` 与 `-dual.pdf` 两个文件。",
+        "humanActions": "打开 `-dual.pdf` 检查双语对照排版质量。",
+        "doneSignal": "生成公式、图形与原稿位置一致的双语 PDF。",
+        "targetInput": "powershell"
+      },
+      {
+        "stepNumber": "③",
+        "title": "精读时配合 Zotero PDF Translate 插件",
+        "phase": "高效精读",
+        "inputSummary": "在 Zotero 中安装 Zotero PDF Translate，划选难句即可在侧边栏实时查看译文。",
+        "agentActions": "按需快速翻译短句、专业术语或研究假设描述。",
+        "humanActions": "用自己的话将核心要点记入 Zotero Note。",
+        "doneSignal": "快速读完 15 页国际期刊论文且紧扣原文含义。",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "阅读国际论文",
+        "title": "告别复制粘贴翻译 PDF 导致的公式错乱",
+        "bullets": [
+          {
+            "label": "完整保留排版",
+            "detail": "数学公式、希腊字母与表格均保持原位。",
+            "tone": "teal"
+          },
+          {
+            "label": "双语并排输出",
+            "detail": "原文页与译文页并排显示，核对极方便。",
+            "tone": "navy"
+          },
+          {
+            "label": "支持离线模式",
+            "detail": "可接入 Ollama 保护未发表研究草稿隐私。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 PDFMathTranslate 与 Zotero PDF Translate 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "tu-dong-ghi-chu-va-tong-hop-tai-lieu-nghien-cuu-voi-zotero-better-notes": {
+    "title": "使用 Zotero Better Notes 自动化论文阅读笔记与文献综述",
+    "excerpt": "将 Zotero 中零散的 PDF 高亮批注自动汇总为结构化文献综述矩阵（Literature Review Matrix），并保留一键跳转回原 PDF 页码的双向链接。",
+    "prerequisites": "已安装 Zotero，并在文献库中保存了至少 3–5 篇已做高亮批注的论文。",
+    "readTime": "阅读 7 分钟 · 实操 25 分钟",
+    "level": "科研与学术",
+    "audience": [
+      "博士研究生",
+      "毕业论文学生",
+      "教师"
+    ],
+    "outcomeTag": "从 PDF 批注自动生成文献综述矩阵表",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Zotero Better Notes",
+      "Zotero",
+      "Markdown"
+    ],
+    "goldenRules": [
+      {
+        "title": "从第一篇论文起就统一高亮颜色含义",
+        "detail": "例如：黄色=目标/研究空白，蓝色=方法/样本，绿色=主要结论，红色=局限性。"
+      }
+    ],
+    "homeChecklist": [
+      "在 Zotero 中安装 Zotero Better Notes 插件。",
+      "挑选 3 篇同一主题论文用于测试汇总成 1 篇综述笔记。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：按 4 色规范高亮论文要点",
+        "description": "统一语义标记，便于在撰写文献综述时快速筛选信息。"
+      },
+      {
+        "title": "步骤 ②：为每篇论文应用标准化笔记模板",
+        "description": "使用 Better Notes 模板自动填入作者、年份、方法、结论与原页码链接。"
+      },
+      {
+        "title": "步骤 ③：汇总生成综述矩阵并导出文档",
+        "description": "建立笔记双向链接并将综述草稿导出至 Word 或 Markdown。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "在 Zotero 阅读器中设置 4 色高亮规范",
+        "phase": "结构化阅读",
+        "inputSummary": "使用 Zotero 内置阅读器打开 PDF，按问题、方法、结论、局限四类分别标记不同颜色。",
+        "agentActions": "自动记录页码并生成跳回 PDF 精确段落的反向链接。",
+        "humanActions": "在关键段落旁补充 1 句简短的个人批注。",
+        "doneSignal": "每篇论文的高亮均颜色清晰且可一键跳转回原页。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "②",
+        "title": "在 Better Notes 中应用 Summary Note 模板",
+        "phase": "标准化笔记",
+        "inputSummary": "在 Zotero Better Notes 中选择默认 Item Template“Summary Note”按颜色归类所有高亮。",
+        "agentActions": "生成包含引文信息、标题与分色摘录的结构化读书笔记。",
+        "humanActions": "补充 2 句思考：该研究对我的课题有何帮助、还存在哪些空白。",
+        "doneSignal": "每篇论文都拥有结构完全一致的阅读笔记。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "③",
+        "title": "汇总为主笔记并导出至 Word/Markdown",
+        "phase": "文献综述",
+        "promptTitle": "从 Better Notes 笔记生成综述矩阵表的提示词",
+        "formulaTags": [
+          "任务",
+          "表格结构",
+          "约束"
+        ],
+        "promptTemplate": "请基于我下方提供的论文阅读笔记，整理出文献综述矩阵表（Literature Review Matrix），包含以下列：\n| 作者（年份） | 研究目标 / 问题 | 数据与方法 | 主要结论 | 局限性 / 研究空白 |\n请勿编造笔记中未提及的数字或结论。",
+        "inputSummary": "从 Better Notes 导出汇总笔记，粘贴在上述提示词下方即可快速生成对比表。",
+        "agentActions": "并排对齐多篇研究，方便快速识别共识与分歧点。",
+        "humanActions": "点击 Zotero 中的原页链接核对表格内每一项数据。",
+        "doneSignal": "得到一份可直接放入毕业论文或期刊文章第二章的综述矩阵表。",
+        "targetInput": "agent-chat"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "文献综述",
+        "title": "用 Zotero Better Notes 条理清晰地管理 30+ 篇论文",
+        "bullets": [
+          {
+            "label": "4 色高亮",
+            "detail": "清晰区分研究目标、方法、结论与空白。",
+            "tone": "teal"
+          },
+          {
+            "label": "PDF 反向链接",
+            "detail": "一键跳回原页码快速核实引文内容。",
+            "tone": "navy"
+          },
+          {
+            "label": "导出 Word/MD",
+            "detail": "直接衔接毕业论文或个人知识库。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Zotero Better Notes 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "soat-loi-ngu-phap-va-van-phong-hoc-thuat-tu-dong-voi-languagetool": {
+    "title": "使用 LanguageTool 自动检查语法并润色学术英文表达",
+    "excerpt": "开源免费的 Grammarly 替代方案，可在 Word、Google Docs 与浏览器内实时检查语法、标点、用词重复与冗长句式，还支持本地私有化部署。",
+    "prerequisites": "Chrome/Edge 浏览器或 Word/LibreOffice；1 段需要校对的英文文本（摘要、学术邮件或报告）。",
+    "readTime": "阅读 5 分钟 · 实操 15 分钟",
+    "level": "学习与研究",
+    "audience": [
+      "学生",
+      "教师",
+      "办公人员"
+    ],
+    "outcomeTag": "提交前语言更准确自然的学术英文稿件",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "LanguageTool",
+      "Chrome / Edge",
+      "Word / LibreOffice"
+    ],
+    "goldenRules": [
+      {
+        "title": "接受修改建议前务必结合语境判断",
+        "detail": "遇到经济、工程等专业术语或专有名词时，请加入个人词典而非机械替换。"
+      }
+    ],
+    "homeChecklist": [
+      "安装 LanguageTool 浏览器插件或 Word/LibreOffice 加载项。",
+      "准备 1 段英文摘要或邮件用于测试校对。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：在浏览器或编辑器中安装 LanguageTool",
+        "description": "开启写作时的智能下划线提示，边写边查论文、邮件和报告。"
+      },
+      {
+        "title": "步骤 ②：按语法、标点与重复用词顺序修订",
+        "description": "先处理红色语法错误，再审阅黄色文风与重复词建议。"
+      },
+      {
+        "title": "步骤 ③：维护个人术语词典并保护稿件隐私",
+        "description": "将专有词汇加入白名单，或为未发表稿件搭建本地 Docker 服务。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "将 LanguageTool 接入 Google Docs、Overleaf 或 LibreOffice",
+        "phase": "快速配置",
+        "inputSummary": "安装 LanguageTool 浏览器扩展，并在全篇中固定统一的英语变体（美式或英式英语）。",
+        "agentActions": "实时扫描拼写、动词时态、冠词（a/an/the）及标点符号错误。",
+        "humanActions": "全稿保持英式或美式拼写完全一致。",
+        "doneSignal": "编辑器角标实时显示检测出的问题数量。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "②",
+        "title": "按顺序审校：语法 → 标点 → 文风",
+        "phase": "文稿校对",
+        "inputSummary": "逐个点击下划线提示，阅读简短错误原因说明后再决定是否采纳。",
+        "agentActions": "识别过多被动语态、邻近重复词与主谓不一致问题。",
+        "humanActions": "若建议改变了原本的学术含义，则选择忽略。",
+        "doneSignal": "红色语法错误清零，句子更简洁清晰。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "③",
+        "title": "完善专业词典并注意数据隐私",
+        "phase": "长期优化",
+        "inputSummary": "对缩写和专有名词点击“Add to dictionary”；审校保密稿件时可在本地用 Docker 运行 LanguageTool。",
+        "agentActions": "记住自定义词汇，减少后续章节的误报提示。",
+        "humanActions": "切勿将单位涉密文本发送至公共在线接口。",
+        "doneSignal": "校对运行顺畅，后续草稿误报极少。",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "英文校对",
+        "title": "用 LanguageTool 快速且私密地检查英文语法",
+        "bullets": [
+          {
+            "label": "开源免费",
+            "detail": "浏览器即装即用，也支持 Docker 私有部署。",
+            "tone": "teal"
+          },
+          {
+            "label": "统一英美拼写",
+            "detail": "避免同一篇论文混用 analyse 与 analyze。",
+            "tone": "navy"
+          },
+          {
+            "label": "边改边学",
+            "detail": "每条提示均附简短原因解释，持续提升写作水平。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 LanguageTool 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "ve-so-do-tu-duy-va-khung-ly-thuyet-tu-van-ban-voi-mermaid-va-excalidraw": {
+    "title": "使用 Mermaid 与 Excalidraw 从文字自动生成思维导图与理论框架图",
+    "excerpt": "告别耗时手动拖拽方框：只需用文字描述思路，让 AI 生成 Mermaid 代码，再导入 Excalidraw 美化布局并导出高清 PNG/SVG 图片。",
+    "prerequisites": "可访问 mermaid.live 或 excalidraw.com 的浏览器；1 个需要图示化的学习流程或研究模型。",
+    "readTime": "阅读 5 分钟 · 实操 15 分钟",
+    "level": "学习与研究",
+    "audience": [
+      "学生",
+      "教师",
+      "研究人员"
+    ],
+    "outcomeTag": "5 分钟导出高清 SVG/PNG 理论框架图与流程图",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Mermaid",
+      "Excalidraw",
+      "AI 代码生成"
+    ],
+    "goldenRules": [
+      {
+        "title": "每张幻灯片或论文图示控制在 7–9 个核心模块以内",
+        "detail": "文字越精炼，在教室投影和黑白打印中越容易清晰阅读。"
+      }
+    ],
+    "homeChecklist": [
+      "准备一段 3–5 行的理论框架或流程简述。",
+      "在浏览器中打开 excalidraw.com 或 mermaid.live。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：让 AI 将文字描述转化为 Mermaid 代码",
+        "description": "列出研究变量或流程步骤，由 AI 生成准确语法的图表代码。"
+      },
+      {
+        "title": "步骤 ②：导入 Excalidraw（Mermaid to Excalidraw）",
+        "description": "将文本代码转为可自由拖拽修改颜色、箭头与布局的矢量图形。"
+      },
+      {
+        "title": "步骤 ③：导出高清 PNG/SVG 插入 Word 或幻灯片",
+        "description": "输出透明背景高分辨率图片，用于学位论文与授课课件。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "用 AI 生成无语法错误的 Mermaid 代码",
+        "phase": "生成草图",
+        "promptTitle": "生成理论框架图 / 流程图 Mermaid 代码的提示词",
+        "formulaTags": [
+          "图表类型",
+          "内容",
+          "语法约束"
+        ],
+        "promptTemplate": "请生成描述以下研究模型或工作流程的 Mermaid 代码（flowchart LR）：\n[在此粘贴你的变量或流程步骤]\n要求：\n- 将含空格或括号的中文节点标签用双引号包裹，例如 A[\"感知有用性\"]。\n- 标签内不要使用 HTML 标签。\n- 仅返回 mermaid 代码块。",
+        "inputSummary": "将方括号占位内容替换为你的变量或步骤并发送给 AI。",
+        "agentActions": "数秒内构建出逻辑清晰、语法正确的节点与箭头结构。",
+        "humanActions": "快速检查箭头方向与假设关系是否符合本意。",
+        "doneSignal": "Mermaid 代码块能正确渲染且无语法报错。",
+        "targetInput": "agent-chat"
+      },
+      {
+        "stepNumber": "②",
+        "title": "导入 Excalidraw 精细调整视觉美观度",
+        "phase": "版式优化",
+        "inputSummary": "在 Excalidraw 中打开 More tools → “Mermaid to Excalidraw” → 粘贴代码 → 点击 Insert。",
+        "agentActions": "自动绘制所有方框、箭头和标签，转为可编辑对象。",
+        "humanActions": "对齐间距、为中介/结果变量设置强调色，并按需标注 H1、H2。",
+        "doneSignal": "图示布局均衡、易读，且无箭头交叉遮挡。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "③",
+        "title": "导出高分辨率 SVG/PNG 文件",
+        "phase": "插入报告",
+        "inputSummary": "点击 Export image → 选择 2x/3x PNG 或透明背景 SVG；同时保存 `.excalidraw` 源文件以便日后修改。",
+        "agentActions": "输出适合打印和投影的清晰矢量或位图图片。",
+        "humanActions": "插入 Word/PowerPoint 并补全图题与来源标注。",
+        "doneSignal": "论文与课件中的流程图清晰锐利、风格统一。",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "快速可视化",
+        "title": "只需两步，从文字描述变成精美图示",
+        "bullets": [
+          {
+            "label": "AI 生成 Mermaid",
+            "detail": "5 秒钟搭好逻辑严谨的图表框架。",
+            "tone": "teal"
+          },
+          {
+            "label": "Excalidraw 美化",
+            "detail": "轻松调整配色、字体与布局细节。",
+            "tone": "navy"
+          },
+          {
+            "label": "保留源文件",
+            "detail": "保存 .excalidraw 随时二次修改。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Mermaid 与 Excalidraw 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "xay-dung-thu-vien-sach-va-giao-trinh-so-ca-nhan-voi-calibre": {
+    "title": "使用 Calibre 打造个人电子书与教材数字图书馆",
+    "excerpt": "按课程、主题标签与作者整齐管理数百本 PDF/EPUB 教材，并自动转换格式以便在 Kindle、平板或手机上舒适阅读。",
+    "prerequisites": "已安装开源免费 Calibre 的 Windows/macOS 电脑；手头有若干 PDF 或 EPUB 电子书/教材。",
+    "readTime": "阅读 6 分钟 · 实操 20 分钟",
+    "level": "学习与学生",
+    "audience": [
+      "学生",
+      "教师",
+      "自学者"
+    ],
+    "outcomeTag": "支持标签检索并同步阅读器的数字教材库",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Calibre",
+      "Calibre-Web",
+      "EPUB / PDF"
+    ],
+    "goldenRules": [
+      {
+        "title": "每次导入新书时立即打上课程或主题标签",
+        "detail": "避免下载文件夹里堆积上百个“document_final(2).pdf”。"
+      }
+    ],
+    "homeChecklist": [
+      "从官网下载安装 Calibre。",
+      "将 5–10 本 PDF 或 EPUB 教材汇总到同一个文件夹。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：导入电子书并整理元数据（封面、作者、年份）",
+        "description": "批量添加文件并在几分钟内规范书籍信息。"
+      },
+      {
+        "title": "步骤 ②：使用课程标签分类并支持全文检索",
+        "description": "按学期或领域打标签，1 秒定位目标教材。"
+      },
+      {
+        "title": "步骤 ③：转换阅读格式或用 Calibre-Web 局域网访问",
+        "description": "转换为适合阅读器的 EPUB/AZW3，或开启网页书架跨设备阅读。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "将书籍导入 Calibre 并补全元数据",
+        "phase": "书库建立",
+        "inputSummary": "点击 Add books 选择 PDF/EPUB → 右键 Edit metadata → Download metadata 自动拉取封面与简介。",
+        "agentActions": "在磁盘上自动按作者与书名建立整洁目录。",
+        "humanActions": "对校内自编讲义手动填写清晰的课程名称与出版年份。",
+        "doneSignal": "书库清晰展示封面、作者与完整书名。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "②",
+        "title": "批量添加标签并追踪阅读状态",
+        "phase": "学习整理",
+        "inputSummary": "多选同主题书籍 → Edit metadata in bulk → 添加标签（如“宏观经济学”、“2026第一学期”、“在读”）。",
+        "agentActions": "在左侧栏自动生成按作者、标签、格式分类的快捷筛选树。",
+        "humanActions": "写作业或论文时直接用搜索栏秒查参考教材。",
+        "doneSignal": "一键筛选出某一门课程的全部教材。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "③",
+        "title": "转换为 EPUB/AZW3 或发送到阅读设备",
+        "phase": "随时阅读",
+        "inputSummary": "选中书籍 → Convert books → 选择 EPUB 或 AZW3；也可搭配 Calibre-Web 通过浏览器访问书库。",
+        "agentActions": "自动重排字体、目录与边距以适配小屏设备。",
+        "humanActions": "提示：文字型 PDF 转换效果最佳；扫描版 PDF 需先做 OCR。",
+        "doneSignal": "电子书在 Kindle、平板或笔记本上阅读流畅。",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "个人数字书库",
+        "title": "告别下载文件夹里杂乱无章的 PDF 堆积",
+        "bullets": [
+          {
+            "label": "标签清晰",
+            "detail": "按课程、年份和阅读进度快速归类。",
+            "tone": "teal"
+          },
+          {
+            "label": "格式互转",
+            "detail": "在 EPUB、AZW3、MOBI 与 PDF 间灵活转换。",
+            "tone": "navy"
+          },
+          {
+            "label": "完全离线",
+            "detail": "文件保存在自己电脑上，不受外部平台限制。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Calibre 与 Calibre-Web 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "hoi-dap-kho-pdf-nghien-cuu-rieng-tu-100-offline-voi-anythingllm": {
+    "title": "使用 AnythingLLM 100% 离线私密问答数百份科研 PDF",
+    "excerpt": "无需上传云端，直接在笔记本上搭建个人 RAG 助手：将报告、合同或论文拖入 Workspace，即可基于原文进行带引用来源的精准问答。",
+    "prerequisites": "8 GB–16 GB 内存电脑；已安装 Ollama（并拉取 qwen2.5 或 llama3.2 等模型）及 AnythingLLM 桌面客户端。",
+    "readTime": "阅读 7 分钟 · 实操 25 分钟",
+    "level": "流程自动化",
+    "audience": [
+      "研究人员",
+      "数据分析师",
+      "教师"
+    ],
+    "outcomeTag": "100% 本地运行、附带来源引用的 PDF 问答助手",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "AnythingLLM",
+      "Ollama",
+      "离线 RAG"
+    ],
+    "goldenRules": [
+      {
+        "title": "每次回答后务必核对 Citations 引用片段",
+        "detail": "RAG 可显著降低幻觉风险，但复核原文摘录能确保数字与结论准确可靠。"
+      }
+    ],
+    "homeChecklist": [
+      "安装并启动 Ollama，下载 1 个轻量模型（如 qwen2.5:7b 或 llama3.2:3b）。",
+      "安装 AnythingLLM 桌面版并准备 2–5 份示例 PDF。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：将 AnythingLLM 连接至本地 Ollama",
+        "description": "选择 Ollama 作为模型提供方，确保全部推理均在本机完成。"
+      },
+      {
+        "title": "步骤 ②：创建 Workspace 并嵌入科研 PDF",
+        "description": "按项目主题隔离文档空间，防止 AI 混淆不同课题语境。"
+      },
+      {
+        "title": "步骤 ③：在 Query 模式下提问并核验来源",
+        "description": "开启 Query 模式让 AI 严格依据已上传文档作答并给出引用。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "配置 Ollama 作为本地 AI 引擎",
+        "phase": "隐私配置",
+        "inputSummary": "打开 AnythingLLM → Settings → LLM Preference → 选择 Ollama 并指定本机已下载的模型。",
+        "agentActions": "保持内置本地向量嵌入器（Embedder）启用，无需付费 API Key。",
+        "humanActions": "将 Workspace 对话模式切换为“Query”，避免 AI 脱离文档自由发挥。",
+        "doneSignal": "配置保存成功，Ollama 连接状态显示绿色。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "②",
+        "title": "按项目创建 Workspace 并建立向量索引",
+        "phase": "RAG 索引",
+        "inputSummary": "新建 Workspace（如“ESG 课题 2026”）→ 上传 PDF/DOCX/TXT → Move to Workspace → Save and Embed。",
+        "agentActions": "自动切片文档并在本地硬盘构建向量索引。",
+        "humanActions": "仅导入含文字层的 PDF（扫描图片 PDF 请先用 OCRmyPDF 处理）。",
+        "doneSignal": "文档列表显示已置顶就绪状态。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "③",
+        "title": "发起跨文档综合问答并核对引用",
+        "phase": "知识提取",
+        "promptTitle": "在 AnythingLLM 中对比多份 PDF 的提示词",
+        "formulaTags": [
+          "范围",
+          "要求",
+          "格式"
+        ],
+        "promptTemplate": "请严格依据当前 Workspace 中的文档回答：\n1. 各文档在研究方法或核心结论上的共同点。\n2. 文档之间的明显差异或数据冲突点。\n每条要点后标明来源文件名。若文档中无相关信息，请明确回答“文档中未找到”。",
+        "inputSummary": "在对话框发送提问，并展开回答下方的“Show Citations”查看出处。",
+        "agentActions": "跨多份 PDF 综合要点并附上原文摘录片段。",
+        "humanActions": "写入最终报告前核对关键摘录与数字。",
+        "doneSignal": "获得附带准确来源文件名的多文档综合结论。",
+        "targetInput": "agent-chat"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "私密 RAG",
+        "title": "不泄露任何数据的本地 PDF 资料库问答",
+        "bullets": [
+          {
+            "label": "100% 离线",
+            "detail": "Ollama + AnythingLLM 全程不向云端发送字节。",
+            "tone": "teal"
+          },
+          {
+            "label": "Query 模式",
+            "detail": "严格将回答范围限定在已导入文档之内。",
+            "tone": "navy"
+          },
+          {
+            "label": "附带引用",
+            "detail": "一键核对每条结论对应的原 PDF 段落。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 AnythingLLM 与 Ollama 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "dong-bo-ghi-chu-va-tai-lieu-hoc-tap-da-thiet-bi-khong-can-cloud-voi-syncthing": {
+    "title": "使用 Syncthing 免云盘在电脑与手机间自动同步学习笔记与资料",
+    "excerpt": "无需购买云盘容量，直接点对点双向同步 Logseq/Obsidian/Joplin 笔记、作业和 PDF 教材，覆盖家用电脑、课堂笔记本与手机。",
+    "prerequisites": "已联网（局域网或互联网）的 Windows/macOS 电脑及手机/平板，两端均安装 Syncthing。",
+    "readTime": "阅读 5 分钟 · 实操 15 分钟",
+    "level": "学习与学生",
+    "audience": [
+      "学生",
+      "自学者",
+      "办公人员"
+    ],
+    "outcomeTag": "全设备实时保持最新且无云盘容量限制的学习文件夹",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Syncthing",
+      "Joplin",
+      "Logseq / Markdown"
+    ],
+    "goldenRules": [
+      {
+        "title": "同步不等于备份（Backup）",
+        "detail": "在 Syncthing 中开启 File Versioning（简单或分级版本历史），误删文件时可立即恢复。"
+      }
+    ],
+    "homeChecklist": [
+      "在电脑端安装 Syncthing（Windows 推荐搭配 SyncTrayzor 方便驻留托盘）。",
+      "在手机或第二台电脑上安装对应 Syncthing 应用。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：通过二维码安全配对两台设备",
+        "description": "扫码交换加密 Device ID，无需注册任何云账号或密码。"
+      },
+      {
+        "title": "步骤 ②：选择需要双向同步的笔记与学习文件夹",
+        "description": "共享 Markdown 笔记、课件和教材目录，设备上线即自动后台同步。"
+      },
+      {
+        "title": "步骤 ③：开启 File Versioning 防止误删或覆盖",
+        "description": "自动保留历史旧版本，多设备编辑更安心。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "通过 Device ID 连接笔记本与手机",
+        "phase": "设备配对",
+        "inputSummary": "打开电脑端 Syncthing → Actions → Show ID 显示二维码 → 用手机端应用扫码添加。",
+        "agentActions": "在两台设备之间直接建立 TLS 加密的点对点传输通道。",
+        "humanActions": "在两端弹窗中确认接受配对连接。",
+        "doneSignal": "对端设备状态变为绿色“Up to Date”。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "②",
+        "title": "共享笔记库目录（Obsidian/Logseq/Joplin）",
+        "phase": "自动同步",
+        "inputSummary": "点击 Add Folder 选择学习笔记文件夹 → Sharing 选项卡 → 勾选已配对设备。",
+        "agentActions": "自动检测新增或修改的文件，并在数秒内直推到另一台设备。",
+        "humanActions": "在电脑上新建 1 个小测试笔记，确认手机端随即出现。",
+        "doneSignal": "两台设备文件内容完全一致并显示“Up to Date”。",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "③",
+        "title": "启用简单文件版本历史（Simple File Versioning）",
+        "phase": "数据安全",
+        "inputSummary": "打开文件夹设置 → File Versioning → 选择“Simple File Versioning”，保留 5–10 个旧版本。",
+        "agentActions": "每次修改或删除时自动将旧版本存入 `.stversions` 目录。",
+        "humanActions": "尽量避免离线状态下在两台设备同时编辑同一文件以减少冲突副本。",
+        "doneSignal": "跨设备无缝学习，不再担心丢失笔记或云盘爆满。",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "无限容量同步",
+        "title": "把电脑和手机变成免费的私有云",
+        "bullets": [
+          {
+            "label": "无容量限制",
+            "detail": "仅取决于你自身设备的硬盘剩余空间。",
+            "tone": "teal"
+          },
+          {
+            "label": "端到端 TLS 加密",
+            "detail": "设备直传不经过第三方云账号。",
+            "tone": "navy"
+          },
+          {
+            "label": "文件版本历史",
+            "detail": "误删或误改笔记时可快速找回旧版。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Syncthing 与 Joplin 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
   }
 }
