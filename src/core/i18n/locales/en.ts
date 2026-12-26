@@ -61,7 +61,6 @@ export const en: LocaleDictionary = {
     catNotes: 'Knowledge Notes',
     catLocalAi: 'Local AI',
     catCodingAgent: 'Coding Agents',
-    editionNote: 'Independent Editorial Edition 2026',
     viewCatalogResults: 'View results in Tool Mall',
     switchLangAria: 'Switch language: Vietnamese / English / Chinese',
   },

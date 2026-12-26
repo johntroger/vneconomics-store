@@ -61,7 +61,6 @@ export const zh: LocaleDictionary = {
     catNotes: '知识笔记',
     catLocalAi: '本地 AI',
     catCodingAgent: 'Coding Agent',
-    editionNote: '2026 独立编辑精选版',
     viewCatalogResults: '在工具商城中查看结果',
     switchLangAria: '切换语言：越南语 / 英语 / 简体中文',
   },

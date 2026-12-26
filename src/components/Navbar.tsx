@@ -659,9 +659,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               <span>{t('common.criteria')}</span>
             </Link>
           </div>
-          <div className="text-[11px] text-ink-400">
-            <span>{t('nav.editionNote')}</span>
-          </div>
         </div>
       </div>
 
