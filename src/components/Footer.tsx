@@ -82,6 +82,11 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/thi-truong-ai" className="text-emerald-700 font-semibold hover:text-emerald-800 hover:underline transition-colors">
+                  {t('footer.aiMarketLink')}
+                </Link>
+              </li>
+              <li>
                 <Link to="/huong-dan" className="text-ink-600 hover:text-brand-600 transition-colors">
                   {t('common.guides')}
                 </Link>

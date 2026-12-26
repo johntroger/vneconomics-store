@@ -96,6 +96,7 @@ Sitemap: ${BASE_URL}/sitemap.xml
     { path: '/', priority: '1.0', changefreq: 'daily', lastmod: catalogLastmod },
     { path: '/tai-nguyen', priority: '0.9', changefreq: 'daily', lastmod: catalogLastmod },
     { path: '/san-cong-ty', priority: '0.9', changefreq: 'weekly', lastmod: TODAY },
+    { path: '/thi-truong-ai', priority: '0.9', changefreq: 'daily', lastmod: TODAY },
     { path: '/huong-dan', priority: '0.8', changefreq: 'weekly', lastmod: TODAY },
     { path: '/tieu-chi', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
     { path: '/founder', priority: '0.8', changefreq: 'monthly', lastmod: TODAY },
