@@ -54,6 +54,7 @@ export const vi = {
     catalogUpper: 'SÀN CÔNG CỤ',
     techHubUpper: 'SÀN CÔNG TY CNTT',
     aiMarketUpper: 'THỊ TRƯỜNG AI',
+    openCoursesUpper: 'KHÓA HỌC MỞ',
     catDocConversion: 'Chuyển đổi tài liệu',
     catNotes: 'Ghi chú tri thức',
     catLocalAi: 'AI trên máy',

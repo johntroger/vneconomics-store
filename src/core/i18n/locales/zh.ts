@@ -56,6 +56,7 @@ export const zh: LocaleDictionary = {
     catalogUpper: '工具商城',
     techHubUpper: '科技企业',
     aiMarketUpper: 'AI 模型市场',
+    openCoursesUpper: '开放课程',
     catDocConversion: '文档转换',
     catNotes: '知识笔记',
     catLocalAi: '本地 AI',
