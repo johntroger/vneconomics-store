@@ -59,7 +59,6 @@ export const vi = {
     catNotes: 'Ghi chú tri thức',
     catLocalAi: 'AI trên máy',
     catCodingAgent: 'Coding Agent',
-    editionNote: 'Phiên bản biên tập độc lập 2026',
     viewCatalogResults: 'Xem kết quả trên Sàn công cụ',
     switchLangAria: 'Chuyển đổi ngôn ngữ Việt / Anh / Trung',
   },
