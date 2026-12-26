@@ -15,6 +15,7 @@ import { FounderPage } from '../pages/FounderPage';
 import { GuideDetailPage } from '../pages/GuideDetailPage';
 import { GuidesPage } from '../pages/GuidesPage';
 import { AiModelsMarketPage } from '../pages/AiModelsMarketPage';
+import { AiModelsComparePage } from '../pages/AiModelsComparePage';
 import { guideTools } from '../utils/lazyData';
 import { ssrSeo, type SEOProps } from '../utils/useSEO';
 
@@ -24,6 +25,7 @@ export const routes = [
   '/tieu-chi',
   '/founder',
   '/thi-truong-ai',
+  '/thi-truong-ai/so-sanh',
 ];
 
 export async function prepare(lang: SupportedLanguage): Promise<void> {
@@ -49,6 +51,7 @@ export function renderRoute(route: string, lang: SupportedLanguage): { body: str
               <Route path="/tieu-chi" element={<CriteriaPage />} />
               <Route path="/founder" element={<FounderPage />} />
               <Route path="/thi-truong-ai" element={<AiModelsMarketPage />} />
+              <Route path="/thi-truong-ai/so-sanh" element={<AiModelsComparePage />} />
             </Routes>
           </main>
           <Footer />
