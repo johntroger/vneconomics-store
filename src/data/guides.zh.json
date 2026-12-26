@@ -3204,5 +3204,947 @@
       }
     ],
     "validationNote": "依据 Changedetection.io 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "bien-excel-thanh-co-so-du-lieu-nhom-khong-bi-vo-voi-nocodb": {
+    "title": "使用 NocoDB 将 Excel 转为不损坏公式的团队协作数据库",
+    "excerpt": "将任务、客户或订单 Excel 表转为类 Airtable 界面，支持权限控制、看板、日历与可分享收集表单。",
+    "prerequisites": "免费 NocoDB Cloud 账号（或 Docker 自托管）；1 份示例 Excel/CSV 文件。",
+    "readTime": "阅读 7 分钟 · 实战 25 分钟",
+    "level": "流程自动化",
+    "outcomeTag": "带权限的类 Airtable 团队任务/订单管理表",
+    "audience": [
+      "团队主管",
+      "电商店主",
+      "行政人员"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "导入前保留原始 Excel 备份",
+        "detail": "导入前清理表头（单行且无合并单元格）。"
+      }
+    ],
+    "homeChecklist": [
+      "准备 1 份无合并单元格的非敏感 Excel/CSV 示例文件。",
+      "注册免费 NocoDB Cloud 或启动本地 Docker。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：导入 Excel/CSV 为标准数据表",
+        "description": "上传表格并自动识别日期、数值与单选类型。"
+      },
+      {
+        "title": "步骤 2：创建看板与收集表单视图",
+        "description": "切换拖拽看板并生成供同事/客户填写的表单链接。"
+      },
+      {
+        "title": "步骤 3：分享链接并分配读写权限",
+        "description": "分配只读/编辑角色，避免误删公式与数据。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "将 Excel / CSV 导入 NocoDB",
+        "phase": "数据迁移",
+        "targetInput": "manual",
+        "inputSummary": "Create Base -> Add New Table -> Import from Excel/CSV 上传示例文件。",
+        "agentActions": "自动识别表头并推断列类型。",
+        "humanActions": "确认状态列为 Single Select、日期列格式正确。",
+        "doneSignal": "新表完整显示所有行并支持筛选。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "创建看板与表单视图",
+        "phase": "流程可视化",
+        "targetInput": "manual",
+        "inputSummary": "点击 Add View 添加 Kanban（按状态分组）和 Form View。",
+        "agentActions": "表单提交的新记录会自动写入主表。",
+        "humanActions": "在表单填 1 条测试数据并在看板拖拽至完成列。",
+        "doneSignal": "Grid 与 Kanban 视图实时同步显示新记录。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "分配成员权限防止误覆盖",
+        "phase": "安全协作",
+        "targetInput": "manual",
+        "inputSummary": "点击 Share 邀请同事并指定 Viewer/Editor 角色。",
+        "agentActions": "记录每位用户的修改痕迹。",
+        "humanActions": "仅对管理员保留删表权限。",
+        "doneSignal": "成员各自查看所需视图且不破坏主数据。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "从 Excel 升级",
+        "title": "团队改用 NocoDB 的 3 个理由",
+        "bullets": [
+          {
+            "label": "告别版本混乱",
+            "detail": "多人实时协作不再产生“最终版_v2.xlsx”。",
+            "tone": "teal"
+          },
+          {
+            "label": "多视图切换",
+            "detail": "同一份数据可看表格、看板、日历与表单。",
+            "tone": "navy"
+          },
+          {
+            "label": "权限与集成",
+            "detail": "支持精细权限并可对接 n8n/Activepieces。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 NocoDB 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "tao-khao-sat-va-tu-dong-tong-hop-phan-hoi-voi-formbricks": {
+    "title": "使用 Formbricks 创建问卷并由 AI 自动汇总反馈",
+    "excerpt": "用 Formbricks 设计带逻辑跳转的现代问卷，导出 CSV 后交由 AI 2 分钟归类好评、痛点与改进优先级。",
+    "prerequisites": "免费 Formbricks Cloud 账号（或自托管）；3-5 道计划问卷题目。",
+    "readTime": "阅读 6 分钟 · 实战 20 分钟",
+    "level": "流程自动化",
+    "outcomeTag": "自动收集并用 AI 归类反馈的问卷流程",
+    "audience": [
+      "市场营销",
+      "教师",
+      "人事与培训"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "将开放回答交由 AI 前移除个人身份信息",
+        "detail": "先删除邮箱、手机号列后再粘贴反馈内容进行分析。"
+      }
+    ],
+    "homeChecklist": [
+      "已创建免费 Formbricks 账号。",
+      "准备好 1 道评分题（1-5）与 1 道开放建议题。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：创建带条件跳转的问卷",
+        "description": "评分 ≤ 3 询问待改进项；4-5 分询问最满意之处。"
+      },
+      {
+        "title": "步骤 2：分享链接并收集 5-10 条测试反馈",
+        "description": "发给同伴或自行模拟填写。"
+      },
+      {
+        "title": "步骤 3：导出 CSV 并由 AI 归类主题",
+        "description": "提炼 Top 3 优点、Top 3 痛点与 2 条行动建议。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "在 Formbricks 搭建问卷",
+        "phase": "设计题目",
+        "targetInput": "manual",
+        "inputSummary": "Create Survey 选择满意度模板或空白创建。",
+        "agentActions": "自动适配移动端浏览。",
+        "humanActions": "添加 Rating (1-5) 与 Open Text 题并配置 ≤ 3 分跳转逻辑。",
+        "doneSignal": "预览界面按评分正确跳转题目。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "导出整洁 CSV 响应数据",
+        "phase": "收集数据",
+        "targetInput": "manual",
+        "inputSummary": "发布链接并填写 3-5 条样本后进入 Responses -> Export CSV。",
+        "agentActions": "自动统计完成率与评分分布。",
+        "humanActions": "删除邮箱/电话等隐私列。",
+        "doneSignal": "获得含评分与匿名建议文本的 CSV。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "使用 AI 归类好差评主题",
+        "phase": "智能汇总",
+        "targetInput": "agent-chat",
+        "promptTitle": "开放式问卷反馈分析提示词",
+        "formulaTags": [
+          "角色",
+          "输出",
+          "约束"
+        ],
+        "promptTemplate": "你是客户/学员体验分析师。\n请阅读以下开放建议并输出 3 部分：\n1. Top 3 满意点（附提及次数）。\n2. Top 3 待改进点（附提及次数）。\n3. 2 条下周即可执行的改进建议。\n约束：仅统计所给数据，不得编造反馈。",
+        "inputSummary": "在提示词下方粘贴匿名反馈列表。",
+        "agentActions": "自动合并近义表达并统计频次。",
+        "humanActions": "抽查 1-2 条原始回复确认汇总准确。",
+        "doneSignal": "产出含提及次数与可执行建议的简报。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "智能问卷",
+        "title": "3 步将冗长建议变为清晰行动",
+        "bullets": [
+          {
+            "label": "精简跳转",
+            "detail": "受访者仅答相关问题，完成率更高。",
+            "tone": "teal"
+          },
+          {
+            "label": "先脱敏再分析",
+            "detail": "删除邮箱手机号后再交由 AI 汇总。",
+            "tone": "coral"
+          },
+          {
+            "label": "按真实频次排序",
+            "detail": "优先解决高频反馈问题。",
+            "tone": "navy"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Formbricks 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "gui-ban-tin-email-tu-dong-cho-danh-sach-khach-voi-listmonk": {
+    "title": "使用 Listmonk 专业化发送定期邮件通讯",
+    "excerpt": "使用开源 Listmonk 管理订阅名单、排版美观简报，并自带合规的一键退订链接群发通知邮件。",
+    "prerequisites": "安装 Docker 的电脑或小服务器；可用的 SMTP 发信服务（Brevo、Resend 或测试用邮箱授权码）。",
+    "readTime": "阅读 8 分钟 · 实战 25 分钟",
+    "level": "流程自动化",
+    "outcomeTag": "整洁的定期邮件通讯与合规退订管理",
+    "audience": [
+      "市场营销",
+      "电商店主",
+      "宣传团队"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "仅向自愿订阅用户发信",
+        "detail": "始终保留清晰退订链接并遵守个人数据保护规范。"
+      }
+    ],
+    "homeChecklist": [
+      "准备含 2-3 个本人测试邮箱的示例 CSV。",
+      "准备好 SMTP 发信参数。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：新建列表并导入测试 CSV",
+        "description": "先建立内部测试名单再导入正式名单。"
+      },
+      {
+        "title": "步骤 2：配置 SMTP 并测试投递",
+        "description": "确保进入收件箱而非垃圾箱。"
+      },
+      {
+        "title": "步骤 3：排版活动并定时发送",
+        "description": "套用模板插入收件人姓名与退订链接。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "创建订阅列表并导入 CSV",
+        "phase": "名单管理",
+        "targetInput": "manual",
+        "inputSummary": "Lists -> New List（测试列表）-> Subscribers -> Import 导入 2-3 个测试邮箱。",
+        "agentActions": "自动去重并校验邮箱格式。",
+        "humanActions": "测试期间将列表设为 Private。",
+        "doneSignal": "列表正确显示测试邮箱数量。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "在 Settings 安全配置 SMTP",
+        "phase": "发信通道",
+        "targetInput": "manual",
+        "inputSummary": "打开 Settings -> SMTP 填入 Host、Port、Username、Password。",
+        "agentActions": "采用 TLS/SSL 加密发送。",
+        "humanActions": "点击 Test SMTP 发送测试信至本人邮箱。",
+        "doneSignal": "收件箱成功收到测试邮件。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "创建 Campaign、预览并定时发射",
+        "phase": "简报运营",
+        "targetInput": "manual",
+        "inputSummary": "Campaigns -> New 选择测试列表并编辑含退订链接的正文。",
+        "agentActions": "支持姓名个性化并统计送达数据。",
+        "humanActions": "先点击 Send Test 检查手机排版再正式启动。",
+        "doneSignal": "桌面端与手机端排版美观且退订链接可用。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "合规邮件营销",
+        "title": "避免通讯落入垃圾箱的 3 条准则",
+        "bullets": [
+          {
+            "label": "仅发自愿订阅者",
+            "detail": "严禁购买不明邮箱库，保留显著退订入口。",
+            "tone": "coral"
+          },
+          {
+            "label": "先测后发",
+            "detail": "检查手机排版及所有链接可用性。",
+            "tone": "teal"
+          },
+          {
+            "label": "可信 SMTP",
+            "detail": "使用配置好 SPF/DKIM 的发信服务。",
+            "tone": "navy"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Listmonk 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "tu-dong-chuyen-doi-van-ban-word-markdown-pdf-voi-pandoc": {
+    "title": "使用 Pandoc 离线批量转换 Word、Markdown 与 PDF",
+    "excerpt": "通过一条离线 Pandoc 命令在 Word (.docx)、HTML、Markdown 和 PDF 间转换，完整保留标题层级、列表、表格与自动目录。",
+    "prerequisites": "Windows/macOS 电脑（支持 winget 或官方安装包）；1-2 份示例文档。",
+    "readTime": "阅读 6 分钟 · 实战 15 分钟",
+    "level": "办公与研究",
+    "outcomeTag": "保留目录结构批量互转 Word <-> Markdown <-> PDF",
+    "audience": [
+      "办公人员",
+      "学生",
+      "教师与研究人员"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "使用 Word 模板 (--reference-doc) 保持视觉统一",
+        "detail": "预先保存一份带公司/学校字体的 template.docx 供重复套用。"
+      }
+    ],
+    "homeChecklist": [
+      "准备 1 份示例 report.md 或 report.docx。",
+      "在文件所在目录打开 PowerShell。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：使用 winget 安装 Pandoc",
+        "description": "轻量官方安装方式。"
+      },
+      {
+        "title": "步骤 2：导出带目录的 Word 文档",
+        "description": "添加 `--toc` 参数自动生成标题目录。"
+      },
+      {
+        "title": "步骤 3：将 Word 反向转为纯净 Markdown",
+        "description": "保留整洁表格便于继续编辑或交由 AI 处理。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "安装 Pandoc 并检查版本",
+        "phase": "安装准备",
+        "targetInput": "powershell",
+        "promptTitle": "通过 winget 安装 Pandoc",
+        "promptTemplate": "winget install JohnMacFarlane.Pandoc\npandoc --version",
+        "inputSummary": "若刚安装未生效，重启 PowerShell 窗口。",
+        "agentActions": "安装离线全能文档转换工具。",
+        "humanActions": "确认 pandoc --version 正常输出版本号。",
+        "doneSignal": "Pandoc 可在 PowerShell 正常运行。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "将 report.md 导出为规范 Word (.docx)",
+        "phase": "导出 Word",
+        "targetInput": "powershell",
+        "promptTitle": "带自动目录导出 Word",
+        "promptTemplate": "pandoc report.md -o report.docx --toc",
+        "inputSummary": "Markdown 的 #/##/### 自动转为 Word 标题样式。",
+        "agentActions": "自动生成目录、列表与表格。",
+        "humanActions": "用 Word 打开 report.docx 检查排版。",
+        "doneSignal": "文档包含原生标题样式与完整目录。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "将 Word (.docx) 反向转为纯净 Markdown",
+        "phase": "内容复用",
+        "targetInput": "powershell",
+        "promptTitle": "Word 转 GitHub 风格 Markdown",
+        "promptTemplate": "pandoc document.docx -t gfm -o document.md",
+        "inputSummary": "gfm 格式保留清晰表格语法，兼容各类 AI 工具与 Git。",
+        "agentActions": "剥离 Word 复杂样式提取干净正文。",
+        "humanActions": "打开 document.md 核对表格与文字。",
+        "doneSignal": "生成轻量干净的 Markdown 文件。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "多格式办公",
+        "title": "全年最常用的 2 条 Pandoc 命令",
+        "bullets": [
+          {
+            "label": "MD -> Word",
+            "detail": "pandoc file.md -o file.docx --toc（带目录）。",
+            "tone": "teal"
+          },
+          {
+            "label": "Word -> MD",
+            "detail": "pandoc file.docx -t gfm -o file.md（适配 AI 与 Git）。",
+            "tone": "navy"
+          },
+          {
+            "label": "自定义模板",
+            "detail": "加上 --reference-doc=template.docx 保留品牌样式。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Pandoc 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "tao-kho-tai-lieu-huong-dan-noi-bo-cho-nhom-voi-outline": {
+    "title": "使用 Outline 搭建易检索的团队 SOP 与内部知识库 Wiki",
+    "excerpt": "用类 Notion 的整洁团队知识库替代聊天群里零散发送的 Word 文件，具备清晰目录、Ctrl+K 秒搜与修订历史。",
+    "prerequisites": "Outline 账号（或自托管 BookStack）；2-3 份示例团队流程笔记。",
+    "readTime": "6 分钟 · 实战 20 分钟",
+    "level": "办公与研究",
+    "outcomeTag": "易检索的团队内部 SOP 与流程 Wiki",
+    "audience": [
+      "团队主管",
+      "人事培训",
+      "学生社团"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "一项流程只保留唯一主页面 (Single Source of Truth)",
+        "detail": "直接在 Wiki 页面更新，告别反复发送“流程_最终版_v3.docx”。"
+      }
+    ],
+    "homeChecklist": [
+      "规划好 3 个基础分类：新人入职、标准流程 (SOP)、常用模板。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：创建清晰的 Collections 目录",
+        "description": "按部门或项目归类便于新人自助查找。"
+      },
+      {
+        "title": "步骤 2：用 AI 规范化 SOP 并粘贴进 Outline",
+        "description": "统一包含目的、负责人、步骤与避坑提示。"
+      },
+      {
+        "title": "步骤 3：分享链接并测试 Ctrl+K 秒搜",
+        "description": "确认输入关键词 1 秒内直达目标页面。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "初始化 3 个基础 Collections",
+        "phase": "目录架构",
+        "targetInput": "manual",
+        "inputSummary": "左侧创建 3 个集合：“01. 新人指南”、“02. 标准 SOP”、“03. 模板与 FAQ”。",
+        "agentActions": "自动维护多级页面树。",
+        "humanActions": "为每个集合设定合适的访问权限。",
+        "doneSignal": "左侧目录清晰呈现 3 大分类。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "用 AI 将零散记录整理为标准 SOP",
+        "phase": "内容规范化",
+        "targetInput": "agent-chat",
+        "promptTitle": "将杂乱笔记整理为清晰 SOP 的提示词",
+        "formulaTags": [
+          "角色",
+          "结构",
+          "约束"
+        ],
+        "promptTemplate": "请将以下零散记录整理为 Markdown 内部 SOP，包含：\n1. 目的与适用场景\n2. 负责人与所需工具\n3. 编号操作步骤\n4. 常见错误提示\n约束：语言简练主动，让入职第一天的新人也能照着完成。",
+        "inputSummary": "将输出的 Markdown 粘贴到 Outline 新页面自动排版。",
+        "agentActions": "快速提炼条理清晰的流程文档。",
+        "humanActions": "补填真实负责人姓名并保存。",
+        "doneSignal": "SOP 结构统一且手机阅读体验良好。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "测试秒搜并推广使用链接",
+        "phase": "落地使用",
+        "targetInput": "manual",
+        "inputSummary": "按 Ctrl+K 输入流程关键词测试。",
+        "agentActions": "即时匹配标题与正文片段。",
+        "humanActions": "群内答疑时优先贴 Wiki 链接而非重发附件。",
+        "doneSignal": "1 秒内定位到对应 SOP 页面。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "团队知识管理",
+        "title": "告别“麻烦再发一下流程文件”",
+        "bullets": [
+          {
+            "label": "唯一信息源",
+            "detail": "始终在同一个长期链接内迭代更新。",
+            "tone": "teal"
+          },
+          {
+            "label": "1 秒检索",
+            "detail": "Ctrl+K 跨全部 SOP 即时搜索。",
+            "tone": "navy"
+          },
+          {
+            "label": "修订留痕",
+            "detail": "随时回溯修改记录并安全恢复。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Outline 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "tu-dong-tao-the-ghi-nho-on-thi-tu-giao-trinh-voi-anki-va-ai": {
+    "title": "使用 Anki + AI 自动从教材生成复习记忆卡片",
+    "excerpt": "将课程摘要或课件交给 AI 生成可直接导入的 CSV 问答卡组，一键导入 Anki 利用间隔重复算法高效记忆。",
+    "prerequisites": "免费 Anki 桌面端（apps.ankiweb.net）；1 段待复习的课程摘要或术语表。",
+    "readTime": "6 分钟 · 实战 15 分钟",
+    "level": "学习与学生",
+    "outcomeTag": "从教材自动生成并一键导入 Anki 的备考卡组",
+    "audience": [
+      "大学生",
+      "中学生",
+      "外语学习者"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "每张卡片只问一个简短知识点",
+        "detail": "卡片越精炼越利于日常快速回忆，切勿在背面堆砌整段长文。"
+      }
+    ],
+    "homeChecklist": [
+      "已在电脑安装 Anki 桌面端。",
+      "准备 1 页课程笔记或待背诵术语。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：用提示词让 AI 输出 Anki CSV",
+        "description": "生成分号 (`;`) 分隔的两列文本（正面; 背面）。"
+      },
+      {
+        "title": "步骤 2：UTF-8 保存并一键导入 Anki",
+        "description": "选择分号分隔符并核对字段预览。"
+      },
+      {
+        "title": "步骤 3：每天复习 10 分钟并同步手机",
+        "description": "绑定免费 AnkiWeb 随时碎片化复习。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "从笔记批量生成 CSV 闪卡",
+        "phase": "生成卡片",
+        "targetInput": "agent-chat",
+        "promptTitle": "生成精炼 Anki 卡片的提示词",
+        "formulaTags": [
+          "角色",
+          "CSV 格式",
+          "约束"
+        ],
+        "promptTemplate": "你是精通间隔重复记忆法 (Spaced Repetition) 的导师。\n根据以下内容生成 15 张分号 (;) 分隔的闪卡：\n正面（简短问题或术语）; 背面（精炼答案，不超过 25 字）\n约束：\n- 不要表头和序号。\n- 句子内部不得出现分号。\n- 仅依据所提供材料。",
+        "inputSummary": "在提示词下方粘贴 1-2 页课程内容。",
+        "agentActions": "提取核心概念生成 15 行问答数据。",
+        "humanActions": "快速核对答案无误后另存为 UTF-8 编码 study-cards.csv。",
+        "doneSignal": "文件包含 15 行且每行恰好 1 个分号。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "将 study-cards.csv 导入 Anki",
+        "phase": "自动导入",
+        "targetInput": "manual",
+        "inputSummary": "打开 Anki -> File -> Import 选择 study-cards.csv。",
+        "agentActions": "自动将第 1 列设为正面、第 2 列设为背面。",
+        "humanActions": "分隔符选 Semicolon (`;`)，选定目标卡组点击 Import。",
+        "doneSignal": "提示成功导入 15 张卡片。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "试学并同步至手机端",
+        "phase": "日常复习",
+        "targetInput": "manual",
+        "inputSummary": "点击新卡组 -> Study Now 体验翻卡。",
+        "agentActions": "根据回忆难度自动计算下次复习时间。",
+        "humanActions": "注册免费 AnkiWeb 实现电脑手机同步。",
+        "doneSignal": "卡片显示清晰并自动安排明日复习计划。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "高效记忆",
+        "title": "AI + Anki 节省 80% 制卡时间",
+        "bullets": [
+          {
+            "label": "AI 批量起草",
+            "detail": "30 秒内生成 15-30 张核心问答卡。",
+            "tone": "teal"
+          },
+          {
+            "label": "一键导入",
+            "detail": "用分号 `;` 直接导入免手工录入。",
+            "tone": "navy"
+          },
+          {
+            "label": "科学抗遗忘",
+            "detail": "仅在即将遗忘时精准提醒复习。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Anki 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "xay-dung-so-tay-hoc-tap-second-brain-voi-logseq": {
+    "title": "使用 Logseq 搭建互联学习笔记（第二大脑）",
+    "excerpt": "用大纲列表记录课堂要点，通过 [[双向链接]] 自动关联各科概念，100% 以纯净 Markdown 文件保存在本地电脑。",
+    "prerequisites": "免费 Logseq 桌面版；1 个专用空白学习笔记文件夹。",
+    "readTime": "7 分钟 · 实战 20 分钟",
+    "level": "学习与学生",
+    "outcomeTag": "纯本地 Markdown 自动互联的学习笔记本",
+    "audience": [
+      "学生",
+      "自学者",
+      "研究人员"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "数据永久属于自己（纯 .md 文件）",
+        "detail": "Logseq 目录内全是常规 Markdown 文件，易于备份或交由任意编辑器/AI 读取。"
+      }
+    ],
+    "homeChecklist": [
+      "已安装 Logseq 桌面端。",
+      "新建空白文件夹 study-notebook。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：创建图谱并在日记页速记",
+        "description": "每天打开即写列表，无需纠结存放目录。"
+      },
+      {
+        "title": "步骤 2：用 [[概念]] 与 #课程 自动互联",
+        "description": "所有提及同一主题的笔记会自动汇总到单页。"
+      },
+      {
+        "title": "步骤 3：打开关系图谱高效复习",
+        "description": "考前按课程总览关联要点。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "创建本地笔记图谱 (Graph)",
+        "phase": "快速上手",
+        "targetInput": "manual",
+        "inputSummary": "打开 Logseq -> Add a graph 选择 study-notebook 目录。",
+        "agentActions": "自动建立 pages/ 与 journals/ Markdown 子目录。",
+        "humanActions": "在当天日记页记下 3 条学习要点。",
+        "doneSignal": "journals/ 下自动生成当天 .md 文件。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "用 [[...]] 建立双向概念链接",
+        "phase": "知识互联",
+        "targetInput": "manual",
+        "inputSummary": "用双括号包裹课程或概念词，如 [[数字经济]]、[[供需关系]]。",
+        "agentActions": "自动创建概念专页并聚合 Linked References。",
+        "humanActions": "点击 [[数字经济]] 查看分散在多日的相关记录自动汇集。",
+        "doneSignal": "概念页完整汇总跨日期的相关笔记。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "利用关系图谱考前梳理",
+        "phase": "系统复习",
+        "targetInput": "manual",
+        "inputSummary": "打开左侧 Graph view 查看知识网络簇。",
+        "agentActions": "直观呈现连接最紧密的核心知识点。",
+        "humanActions": "考前通读各科 Linked References 或导入 Anki 制卡。",
+        "doneSignal": "单页总览整门课程知识脉络。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "智慧笔记",
+        "title": "为何 [[双链笔记]] 比多层文件夹更好复习？",
+        "bullets": [
+          {
+            "label": "无阻力速记",
+            "detail": "打开日记页直接记录不打断思路。",
+            "tone": "teal"
+          },
+          {
+            "label": "自动聚合",
+            "detail": "跨 5 节课出现的同一概念自动归到 1 页。",
+            "tone": "navy"
+          },
+          {
+            "label": "本地私有",
+            "detail": "纯 Markdown 文件永久掌握在自己手中。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Logseq 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "tao-so-tay-hoi-dap-tai-lieu-mon-hoc-voi-open-notebook": {
+    "title": "使用 Open Notebook 搭建类 NotebookLM 课程文档问答本",
+    "excerpt": "自建开源版 NotebookLM：把课程 PDF、论文与网页链接汇集在一个笔记本里，实现有据可依的问答并长期沉淀笔记。",
+    "prerequisites": "Docker 或 Open Notebook 安装包；AI API 密钥（或本地 Ollama）及 1-2 份课件 PDF。",
+    "readTime": "8 分钟 · 实战 25 分钟",
+    "level": "流程自动化",
+    "outcomeTag": "开源版 NotebookLM 风格课程资料问答笔记本",
+    "audience": [
+      "学生",
+      "教师",
+      "研究人员"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "未公开课件优先连接本地 Ollama",
+        "detail": "涉及试题、内部大纲或未发表初稿时请选择本地模型保障隐私。"
+      }
+    ],
+    "homeChecklist": [
+      "已安装或启动 Open Notebook。",
+      "准备 1 份课件 PDF 并选定 AI 模型源（API 或 Ollama）。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：每门课程建 1 个独立笔记本",
+        "description": "隔离上下文避免不同科目知识混淆。"
+      },
+      {
+        "title": "步骤 2：导入 PDF 或网页链接来源",
+        "description": "集中管理大纲、课件与参考文献。"
+      },
+      {
+        "title": "步骤 3：提问并把优质答案存为笔记",
+        "description": "在笔记本内沉淀长期复习大纲。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "按课程名新建 Notebook",
+        "phase": "语境隔离",
+        "targetInput": "manual",
+        "inputSummary": "新建笔记本（如“营销管理 - 第一学期”）并选定 AI 模型。",
+        "agentActions": "隔离各课程问答上下文。",
+        "humanActions": "用清晰学期命名方便管理多门课。",
+        "doneSignal": "新笔记本就绪等待导入资料。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "添加 PDF、笔记或网页链接",
+        "phase": "导入源资料",
+        "targetInput": "manual",
+        "inputSummary": "点击 Add Source 上传课件 PDF 或粘贴文章链接。",
+        "agentActions": "自动提取正文并建立检索索引。",
+        "humanActions": "确认提取内容非空（扫描版 PDF 需先 OCR）。",
+        "doneSignal": "来源状态显示就绪。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "紧扣教材提问并保存为 Notes",
+        "phase": "深度学习",
+        "targetInput": "agent-chat",
+        "promptTitle": "Open Notebook 高效复习大纲提示词",
+        "formulaTags": [
+          "任务",
+          "来源",
+          "输出"
+        ],
+        "promptTemplate": "请严格基于本笔记本内导入的资料，生成复习大纲：\n- 5 个核心概念（每个 1-2 句简明解释）。\n- 3 道论述练习题及得分要点。\n每个要点后标注对应来源文件名。",
+        "inputSummary": "在笔记本对话框发送上述提示词。",
+        "agentActions": "直接从已导入资料汇总答案。",
+        "humanActions": "将实用回答保存至 Notes 供考前查阅。",
+        "doneSignal": "Notes 标签页存有带出处引用的复习提纲。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "开源 AI 笔记本",
+        "title": "用 Open Notebook 掌控数据与模型选择",
+        "bullets": [
+          {
+            "label": "多源合一",
+            "detail": "同一课程本内混排 PDF、Markdown 与网页。",
+            "tone": "teal"
+          },
+          {
+            "label": "模型自由",
+            "detail": "按需切换强力云端 API 或隐私本地 Ollama。",
+            "tone": "navy"
+          },
+          {
+            "label": "笔记沉淀",
+            "detail": "重要结论存入 Notes 不再被聊天记录淹没。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Open Notebook 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
+  },
+  "tu-dong-tai-phu-de-va-tom-tat-video-bai-giang-voi-yt-dlp": {
+    "title": "使用 yt-dlp 自动下载字幕并由 AI 总结长课程视频",
+    "excerpt": "几秒钟内提取公开课程或讲座的完整字幕 (.srt/.vtt)，无需下载数 GB 视频文件，再让 AI 输出带时间戳的要点大纲。",
+    "prerequisites": "Windows/macOS 电脑（支持 winget 或 Python）；1 个带字幕的公开教学视频链接。",
+    "readTime": "5 分钟 · 实战 15 分钟",
+    "level": "学习与学生",
+    "outcomeTag": "秒级提取字幕并生成带时间戳的长视频摘要",
+    "audience": [
+      "学生",
+      "自学者",
+      "教师"
+    ],
+    "author": {
+      "name": "陈清松（MBA）",
+      "role": "阮必成大学数字经济教研室副主任 · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "仅用于合法个人学习与授权内容",
+        "detail": "下载字幕用于个人笔记复习，未经许可切勿二次传播版权内容。"
+      }
+    ],
+    "homeChecklist": [
+      "已通过 winget 安装 yt-dlp。",
+      "选好 1 个开启了字幕的公开教学视频链接。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 1：使用 winget 安装 yt-dlp",
+        "description": "一次安装长期适用于各类带字幕学习视频。"
+      },
+      {
+        "title": "步骤 2：仅下载字幕（跳过大视频）",
+        "description": "加上 `--skip-download --write-auto-subs` 仅几 KB 秒级完成。"
+      },
+      {
+        "title": "步骤 3：让 AI 按时间戳生成精读提纲",
+        "description": "3 分钟掌握重点并精准跳转关键演示画面。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "安装 yt-dlp 并验证版本",
+        "phase": "安装准备",
+        "targetInput": "powershell",
+        "promptTitle": "通过 winget 安装 yt-dlp",
+        "promptTemplate": "winget install yt-dlp.yt-dlp\nyt-dlp --version",
+        "inputSummary": "若未立即识别命令，请重启 PowerShell 窗口。",
+        "agentActions": "安装官方命令行工具。",
+        "humanActions": "确认正常输出版本号。",
+        "doneSignal": "yt-dlp 可正常运行。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "仅拉取 .srt 字幕文件",
+        "phase": "提取讲稿",
+        "targetInput": "powershell",
+        "promptTitle": "跳过大视频直接下载字幕",
+        "promptTemplate": "yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs \"zh,en\" --convert-subs srt \"PUBLIC_LECTURE_URL\"",
+        "inputSummary": "替换链接后运行，--skip-download 数秒完成。",
+        "agentActions": "下载人工或自动字幕并转为整洁 .srt。",
+        "humanActions": "检查当前目录已生成 .srt 文件。",
+        "doneSignal": "获得轻巧的带时间戳 .srt 文本。",
+        "troubleshooting": [
+          {
+            "symptom": "视频没有可用字幕",
+            "cause": "作者关闭了字幕功能，或新上传的视频尚未自动生成字幕。",
+            "fix": "可使用 Subtitle Edit 或 Faster-Whisper 从音频轨道本地生成字幕。"
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "交由 AI 生成时间戳精华摘要",
+        "phase": "高效学习",
+        "targetInput": "agent-chat",
+        "promptTitle": "基于 .srt 总结长讲座的提示词",
+        "formulaTags": [
+          "角色",
+          "输出",
+          "时间戳"
+        ],
+        "promptTemplate": "以下是一场长讲座的字幕文件 (.srt)。\n请输出：\n1. 用 5 条要点总结核心观点。\n2. 时间戳目录表：[分:秒 | 正在讲的主题 | 核心结论]。\n3. 3 个值得复盘的关键术语。",
+        "inputSummary": "在提示词下方粘贴或上传 .srt 文件。",
+        "agentActions": "剔除冗余时间码并重组清晰大纲。",
+        "humanActions": "按时间戳精准跳转观看原视频图表与演示。",
+        "doneSignal": "3 分钟通读 60 分钟课程脉络。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "视频高效学习",
+        "title": "只抓文字 (.srt) 而非下载数 GB 视频",
+        "bullets": [
+          {
+            "label": "--skip-download",
+            "detail": "跳过视频流数秒完成。",
+            "tone": "teal"
+          },
+          {
+            "label": "--sub-langs \"zh,en\"",
+            "detail": "优先获取所需语言字幕。",
+            "tone": "navy"
+          },
+          {
+            "label": "精准时间戳",
+            "detail": "直达关键演示分钟高效复盘。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 yt-dlp 官方文档核对，按 VibeLab 标准于 2026-12-26 整理。"
   }
 }

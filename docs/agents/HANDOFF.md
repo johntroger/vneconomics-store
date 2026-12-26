@@ -13,6 +13,7 @@ Bắt buộc ghi **trước khi** sửa file thuộc vùng dùng chung, và khi 
 
 ## Nhật ký
 
+2026-12-26 | Antigravity | antigravity/guides-batch-2 | Đợt 2 nâng cấp `/huong-dan` lên lộ trình 50 bài: bổ sung 9 bài hướng dẫn Văn phòng & Học tập (17 → 26 bài, VI/EN/ZH đạt `test:trilingual` 7/7) trong `src/data/guides/office-learning-batch-2.ts`. Vùng dùng chung cập nhật: `public/sitemap.xml` (6.558 URL) | xong
 2026-12-26 | Antigravity | antigravity/guides-batch-1-office | Đợt 1 nâng cấp `/huong-dan` lên lộ trình 50 bài: bổ sung 9 bài hướng dẫn Tự động hóa Văn phòng (8 → 17 bài, VI/EN/ZH đạt `test:trilingual` 7/7) trong `src/data/guides/office-batch-1.ts` và thêm phân trang 12 bài/trang trên `GuidesPage.tsx`. Vùng dùng chung cập nhật: `public/sitemap.xml` (6.531 URL) | xong
 2026-12-26 | Antigravity | antigravity/guides-marketplace | Nâng cấp `/huong-dan` thành Sàn Hướng Dẫn Thực Hành có sidebar bộ lọc đa chiều bên trái (`GuideFilterSidebar.tsx`), bổ sung 3 bài hướng dẫn tự động hóa AI mới (n8n, MarkItDown/Docling, Ollama Offline). Vùng dùng chung đã sửa: chỉ thêm trường tùy chọn vào `Guide` trong `src/types/index.ts` | xong
 2026-12-26 | Antigravity | antigravity/ai-market-compare-page | Tách tính năng so sánh model AI thành trang riêng `/thi-truong-ai/so-sanh` (VI/EN/ZH) có 4 ô chọn model tìm kiếm trực tiếp, kèo so sánh nhanh, thẻ tóm tắt thắng cuộc và link chia sẻ. Vùng dùng chung đã sửa: `src/App.tsx`, `src/prerender/staticPages.tsx`, `scripts/generate-sitemap.mjs`, `scripts/check-http.mjs`, `public/sitemap.xml` | xong
