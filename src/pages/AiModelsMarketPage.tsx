@@ -21,6 +21,7 @@ import {
   Check,
   Unlock,
   RotateCcw,
+  SlidersHorizontal,
 } from 'lucide-react';
 import snapshotJson from '../data/aiModelsSnapshot.json';
 import { fetchLiveAiModels } from '../services/aiModelsService';
@@ -85,6 +86,8 @@ export const AiModelsMarketPage: React.FC = () => {
   const [refreshing, setRefreshing] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [page, setPage] = useState(1);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [showAllProviders, setShowAllProviders] = useState(false);
 
   const q = searchParams.get('q') || '';
   const provider = searchParams.get('provider') || '';
@@ -404,6 +407,45 @@ export const AiModelsMarketPage: React.FC = () => {
     q || provider || modality || preset !== 'all' || reasoningOnly || toolsOnly || openOnly || freeOnly
   );
 
+  const activeFilterCount =
+    (provider ? 1 : 0) +
+    (modality ? 1 : 0) +
+    (preset !== 'all' ? 1 : 0) +
+    (reasoningOnly ? 1 : 0) +
+    (toolsOnly ? 1 : 0) +
+    (openOnly ? 1 : 0) +
+    (freeOnly ? 1 : 0);
+
+  const facetCounts = useMemo(() => {
+    const presetCounts: Record<PresetKey, number> = {
+      all: models.length,
+      intelligence: 0,
+      coding: 0,
+      reasoning: 0,
+      open: 0,
+      free: 0,
+      long_context: 0,
+      multimodal: 0,
+    };
+    let toolsCount = 0;
+    const modCounts: Record<string, number> = { image: 0, audio: 0, video: 0, file: 0 };
+
+    for (const m of models) {
+      if (m.benchmarks?.intelligence !== null && m.benchmarks?.intelligence !== undefined) presetCounts.intelligence += 1;
+      if (m.benchmarks?.coding !== null && m.benchmarks?.coding !== undefined) presetCounts.coding += 1;
+      if (m.supportsReasoning) presetCounts.reasoning += 1;
+      if (m.isOpenWeight) presetCounts.open += 1;
+      if (m.isFree) presetCounts.free += 1;
+      if (m.contextLength >= 500_000) presetCounts.long_context += 1;
+      if (m.inputModalities.some((x) => x !== 'text')) presetCounts.multimodal += 1;
+      if (m.supportsTools) toolsCount += 1;
+      for (const mod of ['image', 'audio', 'video', 'file']) {
+        if (m.inputModalities.includes(mod)) modCounts[mod] += 1;
+      }
+    }
+    return { presetCounts, toolsCount, modCounts };
+  }, [models]);
+
   const presetTabs: Array<{ key: PresetKey; label: { vi: string; en: string; zh: string } }> = [
     { key: 'all', label: { vi: 'Tất cả', en: 'All', zh: '全部' } },
     { key: 'intelligence', label: { vi: 'Trí tuệ cao', en: 'Top Intelligence', zh: '高智商榜单' } },
@@ -414,6 +456,283 @@ export const AiModelsMarketPage: React.FC = () => {
     { key: 'long_context', label: { vi: 'Context ≥ 500K', en: 'Context ≥ 500K', zh: '长上下文 ≥ 500K' } },
     { key: 'multimodal', label: { vi: 'Đa phương thức', en: 'Multimodal', zh: '多模态' } },
   ];
+
+  const modalityOptions: Array<{ key: string; label: { vi: string; en: string; zh: string } }> = [
+    { key: '', label: { vi: 'Mọi đầu vào', en: 'All modalities', zh: '全部模态' } },
+    { key: 'image', label: { vi: 'Hình ảnh (Vision)', en: 'Image (Vision)', zh: '图像 (视觉)' } },
+    { key: 'audio', label: { vi: 'Âm thanh (Audio)', en: 'Audio', zh: '音频' } },
+    { key: 'video', label: { vi: 'Video', en: 'Video', zh: '视频' } },
+    { key: 'file', label: { vi: 'Tài liệu (File)', en: 'File / PDF', zh: '文档' } },
+  ];
+
+  const visibleProviders = showAllProviders
+    ? stats.providers
+    : stats.providers.filter((p, idx) => idx < 10 || p.slug === provider);
+
+  const renderSidebarContent = () => (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <div className="flex items-center gap-2">
+          <SlidersHorizontal className="w-4 h-4 text-brand-600" />
+          <h2 className="text-sm font-extrabold text-ink-900">
+            {tx({ vi: 'Bộ lọc thị trường', en: 'Market Filters', zh: '市场筛选' })}
+          </h2>
+          {activeFilterCount > 0 && (
+            <span className="px-1.5 py-0.5 rounded-full bg-brand-600 text-white text-[10px] font-bold">
+              {activeFilterCount}
+            </span>
+          )}
+        </div>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="inline-flex items-center gap-1 text-[11px] font-semibold text-rose-600 hover:underline"
+          >
+            <RotateCcw className="w-3 h-3" />
+            <span>{tx({ vi: 'Xóa lọc', en: 'Reset', zh: '重置' })}</span>
+          </button>
+        )}
+      </div>
+
+      {/* Market Presets */}
+      <div>
+        <div className="text-[11px] font-bold uppercase tracking-wider text-ink-400 mb-2">
+          {tx({ vi: 'Nhóm thị trường', en: 'Market Segments', zh: '市场分组' })}
+        </div>
+        <div className="space-y-1">
+          {presetTabs.map((tab) => {
+            const active = preset === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => applyMarketPreset(tab.key)}
+                className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                  active
+                    ? 'bg-brand-600 text-white'
+                    : 'text-ink-700 hover:bg-slate-100'
+                }`}
+              >
+                <span className="truncate">{tx(tab.label)}</span>
+                <span
+                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
+                    active ? 'bg-white/20 text-white' : 'bg-slate-100 text-ink-500'
+                  }`}
+                >
+                  {facetCounts.presetCounts[tab.key]}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Capabilities & License */}
+      <div className="pt-3 border-t border-slate-200">
+        <div className="text-[11px] font-bold uppercase tracking-wider text-ink-400 mb-2">
+          {tx({ vi: 'Tính năng & Bản quyền', en: 'Capabilities & License', zh: '能力与授权' })}
+        </div>
+        <div className="space-y-1 text-xs">
+          {[
+            {
+              key: 'reasoning',
+              active: reasoningOnly,
+              count: facetCounts.presetCounts.reasoning,
+              icon: <Brain className="w-3.5 h-3.5 text-purple-600 shrink-0" />,
+              label: tx({ vi: 'Suy luận (Reasoning)', en: 'Reasoning', zh: '深度推理' }),
+              onClick: () => {
+                updateParams({ reasoning: reasoningOnly ? null : '1' });
+                setPage(1);
+              },
+            },
+            {
+              key: 'tools',
+              active: toolsOnly,
+              count: facetCounts.toolsCount,
+              icon: <Wrench className="w-3.5 h-3.5 text-blue-600 shrink-0" />,
+              label: 'Tool Calling',
+              onClick: () => {
+                updateParams({ tools: toolsOnly ? null : '1' });
+                setPage(1);
+              },
+            },
+            {
+              key: 'open',
+              active: openOnly,
+              count: facetCounts.presetCounts.open,
+              icon: <Unlock className="w-3.5 h-3.5 text-sky-600 shrink-0" />,
+              label: 'Open-Weight',
+              onClick: () => {
+                updateParams({ open: openOnly ? null : '1' });
+                setPage(1);
+              },
+            },
+            {
+              key: 'free',
+              active: freeOnly,
+              count: facetCounts.presetCounts.free,
+              icon: <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />,
+              label: tx({ vi: 'Miễn phí ($0)', en: 'Free ($0)', zh: '免费 ($0)' }),
+              onClick: () => {
+                updateParams({ free: freeOnly ? null : '1' });
+                setPage(1);
+              },
+            },
+          ].map((item) => (
+            <button
+              key={item.key}
+              type="button"
+              onClick={item.onClick}
+              className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg transition-colors ${
+                item.active ? 'bg-brand-50 text-brand-800 font-semibold' : 'text-ink-700 hover:bg-slate-50'
+              }`}
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <span
+                  className={`w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 ${
+                    item.active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
+                  }`}
+                >
+                  {item.active && <Check className="w-2.5 h-2.5" />}
+                </span>
+                {item.icon}
+                <span className="truncate">{item.label}</span>
+              </span>
+              <span className="font-mono text-[10px] text-ink-400 shrink-0">{item.count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Input Modalities */}
+      <div className="pt-3 border-t border-slate-200">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-ink-400">
+            {tx({ vi: 'Đầu vào đa phương thức', en: 'Input Modalities', zh: '输入模态' })}
+          </span>
+          {modality && (
+            <button
+              type="button"
+              onClick={() => {
+                updateParams({ mod: null });
+                setPage(1);
+              }}
+              className="text-[10px] font-semibold text-brand-600 hover:underline"
+            >
+              {tx({ vi: 'Xóa', en: 'Clear', zh: '清除' })}
+            </button>
+          )}
+        </div>
+        <div className="space-y-1 text-xs">
+          {modalityOptions.map((opt) => {
+            const active = modality === opt.key;
+            const count = opt.key ? facetCounts.modCounts[opt.key] || 0 : models.length;
+            return (
+              <button
+                key={opt.key || 'all-mod'}
+                type="button"
+                onClick={() => {
+                  updateParams({ mod: opt.key || null });
+                  setPage(1);
+                }}
+                className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg transition-colors ${
+                  active ? 'bg-brand-50 text-brand-800 font-semibold' : 'text-ink-700 hover:bg-slate-50'
+                }`}
+              >
+                <span className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 ${
+                      active ? 'border-brand-600 bg-brand-600' : 'border-slate-300 bg-white'
+                    }`}
+                  >
+                    {active && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                  </span>
+                  <span className="truncate">{tx(opt.label)}</span>
+                </span>
+                <span className="font-mono text-[10px] text-ink-400 shrink-0">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Providers */}
+      <div className="pt-3 border-t border-slate-200">
+        <div className="flex items-center justify-between mb-2">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-ink-400">
+            {tx({
+              vi: `Nhà phát triển (${stats.providerCount})`,
+              en: `Providers (${stats.providerCount})`,
+              zh: `提供商 (${stats.providerCount})`,
+            })}
+          </span>
+          {provider && (
+            <button
+              type="button"
+              onClick={() => {
+                updateParams({ provider: null });
+                setPage(1);
+              }}
+              className="text-[10px] font-semibold text-brand-600 hover:underline"
+            >
+              {tx({ vi: 'Xóa', en: 'Clear', zh: '清除' })}
+            </button>
+          )}
+        </div>
+        <div className="space-y-1 text-xs">
+          {visibleProviders.map((p) => {
+            const active = provider === p.slug;
+            return (
+              <button
+                key={p.slug}
+                type="button"
+                onClick={() => {
+                  updateParams({ provider: active ? null : p.slug });
+                  setPage(1);
+                }}
+                className={`w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg transition-colors ${
+                  active ? 'bg-brand-50 text-brand-800 font-bold' : 'text-ink-700 hover:bg-slate-50'
+                }`}
+              >
+                <span className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={`w-3.5 h-3.5 rounded border flex items-center justify-center shrink-0 ${
+                      active ? 'border-brand-600 bg-brand-600 text-white' : 'border-slate-300 bg-white'
+                    }`}
+                  >
+                    {active && <Check className="w-2.5 h-2.5" />}
+                  </span>
+                  <span className="truncate">{p.name}</span>
+                </span>
+                <span className="font-mono text-[10px] text-ink-400 shrink-0">{p.count}</span>
+              </button>
+            );
+          })}
+          {stats.providers.length > 10 && (
+            <button
+              type="button"
+              onClick={() => setShowAllProviders((v) => !v)}
+              className="w-full flex items-center gap-1 px-2 py-1.5 text-[11px] font-semibold text-brand-600 hover:underline"
+            >
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform ${showAllProviders ? 'rotate-180' : ''}`}
+              />
+              <span>
+                {showAllProviders
+                  ? tx({ vi: 'Thu gọn', en: 'Show less', zh: '收起' })
+                  : tx({
+                      vi: `Xem đủ ${stats.providers.length} nhà phát triển`,
+                      en: `Show all ${stats.providers.length} providers`,
+                      zh: `查看全部 ${stats.providers.length} 家提供商`,
+                    })}
+              </span>
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 
   const renderModalityIcons = (mods: string[]) => (
     <div className="flex items-center gap-1 flex-wrap">
@@ -659,209 +978,159 @@ export const AiModelsMarketPage: React.FC = () => {
         onAddPreset={applyPresetCompare}
       />
 
-      {/* Preset Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-        {presetTabs.map((tab) => {
-          const active = preset === tab.key;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => applyMarketPreset(tab.key)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-colors shrink-0 ${
-                active
-                  ? 'bg-brand-600 text-white border-brand-600 shadow-xs'
-                  : 'bg-white text-ink-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
-              }`}
-            >
-              {tx(tab.label)}
-            </button>
-          );
-        })}
-      </div>
+      {/* Main Two-Column Layout: Left Filter Sidebar + Right Market Table */}
+      <div className="grid grid-cols-1 lg:grid-cols-[272px_minmax(0,1fr)] gap-6 items-start">
+        {/* Desktop Left Filter Sidebar */}
+        <aside className="hidden lg:block sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto bg-white border border-slate-200 rounded-2xl p-4 shadow-soft">
+          {renderSidebarContent()}
+        </aside>
 
-      {/* Filters & Sort Bar */}
-      <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-soft space-y-3">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
-          {/* Search */}
-          <div className="md:col-span-5 relative">
-            <Search className="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder={tx({
-                vi: 'Tìm model theo tên, ID, hãng (vd: gpt, claude, gemini, deepseek)...',
-                en: 'Search by model name, ID, or provider (e.g. gpt, claude, gemini)...',
-                zh: '按名称、ID 或厂商搜索（如 gpt、claude、gemini）...',
-              })}
-              className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-brand-500"
-            />
-            {searchInput && (
-              <button
-                type="button"
-                onClick={() => setSearchInput('')}
-                className="p-1 text-ink-400 hover:text-ink-600 absolute right-2 top-1/2 -translate-y-1/2"
-              >
-                <X className="w-3.5 h-3.5" />
-              </button>
-            )}
-          </div>
+        {/* Right Main Content */}
+        <div className="min-w-0 space-y-4">
+          {/* Search, Sort & Mobile Filter Bar */}
+          <section className="bg-white border border-slate-200 rounded-2xl p-3.5 sm:p-4 shadow-soft space-y-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              {/* Search */}
+              <div className="flex-1 min-w-0 relative">
+                <Search className="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                  placeholder={tx({
+                    vi: 'Tìm model theo tên, ID, hãng (vd: gpt, claude, gemini, deepseek)...',
+                    en: 'Search by model name, ID, or provider (e.g. gpt, claude, gemini)...',
+                    zh: '按名称、ID 或厂商搜索（如 gpt、claude、gemini）...',
+                  })}
+                  className="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none focus:border-brand-500"
+                />
+                {searchInput && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchInput('')}
+                    className="p-1 text-ink-400 hover:text-ink-600 absolute right-2 top-1/2 -translate-y-1/2"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
 
-          {/* Provider */}
-          <div className="md:col-span-3">
-            <select
-              value={provider}
-              onChange={(e) => {
-                updateParams({ provider: e.target.value || null });
-                setPage(1);
-              }}
-              aria-label={tx({ vi: 'Nhà phát triển', en: 'Provider', zh: '提供商' })}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-ink-800 focus:outline-none focus:border-brand-500"
-            >
-              <option value="">
+              <div className="flex items-center gap-2 shrink-0">
+                {/* Mobile Filter Button */}
+                <button
+                  type="button"
+                  onClick={() => setMobileFilterOpen(true)}
+                  className="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-bold text-ink-800"
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-brand-600" />
+                  <span>{tx({ vi: 'Bộ lọc', en: 'Filters', zh: '筛选' })}</span>
+                  {activeFilterCount > 0 && (
+                    <span className="px-1.5 py-0.5 rounded-full bg-brand-600 text-white text-[10px]">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
+
+                {/* Sort */}
+                <select
+                  value={sort}
+                  onChange={(e) => {
+                    updateParams({ sort: e.target.value === 'newest' ? null : e.target.value });
+                    setPage(1);
+                  }}
+                  aria-label={tx({ vi: 'Sắp xếp', en: 'Sort by', zh: '排序方式' })}
+                  className="flex-1 sm:flex-none px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-ink-800 focus:outline-none focus:border-brand-500"
+                >
+                  <option value="newest">{tx({ vi: 'Mới nhất', en: 'Newest', zh: '最新发布' })}</option>
+                  <option value="intelligence">{tx({ vi: 'Điểm Trí tuệ', en: 'Intelligence', zh: '综合智能评分' })}</option>
+                  <option value="coding">{tx({ vi: 'Điểm Coding', en: 'Coding Score', zh: '编程评分' })}</option>
+                  <option value="price_asc">{tx({ vi: 'Giá rẻ nhất', en: 'Lowest Price', zh: '价格从低到高' })}</option>
+                  <option value="price_desc">{tx({ vi: 'Giá cao nhất', en: 'Highest Price', zh: '价格从高到低' })}</option>
+                  <option value="context_desc">{tx({ vi: 'Context lớn nhất', en: 'Largest Context', zh: '上下文最大' })}</option>
+                  <option value="name">{tx({ vi: 'Tên A–Z', en: 'Name A–Z', zh: '名称 A–Z' })}</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Active Filter Chips & Result Count */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {preset !== 'all' && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 font-semibold border border-brand-200">
+                    <span>{tx(presetTabs.find((t) => t.key === preset)?.label || presetTabs[0].label)}</span>
+                    <button type="button" onClick={() => applyMarketPreset('all')}>
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                )}
+                {provider && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-semibold border border-indigo-200">
+                    <span>{stats.providers.find((p) => p.slug === provider)?.name || provider}</span>
+                    <button type="button" onClick={() => updateParams({ provider: null })}>
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                )}
+                {modality && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 font-semibold border border-sky-200 capitalize">
+                    <span>{modality}</span>
+                    <button type="button" onClick={() => updateParams({ mod: null })}>
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                )}
+                {reasoningOnly && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 font-semibold border border-purple-200">
+                    <span>Reasoning</span>
+                    <button type="button" onClick={() => updateParams({ reasoning: null })}>
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                )}
+                {toolsOnly && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold border border-blue-200">
+                    <span>Tool Calling</span>
+                    <button type="button" onClick={() => updateParams({ tools: null })}>
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                )}
+                {openOnly && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 font-semibold border border-sky-200">
+                    <span>Open-Weight</span>
+                    <button type="button" onClick={() => updateParams({ open: null })}>
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                )}
+                {freeOnly && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+                    <span>Free ($0)</span>
+                    <button type="button" onClick={() => updateParams({ free: null })}>
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                )}
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-rose-600 hover:bg-rose-50 font-semibold"
+                  >
+                    <RotateCcw className="w-3 h-3" />
+                    <span>{tx({ vi: 'Xóa lọc', en: 'Reset', zh: '重置' })}</span>
+                  </button>
+                )}
+              </div>
+              <div className="text-ink-500 ml-auto">
                 {tx({
-                  vi: `Tất cả nhà phát triển (${stats.providerCount})`,
-                  en: `All providers (${stats.providerCount})`,
-                  zh: `全部提供商 (${stats.providerCount})`,
+                  vi: `Hiển thị ${pagedModels.length} / ${filteredModels.length} model`,
+                  en: `Showing ${pagedModels.length} of ${filteredModels.length} models`,
+                  zh: `当前显示 ${pagedModels.length} / ${filteredModels.length} 个模型`,
                 })}
-              </option>
-              {stats.providers.map((p) => (
-                <option key={p.slug} value={p.slug}>
-                  {p.name} ({p.count})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Modality */}
-          <div className="md:col-span-2">
-            <select
-              value={modality}
-              onChange={(e) => {
-                updateParams({ mod: e.target.value || null });
-                setPage(1);
-              }}
-              aria-label={tx({ vi: 'Phương thức đầu vào', en: 'Input modality', zh: '输入模态' })}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-ink-800 focus:outline-none focus:border-brand-500"
-            >
-              <option value="">{tx({ vi: 'Mọi đầu vào', en: 'All modalities', zh: '全部模态' })}</option>
-              <option value="image">{tx({ vi: 'Hình ảnh (Vision)', en: 'Image (Vision)', zh: '图像 (视觉)' })}</option>
-              <option value="audio">{tx({ vi: 'Âm thanh (Audio)', en: 'Audio', zh: '音频' })}</option>
-              <option value="video">{tx({ vi: 'Video', en: 'Video', zh: '视频' })}</option>
-              <option value="file">{tx({ vi: 'Tài liệu (File)', en: 'File / PDF', zh: '文档' })}</option>
-            </select>
-          </div>
-
-          {/* Sort */}
-          <div className="md:col-span-2">
-            <select
-              value={sort}
-              onChange={(e) => {
-                updateParams({ sort: e.target.value === 'newest' ? null : e.target.value });
-                setPage(1);
-              }}
-              aria-label={tx({ vi: 'Sắp xếp', en: 'Sort by', zh: '排序方式' })}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm text-ink-800 focus:outline-none focus:border-brand-500"
-            >
-              <option value="newest">{tx({ vi: 'Mới nhất', en: 'Newest', zh: '最新发布' })}</option>
-              <option value="intelligence">{tx({ vi: 'Điểm Trí tuệ', en: 'Intelligence', zh: '综合智能评分' })}</option>
-              <option value="coding">{tx({ vi: 'Điểm Coding', en: 'Coding Score', zh: '编程评分' })}</option>
-              <option value="price_asc">{tx({ vi: 'Giá rẻ nhất', en: 'Lowest Price', zh: '价格从低到高' })}</option>
-              <option value="price_desc">{tx({ vi: 'Giá cao nhất', en: 'Highest Price', zh: '价格从高到低' })}</option>
-              <option value="context_desc">{tx({ vi: 'Context lớn nhất', en: 'Largest Context', zh: '上下文最大' })}</option>
-              <option value="name">{tx({ vi: 'Tên A–Z', en: 'Name A–Z', zh: '名称 A–Z' })}</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Toggle Pills */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                updateParams({ reasoning: reasoningOnly ? null : '1' });
-                setPage(1);
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                reasoningOnly
-                  ? 'bg-purple-50 text-purple-700 border-purple-300'
-                  : 'bg-white text-ink-600 border-slate-200 hover:bg-slate-50'
-              }`}
-            >
-              <Brain className="w-3.5 h-3.5" />
-              <span>{tx({ vi: 'Suy luận', en: 'Reasoning', zh: '深度推理' })}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                updateParams({ tools: toolsOnly ? null : '1' });
-                setPage(1);
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                toolsOnly
-                  ? 'bg-blue-50 text-blue-700 border-blue-300'
-                  : 'bg-white text-ink-600 border-slate-200 hover:bg-slate-50'
-              }`}
-            >
-              <Wrench className="w-3.5 h-3.5" />
-              <span>Tool Calling</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                updateParams({ open: openOnly ? null : '1' });
-                setPage(1);
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                openOnly
-                  ? 'bg-sky-50 text-sky-700 border-sky-300'
-                  : 'bg-white text-ink-600 border-slate-200 hover:bg-slate-50'
-              }`}
-            >
-              <Unlock className="w-3.5 h-3.5" />
-              <span>Open-Weight</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                updateParams({ free: freeOnly ? null : '1' });
-                setPage(1);
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
-                freeOnly
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
-                  : 'bg-white text-ink-600 border-slate-200 hover:bg-slate-50'
-              }`}
-            >
-              <span>{tx({ vi: 'Miễn phí ($0)', en: 'Free ($0)', zh: '免费 ($0)' })}</span>
-            </button>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>{tx({ vi: 'Xóa lọc', en: 'Reset', zh: '重置筛选' })}</span>
-              </button>
-            )}
-          </div>
-
-          <div className="text-xs text-ink-500">
-            {tx({
-              vi: `Hiển thị ${pagedModels.length} / ${filteredModels.length} model`,
-              en: `Showing ${pagedModels.length} of ${filteredModels.length} models`,
-              zh: `当前显示 ${pagedModels.length} / ${filteredModels.length} 个模型`,
-            })}
-          </div>
-        </div>
-      </section>
+              </div>
+            </div>
+          </section>
 
       {/* Desktop Table */}
       <section className="hidden lg:block bg-white border border-slate-200 rounded-2xl shadow-soft overflow-hidden">
@@ -1305,6 +1574,48 @@ export const AiModelsMarketPage: React.FC = () => {
           zh: '数据来源：OpenRouter 公共 API（参考 API 定价单位为美元 / 百万 Token）。基准评分（如有）取自 API 内置的 Artificial Analysis 字段。实际价格与限额可能因直连服务商而有所不同。',
         })}
       </footer>
+        </div>
+      </div>
+
+      {/* Mobile Filter Drawer */}
+      {mobileFilterOpen && (
+        <div
+          className="fixed inset-0 z-50 lg:hidden bg-ink-950/50 backdrop-blur-xs flex"
+          onClick={() => setMobileFilterOpen(false)}
+        >
+          <div
+            className="w-80 max-w-[85vw] bg-white h-full overflow-y-auto p-4 shadow-2xl flex flex-col justify-between"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div>
+              <div className="flex justify-end mb-2">
+                <button
+                  type="button"
+                  onClick={() => setMobileFilterOpen(false)}
+                  className="p-1.5 rounded-lg text-ink-500 hover:bg-slate-100"
+                  aria-label={tx({ vi: 'Đóng bộ lọc', en: 'Close filters', zh: '关闭筛选' })}
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+              {renderSidebarContent()}
+            </div>
+            <div className="sticky bottom-0 pt-3 mt-4 bg-white border-t border-slate-200">
+              <button
+                type="button"
+                onClick={() => setMobileFilterOpen(false)}
+                className="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition-colors"
+              >
+                {tx({
+                  vi: `Xem ${filteredModels.length} model`,
+                  en: `View ${filteredModels.length} models`,
+                  zh: `查看 ${filteredModels.length} 个模型`,
+                })}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Sticky Bottom Compare Bar */}
       {selectedModels.length > 0 && (
