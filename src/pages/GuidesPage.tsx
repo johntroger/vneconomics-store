@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
   ChevronRight,
   Clock,
   Cpu,
@@ -50,6 +51,7 @@ import { useTranslation, getLocalizedGuides } from '../core/i18n';
 type HubTab = 'labs' | 'prompts' | 'troubleshoot';
 type SortKey = 'featured' | 'newest' | 'shortest' | 'most-steps';
 type ViewMode = 'grid' | 'list';
+const PAGE_SIZE = 12;
 
 function readProgressCount(slug: string): number {
   try {
@@ -165,8 +167,21 @@ export const GuidesPage: React.FC = () => {
 
   const setParamsPatch = (patch: Record<string, string | null>) => {
     const next = new URLSearchParams(searchParams);
+    const resetsPage = Object.keys(patch).some(
+      (k) => ['q', 'track', 'mode', 'diff', 'dur', 'feat', 'tool', 'sort'].includes(k)
+    );
+    if (resetsPage && !('page' in patch)) {
+      next.delete('page');
+    }
     for (const [k, v] of Object.entries(patch)) {
-      if (!v || v === 'all' || (k === 'sort' && v === 'featured') || (k === 'view' && v === 'grid') || (k === 'tab' && v === 'labs')) {
+      if (
+        !v ||
+        v === 'all' ||
+        (k === 'sort' && v === 'featured') ||
+        (k === 'view' && v === 'grid') ||
+        (k === 'tab' && v === 'labs') ||
+        (k === 'page' && v === '1')
+      ) {
         next.delete(k);
       } else {
         next.set(k, v);
@@ -317,6 +332,24 @@ export const GuidesPage: React.FC = () => {
     () => new Set(matchingGuides.map((g) => g.slug)),
     [matchingGuides]
   );
+
+  const totalPages = Math.max(1, Math.ceil(matchingGuides.length / PAGE_SIZE));
+  const rawPage = Number(searchParams.get('page') || '1');
+  const currentPage = Number.isFinite(rawPage)
+    ? Math.min(totalPages, Math.max(1, Math.floor(rawPage)))
+    : 1;
+  const pageStart = (currentPage - 1) * PAGE_SIZE;
+  const paginatedGuides = useMemo(
+    () => matchingGuides.slice(pageStart, pageStart + PAGE_SIZE),
+    [matchingGuides, pageStart]
+  );
+  const goToPage = (pageNum: number) => {
+    const clamped = Math.min(totalPages, Math.max(1, pageNum));
+    setParamsPatch({ page: clamped === 1 ? null : String(clamped) });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   // When sidebar filters (not query) are active, narrow Prompts & Troubleshooting tabs to matching guides too
   const allPrompts = useMemo(() => getAllGuidePrompts(lang), [lang, dataRev]);
@@ -859,7 +892,7 @@ export const GuidesPage: React.FC = () => {
                       : 'space-y-3'
                   }
                 >
-                  {matchingGuides.map((guide) => {
+                  {paginatedGuides.map((guide) => {
                     const totalSteps = getGuideStepCount(guide);
                     const doneCount = readProgressCount(guide.slug);
                     const progressPct = totalSteps > 0 ? Math.round((doneCount / totalSteps) * 100) : 0;
@@ -1043,6 +1076,56 @@ export const GuidesPage: React.FC = () => {
                   })}
                 </div>
               )
+            )}
+
+            {activeTab === 'labs' && totalPages > 1 && (
+              <nav
+                aria-label={tx({ vi: 'Phân trang hướng dẫn', en: 'Guides pagination', zh: '指南分页' })}
+                className="bg-white border border-slate-200/90 rounded-xl px-4 py-3 shadow-soft flex flex-wrap items-center justify-between gap-3"
+              >
+                <span className="text-xs text-ink-600 tabular-nums">
+                  {tx({
+                    vi: `Hiển thị ${pageStart + 1}–${Math.min(pageStart + PAGE_SIZE, matchingGuides.length)} / ${matchingGuides.length} bài`,
+                    en: `Showing ${pageStart + 1}-${Math.min(pageStart + PAGE_SIZE, matchingGuides.length)} of ${matchingGuides.length} guides`,
+                    zh: `显示第 ${pageStart + 1}-${Math.min(pageStart + PAGE_SIZE, matchingGuides.length)} / 共 ${matchingGuides.length} 篇`,
+                  })}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={currentPage <= 1}
+                    onClick={() => goToPage(currentPage - 1)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-ink-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                  >
+                    <ChevronLeft className="w-3.5 h-3.5" />
+                    <span>{tx({ vi: 'Trước', en: 'Prev', zh: '上一页' })}</span>
+                  </button>
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => goToPage(p)}
+                      aria-current={p === currentPage ? 'page' : undefined}
+                      className={`min-w-[32px] h-8 px-2 rounded-lg text-xs font-bold tabular-nums transition-colors cursor-pointer ${
+                        p === currentPage
+                          ? 'bg-brand-600 text-white'
+                          : 'bg-white border border-slate-200 text-ink-700 hover:bg-slate-50'
+                      }`}
+                    >
+                      {p}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    disabled={currentPage >= totalPages}
+                    onClick={() => goToPage(currentPage + 1)}
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-ink-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                  >
+                    <span>{tx({ vi: 'Sau', en: 'Next', zh: '下一页' })}</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </nav>
             )}
 
             {/* TAB 2: PROMPT LIBRARY */}

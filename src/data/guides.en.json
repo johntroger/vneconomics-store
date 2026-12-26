@@ -2214,5 +2214,983 @@
       }
     ],
     "validationNote": "Aligned with official Ollama & AnythingLLM documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "xu-ly-pdf-hang-loat-gop-tach-nen-ky-so-voi-stirling-pdf": {
+    "title": "Batch PDF Processing: Merge, Split, Compress & Watermark Offline with Stirling PDF",
+    "excerpt": "Replace risky online PDF sites with local Stirling PDF: merge, split, rotate, compress, and watermark documents right on your machine with drag and drop.",
+    "prerequisites": "Windows/macOS with Docker Desktop (or the Stirling PDF desktop build); 2-3 sample PDF files for testing.",
+    "readTime": "6 min read · 15 min practice",
+    "level": "Office & Research",
+    "outcomeTag": "Merge, split, compress & watermark dozens of PDFs offline",
+    "audience": [
+      "Office workers",
+      "Accountants",
+      "Lecturers & students"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Always keep original PDFs before heavy compression",
+        "detail": "High compression can blur scans or signatures; save output under a new filename instead of overwriting."
+      },
+      {
+        "title": "Never upload confidential contracts to unknown PDF sites",
+        "detail": "Running Stirling PDF locally ensures resumes, payroll, and reports never leave your computer."
+      }
+    ],
+    "homeChecklist": [
+      "Installed Docker Desktop or downloaded the official Stirling PDF desktop app.",
+      "Prepared 2-3 sample non-sensitive PDF files to test merging and compression."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Launch Stirling PDF locally",
+        "description": "Run a single Docker command (or open the desktop app) and navigate to http://localhost:8080."
+      },
+      {
+        "title": "Step 2: Merge, split & rotate pages via drag and drop",
+        "description": "Use Merge / Split / Rotate tools to reorder document bundles in 30 seconds."
+      },
+      {
+        "title": "Step 3: Compress size & apply watermark",
+        "description": "Shrink email attachments under 5 MB and stamp draft/internal watermarks."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Launch Stirling PDF offline",
+        "phase": "Quick setup",
+        "targetInput": "powershell",
+        "promptTitle": "Run Stirling PDF via Docker (paste in PowerShell)",
+        "promptTemplate": "docker run -d -p 8080:8080 --name stirling-pdf frooodle/s-pdf:latest",
+        "inputSummary": "Start Stirling PDF locally in your browser (image downloads only once).",
+        "agentActions": "Creates a local container on port 8080 with zero external file uploads.",
+        "humanActions": "Open http://localhost:8080 in your browser and select your preferred interface language.",
+        "doneSignal": "Over 50 PDF tools appear in your browser at localhost:8080.",
+        "commandsSeen": [
+          "docker run -d -p 8080:8080",
+          "http://localhost:8080"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "Port 8080 is already allocated",
+            "cause": "Another app is occupying port 8080.",
+            "fix": "Map port 8088 using -p 8088:8080 and open http://localhost:8088."
+          }
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "Merge, split & reorder PDF pages",
+        "phase": "Batch operations",
+        "targetInput": "manual",
+        "inputSummary": "Select Merge PDF or Split PDF from the main dashboard.",
+        "agentActions": "Processes files locally and generates an instant download.",
+        "humanActions": "Drag 2-3 PDFs into the dropzone, arrange order, and click Merge/Download.",
+        "doneSignal": "The new PDF contains all pages in the exact intended order."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Compress for email & add watermark",
+        "phase": "Finalize bundle",
+        "targetInput": "manual",
+        "inputSummary": "Open Compress PDF to reduce size or Add Watermark to label \"DRAFT / INTERNAL\".",
+        "agentActions": "Optimizes embedded images and stamps the watermark across every page.",
+        "humanActions": "Pick moderate compression (Optimize Level 2-3), download, and check signature clarity.",
+        "doneSignal": "File size drops noticeably while text remains sharp at 100% zoom."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Office Privacy",
+        "title": "Why choose Stirling PDF over free online PDF sites?",
+        "bullets": [
+          {
+            "label": "0 bytes uploaded",
+            "detail": "All processing happens at localhost on your laptop.",
+            "tone": "teal"
+          },
+          {
+            "label": "No daily limits",
+            "detail": "Never hit 2-file-per-day caps or forced paid upgrades.",
+            "tone": "navy"
+          },
+          {
+            "label": "50+ built-in tools",
+            "detail": "Merge, split, compress, rotate, password-protect, OCR, and watermark.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Stirling PDF documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "bien-file-pdf-scan-thanh-van-ban-tim-kiem-duoc-voi-ocrmypdf": {
+    "title": "Turn Scanned PDFs into Searchable Text (Ctrl+F) with OCRmyPDF",
+    "excerpt": "Add a hidden searchable text layer to scanned memos, contracts, and textbooks using OCRmyPDF and Tesseract so you can select, copy, and Ctrl+F instantly.",
+    "prerequisites": "Windows/macOS with Python/Docker or OCRmyPDF plus Tesseract language packs; 1-2 sample scanned PDFs.",
+    "readTime": "7 min read · 20 min practice",
+    "level": "Office & Research",
+    "outcomeTag": "Searchable scanned PDFs ready for Ctrl+F and copy-paste",
+    "audience": [
+      "Admin & HR",
+      "Librarians",
+      "Students & lecturers"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Spot-check accents and numbers after OCR",
+        "detail": "Blurry or skewed scans can misread amounts or names; always verify critical figures against the original image."
+      },
+      {
+        "title": "Use --skip-text to preserve digital PDFs",
+        "detail": "The --skip-text flag processes only scanned image pages while keeping crisp text pages intact."
+      }
+    ],
+    "homeChecklist": [
+      "Prepared 1 scanned image PDF (where text cannot be selected).",
+      "Confirmed OCRmyPDF and required Tesseract language data are installed."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Run OCR to add a searchable text layer",
+        "description": "Use `-l vie+eng` to handle bilingual documents accurately."
+      },
+      {
+        "title": "Step 2: Batch-process an entire scan folder",
+        "description": "Use a PowerShell loop to OCR dozens of memos in one pass."
+      },
+      {
+        "title": "Step 3: Test Ctrl+F and copy into Word",
+        "description": "Open the output PDF to search keywords and paste text for summaries."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "OCR a scanned PDF with bilingual recognition",
+        "phase": "Text recognition",
+        "targetInput": "powershell",
+        "promptTitle": "OCRmyPDF command preserving layout with deskew",
+        "promptTemplate": "ocrmypdf -l vie+eng --deskew --skip-text input-scan.pdf output-searchable.pdf",
+        "inputSummary": "--deskew straightens slightly tilted scans; -l vie+eng enables bilingual text detection.",
+        "agentActions": "Reads image pages, overlays an aligned hidden text layer, and keeps original visuals.",
+        "humanActions": "Wait for completion and open output-searchable.pdf in your browser or PDF reader.",
+        "doneSignal": "You can highlight, copy text, and Ctrl+F keywords inside the output PDF.",
+        "commandsSeen": [
+          "ocrmypdf -l vie+eng --deskew --skip-text"
+        ],
+        "troubleshooting": [
+          {
+            "symptom": "TesseractError: Failed loading language vie",
+            "cause": "Missing Tesseract language data file (vie.traineddata).",
+            "fix": "Install the tesseract-ocr-vie package or place vie.traineddata inside tessdata."
+          }
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "Batch OCR an entire folder",
+        "phase": "Multi-file automation",
+        "targetInput": "powershell",
+        "promptTitle": "PowerShell loop for every PDF in scan-raw",
+        "promptTemplate": "New-Item -ItemType Directory -Name scan-done -Force | Out-Null\nGet-ChildItem -Path .\\scan-raw -Filter *.pdf | ForEach-Object {\n  $out = Join-Path .\\scan-done $_.Name\n  ocrmypdf -l vie+eng --deskew --skip-text $_.FullName $out\n}",
+        "inputSummary": "Keep scan-raw (originals) and scan-done (OCR output) separate so originals stay untouched.",
+        "agentActions": "Sequentially runs OCR on each PDF in the folder.",
+        "humanActions": "Spot-check 1-2 files in scan-done with Ctrl+F.",
+        "doneSignal": "File counts match across scan-raw and scan-done and text is searchable."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Verify accuracy before extraction",
+        "phase": "Quality check",
+        "targetInput": "manual",
+        "inputSummary": "Paste a recognized paragraph into Notepad/Word to review spelling.",
+        "agentActions": "No AI needed for this manual verification step.",
+        "humanActions": "Double-check digits (0/O, 1/l), dates, and proper nouns.",
+        "doneSignal": "Extracted text reads cleanly with accurate critical numbers."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Office OCR",
+        "title": "3 essential OCRmyPDF flags for scanned office files",
+        "bullets": [
+          {
+            "label": "-l vie+eng",
+            "detail": "Detects bilingual text and diacritics accurately.",
+            "tone": "teal"
+          },
+          {
+            "label": "--deskew",
+            "detail": "Auto-straightens skewed scan pages for higher accuracy.",
+            "tone": "navy"
+          },
+          {
+            "label": "--skip-text",
+            "detail": "Skips pages that already contain selectable text.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official OCRmyPDF & Tesseract documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "trich-xuat-bang-so-lieu-tu-pdf-sang-excel-voi-tabula": {
+    "title": "Extract Data Tables from PDF to Excel Quickly with Tabula",
+    "excerpt": "Select price lists, bank statements, and statistical tables inside PDFs and export clean CSV/Excel spreadsheets without manual retyping.",
+    "prerequisites": "Windows/macOS with Tabula (or Java) and a text-based PDF containing tabular data (not a photo scan).",
+    "readTime": "5 min read · 15 min practice",
+    "level": "Office & Research",
+    "outcomeTag": "Export PDF price lists & statements to Excel in 2 minutes",
+    "audience": [
+      "Accountants",
+      "Data analysts",
+      "Students"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Always reconcile column totals (Sum) in Excel",
+        "detail": "Confirm the Excel sum matches the total line in the original PDF document."
+      }
+    ],
+    "homeChecklist": [
+      "Downloaded and extracted Tabula from tabula.technology.",
+      "Prepared 1 selectable-text PDF containing a structured table."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Open Tabula & import PDF",
+        "description": "Launch Tabula (auto-opens localhost:8080) and load your target PDF."
+      },
+      {
+        "title": "Step 2: Draw box & pick Lattice or Stream",
+        "description": "Use Lattice for bordered grids and Stream for whitespace-aligned columns."
+      },
+      {
+        "title": "Step 3: Preview & export clean CSV/Excel",
+        "description": "Verify column separation and download UTF-8 CSV for Excel."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Import your PDF into Tabula",
+        "phase": "Tool launch",
+        "targetInput": "manual",
+        "inputSummary": "Run tabula.exe (Windows) or Tabula.app (macOS); your browser opens the local UI automatically.",
+        "agentActions": "Reads the PDF strictly on your device without cloud uploads.",
+        "humanActions": "Click Browse -> pick your PDF -> click Import.",
+        "doneSignal": "Page previews render cleanly inside Tabula."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Draw table area & pick extraction mode",
+        "phase": "Structure detection",
+        "targetInput": "manual",
+        "inputSummary": "Drag a rectangle tightly around the table data you want.",
+        "agentActions": "Splits detected content into structured rows and columns.",
+        "humanActions": "Click Preview & Export Extracted Data; toggle between Lattice and Stream if columns merge.",
+        "doneSignal": "Preview table aligns headers and numbers neatly under the right columns.",
+        "troubleshooting": [
+          {
+            "symptom": "Cannot select area or empty table returned",
+            "cause": "Source PDF is a scanned image with no text layer.",
+            "fix": "Run OCRmyPDF first to add a text layer, then re-import into Tabula."
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "Export CSV & open with UTF-8 in Excel",
+        "phase": "Finalize spreadsheet",
+        "targetInput": "manual",
+        "inputSummary": "Select CSV export format and download the file.",
+        "agentActions": "Generates a UTF-8 encoded CSV file.",
+        "humanActions": "In Excel go to Data -> From Text/CSV -> choose File Origin 65001 (UTF-8) to preserve special characters.",
+        "doneSignal": "Data fills columns cleanly in Excel with matching totals."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Table Extraction Tips",
+        "title": "When to choose Lattice vs. Stream?",
+        "bullets": [
+          {
+            "label": "Lattice",
+            "detail": "Best for tables with visible grid borders (invoices, ledgers).",
+            "tone": "teal"
+          },
+          {
+            "label": "Stream",
+            "detail": "Best for borderless tables aligned by whitespace.",
+            "tone": "navy"
+          },
+          {
+            "label": "UTF-8 CSV Import",
+            "detail": "Always import via Data -> From Text/CSV in Excel.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Tabula guide, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tu-dong-boc-bang-cuoc-hop-va-tao-bien-ban-voi-whisper": {
+    "title": "Auto-Transcribe Meetings & Build Minutes Offline with Faster-Whisper",
+    "excerpt": "Transcribe meeting, interview, or lecture audio locally with Faster-Whisper, then prompt AI to generate executive summaries and action-item tables.",
+    "prerequisites": "Windows/macOS with Python 3.10+ (min 8 GB RAM); a short 2-5 min sample audio file (.mp3, .wav, .m4a).",
+    "readTime": "8 min read · 20 min practice",
+    "level": "Office & Research",
+    "outcomeTag": "Automated meeting minutes & action items offline",
+    "audience": [
+      "Secretaries & Admin",
+      "Team leads",
+      "Students & researchers"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Record clear audio with minimal overlap",
+        "detail": "Audio clarity drives 80% of transcription accuracy. Re-listen to segments containing names and figures."
+      },
+      {
+        "title": "Keep internal meeting audio private",
+        "detail": "Faster-Whisper runs completely offline so sensitive recordings never leave your machine."
+      }
+    ],
+    "homeChecklist": [
+      "Prepared 1 short audio sample (.mp3/.m4a/.wav) with an ASCII filename (e.g., meeting-sample.mp3).",
+      "Confirmed Python 3.10+ is installed."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Install lightweight Faster-Whisper",
+        "description": "Install inside a virtual environment for faster CPU transcription than stock Whisper."
+      },
+      {
+        "title": "Step 2: Transcribe audio to timestamped .txt",
+        "description": "Export transcript lines with second markers for easy review."
+      },
+      {
+        "title": "Step 3: Prompt AI for structured meeting minutes",
+        "description": "Feed the .txt transcript to AI (or local Ollama) to produce decisions and action items."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Install Faster-Whisper in an isolated folder",
+        "phase": "Tool setup",
+        "targetInput": "powershell",
+        "promptTitle": "Create virtual environment & install Faster-Whisper",
+        "promptTemplate": "python -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npip install faster-whisper",
+        "inputSummary": "Use a venv to prevent conflicts with other Python projects.",
+        "agentActions": "Installs Faster-Whisper optimized for standard office CPUs.",
+        "humanActions": "Wait for clean installation with no red errors.",
+        "doneSignal": "python -c \"import faster_whisper\" completes cleanly."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Run local transcription on meeting-sample.mp3",
+        "phase": "Speech-to-text",
+        "targetInput": "powershell",
+        "promptTitle": "Python one-liner exporting timestamped transcript",
+        "promptTemplate": "python -c \"from faster_whisper import WhisperModel; m=WhisperModel('small', device='cpu', compute_type='int8'); segs,_=m.transcribe('meeting-sample.mp3', language='en'); open('transcript.txt','w',encoding='utf-8').write('\\n'.join(f'[{s.start:.0f}s] {s.text.strip()}' for s in segs))\"",
+        "inputSummary": "Uses the lightweight small model with int8 quantization on CPU.",
+        "agentActions": "Downloads model weights once, then transcribes fully offline.",
+        "humanActions": "Open transcript.txt to confirm sentences read accurately.",
+        "doneSignal": "transcript.txt contains timestamped speaker text.",
+        "troubleshooting": [
+          {
+            "symptom": "Missed domain jargon or mixed terms",
+            "cause": "Small model can struggle with fast or noisy audio.",
+            "fix": "Upgrade to the medium model if your machine has 16 GB+ RAM."
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "Turn raw transcript into minutes & action items",
+        "phase": "Synthesis",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt for structured meeting minutes",
+        "formulaTags": [
+          "Role",
+          "Output",
+          "Constraints"
+        ],
+        "promptTemplate": "You are an executive meeting secretary. Read the transcript below and produce 3 sections:\n1. Brief summary (max 5 bullets).\n2. Confirmed decisions.\n3. Action-item table: [Task | Owner | Deadline | Notes].\nConstraints: If an owner or deadline is unclear, mark \"TBD\" — never invent details.",
+        "inputSummary": "Provide transcript.txt with the prompt above in Ollama (confidential) or your preferred AI.",
+        "agentActions": "Filters filler words and outputs clean structured minutes.",
+        "humanActions": "Confirm owners and deadlines before sharing with your team.",
+        "doneSignal": "Ready-to-send minutes and action-item table."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Offline Transcription",
+        "title": "Choosing Faster-Whisper model size for office laptops",
+        "bullets": [
+          {
+            "label": "base / small",
+            "detail": "Fast on 8 GB RAM CPU laptops for clear recordings.",
+            "tone": "teal"
+          },
+          {
+            "label": "medium",
+            "detail": "Higher accuracy for jargon-heavy audio (16 GB RAM recommended).",
+            "tone": "navy"
+          },
+          {
+            "label": "device=cpu, int8",
+            "detail": "Runs smoothly without requiring a dedicated GPU.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Faster-Whisper documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "so-hoa-va-tu-dong-gan-nhan-ho-so-giay-voi-paperless-ngx": {
+    "title": "Digitize & Auto-Tag Invoices and Contracts with Paperless-ngx",
+    "excerpt": "Build a private digital filing cabinet: drop scans into the consume folder and let Paperless-ngx run OCR, auto-tag, and find any document in 3 seconds.",
+    "prerequisites": "Machine with Docker Desktop (min 4 GB free RAM) and an empty folder for archive data.",
+    "readTime": "10 min read · 30 min practice",
+    "level": "Workflow Automation",
+    "outcomeTag": "Self-tagging digital archive searchable in 3 seconds",
+    "audience": [
+      "Accountants",
+      "Admin teams",
+      "Small business owners"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Back up media and data volumes regularly",
+        "detail": "All digitized records live on local volumes; maintain encrypted external or cloud backups."
+      }
+    ],
+    "homeChecklist": [
+      "Docker Desktop installed with at least 5 GB free disk space.",
+      "Prepared 3 sample documents (invoice, memo, notice) to test auto-tagging."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Launch Paperless-ngx with Docker Compose",
+        "description": "Start your local document hub at http://localhost:8000."
+      },
+      {
+        "title": "Step 2: Configure Tags, Correspondents & Document Types",
+        "description": "Define categories (Invoices, Contracts, Insurance, Tax)."
+      },
+      {
+        "title": "Step 3: Drop files into consume for automation",
+        "description": "Every dropped file triggers OCR, matching rules, and indexed storage."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Launch Paperless-ngx at localhost:8000",
+        "phase": "Archive setup",
+        "targetInput": "powershell",
+        "promptTitle": "Verify Docker before running official compose setup",
+        "promptTemplate": "docker --version\ndocker compose version",
+        "inputSummary": "Use the official Paperless-ngx docker-compose file with OCR language configured.",
+        "agentActions": "Spins up database, OCR queue, and web interface locally.",
+        "humanActions": "Open http://localhost:8000 and sign in with your admin account.",
+        "doneSignal": "Paperless-ngx dashboard loads smoothly."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Set up automatic matching tags",
+        "phase": "Smart rules",
+        "targetInput": "manual",
+        "inputSummary": "Navigate to Manage -> Tags / Document Types / Correspondents.",
+        "agentActions": "Learns from your labeled docs to suggest tags for future uploads.",
+        "humanActions": "Create 3 starter tags (Invoice, Contract, Action-Needed) with keyword matchers (e.g., VAT, Tax ID).",
+        "doneSignal": "Tags and matching rules are saved."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Drop files into consume & test 3-second search",
+        "phase": "Daily workflow",
+        "targetInput": "manual",
+        "inputSummary": "Drag scanned PDFs into the UI or copy them into the consume folder.",
+        "agentActions": "Performs OCR, extracts issue dates, and applies matching tags automatically.",
+        "humanActions": "Type an invoice number or vendor name in the search bar to test speed.",
+        "doneSignal": "Exact document page appears within seconds."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Smart Filing Cabinet",
+        "title": "From messy \"scan001.pdf\" piles to 3-second search",
+        "bullets": [
+          {
+            "label": "Consume folder",
+            "detail": "Drop files in; Paperless processes and files them automatically.",
+            "tone": "teal"
+          },
+          {
+            "label": "Full-text OCR",
+            "detail": "Search inside both image scans and digital PDFs.",
+            "tone": "navy"
+          },
+          {
+            "label": "Auto-tagging",
+            "detail": "Match keywords to tag Invoices, Contracts, and HR records.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Paperless-ngx documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tao-luong-ky-tai-lieu-noi-bo-khong-can-in-voi-documenso": {
+    "title": "Create Paperless Internal Document Signing Flows with Documenso",
+    "excerpt": "Send memos, proposals, and sample contracts for ordered e-signatures right in the browser — eliminating printing, scanning, and waiting.",
+    "prerequisites": "Free Documenso account (or self-hosted instance); 1 sample PDF and 1-2 test email addresses.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Office & Research",
+    "outcomeTag": "Send contracts/memos for free e-signing without printing",
+    "audience": [
+      "Admin & HR",
+      "Project managers",
+      "Shop owners"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Distinguish internal e-signing from regulated CA digital signatures",
+        "detail": "Email e-signing fits internal approvals; use licensed CA/USB token signatures where legally mandated."
+      }
+    ],
+    "homeChecklist": [
+      "Prepared 1 sample handover PDF (no real personal data).",
+      "Have 2 test email addresses to verify sender -> signer flow."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Upload PDF & add signers",
+        "description": "Create a new document and list signer emails in order."
+      },
+      {
+        "title": "Step 2: Drag Signature, Name & Date fields",
+        "description": "Place boxes on the PDF lines so signers just click to sign."
+      },
+      {
+        "title": "Step 3: Send link & download completed PDF",
+        "description": "Track viewed/signed status and save the final PDF with audit log."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Upload document & define recipients",
+        "phase": "Flow setup",
+        "targetInput": "manual",
+        "inputSummary": "Open Documenso -> Upload Document -> select your sample PDF.",
+        "agentActions": "Stores PDF ready for field placement.",
+        "humanActions": "Enter names and emails for each signer and configure signing order if sequential.",
+        "doneSignal": "Recipients display with accurate emails and order."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Place Signature, Name & Date fields",
+        "phase": "Form preparation",
+        "targetInput": "manual",
+        "inputSummary": "Drag Signature, Name, and Date fields onto the signature lines.",
+        "agentActions": "Locks each field to its assigned recipient.",
+        "humanActions": "Zoom in to ensure fields do not overlap printed text.",
+        "doneSignal": "Every signer has Signature and Date fields placed cleanly."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Send test, sign & archive audit log",
+        "phase": "Completion",
+        "targetInput": "manual",
+        "inputSummary": "Click Send to email unique signing links to each recipient.",
+        "agentActions": "Records signing timestamps and distributes the finalized PDF.",
+        "humanActions": "Sign via the test email and download the completed PDF with audit log.",
+        "doneSignal": "Status updates to Completed with signed PDF ready to download."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Paperless Office",
+        "title": "Replace the 5-step loop (Print -> Sign -> Scan -> Send -> File)",
+        "bullets": [
+          {
+            "label": "Drag & drop fields",
+            "detail": "Place signature and date boxes directly on any PDF.",
+            "tone": "teal"
+          },
+          {
+            "label": "Status tracking",
+            "detail": "Know who opened and who still needs to sign.",
+            "tone": "navy"
+          },
+          {
+            "label": "Audit trail",
+            "detail": "Download finalized PDF with timestamp verification.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Documenso documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tu-dong-phan-loai-va-tra-loi-email-khach-hang-voi-activepieces": {
+    "title": "Auto-Classify & Draft Customer Email Replies with Activepieces",
+    "excerpt": "Build a Zapier-style visual flow in Activepieces: incoming emails or forms get categorized by AI (Pricing / Support / Complaint), logged in NocoDB, and saved as reply drafts.",
+    "prerequisites": "Free Activepieces account (or self-hosted); sample NocoDB/Google Sheets table and an AI API key.",
+    "readTime": "8 min read · 25 min practice",
+    "level": "Workflow Automation",
+    "outcomeTag": "Auto-classify customer inquiries & draft polite replies",
+    "audience": [
+      "Customer support",
+      "Shop owners",
+      "Sales teams"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Always save as Draft — never auto-send blindly",
+        "detail": "Ensure a human reviews tone, pricing, and commitments before sending emails to customers."
+      }
+    ],
+    "homeChecklist": [
+      "Registered a free Activepieces account or opened self-hosted instance.",
+      "Prepared a Sheet/NocoDB table with columns: Name, Message, Group, Priority, Draft."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Trigger on new email or form",
+        "description": "Listen to New Email (Gmail) or New Row/Webhook events."
+      },
+      {
+        "title": "Step 2: Classify & score urgency with AI",
+        "description": "Assign 1 category and generate a polite draft reply."
+      },
+      {
+        "title": "Step 3: Log to NocoDB & create Gmail Draft",
+        "description": "Record every inquiry for follow-up without dropping leads."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Configure Trigger for new inquiries",
+        "phase": "Intake",
+        "targetInput": "manual",
+        "inputSummary": "Create a new Flow in Activepieces with Gmail New Email or Webhook trigger.",
+        "agentActions": "Watches continuously for incoming customer inquiries.",
+        "humanActions": "Send a mock inquiry email (e.g., \"Pricing question\") and click Load Data.",
+        "doneSignal": "Step 1 displays sample sender, subject, and body."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Add AI step to classify & draft reply",
+        "phase": "AI processing",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt template for Activepieces AI step",
+        "formulaTags": [
+          "Role",
+          "Category",
+          "Tone",
+          "Constraints"
+        ],
+        "promptTemplate": "You are a polite, concise customer support specialist.\nRead the email below and return exactly 3 items:\n- Group: (choose 1: Pricing / Technical Support / Complaint / Partnership)\n- Priority: (High / Medium / Low)\n- Draft Reply: (max 100 words, courteous tone, promise follow-up if lookup is needed; never invent prices or promotions).",
+        "inputSummary": "Pass the Trigger email body field into the prompt above.",
+        "agentActions": "Categorizes inquiry and drafts a consistent reply.",
+        "humanActions": "Click Test Step and verify correct category with zero fabricated promises.",
+        "doneSignal": "Output includes Group, Priority, and Draft Reply."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Log row in NocoDB / Sheets & save Draft",
+        "phase": "Storage & review",
+        "targetInput": "manual",
+        "inputSummary": "Add Create Row (NocoDB or Sheets) and Create Draft (Gmail) actions.",
+        "agentActions": "Logs inquiry history and saves the draft inside your mailbox.",
+        "humanActions": "Review inside Gmail Drafts before hitting Send.",
+        "doneSignal": "New row logged and reply sits ready in Drafts."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Safe AI Support",
+        "title": "Human-in-the-loop rule for customer replies",
+        "bullets": [
+          {
+            "label": "AI handles 80%",
+            "detail": "Reads, tags, prioritizes, and drafts courteous replies.",
+            "tone": "teal"
+          },
+          {
+            "label": "You approve 20%",
+            "detail": "Verify pricing and policy before sending.",
+            "tone": "amber"
+          },
+          {
+            "label": "Zero dropped leads",
+            "detail": "Every inquiry is logged automatically to NocoDB/Sheets.",
+            "tone": "navy"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Activepieces documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tao-chatbot-ai-tra-cuu-quy-che-noi-bo-voi-dify": {
+    "title": "Build an Internal Policy & Document Q&A Chatbot with Dify (RAG)",
+    "excerpt": "Upload employee handbooks, price sheets, or course syllabi into Dify to build an assistant that answers strictly from source documents with citations.",
+    "prerequisites": "Free Dify Cloud account (or Docker self-host); 1-2 clean PDF or Markdown policy/course files.",
+    "readTime": "10 min read · 30 min practice",
+    "level": "Workflow Automation",
+    "outcomeTag": "Grounded internal policy & price-list Q&A assistant",
+    "audience": [
+      "HR & Training",
+      "Shop owners",
+      "Lecturers"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Instruct AI to decline when source lacks the answer",
+        "detail": "Add an explicit fallback sentence inside System Prompt so the bot never fabricates policies or prices."
+      }
+    ],
+    "homeChecklist": [
+      "Created a free Dify Cloud account (or launched local Docker).",
+      "Prepared 1 clean policy/pricing document (Markdown or selectable PDF preferred)."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Upload docs into Knowledge Base",
+        "description": "Create a Knowledge Base so Dify chunks and indexes your documents."
+      },
+      {
+        "title": "Step 2: Create Chatbot & bind Knowledge",
+        "description": "Attach the Knowledge Base and lock the System Prompt to source-only answers."
+      },
+      {
+        "title": "Step 3: Test trap question & share link",
+        "description": "Test 1 answerable and 1 unanswerable question before publishing."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Create Knowledge Base from PDF / Markdown",
+        "phase": "Build knowledge store",
+        "targetInput": "manual",
+        "inputSummary": "In Dify open Knowledge -> Create Knowledge -> upload your sample document.",
+        "agentActions": "Automatically chunks text and generates semantic embeddings.",
+        "humanActions": "Wait for Available status and inspect sample chunks for readability.",
+        "doneSignal": "Document shows Available with chunk count > 0."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Create Chatbot & lock anti-hallucination prompt",
+        "phase": "Assistant setup",
+        "targetInput": "agent-chat",
+        "promptTitle": "System Prompt template for internal Q&A",
+        "formulaTags": [
+          "Role",
+          "Source",
+          "Refusal rule"
+        ],
+        "promptTemplate": "You are an internal policy lookup assistant.\nAnswer strictly using the provided Context (Knowledge Base).\nKeep answers concise and reference the matching section.\nIf the answer is not present in the documents, reply exactly: \"This information is not available in the current documents; please contact the responsible team.\" Never speculate.",
+        "inputSummary": "Studio -> Create from Blank -> Chatbot -> attach Knowledge Base under Context and paste the prompt.",
+        "agentActions": "Retrieves relevant source excerpts before generating an answer.",
+        "humanActions": "Enable Citations so users can verify original excerpts.",
+        "doneSignal": "Preview returns accurate answers with attached source citations."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Test 2 scenarios & publish internal link",
+        "phase": "Acceptance & sharing",
+        "targetInput": "manual",
+        "inputSummary": "Ask 1 question found inside the file and 1 trap question outside it.",
+        "agentActions": "Answers question 1 accurately and politely refuses question 2.",
+        "humanActions": "Click Publish and copy the Web App link for your team.",
+        "doneSignal": "Published link opens smoothly on mobile and refuses out-of-scope questions."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "What is RAG?",
+        "title": "Generic AI chat vs. Dify RAG Chatbot",
+        "bullets": [
+          {
+            "label": "Generic AI",
+            "detail": "Easily guesses wrong about private company or course rules.",
+            "tone": "coral"
+          },
+          {
+            "label": "Dify RAG",
+            "detail": "Retrieves exact passages from your files before answering.",
+            "tone": "teal"
+          },
+          {
+            "label": "Verified citations",
+            "detail": "Displays source snippets so readers can verify instantly.",
+            "tone": "navy"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Dify documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tu-dong-theo-doi-thay-doi-website-va-gia-voi-changedetection": {
+    "title": "Auto-Monitor Website & Price Changes with Changedetection.io",
+    "excerpt": "Stop pressing F5 every day: schedule Changedetection.io to watch announcement pages, scholarships, regulations, or competitor prices and alert you immediately.",
+    "prerequisites": "Machine with Docker Desktop (~200 MB RAM) and 1-2 public URLs you want to monitor.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Workflow Automation",
+    "outcomeTag": "Automated alerts whenever announcements or prices change",
+    "audience": [
+      "Sales & Marketing",
+      "Students",
+      "Admin staff"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Use polite check intervals (every 3-24 hours)",
+        "detail": "Avoid checking every few seconds to prevent overloading sites or getting IP-blocked."
+      }
+    ],
+    "homeChecklist": [
+      "Docker Desktop installed.",
+      "Chosen 1 public announcement page (e.g., scholarships, news, or pricing page)."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Launch Changedetection.io via Docker",
+        "description": "Open the monitoring dashboard at http://localhost:5000."
+      },
+      {
+        "title": "Step 2: Add target URL & select content region",
+        "description": "Focus on the announcement/price area to avoid false alerts from ads."
+      },
+      {
+        "title": "Step 3: Enable Telegram / Email alerts",
+        "description": "Receive instant notifications with line-by-line diff comparisons."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Start Changedetection.io locally",
+        "phase": "Setup",
+        "targetInput": "powershell",
+        "promptTitle": "Docker command to run Changedetection.io",
+        "promptTemplate": "docker run -d --restart unless-stopped -p 5000:5000 --name changedetection ghcr.io/dgtlmoon/changedetection.io",
+        "inputSummary": "Deploy this lightweight watcher with one Docker command.",
+        "agentActions": "Runs background checks on port 5000.",
+        "humanActions": "Open http://localhost:5000 in your browser.",
+        "doneSignal": "Dashboard opens ready for new watched URLs.",
+        "commandsSeen": [
+          "docker run -d -p 5000:5000",
+          "http://localhost:5000"
+        ]
+      },
+      {
+        "stepNumber": "②",
+        "title": "Add URL & set polite schedule",
+        "phase": "Configure watch",
+        "targetInput": "manual",
+        "inputSummary": "Paste your target URL into Watch new URL -> click Watch.",
+        "agentActions": "Captures the initial snapshot as a baseline.",
+        "humanActions": "Open Edit -> set Time Between Check (e.g., 6 hours) and target the exact section.",
+        "doneSignal": "Status reads Has not changed with a recent check timestamp."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Attach notification channel",
+        "phase": "Automated alerts",
+        "targetInput": "manual",
+        "inputSummary": "Open Settings -> Notifications and add Telegram or Email via Apprise format.",
+        "agentActions": "Diffs old vs. new content and pushes alert messages.",
+        "humanActions": "Click Send test notification to confirm delivery.",
+        "doneSignal": "Test alert arrives and Diff tab displays red/green changes."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Automated Monitoring",
+        "title": "3 tips to avoid false alerts in Changedetection.io",
+        "bullets": [
+          {
+            "label": "Target exact region",
+            "detail": "Use CSS selector on prices/news, ignoring rotating banners.",
+            "tone": "teal"
+          },
+          {
+            "label": "Polite intervals",
+            "detail": "Every 3-24 hours suits most announcements and scholarships.",
+            "tone": "navy"
+          },
+          {
+            "label": "Visual Diff",
+            "detail": "See exact removed (red) and added (green) text lines.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Changedetection.io documentation, edited to VibeLab criteria on 2026-12-26."
   }
 }
