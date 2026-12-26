@@ -4134,5 +4134,862 @@
       }
     ],
     "validationNote": "Aligned with official yt-dlp documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "quan-ly-tai-lieu-tham-khao-va-trich-dan-tu-dong-voi-zotero": {
+    "title": "Automate reference management and APA/IEEE citations with Zotero",
+    "excerpt": "Save academic papers in one browser click, automatically extract metadata (authors, year, DOI), and insert formatted APA 7, IEEE, or Harvard citations directly into Word or Google Docs.",
+    "prerequisites": "Windows/macOS with Zotero desktop and Zotero Connector installed on Chrome/Edge; Microsoft Word or Google Docs.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Research & Academia",
+    "audience": [
+      "Students",
+      "PhD candidates",
+      "Lecturers"
+    ],
+    "outcomeTag": "Organized paper library and automated bibliography generation",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Zotero",
+      "Better BibTeX",
+      "Word / Google Docs"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always verify metadata right after web capture",
+        "detail": "Double-check author names, publication year, and title capitalization to prevent APA 7 formatting errors."
+      }
+    ],
+    "homeChecklist": [
+      "Install the latest Zotero desktop app and the Zotero Connector browser extension.",
+      "Open one sample paper on Google Scholar or a journal page to test capturing."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Create a collection and save papers in one click",
+        "description": "Use Zotero Connector in your browser to automatically pull metadata and open-access PDFs."
+      },
+      {
+        "title": "Step 2: Standardize fields and install Better BibTeX",
+        "description": "Generate stable Citation Keys for each paper to reuse seamlessly in Word, Obsidian, or LaTeX."
+      },
+      {
+        "title": "Step 3: Insert citations and generate your bibliography automatically",
+        "description": "Use the Zotero tab in Word/Google Docs to add in-text citations and build the reference list."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Organize Collections and capture sources from the browser",
+        "phase": "Source collection",
+        "inputSummary": "Create a Collection for your thesis topic (e.g., \"Thesis - Digital Transformation\"), open a paper, and click the Zotero Connector icon.",
+        "agentActions": "Automatically parses DOI, authors, journal, year, and attaches available PDFs to your library.",
+        "humanActions": "Verify multi-part author names (last name, middle name, first name) right after importing.",
+        "doneSignal": "The paper appears with complete metadata and PDF inside the target Collection.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "2",
+        "title": "Check DOI and assign Citation Keys with Better BibTeX",
+        "phase": "Data standardization",
+        "inputSummary": "Install the Better BibTeX add-on (.xpi) under Tools -> Add-ons to create fixed citation keys like author2025.",
+        "agentActions": "Assigns unique citation keys and exports clean .bib files for LaTeX, Quarto, or Obsidian.",
+        "humanActions": "Right-click and choose \"Find Available PDFs\" if the full text did not download automatically.",
+        "doneSignal": "Every entry has a unique Citation Key and complete bibliographic fields.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "3",
+        "title": "Insert in-text citations and build the reference list",
+        "phase": "Academic writing",
+        "inputSummary": "In Word or Google Docs, place your cursor -> Zotero -> Add/Edit Citation -> pick APA 7th edition or IEEE.",
+        "agentActions": "Automatically numbers, alphabetizes, and updates all citations whenever you add or remove a source.",
+        "humanActions": "Click Add/Edit Bibliography at the end of your document to generate the reference list in one second.",
+        "doneSignal": "The bibliography stays 100% synchronized with every in-text citation.",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Academic citations",
+        "title": "Save hours fixing APA 7 / IEEE references with Zotero",
+        "bullets": [
+          {
+            "label": "One-click capture",
+            "detail": "Automatically pulls authors, year, DOI, and PDF from Google Scholar.",
+            "tone": "teal"
+          },
+          {
+            "label": "Instant style switch",
+            "detail": "Convert an entire thesis from APA to IEEE in one setting.",
+            "tone": "navy"
+          },
+          {
+            "label": "Zero missing sources",
+            "detail": "In-text citations always match the bibliography list.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Zotero and Better BibTeX documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "dich-song-ngu-bai-bao-pdf-giu-nguyen-cong-thuc-voi-pdfmathtranslate": {
+    "title": "Translate research PDFs side-by-side while keeping formulas intact with PDFMathTranslate",
+    "excerpt": "Convert English academic papers packed with math formulas, charts, and tables into bilingual PDF documents without breaking the original page layout.",
+    "prerequisites": "Computer with Python 3.10+ (or Docker/uv); one sample English academic PDF; optional translation API or local Ollama.",
+    "readTime": "5 min read · 15 min practice",
+    "level": "Research & Academia",
+    "audience": [
+      "Students",
+      "PhD candidates",
+      "Lecturers"
+    ],
+    "outcomeTag": "Bilingual PDF preserving layout, tables, and mathematical formulas",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "PDFMathTranslate",
+      "Zotero PDF Translate",
+      "PDF"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always cross-check the original English text before citing",
+        "detail": "Bilingual PDFs speed up comprehension 3x, but verify exact terminology and numbers against the original column."
+      }
+    ],
+    "homeChecklist": [
+      "Prepare one English academic PDF containing formulas or tables.",
+      "Install uv or Python 3.10+ on your machine."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Quickly install PDFMathTranslate",
+        "description": "Use uv or pip to install the official open-source tool in under a minute."
+      },
+      {
+        "title": "Step 2: Run layout-preserving bilingual translation",
+        "description": "Generate both a monolingual translated PDF and a side-by-side dual PDF."
+      },
+      {
+        "title": "Step 3: Read side-by-side or integrate with Zotero",
+        "description": "Use the dual edition to grasp key arguments rapidly and verify original terms."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Install pdf2zh via pip or uv",
+        "phase": "Tool setup",
+        "promptTitle": "Install PDFMathTranslate (pdf2zh)",
+        "promptTemplate": "pip install pdf2zh\npdf2zh --version",
+        "inputSummary": "Run in PowerShell. If you use uv, you can run `uv tool install pdf2zh` for an isolated environment.",
+        "agentActions": "Downloads pdf2zh along with its academic document layout analyzer.",
+        "humanActions": "Wait for installation to complete and verify the version prints.",
+        "doneSignal": "The command pdf2zh --version outputs a valid version number.",
+        "targetInput": "powershell"
+      },
+      {
+        "stepNumber": "2",
+        "title": "Translate a paper into a dual-language PDF",
+        "phase": "Layout-preserving translation",
+        "promptTitle": "Run translation keeping formulas and tables intact",
+        "promptTemplate": "pdf2zh \"sample-paper.pdf\" -li en -lo vi -s google",
+        "inputSummary": "Replace sample-paper.pdf with your filename. Switch to `-s ollama` for private offline translation.",
+        "agentActions": "Detects formulas and tables, preserves coordinates, and writes both `-mono.pdf` and `-dual.pdf`.",
+        "humanActions": "Open `-dual.pdf` to inspect side-by-side page quality.",
+        "doneSignal": "You get a bilingual PDF with formulas and figures matching the original layout.",
+        "targetInput": "powershell"
+      },
+      {
+        "stepNumber": "3",
+        "title": "Pair with Zotero PDF Translate while reading closely",
+        "phase": "Deep reading",
+        "inputSummary": "Inside Zotero, install Zotero PDF Translate to highlight difficult sentences and see instant sidebar translations.",
+        "agentActions": "Translates short phrases, technical terms, or hypothesis statements on demand.",
+        "humanActions": "Write key takeaways in your own words inside a Zotero Note.",
+        "doneSignal": "You finish a 15-page international paper quickly while staying faithful to the original text.",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Reading global papers",
+        "title": "No more broken formulas from copy-paste PDF translation",
+        "bullets": [
+          {
+            "label": "Preserved layout",
+            "detail": "Equations, Greek symbols, and tables stay right where they belong.",
+            "tone": "teal"
+          },
+          {
+            "label": "Dual output",
+            "detail": "Original and translated pages sit side by side for easy verification.",
+            "tone": "navy"
+          },
+          {
+            "label": "Offline option",
+            "detail": "Connects to Ollama for confidential internal research drafts.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official PDFMathTranslate and Zotero PDF Translate documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "tu-dong-ghi-chu-va-tong-hop-tai-lieu-nghien-cuu-voi-zotero-better-notes": {
+    "title": "Automate paper reading notes and literature reviews with Zotero Better Notes",
+    "excerpt": "Turn dozens of scattered PDF highlights in Zotero into a structured Literature Review Matrix linked directly back to exact source pages.",
+    "prerequisites": "Zotero installed with at least 3-5 highlighted research papers already saved in your library.",
+    "readTime": "7 min read · 25 min practice",
+    "level": "Research & Academia",
+    "audience": [
+      "PhD candidates",
+      "Thesis students",
+      "Lecturers"
+    ],
+    "outcomeTag": "Automated Literature Review Matrix built directly from PDF highlights",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Zotero Better Notes",
+      "Zotero",
+      "Markdown"
+    ],
+    "goldenRules": [
+      {
+        "title": "Use a consistent highlight color scheme from your very first paper",
+        "detail": "For example: Yellow = objective/gap, Blue = method/sample, Green = key findings, Red = limitations."
+      }
+    ],
+    "homeChecklist": [
+      "Install the Zotero Better Notes plugin into Zotero.",
+      "Select 3 papers on the same topic to test combining into one synthesis note."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Highlight papers using a 4-color convention",
+        "description": "Tag meaning consistently so pulling insights for your literature review chapter is effortless."
+      },
+      {
+        "title": "Step 2: Create a standardized note template per paper",
+        "description": "Use Better Notes templates to auto-fill author, year, method, findings, and page links."
+      },
+      {
+        "title": "Step 3: Combine paper notes into a Literature Matrix and export",
+        "description": "Link notes bi-directionally and export your synthesis draft to Word or Markdown."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Set up 4 highlight colors in the Zotero PDF reader",
+        "phase": "Structured reading",
+        "inputSummary": "Read PDFs inside Zotero and highlight across 4 categories: Problem, Method, Findings, and Limitations.",
+        "agentActions": "Automatically stores page numbers and creates backlinks to the exact paragraph in the PDF.",
+        "humanActions": "Add a short personal comment beside the most critical passages.",
+        "doneSignal": "Each paper has color-coded highlights that jump straight back to the source page.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "2",
+        "title": "Apply the Summary Note template in Better Notes",
+        "phase": "Standardized notes",
+        "inputSummary": "In Zotero Better Notes, select the default \"Summary Note\" Item Template to group highlights by color.",
+        "agentActions": "Generates a structured note containing citation metadata, headings, and color-sorted extracts.",
+        "humanActions": "Write two reflection sentences: how the paper supports your study and what gap remains.",
+        "doneSignal": "Every paper shares an identical, clean note structure.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "3",
+        "title": "Synthesize into a master note and export to Word/Markdown",
+        "phase": "Literature review",
+        "promptTitle": "Prompt to build a Literature Matrix from Better Notes exports",
+        "formulaTags": [
+          "Task",
+          "Table structure",
+          "Constraint"
+        ],
+        "promptTemplate": "Based on the paper summary notes I provide below, create a Literature Review Matrix with these columns:\n| Author (Year) | Objective / Question | Data & Method | Key Findings | Limitations / Gap |\nDo not infer numbers or claims not present in the notes.",
+        "inputSummary": "Export your combined note from Better Notes and paste it below the prompt to generate a comparison table.",
+        "agentActions": "Aligns studies side by side so agreements and contradictions stand out immediately.",
+        "humanActions": "Verify every numeric cell against the linked PDF page in Zotero.",
+        "doneSignal": "A clean literature review matrix ready for Chapter 2 of your thesis or paper.",
+        "targetInput": "agent-chat"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Literature review",
+        "title": "Stay organized across 30+ papers with Zotero Better Notes",
+        "bullets": [
+          {
+            "label": "4 highlight colors",
+            "detail": "Separate objectives, methods, findings, and research gaps.",
+            "tone": "teal"
+          },
+          {
+            "label": "PDF backlinks",
+            "detail": "One click jumps straight to the original page for verification.",
+            "tone": "navy"
+          },
+          {
+            "label": "Word/MD export",
+            "detail": "Send drafts directly into your thesis or personal vault.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Zotero Better Notes documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "soat-loi-ngu-phap-va-van-phong-hoc-thuat-tu-dong-voi-languagetool": {
+    "title": "Check grammar and refine academic English style with LanguageTool",
+    "excerpt": "An open-source Grammarly alternative that catches grammar, punctuation, word repetition, and awkward phrasing right inside Word, Google Docs, and your browser with optional private self-hosting.",
+    "prerequisites": "Chrome/Edge browser or Word/LibreOffice; one sample English paragraph (abstract, academic email, or report) to proofread.",
+    "readTime": "5 min read · 15 min practice",
+    "level": "Learning & Research",
+    "audience": [
+      "Students",
+      "Lecturers",
+      "Office staff"
+    ],
+    "outcomeTag": "Clean, natural academic English text ready for submission",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "LanguageTool",
+      "Chrome / Edge",
+      "Word / LibreOffice"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always read the context before accepting a suggestion",
+        "detail": "For domain terms in economics or engineering, add them to your personal dictionary rather than accepting blind edits."
+      }
+    ],
+    "homeChecklist": [
+      "Install the LanguageTool browser extension or Word/LibreOffice add-in.",
+      "Prepare a sample English abstract or email to review."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Install LanguageTool in your browser or editor",
+        "description": "Enable smart underlining while drafting essays, emails, or manuscripts."
+      },
+      {
+        "title": "Step 2: Fix grammar, punctuation, and repetition issues",
+        "description": "Clear red grammar flags first, then review yellow style and repetition hints."
+      },
+      {
+        "title": "Step 3: Maintain a personal glossary and protect drafts",
+        "description": "Whitelist specialized terminology or run a local Docker server for unpublished manuscripts."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Connect LanguageTool to Google Docs, Overleaf, or LibreOffice",
+        "phase": "Quick setup",
+        "inputSummary": "Install the LanguageTool browser extension and lock a consistent language variant (US or UK English).",
+        "agentActions": "Continuously checks spelling, verb tense, articles (a/an/the), and punctuation in real time.",
+        "humanActions": "Stick to one English variant across the entire manuscript.",
+        "doneSignal": "The status badge displays detected issues directly inside your editor.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "2",
+        "title": "Review in order: Grammar -> Punctuation -> Style",
+        "phase": "Draft proofreading",
+        "inputSummary": "Click each underlined hint to read the short explanation before applying the change.",
+        "agentActions": "Flags excessive passive voice, nearby repeated words, and subject-verb mismatches.",
+        "humanActions": "Reject any suggestion that alters your intended academic meaning.",
+        "doneSignal": "Red grammar errors drop to zero and sentences read more concisely.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "3",
+        "title": "Build your technical dictionary and watch privacy",
+        "phase": "Long-term tuning",
+        "inputSummary": "Click \"Add to dictionary\" for acronyms and proper nouns. For confidential drafts, run LanguageTool locally via Docker.",
+        "agentActions": "Remembers approved vocabulary to eliminate repeat false alarms.",
+        "humanActions": "Avoid sending restricted institutional text to public endpoints.",
+        "doneSignal": "Checks run cleanly with minimal false positives on future chapters.",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "English proofreading",
+        "title": "Fast, private grammar checking with LanguageTool",
+        "bullets": [
+          {
+            "label": "Open source",
+            "detail": "Use free in your browser or self-host via Docker.",
+            "tone": "teal"
+          },
+          {
+            "label": "Consistent US/UK",
+            "detail": "Avoid mixing \"analyse\" and \"analyze\" in one paper.",
+            "tone": "navy"
+          },
+          {
+            "label": "Learn from hints",
+            "detail": "Short explanations improve your writing over time.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official LanguageTool documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "ve-so-do-tu-duy-va-khung-ly-thuyet-tu-van-ban-voi-mermaid-va-excalidraw": {
+    "title": "Generate mind maps and conceptual frameworks from text with Mermaid & Excalidraw",
+    "excerpt": "Skip hours of dragging rectangles manually: describe your idea in plain text, let AI generate Mermaid syntax, polish it visually in Excalidraw, and export crisp PNG/SVG figures.",
+    "prerequisites": "Web browser with access to mermaid.live or excalidraw.com; one study workflow or research model to illustrate.",
+    "readTime": "5 min read · 15 min practice",
+    "level": "Learning & Research",
+    "audience": [
+      "Students",
+      "Lecturers",
+      "Researchers"
+    ],
+    "outcomeTag": "Crisp SVG/PNG conceptual framework or flowchart built in 5 minutes",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Mermaid",
+      "Excalidraw",
+      "AI code generation"
+    ],
+    "goldenRules": [
+      {
+        "title": "Limit each slide or thesis diagram to 7-9 main blocks",
+        "detail": "Fewer labels make figures far easier to read on classroom projectors and printed pages."
+      }
+    ],
+    "homeChecklist": [
+      "Write a short 3-5 line description of your framework or process.",
+      "Open excalidraw.com or mermaid.live in your browser."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Ask AI to turn plain text into Mermaid syntax",
+        "description": "List your variables or workflow stages so AI outputs valid diagram code."
+      },
+      {
+        "title": "Step 2: Import code into Excalidraw (\"Mermaid to Excalidraw\")",
+        "description": "Convert text markup into editable shapes, colors, and clean arrows."
+      },
+      {
+        "title": "Step 3: Export crisp PNG/SVG for Word or Slides",
+        "description": "Save high-resolution transparent graphics for theses and lecture decks."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Use AI to produce clean, syntax-safe Mermaid code",
+        "phase": "Diagram drafting",
+        "promptTitle": "Prompt for conceptual framework / flowchart Mermaid code",
+        "formulaTags": [
+          "Diagram type",
+          "Content",
+          "Syntax rule"
+        ],
+        "promptTemplate": "Generate Mermaid code (flowchart LR) describing the following research model or workflow:\n[Paste your variables or process steps here]\nRequirements:\n- Wrap labels containing spaces or parentheses in double quotes, e.g. A[\"Perceived Usefulness\"].\n- Do not use HTML tags in labels.\n- Return only the mermaid code block.",
+        "inputSummary": "Replace the bracketed placeholder with your variables or steps and send to AI.",
+        "agentActions": "Produces clean nodes and logical arrow connections in seconds.",
+        "humanActions": "Double-check arrow directions and hypothesis relationships.",
+        "doneSignal": "The Mermaid block renders properly with no syntax errors.",
+        "targetInput": "agent-chat"
+      },
+      {
+        "stepNumber": "2",
+        "title": "Import into Excalidraw for visual polish",
+        "phase": "Layout refinement",
+        "inputSummary": "In Excalidraw, open More tools -> \"Mermaid to Excalidraw\" -> paste the code -> click Insert.",
+        "agentActions": "Draws all boxes, arrows, and labels as editable canvas objects.",
+        "humanActions": "Even out spacing, highlight mediator/outcome nodes, and add H1/H2 labels as needed.",
+        "doneSignal": "A balanced, easy-to-read diagram with no overlapping arrows.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "3",
+        "title": "Export high-resolution SVG/PNG files",
+        "phase": "Report insertion",
+        "inputSummary": "Click Export image -> pick 2x/3x PNG or transparent SVG; save the `.excalidraw` source file for future edits.",
+        "agentActions": "Renders sharp vector or raster graphics suitable for print and projection.",
+        "humanActions": "Insert into Word/PowerPoint and add proper figure captions and source notes.",
+        "doneSignal": "Sharp, style-consistent figures across your paper and slides.",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Fast visualization",
+        "title": "From plain text to polished diagrams in 2 steps",
+        "bullets": [
+          {
+            "label": "AI drafts Mermaid",
+            "detail": "Builds accurate structural logic in five seconds.",
+            "tone": "teal"
+          },
+          {
+            "label": "Excalidraw polish",
+            "detail": "Adjust colors, fonts, and layout effortlessly.",
+            "tone": "navy"
+          },
+          {
+            "label": "Keep source file",
+            "detail": "Save .excalidraw files for quick revisions later.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Mermaid and Excalidraw documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "xay-dung-thu-vien-sach-va-giao-trinh-so-ca-nhan-voi-calibre": {
+    "title": "Build a personal digital book and textbook library with Calibre",
+    "excerpt": "Organize hundreds of PDF/EPUB textbooks by course, topic tag, and author; automatically convert formats for comfortable reading on Kindle, tablets, or phones.",
+    "prerequisites": "Windows/macOS with free open-source Calibre installed; a handful of PDF or EPUB textbooks on your computer.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Learning & Students",
+    "audience": [
+      "Students",
+      "Lecturers",
+      "Self-learners"
+    ],
+    "outcomeTag": "Tag-searchable digital textbook library synced to e-readers",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Calibre",
+      "Calibre-Web",
+      "EPUB / PDF"
+    ],
+    "goldenRules": [
+      {
+        "title": "Tag every book by course or subject as soon as you import it",
+        "detail": "Avoid letting hundreds of files sit named \"document_final(2).pdf\" inside Downloads."
+      }
+    ],
+    "homeChecklist": [
+      "Install Calibre from its official site.",
+      "Gather 5-10 PDF or EPUB textbooks into one folder."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Import books and clean metadata (cover, author, year)",
+        "description": "Bulk-add files and standardize book info in just a few minutes."
+      },
+      {
+        "title": "Step 2: Classify using course tags and full-text search",
+        "description": "Label by semester or domain to find the right textbook in one second."
+      },
+      {
+        "title": "Step 3: Convert formats or serve locally via Calibre-Web",
+        "description": "Convert to EPUB/AZW3 for e-readers or open a web shelf on your LAN."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Add books to Calibre and fetch clean metadata",
+        "phase": "Library setup",
+        "inputSummary": "Click Add books -> choose your PDFs/EPUBs -> right-click Edit metadata -> Download metadata for covers and descriptions.",
+        "agentActions": "Automatically organizes folders on disk by author and book title.",
+        "humanActions": "Manually enter clean course names and years for local university handouts.",
+        "doneSignal": "Books display crisp covers, author names, and readable titles.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "2",
+        "title": "Assign tags and track reading status",
+        "phase": "Study organization",
+        "inputSummary": "Select related books -> Edit metadata in bulk -> add Tags (e.g., \"Macroeconomics\", \"Term1-2026\", \"Reading\").",
+        "agentActions": "Builds instant left-sidebar filters by author, tag, and file format.",
+        "humanActions": "Use the search bar whenever pulling references for assignments or essays.",
+        "doneSignal": "Filter every textbook for a single course in one click.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "3",
+        "title": "Convert to EPUB/AZW3 or send to reading devices",
+        "phase": "Read anywhere",
+        "inputSummary": "Select books -> Convert books -> choose EPUB or AZW3; optionally add Calibre-Web for browser access.",
+        "agentActions": "Reflows fonts, table of contents, and margins for smaller screens.",
+        "humanActions": "Note: text-based PDFs convert cleanest; OCR scanned PDFs first.",
+        "doneSignal": "Textbooks read smoothly on Kindle, tablet, or laptop.",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Digital library",
+        "title": "Say goodbye to messy PDF piles in your Downloads folder",
+        "bullets": [
+          {
+            "label": "Organized by tag",
+            "detail": "Sort textbooks by course, year, and reading status.",
+            "tone": "teal"
+          },
+          {
+            "label": "Format conversion",
+            "detail": "Switch smoothly between EPUB, AZW3, MOBI, and PDF.",
+            "tone": "navy"
+          },
+          {
+            "label": "Fully offline",
+            "detail": "Files stay on your computer without external lock-in.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Calibre and Calibre-Web documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "hoi-dap-kho-pdf-nghien-cuu-rieng-tu-100-offline-voi-anythingllm": {
+    "title": "Chat privately with hundreds of research PDFs 100% offline using AnythingLLM",
+    "excerpt": "Build a personal RAG assistant right on your laptop with zero cloud uploads: drop reports, contracts, or papers into a Workspace and ask questions with exact source citations.",
+    "prerequisites": "Computer with 8 GB-16 GB RAM; Ollama installed (with a model like qwen2.5 or llama3.2 pulled) and AnythingLLM desktop app.",
+    "readTime": "7 min read · 25 min practice",
+    "level": "Workflow Automation",
+    "audience": [
+      "Researchers",
+      "Analysts",
+      "Lecturers"
+    ],
+    "outcomeTag": "Local citation-backed PDF Q&A assistant running 100% offline",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "AnythingLLM",
+      "Ollama",
+      "Offline RAG"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always inspect the Citations block after every answer",
+        "detail": "RAG sharply reduces hallucinations, yet verifying exact excerpts ensures reliable numbers and claims."
+      }
+    ],
+    "homeChecklist": [
+      "Install and run Ollama with a lightweight model (e.g., qwen2.5:7b or llama3.2:3b).",
+      "Install AnythingLLM Desktop and gather 2-5 sample PDFs."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Connect AnythingLLM to local Ollama",
+        "description": "Select Ollama as your LLM provider so all processing stays strictly on your machine."
+      },
+      {
+        "title": "Step 2: Create a Workspace and embed your research PDFs",
+        "description": "Group files by project topic so AI never mixes unrelated contexts."
+      },
+      {
+        "title": "Step 3: Ask questions in Query Mode and verify citations",
+        "description": "Enable Query Mode so answers stay strictly grounded in uploaded files with source links."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Configure Ollama as your local AI engine",
+        "phase": "Private setup",
+        "inputSummary": "Open AnythingLLM -> Settings -> LLM Preference -> select Ollama -> choose a downloaded local model.",
+        "agentActions": "Keeps the built-in local embedder active with no paid API key required.",
+        "humanActions": "Switch Workspace Chat Mode to \"Query\" to prevent off-document guessing.",
+        "doneSignal": "Settings save cleanly with a green Ollama connection status.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "2",
+        "title": "Create a project Workspace and embed source files",
+        "phase": "RAG indexing",
+        "inputSummary": "Create a Workspace (e.g., \"ESG Research 2026\") -> Upload PDF/DOCX/TXT -> Move to Workspace -> Save and Embed.",
+        "agentActions": "Chunks documents and stores a local vector index on your hard drive.",
+        "humanActions": "Upload text-based PDFs only (run OCRmyPDF first on scanned image PDFs).",
+        "doneSignal": "Uploaded files appear pinned and ready inside the Workspace.",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "3",
+        "title": "Run cross-document synthesis queries with citations",
+        "phase": "Knowledge extraction",
+        "promptTitle": "Prompt for comparing multiple PDFs inside AnythingLLM",
+        "formulaTags": [
+          "Scope",
+          "Request",
+          "Format"
+        ],
+        "promptTemplate": "Based strictly on the documents in this Workspace, answer:\n1. Shared research methods or key conclusions across the files.\n2. Notable differences or conflicting statistics between documents.\nCite the source filename for every point. If information is missing, clearly state \"Not found in documents\".",
+        "inputSummary": "Send the prompt in chat and expand \"Show Citations\" beneath the reply.",
+        "agentActions": "Synthesizes findings across multiple PDFs and attaches exact source passages.",
+        "humanActions": "Verify key excerpts before copying figures into your final report.",
+        "doneSignal": "Accurate multi-document synthesis backed by verifiable source filenames.",
+        "targetInput": "agent-chat"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Private RAG",
+        "title": "Query confidential PDF archives without exposing data",
+        "bullets": [
+          {
+            "label": "100% Offline",
+            "detail": "Ollama + AnythingLLM never send a single byte to the cloud.",
+            "tone": "teal"
+          },
+          {
+            "label": "Query Mode",
+            "detail": "Restricts answers tightly to your uploaded documents.",
+            "tone": "navy"
+          },
+          {
+            "label": "Source citations",
+            "detail": "Verify every quoted excerpt directly inside each PDF.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official AnythingLLM and Ollama documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "dong-bo-ghi-chu-va-tai-lieu-hoc-tap-da-thiet-bi-khong-can-cloud-voi-syncthing": {
+    "title": "Sync study notes and documents across laptop and phone without cloud fees using Syncthing",
+    "excerpt": "Keep your Logseq/Obsidian/Joplin notes, assignments, and PDF textbooks continuously synced peer-to-peer between home desktop, classroom laptop, and phone with zero cloud storage limits.",
+    "prerequisites": "Windows/macOS laptop and phone/tablet connected to a network (LAN or Internet) with Syncthing installed on both devices.",
+    "readTime": "5 min read · 15 min practice",
+    "level": "Learning & Students",
+    "audience": [
+      "Students",
+      "Self-learners",
+      "Office staff"
+    ],
+    "outcomeTag": "Always up-to-date study folder across all devices with zero cloud fees",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Syncthing",
+      "Joplin",
+      "Logseq / Markdown"
+    ],
+    "goldenRules": [
+      {
+        "title": "Sync is not a backup",
+        "detail": "Enable File Versioning (Simple or Staggered) in Syncthing so you can restore files after accidental deletions."
+      }
+    ],
+    "homeChecklist": [
+      "Install Syncthing on your computer (SyncTrayzor works neatly on Windows tray).",
+      "Install the companion Syncthing app on your phone or second computer."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Pair both devices securely via QR code",
+        "description": "Exchange encrypted Device IDs without creating any cloud account or password."
+      },
+      {
+        "title": "Step 2: Share your study notes folder for two-way sync",
+        "description": "Sync Markdown notes, slides, and textbook folders silently whenever devices come online."
+      },
+      {
+        "title": "Step 3: Turn on File Versioning against accidental edits",
+        "description": "Automatically keep previous versions so multi-device editing stays worry-free."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Connect laptop and phone via Device ID",
+        "phase": "Device pairing",
+        "inputSummary": "Open Syncthing on desktop -> Actions -> Show ID for the QR code -> scan it from the mobile app.",
+        "agentActions": "Establishes a direct TLS-encrypted peer-to-peer transfer channel.",
+        "humanActions": "Accept the pairing confirmation banner on both devices.",
+        "doneSignal": "The peer status turns green and shows \"Up to Date\".",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "2",
+        "title": "Share your notes vault (Obsidian/Logseq/Joplin)",
+        "phase": "Automatic sync",
+        "inputSummary": "Click Add Folder -> pick your study notes directory -> Sharing tab -> check the paired device.",
+        "agentActions": "Detects created or edited files and pushes changes directly within seconds.",
+        "humanActions": "Create one small test note on your laptop and confirm it appears on your phone.",
+        "doneSignal": "Both devices match identically and display \"Up to Date\".",
+        "targetInput": "manual"
+      },
+      {
+        "stepNumber": "3",
+        "title": "Enable Simple File Versioning",
+        "phase": "Data safety",
+        "inputSummary": "Open folder settings -> File Versioning tab -> select \"Simple File Versioning\" keeping 5-10 revisions.",
+        "agentActions": "Archives previous versions inside `.stversions` whenever files change or are deleted.",
+        "humanActions": "Avoid editing the exact same file simultaneously on two offline devices to minimize conflict copies.",
+        "doneSignal": "Study seamlessly across devices without running out of cloud storage.",
+        "targetInput": "manual"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Unlimited sync",
+        "title": "Turn your laptop and phone into a free private cloud",
+        "bullets": [
+          {
+            "label": "No GB cap",
+            "detail": "Limited only by the free space on your own drives.",
+            "tone": "teal"
+          },
+          {
+            "label": "End-to-end TLS",
+            "detail": "Transfers directly between devices with no middleman account.",
+            "tone": "navy"
+          },
+          {
+            "label": "File Versioning",
+            "detail": "Restore earlier drafts fast after accidental deletions.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Syncthing and Joplin documentation, edited under VibeLab guidelines on 2026-12-26."
   }
 }
