@@ -18,6 +18,7 @@ import {
   Building2,
   Coffee,
   Cpu,
+  GraduationCap,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { RESOURCE_COUNT } from 'virtual:vne-stats';
@@ -37,6 +38,7 @@ interface NavbarProps {
 }
 
 const KOFI_URL = 'https://ko-fi.com/N0X82CP8UB';
+const LMS_URL = 'https://staging-store.vneconomics.com/lms';
 
 const LANG_BUTTONS: { code: SupportedLanguage; flag: string; label: string }[] = [
   { code: 'vi', flag: '🇻🇳', label: 'VI' },
@@ -625,6 +627,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               <Cpu className="w-3.5 h-3.5" />
               <span>{t('nav.aiMarketUpper')}</span>
             </Link>
+            <a
+              href={LMS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-amber-700 hover:text-amber-800 hover:underline flex items-center gap-1"
+            >
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span>{t('nav.openCoursesUpper')}</span>
+            </a>
             <Link to="/danh-muc/chuyen-doi-tai-lieu" className="hover:text-brand-600 transition-colors">
               {t('nav.catDocConversion')}
             </Link>
@@ -647,9 +658,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>{t('common.criteria')}</span>
             </Link>
-          </div>
-          <div className="text-[11px] text-ink-400">
-            <span>{t('nav.editionNote')}</span>
           </div>
         </div>
       </div>
@@ -736,6 +744,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             <Cpu className="w-4 h-4" />
             <span>{t('nav.aiMarketUpper')}</span>
           </Link>
+          <a
+            href={LMS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-1.5 py-2 text-amber-700 font-bold"
+          >
+            <GraduationCap className="w-4 h-4" />
+            <span>{t('nav.openCoursesUpper')}</span>
+          </a>
           <Link
             to="/danh-muc/chuyen-doi-tai-lieu"
             onClick={() => setMobileMenuOpen(false)}
