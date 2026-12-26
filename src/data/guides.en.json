@@ -3192,5 +3192,947 @@
       }
     ],
     "validationNote": "Aligned with official Changedetection.io documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "bien-excel-thanh-co-so-du-lieu-nhom-khong-bi-vo-voi-nocodb": {
+    "title": "Turn Excel into a Team Database Without Broken Formulas Using NocoDB",
+    "excerpt": "Convert Excel task, customer, or order trackers into an Airtable-style interface with permissions, Kanban boards, calendars, and shareable intake forms.",
+    "prerequisites": "Free NocoDB Cloud account (or Docker self-host); 1 sample Excel/CSV file for import.",
+    "readTime": "7 min read · 25 min practice",
+    "level": "Workflow Automation",
+    "outcomeTag": "Airtable-style team task/order tracker with permissions",
+    "audience": [
+      "Team leads",
+      "Shop owners",
+      "Admin staff"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Keep a backup of the original Excel before importing",
+        "detail": "Clean up header rows (single row, no merged cells) before importing CSV/XLSX into NocoDB."
+      }
+    ],
+    "homeChecklist": [
+      "Prepared 1 clean non-sensitive Excel/CSV file with no merged cells.",
+      "Signed up for free NocoDB Cloud or started local Docker."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Import Excel/CSV into a clean table",
+        "description": "Upload your spreadsheet so NocoDB auto-detects Date, Number, and Select types."
+      },
+      {
+        "title": "Step 2: Create Kanban view & intake Form",
+        "description": "Switch to drag-and-drop cards and generate a shareable form link."
+      },
+      {
+        "title": "Step 3: Share link & assign role permissions",
+        "description": "Grant Viewer/Editor roles so teammates never accidentally break formulas."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Import Excel / CSV into NocoDB",
+        "phase": "Data conversion",
+        "targetInput": "manual",
+        "inputSummary": "Create Base -> Add New Table -> Import from Excel/CSV and upload sample file.",
+        "agentActions": "Reads headers and infers column types (Single Select, Currency, Date).",
+        "humanActions": "Verify Status uses Single Select and Date formats match correctly.",
+        "doneSignal": "New table displays all rows and filters smoothly."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Create Kanban & Form views",
+        "phase": "Visual workflow",
+        "targetInput": "manual",
+        "inputSummary": "Click Add View -> Kanban (grouped by Status) and add 1 Form View.",
+        "agentActions": "Every new Form submission flows straight into the main table.",
+        "humanActions": "Submit 1 mock entry in the Form and drag its card in Kanban to Done.",
+        "doneSignal": "New submission appears immediately in both Grid and Kanban views."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Set role permissions to prevent overwrites",
+        "phase": "Safe collaboration",
+        "targetInput": "manual",
+        "inputSummary": "Use Share to invite colleagues as Viewer, Commenter, or Editor.",
+        "agentActions": "Tracks edits per user.",
+        "humanActions": "Restrict table deletion rights to admins only.",
+        "doneSignal": "Teammates access their view without risking core data."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Upgrade from Excel",
+        "title": "3 reasons teams move tracking sheets to NocoDB",
+        "bullets": [
+          {
+            "label": "No broken files",
+            "detail": "Concurrent edits stop \"final_v2_new.xlsx\" chaos.",
+            "tone": "teal"
+          },
+          {
+            "label": "Multiple views",
+            "detail": "Same data viewed as Grid, Kanban, Calendar, and Form.",
+            "tone": "navy"
+          },
+          {
+            "label": "Clear permissions",
+            "detail": "Granular access ready to connect with n8n/Activepieces.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official NocoDB documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tao-khao-sat-va-tu-dong-tong-hop-phan-hoi-voi-formbricks": {
+    "title": "Build Surveys & Auto-Summarize Customer Feedback with Formbricks",
+    "excerpt": "Design modern surveys with branching logic in Formbricks, export CSV responses, and use AI to group praises, complaints, and top improvement actions in 2 minutes.",
+    "prerequisites": "Free Formbricks Cloud account (or self-host); 3-5 planned survey questions.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Workflow Automation",
+    "outcomeTag": "Survey form with AI-grouped praise & improvement insights",
+    "audience": [
+      "Marketing",
+      "Lecturers",
+      "HR & Training"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Remove personal identifiers before sending answers to AI",
+        "detail": "Strip email/phone columns before pasting open-text feedback into AI summary tools."
+      }
+    ],
+    "homeChecklist": [
+      "Created a free Formbricks account.",
+      "Prepared 1 rating question (1-5) and 1 open-text feedback question."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Build survey with branching logic",
+        "description": "Ratings <= 3 ask what to improve; 4-5 ask what respondents liked most."
+      },
+      {
+        "title": "Step 2: Share link & gather 5-10 sample replies",
+        "description": "Send to teammates or fill mock entries for testing."
+      },
+      {
+        "title": "Step 3: Export CSV & cluster themes with AI",
+        "description": "Prompt AI for top 3 strengths, top 3 issues, and 2 priority actions."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Create survey in Formbricks",
+        "phase": "Question design",
+        "targetInput": "manual",
+        "inputSummary": "Click Create Survey -> pick Customer Satisfaction template or Start from Scratch.",
+        "agentActions": "Builds a mobile-friendly responsive interface automatically.",
+        "humanActions": "Add 1 Rating (1-5) and 1 Open Text question with logic when score <= 3.",
+        "doneSignal": "Preview branches cleanly based on rating score."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Export clean CSV responses",
+        "phase": "Data collection",
+        "targetInput": "manual",
+        "inputSummary": "Publish link survey, submit 3-5 mock entries, then Responses -> Export CSV.",
+        "agentActions": "Auto-calculates completion rate and rating distribution.",
+        "humanActions": "Remove email/phone columns before passing open feedback to AI.",
+        "doneSignal": "CSV file contains rating and anonymized open-text columns."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Group open feedback themes with AI",
+        "phase": "Smart synthesis",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt for open-ended survey analysis",
+        "formulaTags": [
+          "Role",
+          "Output",
+          "Constraints"
+        ],
+        "promptTemplate": "You are a customer/learner experience analyst.\nRead the open feedback list below and output 3 sections:\n1. Top 3 positive themes (with mention counts).\n2. Top 3 improvement areas (with mention counts).\n3. 2 concrete actions to execute next week.\nConstraints: Count only from the provided data; never invent responses.",
+        "inputSummary": "Paste anonymized feedback lines right under the prompt.",
+        "agentActions": "Groups synonymous answers and counts frequencies.",
+        "humanActions": "Spot-check 1-2 original replies to confirm accuracy.",
+        "doneSignal": "Clear summary with mention counts and concrete next steps."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Smart Surveys",
+        "title": "3 steps from long feedback lists to clear action",
+        "bullets": [
+          {
+            "label": "Short branching",
+            "detail": "Respondents answer only relevant questions.",
+            "tone": "teal"
+          },
+          {
+            "label": "Anonymize first",
+            "detail": "Strip emails/phones before AI summarization.",
+            "tone": "coral"
+          },
+          {
+            "label": "Count real frequency",
+            "detail": "Prioritize recurring themes over one-off noise.",
+            "tone": "navy"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Formbricks documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "gui-ban-tin-email-tu-dong-cho-danh-sach-khach-voi-listmonk": {
+    "title": "Send Scheduled Email Newsletters Professionally with Listmonk",
+    "excerpt": "Manage subscriber lists, design clean newsletters, and send bulk announcements with compliant one-click unsubscribe links using open-source Listmonk.",
+    "prerequisites": "Machine with Docker (or small server) and a valid SMTP provider (Brevo, Resend, or test Gmail App Password).",
+    "readTime": "8 min read · 25 min practice",
+    "level": "Workflow Automation",
+    "outcomeTag": "Clean newsletter workflow with compliant unsubscribe management",
+    "audience": [
+      "Marketing",
+      "Shop owners",
+      "Communications teams"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Email only opt-in subscribers",
+        "detail": "Always include a clear Unsubscribe link and comply with personal data protection rules."
+      }
+    ],
+    "homeChecklist": [
+      "Prepared a sample CSV with 2-3 of your own test email addresses.",
+      "Ready SMTP credentials from your email delivery provider."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Create list & import test CSV",
+        "description": "Build an internal test list before touching live subscribers."
+      },
+      {
+        "title": "Step 2: Configure SMTP & send test email",
+        "description": "Verify inbox delivery rather than landing in Spam."
+      },
+      {
+        "title": "Step 3: Compose campaign & schedule send",
+        "description": "Use ready templates, personalize names, and schedule launch."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Create subscriber list & import CSV",
+        "phase": "List management",
+        "targetInput": "manual",
+        "inputSummary": "Go to Lists -> New List (\"Test Newsletter\"), then Subscribers -> Import 2-3 test emails.",
+        "agentActions": "Deduplicates emails and validates formatting automatically.",
+        "humanActions": "Keep the list Private during testing.",
+        "doneSignal": "Subscriber list displays accurate test counts."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Configure SMTP safely in Settings",
+        "phase": "Mail transport",
+        "targetInput": "manual",
+        "inputSummary": "Open Settings -> SMTP and enter Host, Port, Username, Password.",
+        "agentActions": "Uses encrypted TLS/SSL transport.",
+        "humanActions": "Click Test SMTP to send a test message to your own inbox.",
+        "doneSignal": "Test email arrives cleanly in your inbox."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Create campaign, preview & schedule",
+        "phase": "Newsletter ops",
+        "targetInput": "manual",
+        "inputSummary": "Campaigns -> New -> choose test list -> draft message with Unsubscribe link.",
+        "agentActions": "Personalizes names and tracks delivery stats.",
+        "humanActions": "Send Test first to verify mobile layout before starting campaign.",
+        "doneSignal": "Email renders neatly on desktop and mobile with working Unsubscribe link."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Clean Email Marketing",
+        "title": "3 rules to keep newsletters out of Spam",
+        "bullets": [
+          {
+            "label": "Opt-in lists only",
+            "detail": "Never buy unknown email lists; keep unsubscribe visible.",
+            "tone": "coral"
+          },
+          {
+            "label": "Always test first",
+            "detail": "Check mobile layout and verify every link.",
+            "tone": "teal"
+          },
+          {
+            "label": "Trusted SMTP",
+            "detail": "Use SMTP with proper SPF/DKIM domain authentication.",
+            "tone": "navy"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Listmonk documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tu-dong-chuyen-doi-van-ban-word-markdown-pdf-voi-pandoc": {
+    "title": "Batch Convert Word, Markdown & PDF Documents Offline with Pandoc",
+    "excerpt": "Convert Word (.docx), HTML, Markdown, and PDF files while preserving headings, lists, tables, and automatic tables of contents using a single offline Pandoc command.",
+    "prerequisites": "Windows/macOS (winget or Pandoc installer); 1-2 sample Markdown or Word files.",
+    "readTime": "6 min read · 15 min practice",
+    "level": "Office & Research",
+    "outcomeTag": "Batch convert Word <-> Markdown <-> PDF with automatic TOC",
+    "audience": [
+      "Office workers",
+      "Students",
+      "Lecturers & researchers"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Use a Word template (--reference-doc) for branding",
+        "detail": "Keep a styled template.docx so exported reports inherit fonts and margins automatically."
+      }
+    ],
+    "homeChecklist": [
+      "Prepared 1 sample report.md or report.docx with an ASCII filename.",
+      "Opened PowerShell inside the folder containing your sample file."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Install Pandoc via winget",
+        "description": "Lightweight official installer for Windows."
+      },
+      {
+        "title": "Step 2: Export Markdown to Word with TOC",
+        "description": "Use `--toc` to auto-generate a table of contents from headings."
+      },
+      {
+        "title": "Step 3: Convert Word back to clean Markdown",
+        "description": "Preserve structured tables for editing or AI ingestion."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Install Pandoc & check version",
+        "phase": "Setup",
+        "targetInput": "powershell",
+        "promptTitle": "Install Pandoc via winget",
+        "promptTemplate": "winget install JohnMacFarlane.Pandoc\npandoc --version",
+        "inputSummary": "Reopen PowerShell if the command is not recognized immediately.",
+        "agentActions": "Installs the offline universal document converter.",
+        "humanActions": "Confirm pandoc --version prints a version number.",
+        "doneSignal": "Pandoc runs cleanly in PowerShell."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Convert report.md to styled Word (.docx)",
+        "phase": "Export Word",
+        "targetInput": "powershell",
+        "promptTitle": "Export Word with automatic TOC",
+        "promptTemplate": "pandoc report.md -o report.docx --toc",
+        "inputSummary": "All #, ##, ### headings become native Word Heading 1, 2, 3 styles.",
+        "agentActions": "Builds automatic TOC, lists, and tables.",
+        "humanActions": "Open report.docx in Word to inspect formatting.",
+        "doneSignal": "report.docx opens cleanly with native headings and TOC."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Convert Word (.docx) back to clean Markdown",
+        "phase": "Reuse content",
+        "targetInput": "powershell",
+        "promptTitle": "Convert Word to GitHub Flavored Markdown",
+        "promptTemplate": "pandoc document.docx -t gfm -o document.md",
+        "inputSummary": "gfm preserves clean table syntax compatible with AI tools and Git.",
+        "agentActions": "Extracts clean text and tables from complex Word styling.",
+        "humanActions": "Open document.md to confirm tables and characters.",
+        "doneSignal": "Clean lightweight document.md ready for AI or web."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Multi-format Office",
+        "title": "2 Pandoc commands you will use all year",
+        "bullets": [
+          {
+            "label": "MD -> Word",
+            "detail": "pandoc file.md -o file.docx --toc (reports with TOC).",
+            "tone": "teal"
+          },
+          {
+            "label": "Word -> MD",
+            "detail": "pandoc file.docx -t gfm -o file.md (AI & Git ready).",
+            "tone": "navy"
+          },
+          {
+            "label": "Custom template",
+            "detail": "Add --reference-doc=template.docx for brand styles.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Pandoc documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tao-kho-tai-lieu-huong-dan-noi-bo-cho-nhom-voi-outline": {
+    "title": "Build a Searchable Team SOP & Internal Wiki with Outline",
+    "excerpt": "Replace scattered Word files in chat threads with a clean Notion-style team knowledge base featuring clear folders, instant Ctrl+K search, and edit history.",
+    "prerequisites": "Outline account (or self-hosted BookStack); 2-3 sample team SOP notes.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Office & Research",
+    "outcomeTag": "Searchable internal team SOP & process wiki",
+    "audience": [
+      "Team leads",
+      "HR & Training",
+      "Student clubs"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "One process, one living page (Single Source of Truth)",
+        "detail": "Update the wiki page directly instead of emailing \"Process_final_v3.docx\" duplicates."
+      }
+    ],
+    "homeChecklist": [
+      "Planned 3 starter collections: Onboarding, Standard Processes (SOP), Templates."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Create clear Collection folders",
+        "description": "Organize by department or project so newcomers find docs immediately."
+      },
+      {
+        "title": "Step 2: Standardize SOPs with AI & paste into Outline",
+        "description": "Structure notes with Purpose, Owner, Steps, and Pitfalls."
+      },
+      {
+        "title": "Step 3: Share link & test Ctrl+K search",
+        "description": "Confirm any keyword pulls up the right SOP within 1 second."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Create 3 starter Collections",
+        "phase": "Knowledge structure",
+        "targetInput": "manual",
+        "inputSummary": "Create 3 left-sidebar Collections: \"01. Onboarding\", \"02. Standard SOPs\", \"03. Templates & FAQ\".",
+        "agentActions": "Organizes nested page trees automatically.",
+        "humanActions": "Set appropriate member permissions per Collection.",
+        "doneSignal": "Left sidebar shows 3 clean structured groups."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Standardize scattered notes into SOP with AI",
+        "phase": "Content polish",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt to convert messy notes into a crisp SOP",
+        "formulaTags": [
+          "Role",
+          "Structure",
+          "Constraints"
+        ],
+        "promptTemplate": "Convert the scattered notes below into a Markdown internal SOP containing:\n1. Purpose & When to Apply\n2. Owner & Tools Needed\n3. Numbered Action Steps\n4. Common Mistakes to Avoid\nConstraints: Use active voice and keep instructions simple enough for a day-one newcomer.",
+        "inputSummary": "Paste Markdown output into a new Outline page (auto-formats headings and lists).",
+        "agentActions": "Transforms rough notes into structured SOP documentation.",
+        "humanActions": "Fill in the real owner name and save.",
+        "doneSignal": "SOP page reads cleanly on both desktop and mobile."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Test instant search & sharing",
+        "phase": "Rollout",
+        "targetInput": "manual",
+        "inputSummary": "Press Ctrl+K in Outline and search a process keyword.",
+        "agentActions": "Highlights matching pages and text snippets immediately.",
+        "humanActions": "Share wiki links instead of file attachments in team chat.",
+        "doneSignal": "Target SOP appears within 1 second."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Team Knowledge",
+        "title": "End \"can you resend the process file?\" messages",
+        "bullets": [
+          {
+            "label": "Single source of truth",
+            "detail": "Always update one canonical living link.",
+            "tone": "teal"
+          },
+          {
+            "label": "1-second search",
+            "detail": "Ctrl+K searches across every SOP instantly.",
+            "tone": "navy"
+          },
+          {
+            "label": "Version history",
+            "detail": "Track who updated what and revert safely.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Outline documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tu-dong-tao-the-ghi-nho-on-thi-tu-giao-trinh-voi-anki-va-ai": {
+    "title": "Auto-Generate Exam Flashcards from Textbooks with Anki + AI",
+    "excerpt": "Turn lesson summaries or slides into ready-to-import CSV Q&A decks with AI, then load them into Anki in one click for spaced repetition mastery.",
+    "prerequisites": "Free Anki desktop app (apps.ankiweb.net); 1 sample lesson summary or glossary.",
+    "readTime": "6 min read · 15 min practice",
+    "level": "Learning & Students",
+    "outcomeTag": "Auto-generated flashcard deck imported straight into Anki",
+    "audience": [
+      "University students",
+      "High school students",
+      "Language learners"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "One short concept per flashcard",
+        "detail": "Concise cards improve recall speed; avoid stuffing entire paragraphs on the back side."
+      }
+    ],
+    "homeChecklist": [
+      "Installed Anki desktop on your computer.",
+      "Prepared 1 page of study notes or key terms to memorize."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Prompt AI to emit Anki CSV",
+        "description": "Output exactly 2 semicolon-separated (`;`) columns (Front; Back)."
+      },
+      {
+        "title": "Step 2: Save UTF-8 & Import into Anki",
+        "description": "Choose Semicolon separator and preview card fields."
+      },
+      {
+        "title": "Step 3: Study 10 minutes daily with spaced repetition",
+        "description": "Sync free AnkiWeb to review on mobile anytime."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Generate CSV flashcards from notes",
+        "phase": "Card creation",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt for crisp Anki-ready flashcards",
+        "formulaTags": [
+          "Role",
+          "CSV format",
+          "Constraints"
+        ],
+        "promptTemplate": "You are a tutor specialized in Spaced Repetition.\nFrom the study text below, generate exactly 15 flashcards separated by semicolons (;):\nFront (short question or term); Back (concise answer, max 25 words)\nConstraints:\n- No header row and no numbering.\n- Do not use semicolons inside sentences.\n- Rely strictly on the provided text.",
+        "inputSummary": "Paste 1-2 pages of lesson notes below the prompt.",
+        "agentActions": "Extracts core concepts into 15 Question; Answer rows.",
+        "humanActions": "Review answers briefly and save as study-cards.csv (UTF-8).",
+        "doneSignal": "study-cards.csv contains 15 neat rows with exactly 1 semicolon per line."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Import study-cards.csv into Anki",
+        "phase": "Auto import",
+        "targetInput": "manual",
+        "inputSummary": "Open Anki -> File -> Import -> select study-cards.csv.",
+        "agentActions": "Maps column 1 to Front and column 2 to Back.",
+        "humanActions": "Select Semicolon (`;`) separator, choose destination Deck, and click Import.",
+        "doneSignal": "Anki reports \"15 notes added\" under the new deck."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Review & sync to mobile",
+        "phase": "Daily study",
+        "targetInput": "manual",
+        "inputSummary": "Click your new Deck -> Study Now to flip your first cards.",
+        "agentActions": "Schedules next review automatically based on recall difficulty.",
+        "humanActions": "Create a free AnkiWeb account to sync across phone and laptop.",
+        "doneSignal": "Cards render cleanly and schedule tomorrow automatically."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Long-term Memory",
+        "title": "AI + Anki cuts flashcard creation time by 80%",
+        "bullets": [
+          {
+            "label": "AI drafts cards",
+            "detail": "Generate 15-30 core Q&A cards in 30 seconds.",
+            "tone": "teal"
+          },
+          {
+            "label": "1-click import",
+            "detail": "Use semicolon `;` separator to avoid manual typing.",
+            "tone": "navy"
+          },
+          {
+            "label": "Spaced repetition",
+            "detail": "Reviews only cards right before you forget them.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Anki documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "xay-dung-so-tay-hoc-tap-second-brain-voi-logseq": {
+    "title": "Build a Connected Study Notebook (Second Brain) with Logseq",
+    "excerpt": "Take bullet-point lecture notes, connect concepts automatically using [[bidirectional links]], and store 100% private Markdown files locally on your computer.",
+    "prerequisites": "Free Logseq desktop app; 1 empty folder dedicated to your study notebook.",
+    "readTime": "7 min read · 20 min practice",
+    "level": "Learning & Students",
+    "outcomeTag": "Local auto-linked study notebook in plain Markdown",
+    "audience": [
+      "Students",
+      "Self-learners",
+      "Researchers"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "You own every note as plain .md files",
+        "detail": "Your Logseq folder contains regular Markdown files, easy to back up or open in any editor/AI."
+      }
+    ],
+    "homeChecklist": [
+      "Installed Logseq from the official repository.",
+      "Created 1 empty folder named study-notebook on your drive."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Create Graph & capture on Journals",
+        "description": "Write bullet notes daily without worrying which folder to pick."
+      },
+      {
+        "title": "Step 2: Tag [[concepts]] & #courses to auto-link",
+        "description": "Logseq gathers every mention of a topic onto one unified page."
+      },
+      {
+        "title": "Step 3: Explore Graph View & exam review",
+        "description": "Review linked notes by course before exams."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Create a local Graph on your machine",
+        "phase": "Quick start",
+        "targetInput": "manual",
+        "inputSummary": "Open Logseq -> Add a graph -> select your study-notebook folder.",
+        "agentActions": "Generates plain Markdown pages/ and journals/ subfolders.",
+        "humanActions": "Jot 3 key takeaways from today directly inside Journals.",
+        "doneSignal": "Today journal .md file appears automatically inside journals/."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Link concepts bidirectionally with [[...]]",
+        "phase": "Connect knowledge",
+        "targetInput": "manual",
+        "inputSummary": "Wrap key topics in double brackets, e.g., [[Digital Economy]], [[Supply Demand]].",
+        "agentActions": "Creates dedicated concept pages and collects Linked References.",
+        "humanActions": "Click [[Digital Economy]] to see every related note grouped together.",
+        "doneSignal": "Concept page aggregates notes written across multiple days."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Review Graph View for finals",
+        "phase": "Systemize",
+        "targetInput": "manual",
+        "inputSummary": "Open Graph view in the left sidebar to inspect topic clusters.",
+        "agentActions": "Visualizes your most connected course concepts.",
+        "humanActions": "Before exams, read each course page Linked References or copy into Anki.",
+        "doneSignal": "Entire course map accessible from a single summary page."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Smart Note-taking",
+        "title": "Why [[linked notes]] beat deeply nested folders",
+        "bullets": [
+          {
+            "label": "Zero friction capture",
+            "detail": "Open Journal and type immediately without sorting.",
+            "tone": "teal"
+          },
+          {
+            "label": "Auto aggregation",
+            "detail": "One concept mentioned across 5 lectures links to 1 page.",
+            "tone": "navy"
+          },
+          {
+            "label": "Lifetime ownership",
+            "detail": "Plain Markdown files saved locally on your SSD.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Logseq documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tao-so-tay-hoi-dap-tai-lieu-mon-hoc-voi-open-notebook": {
+    "title": "Build a NotebookLM-Style Course Q&A Notebook with Open Notebook",
+    "excerpt": "Run an open-source NotebookLM alternative: combine lecture PDFs, articles, and web links inside one notebook for grounded Q&A and saved study notes.",
+    "prerequisites": "Docker or Open Notebook build; AI API key (or local Ollama) and 1-2 sample lecture PDFs.",
+    "readTime": "8 min read · 25 min practice",
+    "level": "Workflow Automation",
+    "outcomeTag": "Open-source NotebookLM-style study notebook for course PDFs",
+    "audience": [
+      "Students",
+      "Lecturers",
+      "Researchers"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Use local Ollama for unpublished course materials",
+        "detail": "For exams, internal syllabi, or draft papers, pick a local model for full privacy."
+      }
+    ],
+    "homeChecklist": [
+      "Installed or launched Open Notebook.",
+      "Prepared 1 lecture PDF and chosen your AI backend (API or Ollama)."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Create 1 notebook per course",
+        "description": "Keep each course isolated so context never mixes across subjects."
+      },
+      {
+        "title": "Step 2: Add PDF / web link sources",
+        "description": "Bundle syllabi, slides, and reference papers in one workspace."
+      },
+      {
+        "title": "Step 3: Query & save helpful answers as Notes",
+        "description": "Build a permanent study outline right inside the notebook."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Initialize a course-specific Notebook",
+        "phase": "Context isolation",
+        "targetInput": "manual",
+        "inputSummary": "Create a Notebook (e.g., \"Marketing Management - Term 1\") and select AI model.",
+        "agentActions": "Keeps subject contexts cleanly separated.",
+        "humanActions": "Use clear term-based naming for easy organization.",
+        "doneSignal": "New notebook is ready to accept sources."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Add PDFs, notes, or web URLs",
+        "phase": "Source loading",
+        "targetInput": "manual",
+        "inputSummary": "Use Add Source to upload lecture PDFs or paste article links.",
+        "agentActions": "Extracts text and indexes chunks for grounded Q&A.",
+        "humanActions": "Check extracted text is non-empty (OCR scanned PDFs first).",
+        "doneSignal": "Sources appear ready inside the Notebook."
+      },
+      {
+        "stepNumber": "③",
+        "title": "Ask grounded questions & save Notes",
+        "phase": "Deep study",
+        "targetInput": "agent-chat",
+        "promptTitle": "Study outline prompt for Open Notebook",
+        "formulaTags": [
+          "Task",
+          "Sources",
+          "Output"
+        ],
+        "promptTemplate": "Based strictly on the sources inside this notebook, build a study outline containing:\n- 5 key concepts (1-2 concise sentences each).\n- 3 essay practice questions with bulleted answer points.\nCite the matching source filename after each item.",
+        "inputSummary": "Send the prompt inside the Notebook chat panel.",
+        "agentActions": "Synthesizes strictly from uploaded course materials.",
+        "humanActions": "Save useful responses to Notes for exam prep.",
+        "doneSignal": "Cited study outline stored inside the Notes tab."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Open AI Notebook",
+        "title": "Own your data and model choice with Open Notebook",
+        "bullets": [
+          {
+            "label": "Multi-source",
+            "detail": "Mix PDFs, Markdown, and web articles in one notebook.",
+            "tone": "teal"
+          },
+          {
+            "label": "Model flexibility",
+            "detail": "Switch between cloud APIs or private local Ollama.",
+            "tone": "navy"
+          },
+          {
+            "label": "Persistent notes",
+            "detail": "Save key answers so insights never get buried in chat.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official Open Notebook documentation, edited to VibeLab criteria on 2026-12-26."
+  },
+  "tu-dong-tai-phu-de-va-tom-tat-video-bai-giang-voi-yt-dlp": {
+    "title": "Auto-Download Subtitles & Summarize Long Lecture Videos with yt-dlp",
+    "excerpt": "Grab complete subtitles (.srt/.vtt) from public lectures or talks in seconds without downloading gigabyte video files, then summarize key timestamps with AI.",
+    "prerequisites": "Windows/macOS (winget or Python); URL of 1 public educational video with captions.",
+    "readTime": "5 min read · 15 min practice",
+    "level": "Learning & Students",
+    "outcomeTag": "Subtitle extraction & timestamped summaries for long lectures",
+    "audience": [
+      "Students",
+      "Self-learners",
+      "Lecturers"
+    ],
+    "author": {
+      "name": "Tran Thanh Tung, MBA",
+      "role": "Vice Head of Digital Economy Department (NTTU) · Founder Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "goldenRules": [
+      {
+        "title": "Use strictly for lawful personal study & permitted content",
+        "detail": "Download captions for personal notes; do not redistribute copyrighted material without permission."
+      }
+    ],
+    "homeChecklist": [
+      "Installed yt-dlp via winget (or official binary).",
+      "Selected 1 public lecture URL with captions enabled."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Install yt-dlp via winget",
+        "description": "One-time install for any captioned study video."
+      },
+      {
+        "title": "Step 2: Download subtitles only (skip video)",
+        "description": "Use `--skip-download --write-auto-subs` for tiny KB files in seconds."
+      },
+      {
+        "title": "Step 3: Summarize timestamps with AI",
+        "description": "Get a 3-minute outline and jump straight to the exact minutes that matter."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "Install yt-dlp & verify",
+        "phase": "Setup",
+        "targetInput": "powershell",
+        "promptTitle": "Install yt-dlp via winget",
+        "promptTemplate": "winget install yt-dlp.yt-dlp\nyt-dlp --version",
+        "inputSummary": "Reopen PowerShell if the command is not detected right away.",
+        "agentActions": "Installs the official CLI utility.",
+        "humanActions": "Confirm yt-dlp --version prints a release date.",
+        "doneSignal": "yt-dlp runs cleanly in PowerShell."
+      },
+      {
+        "stepNumber": "②",
+        "title": "Fetch only the .srt subtitle file",
+        "phase": "Extract transcript",
+        "targetInput": "powershell",
+        "promptTitle": "Download captions while skipping heavy video",
+        "promptTemplate": "yt-dlp --skip-download --write-subs --write-auto-subs --sub-langs \"en,vi\" --convert-subs srt \"PUBLIC_LECTURE_URL\"",
+        "inputSummary": "Replace PUBLIC_LECTURE_URL with your public video link; --skip-download finishes in seconds.",
+        "agentActions": "Downloads manual or auto captions and converts to clean .srt.",
+        "humanActions": "Verify the .srt file exists in your current folder.",
+        "doneSignal": "Lightweight .srt file contains full timestamped speech.",
+        "troubleshooting": [
+          {
+            "symptom": "No subtitles available for the video",
+            "cause": "The creator disabled captions or the newly uploaded video has not auto-generated them yet.",
+            "fix": "Use Subtitle Edit or Faster-Whisper to generate offline subtitles directly from the audio track."
+          }
+        ]
+      },
+      {
+        "stepNumber": "③",
+        "title": "Summarize key timestamps with AI",
+        "phase": "Fast learning",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt to summarize long lectures from .srt",
+        "formulaTags": [
+          "Role",
+          "Output",
+          "Timestamps"
+        ],
+        "promptTemplate": "Below is the subtitle (.srt) file of a long lecture.\nPlease provide:\n1. Main thesis in 5 concise bullet points.\n2. Timestamp outline table: [Minute:Second | Topic | Key Takeaway].\n3. 3 key concepts/terms worth reviewing.",
+        "inputSummary": "Paste or attach the .srt file right below the prompt.",
+        "agentActions": "Strips redundant timing tags and builds a clean outline.",
+        "humanActions": "Jump directly to key timestamps to inspect charts/slides.",
+        "doneSignal": "Absorb a 60-minute lecture outline in 3 minutes."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Fast Video Study",
+        "title": "Download text (.srt) instead of gigabyte videos",
+        "bullets": [
+          {
+            "label": "--skip-download",
+            "detail": "Skips video streams and completes in seconds.",
+            "tone": "teal"
+          },
+          {
+            "label": "--sub-langs \"en,vi\"",
+            "detail": "Prioritizes preferred caption languages.",
+            "tone": "navy"
+          },
+          {
+            "label": "Exact timestamps",
+            "detail": "Jump right to critical visual explanations.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Aligned with official yt-dlp documentation, edited to VibeLab criteria on 2026-12-26."
   }
 }
