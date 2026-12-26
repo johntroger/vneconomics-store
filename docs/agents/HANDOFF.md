@@ -13,6 +13,7 @@ Bắt buộc ghi **trước khi** sửa file thuộc vùng dùng chung, và khi 
 
 ## Nhật ký
 
+2026-12-26 | Antigravity | antigravity/guides-batch-4 | Đợt 4 nâng cấp `/huong-dan` lên lộ trình 50 bài: bổ sung 8 bài Nghiên cứu & Phân tích dữ liệu (34 → 42 bài, VI/EN/ZH đạt `test:trilingual` 7/7) trong `src/data/guides/research-data-batch-4.ts`. Vùng dùng chung cập nhật: `public/sitemap.xml` (6.606 URL) | xong
 2026-12-26 | Antigravity | antigravity/remove-menu-edition-note | Bỏ dòng chữ `Phiên bản biên tập độc lập 2026` (`nav.editionNote`) ở thanh menu desktop (`src/components/Navbar.tsx`, `src/core/i18n/locales/{vi,en,zh}.ts`) | xong
 2026-12-26 | Antigravity | antigravity/add-open-courses-menu | Thêm nút `KHÓA HỌC MỞ` trên menu desktop và mobile dẫn tới `https://staging-store.vneconomics.com/lms` (VI/EN/ZH) (`src/components/Navbar.tsx`, `src/core/i18n/locales/{vi,en,zh}.ts`) | xong
 2026-12-26 | Antigravity | antigravity/guides-batch-3 | Đợt 3 nâng cấp `/huong-dan` lên lộ trình 50 bài: bổ sung 8 bài Học tập & Nghiên cứu cốt lõi (26 → 34 bài, VI/EN/ZH đạt `test:trilingual` 7/7) trong `src/data/guides/learning-research-batch-3.ts`. Vùng dùng chung cập nhật: `public/sitemap.xml` (6.582 URL) | xong

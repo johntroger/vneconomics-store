@@ -5003,5 +5003,868 @@
       }
     ],
     "validationNote": "依据 Syncthing 与 Joplin 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "lam-sach-du-lieu-bang-khao-sat-ban-tu-dong-voi-openrefine": {
+    "title": "使用 OpenRefine 自动清洗带拼写错误与重复项的问卷数据表",
+    "excerpt": "自动聚类合并写法不一的文本（如“上海”、“上海市”、“SH”），拆分列、去除多余空格，并导出可复用的 JSON 清洗脚本供后续调研批次直接重放。",
+    "prerequisites": "已安装免费开源 OpenRefine（本地浏览器运行）的 Windows/macOS 电脑；1 份示例问卷 Excel/CSV 文件。",
+    "readTime": "阅读 6 分钟 · 实操 20 分钟",
+    "level": "科研与数据",
+    "audience": [
+      "毕业论文学生",
+      "研究人员",
+      "数据分析师"
+    ],
+    "outcomeTag": "可直接用于统计或 BI 的干净标准化问卷数据集",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "OpenRefine",
+      "Excel / CSV",
+      "数据分析"
+    ],
+    "goldenRules": [
+      {
+        "title": "始终保留原始问卷数据文件",
+        "detail": "OpenRefine 不会覆盖源文件；导出时请加 `-clean.csv` 后缀便于审计对照。"
+      }
+    ],
+    "homeChecklist": [
+      "安装 OpenRefine 并在本地浏览器打开（localhost:3333）。",
+      "准备 1 份含未标准化文本列（城市、专业、单位等）的 CSV/XLSX。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：将 Excel/CSV 导入 OpenRefine",
+        "description": "新建独立清洗项目并检查 UTF-8 编码确保字符显示无误。"
+      },
+      {
+        "title": "步骤 ②：使用 Text Facet 与 Cluster 自动合并拼写变体",
+        "description": "一键识别并统一同一含义的多种写法。"
+      },
+      {
+        "title": "步骤 ③：导出干净数据并保存 JSON 清洗脚本",
+        "description": "下载清洗后的表格，并导出 Undo/Redo 操作记录供下批数据复用。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "创建项目并核对 UTF-8 编码",
+        "phase": "导入原始数据",
+        "targetInput": "manual",
+        "inputSummary": "打开 OpenRefine → Create Project → 选择 CSV/XLSX → 若为 CSV 请勾选 UTF-8 编码 → 点击 Create Project。",
+        "agentActions": "完全在本地电脑读取表格，绝不上传至外部服务器。",
+        "humanActions": "浏览确认表头仅占一行且文字未乱码。",
+        "doneSignal": "所有行与字符均正常完整显示。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "通过 Text Facet 和 Cluster 批量标准化",
+        "phase": "智能清洗",
+        "targetInput": "manual",
+        "inputSummary": "点击目标列下拉箭头 → Facet → Text facet → 点击“Cluster”让工具自动聚类相似写法。",
+        "agentActions": "利用相似度算法自动归并写法不一但含义相同的文本值。",
+        "humanActions": "复核每组建议，勾选确认合并项后点击“Merge Selected & Re-Cluster”。",
+        "doneSignal": "该列唯一值数量精简至正确标准类别。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "导出干净表格并提取清洗配方 JSON",
+        "phase": "可复现输出",
+        "targetInput": "manual",
+        "inputSummary": "点击 Export → Excel/CSV 导出干净数据；在 Undo / Redo → Extract 保存 JSON 操作序列。",
+        "agentActions": "完整记录每一步清洗规则，方便下批调研一键复用。",
+        "humanActions": "将 JSON 文件与研究数据目录一同存档保证过程透明。",
+        "doneSignal": "同时拥有干净数据表与可复现的 JSON 脚本。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "数据清洗",
+        "title": "用 OpenRefine 在 2 分钟内归并问卷拼写错误",
+        "bullets": [
+          {
+            "label": "自动聚类",
+            "detail": "快速识别文本列中高度相似的多种写法。",
+            "tone": "teal"
+          },
+          {
+            "label": "无限撤销",
+            "detail": "随时回退到任意步骤，绝不破坏原始文件。",
+            "tone": "navy"
+          },
+          {
+            "label": "JSON 脚本复用",
+            "detail": "下期调研直接重放整套清洗流程。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 OpenRefine 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "chay-thong-ke-mo-ta-va-kiem-dinh-khong-can-code-voi-jamovi": {
+    "title": "使用 jamovi 零代码运行描述统计、Cronbach Alpha 与回归分析",
+    "excerpt": "用开源直观软件替代昂贵的 SPSS：拖拽变量即可实时查看描述统计表、信度检验、t 检验、ANOVA 与回归结果，并输出 APA 格式表格。",
+    "prerequisites": "已安装开源免费 jamovi 的 Windows/macOS 电脑；1 份已清洗的 CSV/Excel 问卷数据。",
+    "readTime": "阅读 7 分钟 · 实操 25 分钟",
+    "level": "科研与数据",
+    "audience": [
+      "学生",
+      "博士研究生",
+      "教师"
+    ],
+    "outcomeTag": "APA 格式统计结果表与可复现的 .omv 项目文件",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "jamovi",
+      "JASP",
+      "学术统计"
+    ],
+    "goldenRules": [
+      {
+        "title": "务必正确设置变量量表类型（Nominal / Ordinal / Continuous）",
+        "detail": "运行任何检验前先确认列标题左侧的量表图标，防止误用不合适的统计方法。"
+      }
+    ],
+    "homeChecklist": [
+      "安装最新版 jamovi（如需贝叶斯统计可搭配 JASP）。",
+      "准备 1 份含分类变量与李克特量表题项的 CSV/XLSX 问卷文件。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：导入数据并指定 Measure Type 量表类型",
+        "description": "打开 CSV/XLSX/SAV 文件并为分类变量添加清晰值标签。"
+      },
+      {
+        "title": "步骤 ②：运行描述统计与 Cronbach Alpha 信度检验",
+        "description": "通过拖拽使用 Exploration 和 Factor → Reliability Analysis。"
+      },
+      {
+        "title": "步骤 ③：运行回归/t 检验并导出 APA 标准表格",
+        "description": "修改数据后结果实时刷新，可直接复制粘贴进 Word。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "打开数据表并校准变量类型",
+        "phase": "变量准备",
+        "targetInput": "manual",
+        "inputSummary": "在 jamovi 左上角菜单 → Open 选择 CSV/XLSX/SAV；双击列标题设置 Nominal/Ordinal/Continuous。",
+        "agentActions": "自动识别列类型并支持直接打开 SPSS (.sav) 原生文件。",
+        "humanActions": "为编码值设置易读标签（如 1=男，2=女）。",
+        "doneSignal": "每个分析列都显示正确的量表类型图标。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "计算描述统计与 Cronbach Alpha",
+        "phase": "信度评估",
+        "targetInput": "manual",
+        "inputSummary": "点击 Analyses → Exploration → Descriptives；再选 Factor → Reliability Analysis 计算各维度信度。",
+        "agentActions": "拖入变量的同时在右侧栏实时生成统计结果表。",
+        "humanActions": "勾选“Cronbach's α (if item dropped)”以识别需要剔除的弱题项。",
+        "doneSignal": "输出清晰的均值、标准差、频数与信度系数表。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "运行回归模型并导出整洁报告",
+        "phase": "分析与呈现",
+        "targetInput": "manual",
+        "inputSummary": "选择 Regression → Linear Regression（或 T-Tests / ANOVA），拖入变量后右键表格 → Copy 或 Export PDF。",
+        "agentActions": "自动计算回归系数、p 值、R² 并支持假设检验诊断。",
+        "humanActions": "保存为 `.omv` 文件（同时保留数据与分析结果），方便导师复核。",
+        "doneSignal": "得到可直接粘贴至毕业论文的 APA 格式表格。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "轻松统计",
+        "title": "免费且实时的 SPSS 级统计工具 jamovi",
+        "bullets": [
+          {
+            "label": "拖拽即算",
+            "detail": "修改变量或单元格数据，右侧表格立即更新。",
+            "tone": "teal"
+          },
+          {
+            "label": "兼容 .sav",
+            "detail": "直接读取 SPSS 文件无转换门槛。",
+            "tone": "navy"
+          },
+          {
+            "label": "APA 规范",
+            "detail": "美观表格可直接复制到 Word/Google Docs。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 jamovi 与 JASP 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "phan-tich-du-lieu-va-hoc-may-keo-tha-truc-quan-voi-orange-data-mining": {
+    "title": "使用 Orange Data Mining 零代码拖拽进行数据分析、聚类与预测",
+    "excerpt": "只需在画布上连接可视化组件，即可直观学习并完成数据挖掘（客户聚类、决策树、多模型预测对比），全程无需编写代码。",
+    "prerequisites": "已安装 Orange Data Mining 的 Windows/macOS 电脑；1 份 CSV/Excel 示例数据（或使用内置数据集）。",
+    "readTime": "阅读 7 分钟 · 实操 25 分钟",
+    "level": "科研与数据",
+    "audience": [
+      "学生",
+      "教师",
+      "数据分析师"
+    ],
+    "outcomeTag": "零代码可视化数据挖掘与模型评估工作流",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Orange Data Mining",
+      "数据挖掘",
+      "CSV / Excel"
+    ],
+    "goldenRules": [
+      {
+        "title": "对比模型时务必在 Test & Score 中使用交叉验证",
+        "detail": "避免仅在训练集上评估准确率造成过拟合误判。"
+      }
+    ],
+    "homeChecklist": [
+      "从官网安装 Orange Data Mining。",
+      "准备 1 份 CSV/XLSX 或直接选用 File 组件内置的 Iris/Titanic 示例数据。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：添加 File 与 Data Table 组件检查数据",
+        "description": "加载表格，指定目标列（Target）并跳过无意义的 ID 列。"
+      },
+      {
+        "title": "步骤 ②：连接 Distributions 与 Scatter Plot 探索规律",
+        "description": "直观观察分布特征、异常值与变量间相关性。"
+      },
+      {
+        "title": "步骤 ③：尝试 k-Means 聚类或决策树/随机森林建模",
+        "description": "接入 Test & Score 与 Confusion Matrix 客观对比模型表现。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "在 File 组件中设置各列角色",
+        "phase": "流程搭建",
+        "targetInput": "manual",
+        "inputSummary": "将 File 组件拖入画布 → 加载 CSV/XLSX → 将预测目标列设为“Target”，ID 列设为“Skip”。",
+        "agentActions": "自动识别数值型、分类型与文本字段。",
+        "humanActions": "连线至 Data Table 核对总行数与缺失值情况。",
+        "doneSignal": "Data Table 预览中数据整齐清晰。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "建模前先做可视化探索",
+        "phase": "探索性分析",
+        "targetInput": "manual",
+        "inputSummary": "将 File 连向 Distributions 与 Scatter Plot 观察各分组分布趋势。",
+        "agentActions": "生成可交互图表，支持框选查看异常样本点。",
+        "humanActions": "检查缺失值较多的列（必要时加入 Impute 组件处理）。",
+        "doneSignal": "识别出 2–3 个最具解释力的关键特征。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "用 Test & Score 公平对比多个模型",
+        "phase": "训练与评估",
+        "targetInput": "manual",
+        "inputSummary": "连接 File → Test & Score，再将 Tree、Logistic Regression、Random Forest 连入 Test & Score，保存为 `.ows`。",
+        "agentActions": "自动执行交叉验证并输出 AUC、CA、F1 对比指标表。",
+        "humanActions": "保存 `.ows` 流程文件方便课堂演示或答辩展示。",
+        "doneSignal": "零代码完成多模型效果客观比较。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "零代码机器学习",
+        "title": "用连线方式直观教学与实践数据挖掘",
+        "bullets": [
+          {
+            "label": "0 行代码",
+            "detail": "拖拽组件并连线即可搭建完整分析流水线。",
+            "tone": "teal"
+          },
+          {
+            "label": "客观评估",
+            "detail": "Test & Score 自动完成交叉验证对比。",
+            "tone": "navy"
+          },
+          {
+            "label": "适合教学",
+            "detail": "学生一眼看懂数据流向与模型结论。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Orange Data Mining 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "tao-bang-bieu-va-dashboard-tu-dong-tu-excel-csv-voi-metabase": {
+    "title": "使用 Metabase 从 Excel/CSV 自动搭建交互式数据看板 Dashboard",
+    "excerpt": "告别每周手动截图贴表，在浏览器中快速搭建带日期与分类联动筛选器的交互式看板，支持团队内网安全共享。",
+    "prerequisites": "可运行 Docker（或 Metabase JAR）的电脑；1 份整洁的 CSV/Excel 业务或调研数据表。",
+    "readTime": "阅读 7 分钟 · 实操 25 分钟",
+    "level": "科研与数据",
+    "audience": [
+      "管理者",
+      "数据分析师",
+      "研究人员"
+    ],
+    "outcomeTag": "带联动筛选器的交互式团队报告看板",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Metabase",
+      "DuckDB",
+      "BI 看板"
+    ],
+    "goldenRules": [
+      {
+        "title": "始终上传扁平明细表（一行 = 一条记录）",
+        "detail": "导入 CSV 前删去小计汇总行并取消合并单元格，避免汇总指标被重复计算。"
+      }
+    ],
+    "homeChecklist": [
+      "启动本地 Metabase 或连接团队内部实例。",
+      "准备 1 份至少包含日期列、分类列和数值指标列的整洁 CSV。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：将干净 CSV 导入 Metabase",
+        "description": "开启 CSV 上传或连接轻量本地数据库作为实时数据源。"
+      },
+      {
+        "title": "步骤 ②：用拖拽式 Question 创建 3–4 张图表",
+        "description": "无需写 SQL，选择统计指标、分组维度与图表类型即可出图。"
+      },
+      {
+        "title": "步骤 ③：组装 Dashboard 并绑定全局筛选器",
+        "description": "添加时间/区域筛选器，一键联动刷新整页图表。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "开启 CSV 上传并检查字段类型",
+        "phase": "连接数据",
+        "targetInput": "manual",
+        "inputSummary": "进入 Admin Settings → Databases/Uploads 开启 CSV 上传（或接入 SQLite/DuckDB/PostgreSQL）。",
+        "agentActions": "自动解析表结构并生成可查询的数据模型。",
+        "humanActions": "确认日期列被正确识别为 Date 类型。",
+        "doneSignal": "数据表出现在 Browse data 列表中。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "免 SQL 创建核心指标图表",
+        "phase": "构建指标",
+        "targetInput": "manual",
+        "inputSummary": "点击“+ New”→ Question → 选表 → Summarize（Sum/Average/Count）→ Group by（月份/类别）→ Visualize。",
+        "agentActions": "自动生成清晰的柱状图、折线图或汇总表。",
+        "humanActions": "用包含指标和单位的简短名称命名（如“月度营收（元）”）。",
+        "doneSignal": "在同一 Collection 下保存 3–4 张核心图表。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "拼装交互式 Dashboard 看板",
+        "phase": "自动化报表",
+        "targetInput": "manual",
+        "inputSummary": "点击“+ New”→ Dashboard → 添加图表 → Add a filter（Time/Category）并绑定到每张卡片。",
+        "agentActions": "筛选条件切换时自动联动刷新所有卡片。",
+        "humanActions": "合理布局：顶部放总指标卡，中间放趋势图，底部放明细表。",
+        "doneSignal": "上线一页可交互看板替代每周静态汇报 PPT。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "自动 BI 看板",
+        "title": "用 Metabase 把 CSV 表格升级为实时交互看板",
+        "bullets": [
+          {
+            "label": "免 SQL 拖拽",
+            "detail": "点选指标与分组即可生成规范图表。",
+            "tone": "teal"
+          },
+          {
+            "label": "全局联动筛选",
+            "detail": "切换一次时间范围，整页图表同步更新。",
+            "tone": "navy"
+          },
+          {
+            "label": "私有部署安全",
+            "detail": "内部业务数据完全保留在自有服务器。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Metabase 与 DuckDB 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "viet-bao-cao-khoa-hoc-tu-dong-cap-nhat-bieu-do-voi-quarto": {
+    "title": "使用 Quarto 撰写可自动更新图表与数据的科研报告",
+    "excerpt": "在单个 `.qmd` 文件中融合 Markdown 正文与 Python/R 分析代码：每当数据更新，只需一条 `quarto render` 命令即可自动刷新全部表格、图表并导出 HTML/Word/PDF。",
+    "prerequisites": "已安装 Quarto CLI 与 Python（或 Jupyter/R）的电脑；了解基础命令行操作。",
+    "readTime": "阅读 7 分钟 · 实操 25 分钟",
+    "level": "科研与学术",
+    "audience": [
+      "研究人员",
+      "博士研究生",
+      "数据分析师"
+    ],
+    "outcomeTag": "100% 可复现、可同时导出 HTML/Word/PDF 的科研报告",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Quarto CLI",
+      "JupyterLab",
+      "Python / R"
+    ],
+    "goldenRules": [
+      {
+        "title": "避免在正文段落中手工敲写计算结果数字",
+        "detail": "直接通过代码生成表格和图表，数据修订后绝不会出现图文数字不一致。"
+      }
+    ],
+    "homeChecklist": [
+      "从官网安装 Quarto CLI。",
+      "确认本机 Python/Jupyter 或 JupyterLab 可正常运行。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：验证 Quarto CLI 并创建 `.qmd` 报告文件",
+        "description": "配置 YAML 头部（标题、作者及 HTML/Word/PDF 输出格式）。"
+      },
+      {
+        "title": "步骤 ②：插入隐藏源码的表格与图表代码块",
+        "description": "使用 `echo: false` 将分析代码优雅隐藏，只向读者呈现整洁图表。"
+      },
+      {
+        "title": "步骤 ③：一条 `quarto render` 命令自动刷新导出",
+        "description": "替换新版 CSV 后重跑命令即可瞬间生成最新报告。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "在 PowerShell 中检查 Quarto 环境",
+        "phase": "环境核验",
+        "targetInput": "powershell",
+        "promptTitle": "检查 Quarto CLI 安装状态",
+        "promptTemplate": "quarto --version\nquarto check",
+        "inputSummary": "`quarto check` 会立即反馈 HTML、Word 与 Python/R 支持是否就绪。",
+        "agentActions": "检测本机 Quarto、Jupyter 及相关导出组件版本。",
+        "humanActions": "新建项目文件夹（如 `q1-report`）存放 `report.qmd` 与数据 CSV。",
+        "doneSignal": "正常输出版本号并通过环境检查。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "编写正文与自动绘图代码块",
+        "phase": "动态写作",
+        "targetInput": "agent-chat",
+        "promptTitle": "生成整洁 Quarto (.qmd) 报告模板的提示词",
+        "formulaTags": [
+          "目标",
+          "格式",
+          "约束"
+        ],
+        "promptTemplate": "请帮我生成一个中文示例 report.qmd 模板，包含：\n- 导出 html 格式的 YAML 头部（开启 toc: true）。\n- 1 个读取 data.csv、输出描述统计表并绘制柱状图的 Python 代码块。\n- 导出时隐藏源码（echo: false），让读者只看到整洁表格与图表。",
+        "inputSummary": "将模板复制到 VS Code 或编辑器中的 `report.qmd` 文件。",
+        "agentActions": "搭建规范、易于扩展的科研报告结构。",
+        "humanActions": "替换为你自己的 CSV 文件名与字段名。",
+        "doneSignal": "`report.qmd` 已准备好对接示例数据运行。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "自动渲染导出 HTML 或 Word",
+        "phase": "可复现导出",
+        "targetInput": "powershell",
+        "promptTitle": "导出 HTML 或 Word (.docx) 报告",
+        "promptTemplate": "quarto render report.qmd --to html\nquarto render report.qmd --to docx",
+        "inputSummary": "需要发送给导师或同事审阅时切换为 `--to docx`。",
+        "agentActions": "自动执行全部计算、嵌入最新图表并完成美观排版。",
+        "humanActions": "打开输出文件核查表格对齐、图形与图注。",
+        "doneSignal": "生成无需手动贴图的自动化完整报告。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "可复现科研",
+        "title": "更新 CSV → 运行 1 条命令 → 自动生成新报告",
+        "bullets": [
+          {
+            "label": "单一数据源",
+            "detail": "正文表格与图表始终与最新数据保持同步。",
+            "tone": "teal"
+          },
+          {
+            "label": "一稿多格式",
+            "detail": "同一源文件可导出 HTML、Word、PDF 或课件。",
+            "tone": "navy"
+          },
+          {
+            "label": "隐藏代码",
+            "detail": "管理者阅读时只看到精炼结论与高清图表。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Quarto CLI 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "dan-trang-khoa-luan-va-bai-bao-dep-chuan-nha-xuat-ban-voi-typst": {
+    "title": "使用 Typst 排版毕业论文与期刊论文，编译速度比 LaTeX 快 10 倍",
+    "excerpt": "语法如 Markdown 般简洁，数学公式输入流畅，自动编号图表与参考文献，并在毫秒级实时预览高清 PDF。",
+    "prerequisites": "可访问免费 typst.app 的浏览器或本地 Typst CLI；1 份简短大纲或论文草稿。",
+    "readTime": "阅读 6 分钟 · 实操 20 分钟",
+    "level": "科研与学术",
+    "audience": [
+      "学生",
+      "博士研究生",
+      "教师"
+    ],
+    "outcomeTag": "出版级排版的清晰 PDF 毕业论文/学术论文",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Typst",
+      "Overleaf",
+      "PDF 排版"
+    ],
+    "goldenRules": [
+      {
+        "title": "新项目优先用 Typst；期刊强制要求 `.tex` 时保留 Overleaf",
+        "detail": "Typst 学习成本极低且编译飞快，但若投稿系统要求上传 LaTeX 源码仍需使用 Overleaf。"
+      }
+    ],
+    "homeChecklist": [
+      "注册免费 typst.app 账号或在本地安装 `typst` CLI。",
+      "准备一段含标题、1 个公式和 1 条 `.bib` 引用的示例文字。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：选用整洁的 Typst 学术模板",
+        "description": "配置支持中文字体的排版参数、A4 页边距与行距。"
+      },
+      {
+        "title": "步骤 ②：编写标题、公式与 `.bib` 参考文献引用",
+        "description": "用极简语法替代繁冗的 `\\begin{...}` 命令块。"
+      },
+      {
+        "title": "步骤 ③：毫秒级实时预览并导出打印级 PDF",
+        "description": "每次键入都会在右侧预览栏立即刷新结果。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "创建支持多语言的 Typst 文档",
+        "phase": "模板初始化",
+        "targetInput": "manual",
+        "inputSummary": "在 typst.app（或本地 `main.typ`）新建项目，设置支持中文与西文的字体（如 Noto Serif）。",
+        "agentActions": "边输入边在右侧窗口实时渲染 PDF 预览。",
+        "humanActions": "设置 A4 纸张边距、字号及学校规范行距。",
+        "doneSignal": "中文标题与正文在预览窗口清晰锐利。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "添加自动目录、公式与 Zotero 参考文献",
+        "phase": "学术撰写",
+        "targetInput": "agent-chat",
+        "promptTitle": "将大纲转为 Typst 语法的提示词",
+        "formulaTags": [
+          "输入",
+          "格式",
+          "约束"
+        ],
+        "promptTemplate": "请将以下论文大纲转换为整洁的 Typst 代码：\n[粘贴你的正文与公式]\n要求：\n- 使用 = 和 == 表示标题层级。\n- 设置 A4 页面（#set page(\"a4\")）与自动目录（#outline()）。\n- 仅返回清晰易读的 Typst 代码。",
+        "inputSummary": "上传从 Zotero Better BibTeX 导出的 `references.bib` 即可用 `@citationkey` 引用。",
+        "agentActions": "自动完成章节、图表编号与参考文献格式排版。",
+        "humanActions": "在预览区核对公式与 `@fig-1` 交叉引用。",
+        "doneSignal": "自动目录、精美公式与同步参考文献全部就绪。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "编译并导出出版级 PDF",
+        "phase": "终稿输出",
+        "targetInput": "powershell",
+        "promptTitle": "本地快速编译 Typst（可选）",
+        "promptTemplate": "typst compile main.typ final-report.pdf",
+        "inputSummary": "若在 typst.app 网页版操作，直接点击右上角 Download PDF 即可。",
+        "agentActions": "不到 1 秒即可生成体积轻巧的矢量高清 PDF。",
+        "humanActions": "检查封面、页码与表格是否超出版芯宽度。",
+        "doneSignal": "得到可提交导师或评审委员会的出版级 PDF。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "现代排版",
+        "title": "像 Markdown 一样好写，像 LaTeX 一样精致",
+        "bullets": [
+          {
+            "label": "毫秒预览",
+            "detail": "告别漫长等待，所见即所得实时编译。",
+            "tone": "teal"
+          },
+          {
+            "label": "语法简洁",
+            "detail": "用 =、== 与 @key 替代冗长宏命令。",
+            "tone": "navy"
+          },
+          {
+            "label": "直连 Zotero",
+            "detail": "导入 .bib 即可自动生成 APA/IEEE 引用。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 Typst 与 Overleaf 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "kham-pha-va-loc-nhanh-file-csv-hang-trieu-dong-khong-treo-excel-voi-duckdb-va-datasette": {
+    "title": "使用 DuckDB 与 Datasette 秒开过滤百万行 CSV，告别 Excel 卡死",
+    "excerpt": "1 秒打开数百 MB 的 CSV/Parquet 文件：用 DuckDB 极速聚合统计，或通过 Datasette 将数据表变为带筛选器的流畅网页应用。",
+    "prerequisites": "已安装 Python/pip 或 DuckDB 单文件的电脑；1 份较大体积的 CSV 数据文件用于测试。",
+    "readTime": "6 分钟 · 实操 20 分钟",
+    "level": "科研与数据",
+    "audience": [
+      "研究人员",
+      "数据分析师",
+      "数据从业者"
+    ],
+    "outcomeTag": "零卡顿极速筛选与聚合海量表格数据",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "DuckDB",
+      "Datasette",
+      "SQL / CSV"
+    ],
+    "goldenRules": [
+      {
+        "title": "跑全量聚合前先查看前 10 行数据",
+        "detail": "使用 `LIMIT 10` 可瞬间核对列名与数值格式，避免写错查询条件。"
+      }
+    ],
+    "homeChecklist": [
+      "安装 DuckDB（winget/brew/pip）或通过 `pip install datasette` 安装 Datasette。",
+      "准备 1 份较大的交易或统计 CSV 文件用于测速。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：安装 DuckDB 并预览大 CSV 前 10 行",
+        "description": "直接查询磁盘上的 CSV/Parquet 文件，无需漫长导入。"
+      },
+      {
+        "title": "步骤 ②：让 AI 编写筛选与分组统计 SQL",
+        "description": "用自然语言描述需求，由 AI 输出可直接执行的 DuckDB SQL。"
+      },
+      {
+        "title": "步骤 ③：导出精简汇总表或用 Datasette 网页浏览",
+        "description": "仅将几百行的结果表导回 Excel 制作汇报更轻松。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "用 DuckDB 直接读取大体积 CSV",
+        "phase": "极速预览",
+        "targetInput": "powershell",
+        "promptTitle": "查看前 10 行与总行数",
+        "promptTemplate": "duckdb -c \"SELECT * FROM 'big-data.csv' LIMIT 10;\"\nduckdb -c \"SELECT COUNT(*) AS total_rows FROM 'big-data.csv';\"",
+        "inputSummary": "将 `big-data.csv` 替换为你的文件名，DuckDB 可秒级扫描百万行。",
+        "agentActions": "自动推断字段类型与分隔符。",
+        "humanActions": "记录准备用于筛选或汇总的准确列名。",
+        "doneSignal": "瞬间输出总行数与表结构且电脑丝毫不卡顿。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "借助 AI 编写 DuckDB SQL 汇总语句",
+        "phase": "数据聚合",
+        "targetInput": "agent-chat",
+        "promptTitle": "让 AI 撰写 DuckDB SQL 的提示词",
+        "formulaTags": [
+          "列名",
+          "需求",
+          "输出"
+        ],
+        "promptTemplate": "我有一份 big-data.csv，包含这些列：[粘贴列名]。\n请写一条 DuckDB CLI 查询命令，按 [分组列] 计算求和/平均值，筛选条件为 [条件]，并将结果导出为 summary.csv。",
+        "inputSummary": "直接粘贴步骤 ① 中的准确列名以避免 AI 猜错字段名。",
+        "agentActions": "生成可直接针对 CSV 运行的高效 SQL 命令。",
+        "humanActions": "运行命令并检查 `summary.csv` 中的汇总数值。",
+        "doneSignal": "获得仅数 KB 大小、精准提炼结果的 `summary.csv`。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "用 Datasette 在浏览器中交互筛选",
+        "phase": "可视化浏览",
+        "targetInput": "powershell",
+        "promptTitle": "将 SQLite 启动为带筛选器的网页",
+        "promptTemplate": "pip install datasette\ndatasette data.db",
+        "inputSummary": "Datasette 自动提供按列筛选侧栏及 CSV/JSON 一键导出按钮。",
+        "agentActions": "在 `http://127.0.0.1:8001` 启动本地交互查询服务。",
+        "humanActions": "点选筛选条件按需切分数据并导出干净子集。",
+        "doneSignal": "不懂代码的同事也能在浏览器中流畅查询大表。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "轻松处理大 CSV",
+        "title": "百万行数据不再卡死你的 Excel",
+        "bullets": [
+          {
+            "label": "DuckDB 极速",
+            "detail": "直接对硬盘上的 CSV/Parquet 执行 SQL 查询。",
+            "tone": "teal"
+          },
+          {
+            "label": "AI 辅助写 SQL",
+            "detail": "提供准确列名并用大白话描述需求即可。",
+            "tone": "navy"
+          },
+          {
+            "label": "Datasette 网页",
+            "detail": "给团队提供丝滑的浏览器筛选查询界面。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 DuckDB 与 Datasette 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
+  },
+  "thu-thap-du-lieu-khao-sat-thuc-dia-offline-va-xuat-bang-spss-excel-voi-kobotoolbox": {
+    "title": "使用 KoboToolbox 设计支持离线采集并导出 SPSS/Excel 的实地调研问卷",
+    "excerpt": "开源实地调研首选工具：支持跳转逻辑、无信号环境下手机离线录入，并可直接导出编码整齐的 Excel/SPSS/jamovi 分析表。",
+    "prerequisites": "免费 KoboToolbox 账号（科研/教育版）或自建服务；Android/iOS 手机或网页浏览器。",
+    "readTime": "6 分钟 · 实操 20 分钟",
+    "level": "科研与数据",
+    "audience": [
+      "学生",
+      "研究人员",
+      "实地调研团队"
+    ],
+    "outcomeTag": "支持离线的实地调研问卷与编码规范的 SPSS/Excel 导出表",
+    "author": {
+      "name": "陈清松 硕士",
+      "role": "数字经济系副主任 (NTTU) · Vneconomics 创始人",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "KoboToolbox",
+      "LimeSurvey",
+      "Excel / SPSS"
+    ],
+    "goldenRules": [
+      {
+        "title": "正式调研前务必至少试填 5 份预调查问卷（Pilot）",
+        "detail": "提前核查跳转逻辑、数值范围与简短变量名，避免收回 300 份后再返工修数据。"
+      }
+    ],
+    "homeChecklist": [
+      "注册免费 KoboToolbox 账号（复杂网页问卷亦可选 LimeSurvey）。",
+      "先拟好 5–10 道示例调研题目草稿。"
+    ],
+    "steps": [
+      {
+        "title": "步骤 ①：搭建问卷并设置简短变量编码",
+        "description": "添加选择、李克特、GPS/拍照题型并配置清晰跳转逻辑（Skip Logic）。"
+      },
+      {
+        "title": "步骤 ②：线上发链接或手机离线实地录入",
+        "description": "断网状态下录入的数据会安全保存在本机，联网后自动同步。"
+      },
+      {
+        "title": "步骤 ③：导出可供 Excel/SPSS/jamovi 直接分析的编码表",
+        "description": "下载带规范数值编码的 `.xlsx` 或 `.csv` 文件，免去手工重编码。"
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "①",
+        "title": "拖拽设计表单并配置 Skip Logic",
+        "phase": "问卷设计",
+        "targetInput": "manual",
+        "inputSummary": "在 KoboToolbox → New → Build from scratch 添加题目，并在 Settings 中设置简短“Data column name”（如 `age`、`satisfaction`）。",
+        "agentActions": "实时校验表单逻辑并提供手机端即时预览。",
+        "humanActions": "设置验证条件拦截明显越界的错误输入。",
+        "doneSignal": "预览流程从第一题顺畅走到提交完成。"
+      },
+      {
+        "stepNumber": "②",
+        "title": "发布并开展离线实地数据采集",
+        "phase": "数据收集",
+        "targetInput": "manual",
+        "inputSummary": "点击 Deploy 获取线上链接，或在弱网地区用手机 KoboCollect 应用离线填报。",
+        "agentActions": "将离线完成的问卷安全缓存，设备恢复联网后自动同步上传。",
+        "humanActions": "试填 5 份测试问卷确认每条跳转路径都准确无误。",
+        "doneSignal": "测试数据完整出现在项目 Data 列表中。"
+      },
+      {
+        "stepNumber": "③",
+        "title": "导出规范数值编码的分析表格",
+        "phase": "移交分析",
+        "targetInput": "manual",
+        "inputSummary": "进入 Data → Downloads 选择 XLS/CSV 导出，选用 XML values（1–5 数值编码）以便直接导入 jamovi/SPSS。",
+        "agentActions": "规整拆分字段列，并在 Reports 选项卡内自动生成简易频数图表。",
+        "humanActions": "正式统计前删除试填（Pilot）记录。",
+        "doneSignal": "获得可直接导入 OpenRefine 或 jamovi 的干净编码数据。"
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "实地调研",
+        "title": "即使断网也能安全采集科研调研数据",
+        "bullets": [
+          {
+            "label": "离线可用",
+            "detail": "弱网地区访谈不丢失任何一份问卷记录。",
+            "tone": "teal"
+          },
+          {
+            "label": "智能跳转",
+            "detail": "根据前题回答自动显示或隐藏后续题目。",
+            "tone": "navy"
+          },
+          {
+            "label": "规范导出",
+            "detail": "直接下载 1–5 编码数据导入 jamovi/SPSS。",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "依据 KoboToolbox 与 LimeSurvey 官方文档核对，按 VibeLab 标准于 2026-12-26 编辑。"
   }
 }

@@ -6,6 +6,7 @@ import { ollamaOfflineGuide } from './guides/ollama-offline-ai';
 import { officeBatch1Guides } from './guides/office-batch-1';
 import { batch2Guides } from './guides/office-learning-batch-2';
 import { batch3Guides } from './guides/learning-research-batch-3';
+import { batch4Guides } from './guides/research-data-batch-4';
 import { mocStudioGuides } from './guides/moc-studio-guides';
 import { safetyFoundationGuide } from './guides/safety-foundation';
 import { getLanguage, type SupportedLanguage } from '../core/i18n/i18nService';
@@ -19,6 +20,7 @@ export const guides: Guide[] = [
   ...officeBatch1Guides,
   ...batch2Guides,
   ...batch3Guides,
+  ...batch4Guides,
   ...mocStudioGuides,
   safetyFoundationGuide,
 ];

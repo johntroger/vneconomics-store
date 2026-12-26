@@ -4991,5 +4991,868 @@
       }
     ],
     "validationNote": "Cross-checked against official Syncthing and Joplin documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "lam-sach-du-lieu-bang-khao-sat-ban-tu-dong-voi-openrefine": {
+    "title": "Clean messy survey spreadsheets with typos and duplicates using OpenRefine",
+    "excerpt": "Automatically cluster and merge inconsistent text values (\"HCMC\", \"Ho Chi Minh\", \"hcm\"), split columns, trim extra spaces, and save reproducible JSON recipes for future survey waves.",
+    "prerequisites": "Windows/macOS with free OpenRefine installed (runs locally in your browser); one sample survey Excel/CSV file.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Research & Data",
+    "audience": [
+      "Thesis students",
+      "Researchers",
+      "Analysts"
+    ],
+    "outcomeTag": "Clean standardized survey dataset ready for statistics or BI",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "OpenRefine",
+      "Excel / CSV",
+      "Data Analysis"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always keep your raw survey file untouched",
+        "detail": "OpenRefine never overwrites the original file; export a new copy tagged `-clean.csv` for easy auditing."
+      }
+    ],
+    "homeChecklist": [
+      "Install OpenRefine and launch it in your local browser (localhost:3333).",
+      "Prepare a CSV/XLSX containing unstandardized text columns (city, major, company)."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Import your Excel/CSV spreadsheet into OpenRefine",
+        "description": "Create a dedicated cleaning project and verify UTF-8 encoding so accents display cleanly."
+      },
+      {
+        "title": "Step 2: Use Text Facet & Cluster to merge typos automatically",
+        "description": "Detect and unify dozens of spelling variants of the same value in one click."
+      },
+      {
+        "title": "Step 3: Export clean data & save the JSON transformation recipe",
+        "description": "Download the clean table and export Undo/Redo steps to replay on future data batches."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Create a project and verify UTF-8 encoding",
+        "phase": "Raw data import",
+        "targetInput": "manual",
+        "inputSummary": "Open OpenRefine -> Create Project -> choose your CSV/XLSX -> pick UTF-8 encoding if CSV -> click Create Project.",
+        "agentActions": "Reads the spreadsheet strictly on your local computer with zero cloud uploads.",
+        "humanActions": "Scan column headers to confirm there is a single clean header row and intact characters.",
+        "doneSignal": "All rows and special characters display properly."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Standardize spelling variants with Text Facet and Cluster",
+        "phase": "Smart cleaning",
+        "targetInput": "manual",
+        "inputSummary": "Click the column dropdown -> Facet -> Text facet -> click \"Cluster\" to group near-identical values automatically.",
+        "agentActions": "Groups variants such as \"New York\", \"new york \", and \"N.Y.\" using similarity algorithms.",
+        "humanActions": "Review each suggested group, check \"Merge?\" for genuine matches, then click \"Merge Selected & Re-Cluster\".",
+        "doneSignal": "Unique value count drops cleanly to the intended categories."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Export clean data and extract Undo/Redo recipe",
+        "phase": "Reproducible output",
+        "targetInput": "manual",
+        "inputSummary": "Click Export -> Excel/CSV to download the clean file; open Undo / Redo -> Extract to save the JSON steps.",
+        "agentActions": "Records every cleaning transformation for exact replay on the next survey wave.",
+        "humanActions": "Store the JSON recipe alongside your research folder for full transparency.",
+        "doneSignal": "You have both the cleaned dataset and the reproducible JSON log."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Data cleaning",
+        "title": "Unify survey typos in 2 minutes with OpenRefine",
+        "bullets": [
+          {
+            "label": "Auto Clustering",
+            "detail": "Detects near-duplicate text entries across hundreds of rows.",
+            "tone": "teal"
+          },
+          {
+            "label": "Unlimited Undo",
+            "detail": "Step back safely without risking your original dataset.",
+            "tone": "navy"
+          },
+          {
+            "label": "JSON Recipes",
+            "detail": "Replay the exact same cleaning pipeline next semester.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official OpenRefine documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "chay-thong-ke-mo-ta-va-kiem-dinh-khong-can-code-voi-jamovi": {
+    "title": "Run descriptive stats, Cronbach Alpha, and regression with zero code in jamovi",
+    "excerpt": "Replace costly SPSS licenses with an intuitive open-source tool: drag and drop variables to get instant descriptive tables, reliability tests, t-tests, ANOVA, and regressions formatted in APA style.",
+    "prerequisites": "Windows/macOS with free open-source jamovi installed; one cleaned CSV/Excel survey dataset.",
+    "readTime": "7 min read · 25 min practice",
+    "level": "Research & Data",
+    "audience": [
+      "Students",
+      "PhD candidates",
+      "Lecturers"
+    ],
+    "outcomeTag": "APA-formatted statistical tables and reproducible .omv project file",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "jamovi",
+      "JASP",
+      "Academic Statistics"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always set the right measure type (Nominal / Ordinal / Continuous)",
+        "detail": "Check the scale icon on every column header before running any statistical test to avoid invalid outputs."
+      }
+    ],
+    "homeChecklist": [
+      "Install the latest jamovi release (or JASP if you also need Bayesian tests).",
+      "Prepare a CSV/XLSX survey file containing categorical and Likert-scale variables."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Open your data and assign Measure Types",
+        "description": "Import CSV/XLSX/SAV files and verify readable value labels for categorical columns."
+      },
+      {
+        "title": "Step 2: Run descriptive statistics and Cronbach Alpha",
+        "description": "Use Exploration and Factor -> Reliability Analysis via simple drag-and-drop."
+      },
+      {
+        "title": "Step 3: Run regression/t-tests and export APA tables",
+        "description": "Tables update live whenever data changes and copy straight into Word."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Import data and verify variable scales",
+        "phase": "Variable setup",
+        "targetInput": "manual",
+        "inputSummary": "In jamovi, click the top-left menu -> Open -> pick CSV/XLSX/SAV. Double-click headers to set Nominal/Ordinal/Continuous.",
+        "agentActions": "Parses column types automatically and opens native SPSS (.sav) files directly.",
+        "humanActions": "Add readable labels for coded categories (e.g., 1 = Male, 2 = Female).",
+        "doneSignal": "Every variable displays the proper measurement icon."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Compute Descriptives and Cronbach Alpha",
+        "phase": "Scale assessment",
+        "targetInput": "manual",
+        "inputSummary": "Go to Analyses -> Exploration -> Descriptives; then Factor -> Reliability Analysis for each construct.",
+        "agentActions": "Renders live result tables in the right pane as you drag variables in.",
+        "humanActions": "Check \"Cronbach's alpha (if item dropped)\" to spot weak items.",
+        "doneSignal": "Clear Mean/SD, frequency, and scale reliability tables appear."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Run regression models and export clean tables",
+        "phase": "Analysis & reporting",
+        "targetInput": "manual",
+        "inputSummary": "Choose Regression -> Linear Regression (or T-Tests / ANOVA), assign variables, then right-click any table -> Copy or Export PDF.",
+        "agentActions": "Computes coefficients, p-values, R-squared, and assumption checks automatically.",
+        "humanActions": "Save as `.omv` (keeping both raw data and live results) so advisors can inspect easily.",
+        "doneSignal": "Publication-ready APA tables ready to paste into your thesis."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Accessible statistics",
+        "title": "SPSS-grade analysis free and live with jamovi",
+        "bullets": [
+          {
+            "label": "Live drag & drop",
+            "detail": "Edit data or variables and result tables refresh immediately.",
+            "tone": "teal"
+          },
+          {
+            "label": "Reads .sav files",
+            "detail": "Switch from SPSS with zero compatibility headaches.",
+            "tone": "navy"
+          },
+          {
+            "label": "APA formatting",
+            "detail": "Copy crisp tables directly into Word or Google Docs.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official jamovi and JASP documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "phan-tich-du-lieu-va-hoc-may-keo-tha-truc-quan-voi-orange-data-mining": {
+    "title": "Explore data, cluster segments, and build forecasts visually with Orange Data Mining",
+    "excerpt": "Learn and apply practical data mining (customer clustering, decision trees, model comparison) simply by wiring visual widgets together on a canvas with zero coding.",
+    "prerequisites": "Windows/macOS with Orange Data Mining installed; one sample CSV/Excel dataset (or built-in sample datasets).",
+    "readTime": "7 min read · 25 min practice",
+    "level": "Research & Data",
+    "audience": [
+      "Students",
+      "Lecturers",
+      "Analysts"
+    ],
+    "outcomeTag": "Visual drag-and-drop data mining and evaluation workflow with zero code",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Orange Data Mining",
+      "Data Mining",
+      "CSV / Excel"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always evaluate models with Cross-validation inside Test & Score",
+        "detail": "Never judge predictive accuracy solely on the same records used to train the model."
+      }
+    ],
+    "homeChecklist": [
+      "Install Orange Data Mining from its official site.",
+      "Prepare a CSV/XLSX or pick a built-in dataset (like Iris or Titanic) inside the File widget."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Add File and Data Table widgets to inspect data",
+        "description": "Load your dataset, assign the Target column, and skip irrelevant ID columns."
+      },
+      {
+        "title": "Step 2: Wire Distributions and Scatter Plot for exploration",
+        "description": "Spot distributions, outliers, and variable relationships visually."
+      },
+      {
+        "title": "Step 3: Try k-Means clustering or Tree/Random Forest models",
+        "description": "Connect Test & Score and Confusion Matrix to compare model accuracy objectively."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Assign column roles in the File widget",
+        "phase": "Workflow setup",
+        "targetInput": "manual",
+        "inputSummary": "Drag the File widget onto the canvas -> pick CSV/XLSX -> set your outcome column to \"Target\" and ID columns to \"Skip\".",
+        "agentActions": "Infers numeric, categorical, and text types automatically.",
+        "humanActions": "Connect a wire to Data Table to verify row counts and missing values.",
+        "doneSignal": "Records display cleanly inside the Data Table preview."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Explore visually before training models",
+        "phase": "Exploratory analysis",
+        "targetInput": "manual",
+        "inputSummary": "Connect File to Distributions and Scatter Plot to inspect group patterns.",
+        "agentActions": "Plots interactive charts where you can select and inspect outlier points live.",
+        "humanActions": "Check for heavily missing columns (add an Impute widget if needed).",
+        "doneSignal": "You identify 2-3 standout predictive variables."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Compare multiple algorithms using Test & Score",
+        "phase": "Training & evaluation",
+        "targetInput": "manual",
+        "inputSummary": "Connect File -> Test & Score; wire Tree, Logistic Regression, and Random Forest into Test & Score. Save as `.ows`.",
+        "agentActions": "Runs cross-validation automatically and reports AUC, CA, and F1 scores.",
+        "humanActions": "Save the `.ows` workflow file to present live in class or defense meetings.",
+        "doneSignal": "Objective multi-model comparison without writing a single line of code."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "No-code ML",
+        "title": "Wire visual widgets to teach and run data mining with Orange",
+        "bullets": [
+          {
+            "label": "Zero code",
+            "detail": "Drag widgets and connect arrows to build complete pipelines.",
+            "tone": "teal"
+          },
+          {
+            "label": "Fair evaluation",
+            "detail": "Test & Score automates cross-validation across models.",
+            "tone": "navy"
+          },
+          {
+            "label": "Great for teaching",
+            "detail": "Students immediately see how data flows into predictions.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Orange Data Mining documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "tao-bang-bieu-va-dashboard-tu-dong-tu-excel-csv-voi-metabase": {
+    "title": "Build automated interactive dashboards from Excel/CSV using Metabase",
+    "excerpt": "Replace weekly manual chart copy-pasting with an interactive browser dashboard featuring shared date filters, category slicing, and internal sharing links.",
+    "prerequisites": "Computer running Docker (or Metabase JAR); one clean CSV/Excel sales, operations, or survey table.",
+    "readTime": "7 min read · 25 min practice",
+    "level": "Research & Data",
+    "audience": [
+      "Managers",
+      "Analysts",
+      "Researchers"
+    ],
+    "outcomeTag": "Interactive reporting dashboard with synced filters for your team",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Metabase",
+      "DuckDB",
+      "BI Dashboard"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always upload flat tables (one row = one record)",
+        "detail": "Remove subtotal rows and merged cells before importing CSV into Metabase so sums and averages are never doubled."
+      }
+    ],
+    "homeChecklist": [
+      "Launch Metabase locally or connect to your team instance.",
+      "Prepare a clean CSV with at least one date column, one category column, and one metric column."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Load your clean CSV into Metabase",
+        "description": "Enable CSV uploads or connect a lightweight local database as your live data source."
+      },
+      {
+        "title": "Step 2: Build 3-4 visual charts using the Question builder",
+        "description": "No SQL required: pick metrics, group by month or category, and choose chart styles."
+      },
+      {
+        "title": "Step 3: Assemble a Dashboard with shared filters",
+        "description": "Add global date and category filters controlling every chart simultaneously."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Enable CSV uploads and inspect column types",
+        "phase": "Data connection",
+        "targetInput": "manual",
+        "inputSummary": "Open Admin Settings -> Databases/Uploads to enable CSV upload (on supported databases) or point to SQLite/DuckDB/PostgreSQL.",
+        "agentActions": "Reads table schema automatically and prepares a queryable data model.",
+        "humanActions": "Verify date columns are recognized properly as Date types.",
+        "doneSignal": "The uploaded table appears under Browse data."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Create drag-and-drop charts without SQL",
+        "phase": "Metric building",
+        "targetInput": "manual",
+        "inputSummary": "Click \"+ New\" -> Question -> pick your table -> Summarize (Sum/Average/Count) -> Group by (Month/Category) -> Visualize.",
+        "agentActions": "Generates bar, line, or summary tables with clear color options.",
+        "humanActions": "Name each chart clearly with metric and unit (e.g., \"Monthly Revenue (USD)\").",
+        "doneSignal": "You have 3-4 core charts saved inside one Collection."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Assemble your interactive Dashboard",
+        "phase": "Automated reporting",
+        "targetInput": "manual",
+        "inputSummary": "Click \"+ New\" -> Dashboard -> add your charts -> Add a filter (Time/Category) -> wire it to each card.",
+        "agentActions": "Refreshes every chart together whenever viewers adjust the filter range.",
+        "humanActions": "Arrange KPI totals on top, trend charts in the middle, and detail tables below.",
+        "doneSignal": "A live interactive report replacing static weekly slide decks."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Automated BI",
+        "title": "From flat CSV tables to live dashboards with Metabase",
+        "bullets": [
+          {
+            "label": "No-SQL builder",
+            "detail": "Click metrics and groupings to generate clean visuals.",
+            "tone": "teal"
+          },
+          {
+            "label": "Synced filters",
+            "detail": "Change one date range and every card updates instantly.",
+            "tone": "navy"
+          },
+          {
+            "label": "Self-hosted privacy",
+            "detail": "Keep internal business metrics on your own infrastructure.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Metabase and DuckDB documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "viet-bao-cao-khoa-hoc-tu-dong-cap-nhat-bieu-do-voi-quarto": {
+    "title": "Write reproducible research reports that auto-update charts with Quarto",
+    "excerpt": "Combine Markdown prose with live Python/R analysis code in a single `.qmd` file: whenever data updates, run one `quarto render` command to refresh every table, chart, and HTML/Word/PDF export.",
+    "prerequisites": "Computer with Quarto CLI and Python (or Jupyter/R) installed; basic command-line comfort.",
+    "readTime": "7 min read · 25 min practice",
+    "level": "Research & Academia",
+    "audience": [
+      "Researchers",
+      "PhD candidates",
+      "Data analysts"
+    ],
+    "outcomeTag": "100% reproducible report exporting to HTML, Word, or PDF",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Quarto CLI",
+      "JupyterLab",
+      "Python / R"
+    ],
+    "goldenRules": [
+      {
+        "title": "Avoid typing result numbers by hand inside paragraphs",
+        "detail": "Generate tables and figures directly from code so revised data never drifts out of sync with your text."
+      }
+    ],
+    "homeChecklist": [
+      "Install Quarto CLI from its official site.",
+      "Confirm Python/Jupyter or JupyterLab runs properly on your machine."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Verify Quarto CLI and create a `.qmd` report file",
+        "description": "Define the YAML header (title, author, HTML/Word/PDF output format)."
+      },
+      {
+        "title": "Step 2: Add hidden code blocks that generate tables & charts",
+        "description": "Blend narrative prose with Python/R chunks using `echo: false` for clean output."
+      },
+      {
+        "title": "Step 3: Export updated reports with one `quarto render` command",
+        "description": "Swap in new CSV files and regenerate your complete publication in seconds."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Check your Quarto environment in PowerShell",
+        "phase": "Tool check",
+        "targetInput": "powershell",
+        "promptTitle": "Verify Quarto CLI setup",
+        "promptTemplate": "quarto --version\nquarto check",
+        "inputSummary": "`quarto check` immediately reports whether HTML, Word, and Python/R integrations are ready.",
+        "agentActions": "Inspects installed Quarto, Jupyter, and document rendering tools.",
+        "humanActions": "Create a clean folder (e.g., `q1-report`) holding `report.qmd` and your CSV dataset.",
+        "doneSignal": "Quarto prints a valid version and passing check summary."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Draft Markdown prose paired with chart code",
+        "phase": "Dynamic drafting",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt to scaffold a clean Quarto (.qmd) report",
+        "formulaTags": [
+          "Goal",
+          "Format",
+          "Constraint"
+        ],
+        "promptTemplate": "Create a sample report.qmd template in English with:\n- A YAML header exporting to html (with toc: true).\n- One Python code chunk reading data.csv, printing descriptive stats, and drawing one bar chart.\n- Code hidden in the final output (echo: false) so readers only see clean tables and charts.",
+        "inputSummary": "Paste the generated template into `report.qmd` inside VS Code or your editor.",
+        "agentActions": "Builds a tidy, customizable scientific report layout.",
+        "humanActions": "Swap in your real CSV filename and column names.",
+        "doneSignal": "Your `report.qmd` is ready to render against sample data."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Render HTML or Word reports automatically",
+        "phase": "Reproducible export",
+        "targetInput": "powershell",
+        "promptTitle": "Export HTML or Word (.docx) report",
+        "promptTemplate": "quarto render report.qmd --to html\nquarto render report.qmd --to docx",
+        "inputSummary": "Use `--to docx` when sending editable drafts to advisors or colleagues.",
+        "agentActions": "Executes every calculation, embeds fresh charts, and formats the full document.",
+        "humanActions": "Open the output file to inspect table alignment, figures, and captions.",
+        "doneSignal": "A polished auto-updating report with zero manual chart pasting."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Reproducible research",
+        "title": "Update CSV -> run 1 command -> refreshed report with Quarto",
+        "bullets": [
+          {
+            "label": "Single source",
+            "detail": "Tables and charts always match the latest dataset.",
+            "tone": "teal"
+          },
+          {
+            "label": "Multi-format",
+            "detail": "Export one file to HTML, Word, PDF, or Slides.",
+            "tone": "navy"
+          },
+          {
+            "label": "Clean reading",
+            "detail": "Hide code chunks so executives see pure insights.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Quarto CLI documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "dan-trang-khoa-luan-va-bai-bao-dep-chuan-nha-xuat-ban-voi-typst": {
+    "title": "Typeset theses and academic papers 10x faster than LaTeX with Typst",
+    "excerpt": "Clean Markdown-like syntax, rapid math typesetting, automatic numbering of figures/tables/citations, and instant live PDF previews with no sluggish compile cycles.",
+    "prerequisites": "Web browser (free typst.app account) or local Typst CLI; a short sample outline or paper draft.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Research & Academia",
+    "audience": [
+      "Students",
+      "PhD candidates",
+      "Lecturers"
+    ],
+    "outcomeTag": "Crisp publisher-quality PDF thesis or academic paper",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "Typst",
+      "Overleaf",
+      "PDF Publishing"
+    ],
+    "goldenRules": [
+      {
+        "title": "Pick Typst for new projects; keep Overleaf when journals mandate `.tex`",
+        "detail": "Typst is dramatically faster and simpler to learn, while Overleaf remains ideal for venues requiring LaTeX source uploads."
+      }
+    ],
+    "homeChecklist": [
+      "Create a free account on typst.app or install `typst` locally.",
+      "Prepare a short paragraph with a heading, one math equation, and a `.bib` reference."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Start from a clean Typst academic template",
+        "description": "Pick a readable serif font and configure A4 margins and line spacing."
+      },
+      {
+        "title": "Step 2: Write headings, math formulas, and `.bib` citations",
+        "description": "Use concise markup instead of verbose `\\begin{...}` blocks."
+      },
+      {
+        "title": "Step 3: Preview instantaneously and export print-ready PDF",
+        "description": "Every edit updates the right-hand PDF preview in milliseconds."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Create your first multilingual Typst document",
+        "phase": "Template setup",
+        "targetInput": "manual",
+        "inputSummary": "Create a project on typst.app (or local `main.typ`) using a Unicode-friendly font (e.g., Noto Serif or Liberation Serif).",
+        "agentActions": "Updates the live PDF preview instantaneously as you type.",
+        "humanActions": "Configure A4 page margins, 12pt font size, and institution line spacing.",
+        "doneSignal": "Accented text and headings render sharply in the preview."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Add table of contents, equations, and Zotero citations",
+        "phase": "Academic drafting",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt to convert an outline into clean Typst markup",
+        "formulaTags": [
+          "Input",
+          "Format",
+          "Constraint"
+        ],
+        "promptTemplate": "Convert the following outline into clean Typst syntax:\n[Paste your text and equations here]\nRequirements:\n- Use = and == for headings.\n- Set A4 page size (#set page(\"a4\")) and automatic table of contents (#outline()).\n- Return only clean, readable Typst code.",
+        "inputSummary": "Upload `references.bib` from Zotero Better BibTeX to cite entries with `@citationkey`.",
+        "agentActions": "Automatically numbers sections, figures, tables, and formats references.",
+        "humanActions": "Verify equations and cross-references like `@fig-1` in the live preview.",
+        "doneSignal": "Auto-generated TOC, clean math, and synchronized bibliography."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Compile and export a print-ready PDF",
+        "phase": "Final export",
+        "targetInput": "powershell",
+        "promptTitle": "Compile Typst locally (optional)",
+        "promptTemplate": "typst compile main.typ final-report.pdf",
+        "inputSummary": "On typst.app, simply click Download PDF in the top-right toolbar.",
+        "agentActions": "Outputs a lightweight, vector-sharp PDF in under one second.",
+        "humanActions": "Check cover page, page numbering, and table widths before submitting.",
+        "doneSignal": "A publisher-grade PDF ready for advisors or review committees."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Modern typesetting",
+        "title": "As easy as Markdown, as sharp as LaTeX",
+        "bullets": [
+          {
+            "label": "Instant preview",
+            "detail": "Compiles in milliseconds instead of waiting seconds.",
+            "tone": "teal"
+          },
+          {
+            "label": "Clean syntax",
+            "detail": "Use =, ==, and @key instead of heavy macros.",
+            "tone": "navy"
+          },
+          {
+            "label": "Zotero friendly",
+            "detail": "Import .bib files directly for APA/IEEE citations.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official Typst and Overleaf documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "kham-pha-va-loc-nhanh-file-csv-hang-trieu-dong-khong-treo-excel-voi-duckdb-va-datasette": {
+    "title": "Explore and filter huge CSV files without freezing Excel using DuckDB & Datasette",
+    "excerpt": "Open hundred-megabyte CSV/Parquet files in one second: run instant aggregations with DuckDB or browse data through a smooth web filter UI with Datasette.",
+    "prerequisites": "Computer with Python/pip or standalone DuckDB binary; one large CSV dataset (tens to hundreds of MB) to test.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Research & Data",
+    "audience": [
+      "Researchers",
+      "Analysts",
+      "Data practitioners"
+    ],
+    "outcomeTag": "Instant filtering and aggregation of massive datasets without crashes",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "DuckDB",
+      "Datasette",
+      "SQL / CSV"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always inspect the first 10 rows before aggregating everything",
+        "detail": "Running `LIMIT 10` verifies exact column names and numeric formats in an instant."
+      }
+    ],
+    "homeChecklist": [
+      "Install DuckDB (via winget/brew/pip) or install Datasette using `pip install datasette`.",
+      "Grab one large CSV transaction or statistics table for testing."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Install DuckDB and preview the first 10 rows",
+        "description": "Query CSV/Parquet files directly on disk with zero slow imports."
+      },
+      {
+        "title": "Step 2: Ask AI to write SQL filtering and grouping queries",
+        "description": "Describe what you want in plain words so AI outputs clean DuckDB SQL."
+      },
+      {
+        "title": "Step 3: Export a compact summary CSV or browse with Datasette",
+        "description": "Send only the tidy few-hundred-row summary back to Excel for presentation."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Read large CSV files directly with DuckDB",
+        "phase": "High-speed preview",
+        "targetInput": "powershell",
+        "promptTitle": "Preview first 10 rows and total row count",
+        "promptTemplate": "duckdb -c \"SELECT * FROM 'big-data.csv' LIMIT 10;\"\nduckdb -c \"SELECT COUNT(*) AS total_rows FROM 'big-data.csv';\"",
+        "inputSummary": "Replace `big-data.csv` with your filename. DuckDB scans millions of rows effortlessly.",
+        "agentActions": "Infers column data types and delimiters automatically.",
+        "humanActions": "Note exact column names you plan to filter or summarize.",
+        "doneSignal": "Row count and column structure appear instantly with zero freezing."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Let AI draft DuckDB SQL aggregations",
+        "phase": "Data aggregation",
+        "targetInput": "agent-chat",
+        "promptTitle": "Prompt to write a DuckDB SQL summary query",
+        "formulaTags": [
+          "Columns",
+          "Requirement",
+          "Output"
+        ],
+        "promptTemplate": "I have big-data.csv with columns: [paste column names].\nWrite a DuckDB CLI query that computes sums/averages grouped by [group column], filters by [condition], and writes the result to summary.csv.",
+        "inputSummary": "Paste exact column names from Step 1 so AI never guesses wrong field names.",
+        "agentActions": "Produces fast, ready-to-run SQL directly targeting your CSV file.",
+        "humanActions": "Run the command and verify totals inside `summary.csv`.",
+        "doneSignal": "A tiny `summary.csv` file containing exactly the numbers you need."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Browse interactively in the browser with Datasette",
+        "phase": "Visual exploration",
+        "targetInput": "powershell",
+        "promptTitle": "Serve a SQLite file as a filterable web app",
+        "promptTemplate": "pip install datasette\ndatasette data.db",
+        "inputSummary": "Datasette builds an instant web UI with facet filters and CSV/JSON export buttons.",
+        "agentActions": "Starts a local interactive server at `http://127.0.0.1:8001`.",
+        "humanActions": "Click facets to slice data and export tidy subsets whenever needed.",
+        "doneSignal": "Non-technical teammates can filter large datasets smoothly in the browser."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Big CSV made easy",
+        "title": "Analyze million-row CSV files without freezing Excel",
+        "bullets": [
+          {
+            "label": "Blazing DuckDB",
+            "detail": "Queries raw CSV/Parquet straight off your hard drive.",
+            "tone": "teal"
+          },
+          {
+            "label": "AI drafts SQL",
+            "detail": "Describe questions in plain words using exact column names.",
+            "tone": "navy"
+          },
+          {
+            "label": "Datasette web UI",
+            "detail": "Share smooth browser filtering with your whole team.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official DuckDB and Datasette documentation, edited under VibeLab guidelines on 2026-12-26."
+  },
+  "thu-thap-du-lieu-khao-sat-thuc-dia-offline-va-xuat-bang-spss-excel-voi-kobotoolbox": {
+    "title": "Design offline field surveys and export SPSS/Excel-ready data with KoboToolbox",
+    "excerpt": "A leading open-source survey suite for field research: supports skip logic, offline mobile entry with zero signal, and clean coded exports ready for Excel, SPSS, or jamovi.",
+    "prerequisites": "Free KoboToolbox account (research/education tier) or self-hosted server; Android/iOS phone or web browser.",
+    "readTime": "6 min read · 20 min practice",
+    "level": "Research & Data",
+    "audience": [
+      "Students",
+      "Researchers",
+      "Field project teams"
+    ],
+    "outcomeTag": "Offline field survey form with clean coded SPSS/Excel exports",
+    "author": {
+      "name": "MSc. Tran Thanh Tung",
+      "role": "Deputy Head of Digital Economics (NTTU) · Founder of Vneconomics",
+      "profileUrl": "/founder"
+    },
+    "tools": [
+      "KoboToolbox",
+      "LimeSurvey",
+      "Excel / SPSS"
+    ],
+    "goldenRules": [
+      {
+        "title": "Always pilot test at least 5 submissions before fieldwork begins",
+        "detail": "Verify skip logic, numeric bounds, and short variable names so you never fix 300 rows manually later."
+      }
+    ],
+    "homeChecklist": [
+      "Register a free KoboToolbox account (or pick LimeSurvey for advanced web surveys).",
+      "Draft 5-10 sample survey questions before opening the builder."
+    ],
+    "steps": [
+      {
+        "title": "Step 1: Build your questionnaire with short variable codes",
+        "description": "Add choice, Likert, GPS, or photo items and configure clear Skip Logic rules."
+      },
+      {
+        "title": "Step 2: Collect responses online via link or offline on mobile",
+        "description": "Offline entries save safely on device and upload automatically once signal returns."
+      },
+      {
+        "title": "Step 3: Export coded tables for Excel, SPSS, or jamovi",
+        "description": "Download `.xlsx` or `.csv` files with clean numeric codes and headers ready for analysis."
+      }
+    ],
+    "stepDetails": [
+      {
+        "stepNumber": "1",
+        "title": "Design drag-and-drop forms with Skip Logic",
+        "phase": "Form building",
+        "targetInput": "manual",
+        "inputSummary": "In KoboToolbox -> New -> Build from scratch -> add questions -> open Settings to set short \"Data column name\" codes (e.g., `age`, `satisfaction`).",
+        "agentActions": "Validates form logic live and offers an instant mobile preview.",
+        "humanActions": "Add validation constraints to block impossible numbers or missing required fields.",
+        "doneSignal": "Preview flows smoothly from the first question to submission."
+      },
+      {
+        "stepNumber": "2",
+        "title": "Deploy and collect data offline in the field",
+        "phase": "Field collection",
+        "targetInput": "manual",
+        "inputSummary": "Click Deploy -> use the web link for online surveys, or open KoboCollect on mobile for low-signal fieldwork.",
+        "agentActions": "Queues completed offline forms securely and syncs automatically once online.",
+        "humanActions": "Submit 5 pilot entries to verify every branching path works as expected.",
+        "doneSignal": "Pilot entries show up accurately under the project Data tab."
+      },
+      {
+        "stepNumber": "3",
+        "title": "Download cleanly coded spreadsheets",
+        "phase": "Analysis handoff",
+        "targetInput": "manual",
+        "inputSummary": "Go to Data -> Downloads -> choose XLS/CSV export using XML values (1-5 numeric codes) for jamovi or SPSS.",
+        "agentActions": "Splits columns cleanly and renders quick summary frequency charts under Reports.",
+        "humanActions": "Delete pilot test rows before running formal statistical analysis.",
+        "doneSignal": "Clean coded spreadsheet ready to load into OpenRefine or jamovi."
+      }
+    ],
+    "slides": [
+      {
+        "number": 1,
+        "chapter": "Field surveys",
+        "title": "Collect research data safely even with zero internet",
+        "bullets": [
+          {
+            "label": "Offline ready",
+            "detail": "Interview in remote areas without losing a single response.",
+            "tone": "teal"
+          },
+          {
+            "label": "Smart skip logic",
+            "detail": "Auto-show or hide questions based on prior answers.",
+            "tone": "navy"
+          },
+          {
+            "label": "Clean exports",
+            "detail": "Download numeric codes 1-5 straight into jamovi or SPSS.",
+            "tone": "amber"
+          }
+        ]
+      }
+    ],
+    "validationNote": "Cross-checked against official KoboToolbox and LimeSurvey documentation, edited under VibeLab guidelines on 2026-12-26."
   }
 }
