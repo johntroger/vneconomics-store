@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   Activity,
   ChevronDown,
@@ -27,7 +27,6 @@ import snapshotJson from '../data/aiModelsSnapshot.json';
 import { fetchLiveAiModels } from '../services/aiModelsService';
 import type { AiModel, AiModelsSnapshot } from '../types/aiModels';
 import {
-  AiModelComparePanel,
   formatContext,
   formatPrice,
   formatReleaseDate,
@@ -78,6 +77,7 @@ function formatTimestamp(iso: string, lang: string): string {
 
 export const AiModelsMarketPage: React.FC = () => {
   const { lang, tx } = useTranslation();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [models, setModels] = useState<AiModel[]>(SNAPSHOT.models);
@@ -378,10 +378,14 @@ export const AiModelsMarketPage: React.FC = () => {
   };
 
   const applyPresetCompare = (ids: string[]) => {
-    updateParams({ compare: ids.slice(0, MAX_COMPARE).join(',') });
-    const el = document.getElementById('compare-panel');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const clean = ids.slice(0, MAX_COMPARE).join(',');
+    navigate(`/thi-truong-ai/so-sanh?models=${encodeURIComponent(clean)}`);
   };
+
+  const comparePageUrl =
+    selectedIds.length > 0
+      ? `/thi-truong-ai/so-sanh?models=${encodeURIComponent(selectedIds.join(','))}`
+      : '/thi-truong-ai/so-sanh';
 
   const applyMarketPreset = (key: PresetKey) => {
     let nextSort = sort;
@@ -969,14 +973,45 @@ export const AiModelsMarketPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Side-by-Side Comparison Matrix */}
-      <AiModelComparePanel
-        models={selectedModels}
-        allModels={models}
-        onRemove={(id) => toggleCompare(id)}
-        onClear={() => updateParams({ compare: null })}
-        onAddPreset={applyPresetCompare}
-      />
+      {/* Sub-navigation Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white text-brand-700 shadow-2xs">
+            <Cpu className="w-3.5 h-3.5" />
+            <span>
+              {tx({ vi: 'Bảng giá & Danh sách Model', en: 'Model Directory', zh: '模型列表与报价' })}
+            </span>
+          </span>
+          <Link
+            to={comparePageUrl}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-ink-600 hover:text-brand-700 transition-colors"
+          >
+            <Scale className="w-3.5 h-3.5" />
+            <span>
+              {tx({ vi: 'So sánh trực tiếp', en: 'Side-by-Side Compare', zh: '横向对比工具' })}
+            </span>
+            {selectedModels.length > 0 && (
+              <span className="px-1.5 py-0.5 rounded-full bg-brand-600 text-white text-[10px]">
+                {selectedModels.length}
+              </span>
+            )}
+          </Link>
+        </div>
+
+        <Link
+          to={comparePageUrl}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 text-xs font-bold transition-colors"
+        >
+          <Scale className="w-3.5 h-3.5" />
+          <span>
+            {tx({
+              vi: 'Mở trang so sánh chuyên biệt →',
+              en: 'Open dedicated comparison page →',
+              zh: '打开专属模型对比页 →',
+            })}
+          </span>
+        </Link>
+      </div>
 
       {/* Main Two-Column Layout: Left Filter Sidebar + Right Market Table */}
       <div className="grid grid-cols-1 lg:grid-cols-[272px_minmax(0,1fr)] gap-6 items-start">
@@ -1648,17 +1683,13 @@ export const AiModelsMarketPage: React.FC = () => {
             >
               {tx({ vi: 'Xóa', en: 'Clear', zh: '清空' })}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                const el = document.getElementById('compare-panel');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
+            <Link
+              to={comparePageUrl}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold transition-colors"
             >
               <Scale className="w-3.5 h-3.5" />
-              <span>{tx({ vi: 'Xem bảng so sánh', en: 'View Comparison', zh: '查看对比表' })}</span>
-            </button>
+              <span>{tx({ vi: 'Mở trang so sánh →', en: 'Open Compare Page →', zh: '打开对比页面 →' })}</span>
+            </Link>
           </div>
         </div>
       )}

@@ -65,6 +65,10 @@ const AiModelsMarketPage = lazyPage(
   () => import('./pages/AiModelsMarketPage'),
   'AiModelsMarketPage'
 );
+const AiModelsComparePage = lazyPage(
+  () => import('./pages/AiModelsComparePage'),
+  'AiModelsComparePage'
+);
 
 /** Tải trước mã và dữ liệu của trang đang mở, gọi trong main.tsx trước lần render đầu. */
 export function preloadRoute(pathname: string): Promise<unknown> {
@@ -85,6 +89,7 @@ export function preloadRoute(pathname: string): Promise<unknown> {
   if (p === '/founder') return FounderPage.preload();
   if (p === '/san-cong-ty') return TechCompanyCatalogPage.preload();
   if (p === '/thi-truong-ai') return AiModelsMarketPage.preload();
+  if (p === '/thi-truong-ai/so-sanh') return AiModelsComparePage.preload();
   const company = p.match(/^\/san-cong-ty\/([^/]+)$/);
   if (company) {
     return Promise.all([
@@ -377,6 +382,7 @@ export function App() {
 
                     {/* Thị trường Model AI Realtime */}
                     <Route path="/thi-truong-ai" element={<AiModelsMarketPage />} />
+                    <Route path="/thi-truong-ai/so-sanh" element={<AiModelsComparePage />} />
 
                     {/* Admin / Founder */}
                     <Route path="/founder" element={<FounderPage />} />
