@@ -57,6 +57,7 @@ export const en: LocaleDictionary = {
     techHubUpper: 'TECH COMPANIES',
     aiMarketUpper: 'AI MODELS',
     openCoursesUpper: 'OPEN COURSES',
+    openDataUpper: 'OPEN DATA',
     catDocConversion: 'Document Conversion',
     catNotes: 'Knowledge Notes',
     catLocalAi: 'Local AI',
