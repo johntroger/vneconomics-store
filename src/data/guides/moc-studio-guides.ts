@@ -199,6 +199,11 @@ function createMocStudioGuide(v: MocStudioVariant): Guide {
     readTime: v.readTime,
     track: 'starter',
     level: 'Cơ bản · Offline',
+    difficulty: 'beginner',
+    durationMinutes: 25,
+    runMode: 'offline',
+    audience: ['Người mới tinh', 'Sinh viên'],
+    outcomeTag: 'Landing page HTML/CSS đầu tiên + bản mốc khôi phục',
     version: 'v1.1',
     updatedAt: '2026-10-25',
     author: {

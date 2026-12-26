@@ -77,7 +77,12 @@ export interface Guide {
   }[];
   content?: string;
   // Extended structured fields for Interactive Practice Hub v2
-  track?: 'project' | 'starter' | 'safety';
+  track?: 'project' | 'starter' | 'safety' | 'automation' | 'office-research';
+  difficulty?: 'beginner' | 'intermediate' | 'advanced';
+  durationMinutes?: number;
+  runMode?: 'offline' | 'cloud-free' | 'hybrid';
+  audience?: string[];
+  outcomeTag?: string;
   level?: string;
   version?: string;
   updatedAt?: string;

@@ -10,6 +10,11 @@ export const safetyFoundationGuide: Guide = {
   readTime: '8 phút đọc',
   track: 'safety',
   level: 'Nền tảng an toàn',
+  difficulty: 'beginner',
+  durationMinutes: 10,
+  runMode: 'offline',
+  audience: ['Người mới tinh', 'Sinh viên', 'Mọi người dùng AI'],
+  outcomeTag: 'Checklist an toàn & phân quyền trước khi dùng Agent',
   version: 'v2.0',
   updatedAt: '2026-11-17',
   author: {
