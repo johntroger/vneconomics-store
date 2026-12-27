@@ -114,8 +114,22 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="border-t border-slate-100 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-400">
-          <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
-          <p className="flex items-center gap-1">
+          <div className="space-y-1.5 text-center sm:text-left">
+            <p>{t('footer.copyright', { year: new Date().getFullYear() })}</p>
+            <p>
+              {t('footer.licensePrefix')}{' '}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer license"
+                className="font-semibold text-ink-600 hover:text-brand-600 underline underline-offset-2 transition-colors"
+              >
+                {t('footer.licenseName')}
+              </a>{' '}
+              {t('footer.licenseSuffix')}
+            </p>
+          </div>
+          <p className="flex items-center gap-1 shrink-0">
             {t('footer.builtWith')}{' '}
             <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500" />{' '}
             {t('footer.builtTech')}

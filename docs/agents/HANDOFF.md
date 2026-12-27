@@ -13,6 +13,7 @@ Bắt buộc ghi **trước khi** sửa file thuộc vùng dùng chung, và khi 
 
 ## Nhật ký
 
+2026-12-28 | Antigravity | antigravity/footer-cc-by-4 | Thêm tuyên bố nội dung website thực hiện theo giấy phép CC BY 4.0 (có liên kết tới `https://creativecommons.org/licenses/by/4.0/`) ở footer (VI/EN/ZH) (`src/components/Footer.tsx`, `src/core/i18n/locales/{vi,en,zh}.ts`) | xong
 2026-12-27 | Antigravity | antigravity/add-open-data-menu | Thêm nút `KHO DỮ LIỆU MỞ` trên menu desktop và mobile dẫn tới `https://vnresearch-dictionary.vercel.app/data` (VI/EN/ZH) (`src/components/Navbar.tsx`, `src/core/i18n/locales/{vi,en,zh}.ts`) | xong
 2026-12-26 | Antigravity | antigravity/guides-batch-5 | Hoàn tất Đợt 5 cuối cùng lộ trình 50 bài `/huong-dan`: bổ sung 8 bài Giảng dạy & Đánh giá (42 → 50 bài, VI/EN/ZH đạt `test:trilingual` 7/7) trong `src/data/guides/teaching-assessment-batch-5.ts`. Vùng dùng chung cập nhật: `public/sitemap.xml` (6.630 URL) | xong
 2026-12-26 | Antigravity | antigravity/guides-batch-4 | Đợt 4 nâng cấp `/huong-dan` lên lộ trình 50 bài: bổ sung 8 bài Nghiên cứu & Phân tích dữ liệu (34 → 42 bài, VI/EN/ZH đạt `test:trilingual` 7/7) trong `src/data/guides/research-data-batch-4.ts`. Vùng dùng chung cập nhật: `public/sitemap.xml` (6.606 URL) | xong
