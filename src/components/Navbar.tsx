@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import {
   Search,
-  ShoppingCart,
   Bell,
   HelpCircle,
   Github,
@@ -20,6 +19,7 @@ import {
   Cpu,
   GraduationCap,
   Database,
+  BookOpen,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { RESOURCE_COUNT } from 'virtual:vne-stats';
@@ -41,6 +41,7 @@ interface NavbarProps {
 const KOFI_URL = 'https://ko-fi.com/N0X82CP8UB';
 const LMS_URL = 'https://staging-store.vneconomics.com/lms';
 const OPEN_DATA_URL = 'https://vnresearch-dictionary.vercel.app/data';
+const RESEARCH_URL = 'https://vnresearch-dictionary.vercel.app/';
 
 const LANG_BUTTONS: { code: SupportedLanguage; flag: string; label: string }[] = [
   { code: 'vi', flag: '🇻🇳', label: 'VI' },
@@ -498,21 +499,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               </div>
             )}
 
-            {/* Trending Suggestions Ribbon */}
-            <div className="flex items-center gap-3 mt-1.5 text-[11px] text-ink-500 overflow-hidden whitespace-nowrap">
-              <span className="text-ink-400 font-medium shrink-0">{t('nav.popularLabel')}</span>
-              <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
-                {trendingTags.map((tag) => (
-                  <Link
-                    key={tag.q}
-                    to={`/tai-nguyen?q=${encodeURIComponent(tag.q)}`}
-                    className="hover:text-brand-600 transition-colors"
-                  >
-                    {tag.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
+            {/* Trending Suggestions Ribbon removed */}
           </div>
 
           {/* Right Actions: Language (mobile) + Parent Site + Auth + Inventory Pill + Mobile Toggle */}
@@ -582,17 +569,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               </button>
             )}
 
-            <Link
-              to="/tai-nguyen"
-              className="relative hidden sm:block p-2 sm:p-2.5 hover:bg-slate-100 rounded-xl transition-colors border border-slate-200/80 bg-white"
-              title={t('nav.catalogTooltip')}
-            >
-              <ShoppingCart className="w-5 h-5 text-ink-700" />
-              <span className="absolute -top-1.5 -right-1.5 bg-brand-600 text-white text-[10px] font-black min-w-5 h-5 px-1 rounded-full flex items-center justify-center border-2 border-white shadow-2xs">
-                {RESOURCE_COUNT}
-              </span>
-            </Link>
-
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 rounded-lg hover:bg-slate-100 text-ink-700 border border-slate-200"
@@ -646,6 +622,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             >
               <Database className="w-3.5 h-3.5" />
               <span>{t('nav.openDataUpper')}</span>
+            </a>
+            <a
+              href={RESEARCH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-violet-700 hover:text-violet-800 hover:underline flex items-center gap-1"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>{t('nav.researchUpper')}</span>
             </a>
             <Link to="/huong-dan" className="hover:text-brand-600 transition-colors">
               {t('common.guides')}
@@ -762,6 +747,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
           >
             <Database className="w-4 h-4" />
             <span>{t('nav.openDataUpper')}</span>
+          </a>
+          <a
+            href={RESEARCH_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex items-center gap-1.5 py-2 text-violet-700 font-bold"
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>{t('nav.researchUpper')}</span>
           </a>
           <Link
             to="/huong-dan"
