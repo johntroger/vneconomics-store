@@ -13,7 +13,11 @@ import {
   User as UserIcon,
   Star,
   ArrowRight,
+  ArrowUpRight,
   ExternalLink,
+  Home,
+  Wrench,
+  BookMarked,
   Building2,
   Coffee,
   Cpu,
@@ -582,198 +586,179 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
       </div>
 
       {/* Category Navigation Ribbon */}
-      <div className="bg-slate-50/70 border-t border-slate-200/80 text-xs hidden md:block">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex items-center justify-between overflow-x-auto whitespace-nowrap text-ink-600">
-          <div className="flex items-center gap-6">
-            <Link to="/" className="font-bold text-ink-900 hover:text-brand-600 transition-colors">
-              {t('nav.homeUpper')}
-            </Link>
-            <Link to="/tai-nguyen" className="font-bold text-brand-600 hover:underline">
-              {t('nav.catalogUpper')}
-            </Link>
-            <Link
-              to="/san-cong-ty"
-              className="font-bold text-indigo-700 hover:text-indigo-800 hover:underline flex items-center gap-1"
-            >
-              <Building2 className="w-3.5 h-3.5" />
-              <span>{t('nav.techHubUpper')}</span>
-            </Link>
-            <Link
-              to="/thi-truong-ai"
-              className="font-bold text-emerald-700 hover:text-emerald-800 hover:underline flex items-center gap-1"
-            >
-              <Cpu className="w-3.5 h-3.5" />
-              <span>{t('nav.aiMarketUpper')}</span>
-            </Link>
-            <a
-              href={LMS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-amber-700 hover:text-amber-800 hover:underline flex items-center gap-1"
-            >
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>{t('nav.openCoursesUpper')}</span>
-            </a>
-            <a
-              href={OPEN_DATA_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-sky-700 hover:text-sky-800 hover:underline flex items-center gap-1"
-            >
-              <Database className="w-3.5 h-3.5" />
-              <span>{t('nav.openDataUpper')}</span>
-            </a>
-            <a
-              href={RESEARCH_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-violet-700 hover:text-violet-800 hover:underline flex items-center gap-1"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>{t('nav.researchUpper')}</span>
-            </a>
-            <Link to="/huong-dan" className="hover:text-brand-600 transition-colors">
-              {t('common.guides')}
-            </Link>
-            <Link
-              to="/tieu-chi"
-              className="hover:text-brand-600 transition-colors flex items-center gap-1 text-ink-700 font-medium"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{t('common.criteria')}</span>
-            </Link>
-          </div>
-        </div>
-      </div>
+      {(() => {
+        const cleanPath = location.pathname.replace(/^\/(en|zh)(?=\/|$)/, '') || '/';
+        const isActive = (to: string) =>
+          to === '/' ? cleanPath === '/' : cleanPath === to || cleanPath.startsWith(`${to}/`);
 
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-3 text-sm">
-          {!user ? (
-            <button
-              onClick={() => {
-                signInWithGoogle();
-                setMobileMenuOpen(false);
-              }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-brand-50 border border-brand-200 text-brand-700 font-bold rounded-xl"
+        const internalItems = [
+          { to: '/', label: t('nav.homeUpper'), Icon: Home },
+          { to: '/tai-nguyen', label: t('nav.catalogUpper'), Icon: Wrench },
+          { to: '/san-cong-ty', label: t('nav.techHubUpper'), Icon: Building2 },
+          { to: '/thi-truong-ai', label: t('nav.aiMarketUpper'), Icon: Cpu },
+          { to: '/huong-dan', label: t('common.guides'), Icon: BookMarked },
+          { to: '/tieu-chi', label: t('common.criteria'), Icon: ShieldCheck },
+        ];
+
+        const externalItems = [
+          { href: LMS_URL, label: t('nav.openCoursesUpper'), Icon: GraduationCap },
+          { href: OPEN_DATA_URL, label: t('nav.openDataUpper'), Icon: Database },
+          { href: RESEARCH_URL, label: t('nav.researchUpper'), Icon: BookOpen },
+        ];
+
+        const desktopBase =
+          'group inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[13px] transition-colors whitespace-nowrap shrink-0';
+
+        return (
+          <>
+            <nav
+              aria-label="Main navigation"
+              className="bg-white border-t border-slate-200/80 hidden md:block"
             >
-              <LogIn className="w-4 h-4" />
-              <span>{t('nav.signInGoogle')}</span>
-            </button>
-          ) : (
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-              <div className="flex items-center gap-2">
-                <UserIcon className="w-4 h-4 text-brand-600" />
-                <span className="font-bold text-ink-900 text-xs truncate max-w-[200px]">
-                  {user.displayName || user.email}
-                </span>
+              <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-2 flex items-center gap-1 overflow-x-auto no-scrollbar">
+                {internalItems.map(({ to, label, Icon }) => {
+                  const active = isActive(to);
+                  return (
+                    <Link
+                      key={to}
+                      to={to}
+                      aria-current={active ? 'page' : undefined}
+                      className={`${desktopBase} ${
+                        active
+                          ? 'bg-brand-50 text-brand-700 font-semibold'
+                          : 'text-ink-600 font-medium hover:text-ink-900 hover:bg-slate-100/80'
+                      }`}
+                    >
+                      <Icon
+                        className={`w-3.5 h-3.5 shrink-0 transition-colors ${
+                          active ? 'text-brand-600' : 'text-ink-400 group-hover:text-brand-600'
+                        }`}
+                      />
+                      <span>{label}</span>
+                    </Link>
+                  );
+                })}
+
+                <span className="h-4 w-px bg-slate-200 mx-1.5 shrink-0" aria-hidden="true" />
+
+                {externalItems.map(({ href, label, Icon }) => (
+                  <a
+                    key={href}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${desktopBase} text-ink-600 font-medium hover:text-ink-900 hover:bg-slate-100/80`}
+                  >
+                    <Icon className="w-3.5 h-3.5 shrink-0 text-ink-400 group-hover:text-brand-600 transition-colors" />
+                    <span>{label}</span>
+                    <ArrowUpRight className="w-3 h-3 shrink-0 text-ink-300 group-hover:text-ink-500 transition-colors" />
+                  </a>
+                ))}
               </div>
-              <button
-                onClick={() => {
-                  logout();
-                  setMobileMenuOpen(false);
-                }}
-                className="text-xs text-rose-600 font-bold"
-              >
-                {t('nav.signOut')}
-              </button>
-            </div>
-          )}
+            </nav>
 
-          <Link
-            to="/"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-ink-900 font-medium hover:text-brand-600"
-          >
-            {t('common.home')}
-          </Link>
-          <a
-            href={parentSiteUrl}
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center justify-between py-2 px-3 rounded-lg bg-brand-50 text-brand-700 font-semibold border border-brand-200/80"
-          >
-            <span>{t('nav.backToParentLong')}</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
-          <a
-            href={KOFI_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#3b6fd4] text-white font-bold"
-          >
-            <Coffee className="w-4 h-4" aria-hidden="true" />
-            <span>{t('nav.buyCoffee')}</span>
-          </a>
-          <Link
-            to="/tai-nguyen"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-brand-600 font-bold"
-          >
-            {t('nav.catalogUpper')}
-          </Link>
-          <Link
-            to="/san-cong-ty"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-1.5 py-2 text-indigo-700 font-bold"
-          >
-            <Building2 className="w-4 h-4" />
-            <span>{t('nav.techHubUpper')}</span>
-          </Link>
-          <Link
-            to="/thi-truong-ai"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-1.5 py-2 text-emerald-700 font-bold"
-          >
-            <Cpu className="w-4 h-4" />
-            <span>{t('nav.aiMarketUpper')}</span>
-          </Link>
-          <a
-            href={LMS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-1.5 py-2 text-amber-700 font-bold"
-          >
-            <GraduationCap className="w-4 h-4" />
-            <span>{t('nav.openCoursesUpper')}</span>
-          </a>
-          <a
-            href={OPEN_DATA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-1.5 py-2 text-sky-700 font-bold"
-          >
-            <Database className="w-4 h-4" />
-            <span>{t('nav.openDataUpper')}</span>
-          </a>
-          <a
-            href={RESEARCH_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-1.5 py-2 text-violet-700 font-bold"
-          >
-            <BookOpen className="w-4 h-4" />
-            <span>{t('nav.researchUpper')}</span>
-          </a>
-          <Link
-            to="/huong-dan"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-ink-600 hover:text-ink-900"
-          >
-            {t('common.guides')}
-          </Link>
-          <Link
-            to="/tieu-chi"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-ink-600 hover:text-ink-900"
-          >
-            {t('common.criteria')}
-          </Link>
-        </div>
-      )}
+            {/* Mobile Drawer Menu */}
+            {mobileMenuOpen && (
+              <div className="md:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 text-sm">
+                {!user ? (
+                  <button
+                    onClick={() => {
+                      signInWithGoogle();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-brand-50 border border-brand-200 text-brand-700 font-semibold rounded-xl"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    <span>{t('nav.signInGoogle')}</span>
+                  </button>
+                ) : (
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+                    <div className="flex items-center gap-2">
+                      <UserIcon className="w-4 h-4 text-brand-600" />
+                      <span className="font-semibold text-ink-900 text-xs truncate max-w-[200px]">
+                        {user.displayName || user.email}
+                      </span>
+                    </div>
+                    <button
+                      onClick={() => {
+                        logout();
+                        setMobileMenuOpen(false);
+                      }}
+                      className="text-xs text-rose-600 font-semibold"
+                    >
+                      {t('nav.signOut')}
+                    </button>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 gap-1 pt-1">
+                  {internalItems.map(({ to, label, Icon }) => {
+                    const active = isActive(to);
+                    return (
+                      <Link
+                        key={to}
+                        to={to}
+                        onClick={() => setMobileMenuOpen(false)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${
+                          active
+                            ? 'bg-brand-50 text-brand-700 font-semibold'
+                            : 'text-ink-700 font-medium hover:bg-slate-50 hover:text-ink-900'
+                        }`}
+                      >
+                        <Icon
+                          className={`w-4 h-4 shrink-0 ${active ? 'text-brand-600' : 'text-ink-400'}`}
+                        />
+                        <span>{label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+
+                <div className="border-t border-slate-100 my-2 pt-2 grid grid-cols-1 gap-1">
+                  {externalItems.map(({ href, label, Icon }) => (
+                    <a
+                      key={href}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium text-ink-700 hover:bg-slate-50 hover:text-ink-900 transition-colors"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Icon className="w-4 h-4 shrink-0 text-ink-400" />
+                        <span>{label}</span>
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-ink-400" />
+                    </a>
+                  ))}
+                </div>
+
+                <div className="border-t border-slate-100 pt-3 space-y-2">
+                  <a
+                    href={parentSiteUrl}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between py-2 px-3 rounded-lg bg-slate-50 text-ink-700 font-medium border border-slate-200/80 text-xs"
+                  >
+                    <span>{t('nav.backToParentLong')}</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-ink-400" />
+                  </a>
+                  <a
+                    href={KOFI_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#3b6fd4] text-white font-semibold text-xs"
+                  >
+                    <Coffee className="w-4 h-4" aria-hidden="true" />
+                    <span>{t('nav.buyCoffee')}</span>
+                  </a>
+                </div>
+              </div>
+            )}
+          </>
+        );
+      })()}
     </header>
   );
 };
