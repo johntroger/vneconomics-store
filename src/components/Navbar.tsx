@@ -647,18 +647,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
               <Database className="w-3.5 h-3.5" />
               <span>{t('nav.openDataUpper')}</span>
             </a>
-            <Link to="/danh-muc/chuyen-doi-tai-lieu" className="hover:text-brand-600 transition-colors">
-              {t('nav.catDocConversion')}
-            </Link>
-            <Link to="/danh-muc/ghi-chu-tri-thuc" className="hover:text-brand-600 transition-colors">
-              {t('nav.catNotes')}
-            </Link>
-            <Link to="/danh-muc/ai-tren-may" className="hover:text-brand-600 transition-colors">
-              {t('nav.catLocalAi')}
-            </Link>
-            <Link to="/danh-muc/coding-agent" className="hover:text-brand-600 transition-colors">
-              {t('nav.catCodingAgent')}
-            </Link>
             <Link to="/huong-dan" className="hover:text-brand-600 transition-colors">
               {t('common.guides')}
             </Link>
@@ -775,34 +763,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch }) => {
             <Database className="w-4 h-4" />
             <span>{t('nav.openDataUpper')}</span>
           </a>
-          <Link
-            to="/danh-muc/chuyen-doi-tai-lieu"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-ink-600 hover:text-ink-900"
-          >
-            {t('nav.catDocConversion')}
-          </Link>
-          <Link
-            to="/danh-muc/ghi-chu-tri-thuc"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-ink-600 hover:text-ink-900"
-          >
-            {t('nav.catNotes')}
-          </Link>
-          <Link
-            to="/danh-muc/ai-tren-may"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-ink-600 hover:text-ink-900"
-          >
-            {t('nav.catLocalAi')}
-          </Link>
-          <Link
-            to="/danh-muc/coding-agent"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block py-2 text-ink-600 hover:text-ink-900"
-          >
-            {t('nav.catCodingAgent')}
-          </Link>
           <Link
             to="/huong-dan"
             onClick={() => setMobileMenuOpen(false)}
