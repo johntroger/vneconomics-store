@@ -13,6 +13,7 @@ Bắt buộc ghi **trước khi** sửa file thuộc vùng dùng chung, và khi 
 
 ## Nhật ký
 
+2026-12-28 | Antigravity | antigravity/unify-navbar-design | Thiết kế lại thanh menu desktop & mobile cho đồng bộ: thống nhất kiểu chữ (Title/Sentence case), cỡ chữ/độ đậm, icon `w-3.5 h-3.5`, bảng màu trung tính + 1 màu nhấn thương hiệu (`brand`), trạng thái active theo route và phân tách rõ nhóm trang nội bộ với nhóm liên kết mở bên ngoài (`src/components/Navbar.tsx`, `src/core/i18n/locales/{vi,en,zh}.ts`) | xong
 2026-12-28 | Antigravity | antigravity/navbar-research-and-cleanup | Thêm nút `NGHIÊN CỨU KHOA HỌC` (`https://vnresearch-dictionary.vercel.app/`) vào menu desktop & mobile (VI/EN/ZH); bỏ nút giỏ hàng kèm badge số lượng và thanh `Tìm kiếm phổ biến:` dưới ô tìm kiếm ở header (`src/components/Navbar.tsx`, `src/core/i18n/locales/{vi,en,zh}.ts`) | xong
 2026-12-28 | Antigravity | antigravity/remove-menu-category-links | Bỏ 4 liên kết danh mục (`Chuyển đổi tài liệu`, `Ghi chú tri thức`, `AI trên máy`, `Coding Agent`) khỏi menu desktop và mobile, xóa các key tương ứng trong `src/core/i18n/locales/{vi,en,zh}.ts` (`src/components/Navbar.tsx`) | xong
 2026-12-28 | Antigravity | antigravity/footer-cc-by-4 | Thêm tuyên bố nội dung website thực hiện theo giấy phép CC BY 4.0 (có liên kết tới `https://creativecommons.org/licenses/by/4.0/`) ở footer (VI/EN/ZH) (`src/components/Footer.tsx`, `src/core/i18n/locales/{vi,en,zh}.ts`) | xong
