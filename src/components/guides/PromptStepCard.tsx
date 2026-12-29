@@ -13,8 +13,10 @@ import {
   Wrench,
 } from 'lucide-react';
 import { GuideStepDetail } from '../../types';
+import type { InlineLinkMatch } from '../../types/pageData';
 import { resolveGuideTemplate } from '../../data/guides';
 import { GuideCopyButton } from './GuideCopyButton';
+import { InlineLinkedText } from '../InlineLinkedText';
 import { useTranslation } from '../../core/i18n';
 
 interface PromptStepCardProps {
@@ -25,6 +27,8 @@ interface PromptStepCardProps {
   classroomMode: boolean;
   mssv: string;
   projectPrefix?: string;
+  inlineLinks?: InlineLinkMatch[];
+  usedInlineHrefs?: Set<string>;
 }
 
 export const PromptStepCard: React.FC<PromptStepCardProps> = ({
@@ -35,6 +39,8 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
   classroomMode,
   mssv,
   projectPrefix,
+  inlineLinks,
+  usedInlineHrefs,
 }) => {
   const { tx } = useTranslation();
   const [troubleOpen, setTroubleOpen] = useState(false);
@@ -156,7 +162,14 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
             <Terminal className="w-3.5 h-3.5" />
             <span>{tx({ vi: '1. Gõ / Chuẩn bị', en: '1. Input / Prep', zh: '1. 输入 / 准备' })}</span>
           </div>
-          <p className="text-xs text-ink-700 leading-relaxed">{step.inputSummary}</p>
+          <p className="text-xs text-ink-700 leading-relaxed">
+            <InlineLinkedText
+              text={step.inputSummary}
+              links={inlineLinks}
+              usedHrefs={usedInlineHrefs}
+              maxInBlock={1}
+            />
+          </p>
         </div>
 
         <div className="p-3.5 rounded-xl bg-support-50/70 border border-support-100 space-y-1">
@@ -164,7 +177,14 @@ export const PromptStepCard: React.FC<PromptStepCardProps> = ({
             <Bot className="w-3.5 h-3.5" />
             <span>{tx({ vi: '2. Agent sẽ làm', en: '2. Agent Actions', zh: '2. Agent 执行' })}</span>
           </div>
-          <p className="text-xs text-ink-700 leading-relaxed">{step.agentActions}</p>
+          <p className="text-xs text-ink-700 leading-relaxed">
+            <InlineLinkedText
+              text={step.agentActions}
+              links={inlineLinks}
+              usedHrefs={usedInlineHrefs}
+              maxInBlock={1}
+            />
+          </p>
         </div>
 
         <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-1">

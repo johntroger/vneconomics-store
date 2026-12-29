@@ -24,3 +24,13 @@ declare module 'virtual:vne-company-search' {
   const data: import('./pageData').TechCompanySearchEntry[];
   export default data;
 }
+
+declare module 'virtual:vne-guide-links/*' {
+  const data: Record<string, import('./pageData').GuideLinkData>;
+  export default data;
+}
+
+declare module 'virtual:vne-hub-links/*' {
+  const data: import('./pageData').HubCrossLinksMap;
+  export default data;
+}

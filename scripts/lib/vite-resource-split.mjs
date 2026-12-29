@@ -1,10 +1,10 @@
 // Vite plugin: tách nội dung bài (trường `content`, ~2,2 MB HTML) khỏi src/data/resources.ts,
-// đồng thời hỗ trợ nội dung đa ngôn ngữ EN / ZH từ src/data/resources-content.{en,zh}.json.
+// đồng thời tự động gắn liên kết nội bộ ngữ cảnh (Tầng 1 Engine Lai) cho cả 3 ngôn ngữ VI / EN / ZH.
 //
 // - Mọi nơi `import { resources } from '../data/resources'` vẫn giữ nguyên, nhưng module
 //   trả về chỉ còn chỉ mục (không có `content`), kèm:
 //     `domains`, `coreDomains`: lĩnh vực đã phân loại sẵn bằng src/utils/domainClassifier.ts
-//     `contentHash`, `contentHashEn`, `contentHashZh`: mã băm nội dung để cache dài hạn.
+//     `contentHash`, `contentHashEn`, `contentHashZh`: mã băm nội dung đã gắn link để cache dài hạn.
 // - Nội dung từng công cụ được xuất thành:
 //     `/data/content/<slug>.<hash>.json` (VI)
 //     `/data/content/en/<slug>.<hash>.json` (EN)
@@ -12,21 +12,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { build, transform } from 'esbuild';
+import { loadInternalLinkRuntime } from './internal-link-build.mjs';
 
 const CONTENT_PREFIX = '/data/content/';
-
-async function importBundled(entryFile) {
-  const result = await build({
-    entryPoints: [entryFile],
-    bundle: true,
-    format: 'esm',
-    platform: 'node',
-    write: false,
-    logLevel: 'error',
-  });
-  return import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`);
-}
 
 function hashText(text) {
   return crypto.createHash('sha256').update(text).digest('hex').slice(0, 10);
@@ -38,60 +26,128 @@ function readOptionalJson(filePath) {
 }
 
 export function resourceSplitPlugin() {
+  let rootDir = '';
   let sourceFile = '';
   let classifierFile = '';
+  let linkerFile = '';
   let enContentFile = '';
   let zhContentFile = '';
+  let enMetaFile = '';
+  let zhMetaFile = '';
+  let enGuidesFile = '';
+  let zhGuidesFile = '';
   let cache = { mtime: 0, data: null };
   let isBuild = false;
 
   async function loadData() {
+    const statMtime = (f) => (f && fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0);
     const mtime =
-      fs.statSync(sourceFile).mtimeMs +
-      fs.statSync(classifierFile).mtimeMs +
-      (fs.existsSync(enContentFile) ? fs.statSync(enContentFile).mtimeMs : 0) +
-      (fs.existsSync(zhContentFile) ? fs.statSync(zhContentFile).mtimeMs : 0);
+      statMtime(sourceFile) +
+      statMtime(classifierFile) +
+      statMtime(linkerFile) +
+      statMtime(enContentFile) +
+      statMtime(zhContentFile) +
+      statMtime(enMetaFile) +
+      statMtime(zhMetaFile);
 
     if (cache.data && cache.mtime === mtime) return cache.data;
 
-    const code = fs.readFileSync(sourceFile, 'utf8');
-    const { code: js } = await transform(code, { loader: 'ts', format: 'esm' });
-    const mod = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
-    const { classifyResourceDomains } = await importBundled(classifierFile);
+    const rt = await loadInternalLinkRuntime(rootDir, { fresh: Boolean(cache.data) });
     const enMap = readOptionalJson(enContentFile);
     const zhMap = readOptionalJson(zhContentFile);
+    const enMeta = readOptionalJson(enMetaFile);
+    const zhMeta = readOptionalJson(zhMetaFile);
+    const enGuideTr = readOptionalJson(enGuidesFile);
+    const zhGuideTr = readOptionalJson(zhGuidesFile);
+
+    const lexVi = rt.buildEntityLexicon({
+      lang: 'vi',
+      resources: rt.rawResources,
+      meta: {},
+      categories: rt.categories,
+      companies: rt.techCompanies,
+      guides: rt.guides,
+      guideTr: {},
+    });
+    const lexEn = rt.buildEntityLexicon({
+      lang: 'en',
+      resources: rt.rawResources,
+      meta: enMeta,
+      categories: rt.categories,
+      companies: rt.techCompanies,
+      guides: rt.guides,
+      guideTr: enGuideTr,
+    });
+    const lexZh = rt.buildEntityLexicon({
+      lang: 'zh',
+      resources: rt.rawResources,
+      meta: zhMeta,
+      categories: rt.categories,
+      companies: rt.techCompanies,
+      guides: rt.guides,
+      guideTr: zhGuideTr,
+    });
 
     const index = [];
     const contents = new Map();
     const contentsEn = new Map();
     const contentsZh = new Map();
 
-    for (const r of mod.resources) {
-      const { content = '', ...rest } = r;
-      const contentHash = hashText(content);
-      const { domains, coreDomains } = classifyResourceDomains(r);
+    for (const r of rt.rawResources) {
+      const { content: rawViHtml = '', ...rest } = r;
+      const selfCanonicalPath = `/san-pham/${r.slug}`;
 
-      const enHtml = typeof enMap[r.slug] === 'string' ? enMap[r.slug] : '';
-      const zhHtml = typeof zhMap[r.slug] === 'string' ? zhMap[r.slug] : '';
-      const contentHashEn = enHtml ? hashText(enHtml) : '';
-      const contentHashZh = zhHtml ? hashText(zhHtml) : '';
+      const linkedVi = rt.injectContextualLinksHtml(rawViHtml, {
+        selfCanonicalPath,
+        lang: 'vi',
+        lexicon: lexVi,
+      }).html;
+
+      const rawEnHtml = typeof enMap[r.slug] === 'string' ? enMap[r.slug] : '';
+      const linkedEn = rawEnHtml
+        ? rt.injectContextualLinksHtml(rawEnHtml, {
+            selfCanonicalPath,
+            lang: 'en',
+            lexicon: lexEn,
+          }).html
+        : '';
+
+      const rawZhHtml = typeof zhMap[r.slug] === 'string' ? zhMap[r.slug] : '';
+      const linkedZh = rawZhHtml
+        ? rt.injectContextualLinksHtml(rawZhHtml, {
+            selfCanonicalPath,
+            lang: 'zh',
+            lexicon: lexZh,
+          }).html
+        : '';
+
+      const contentHash = hashText(linkedVi);
+      const { domains, coreDomains } = rt.classifyResourceDomains(r);
+      const contentHashEn = linkedEn ? hashText(linkedEn) : '';
+      const contentHashZh = linkedZh ? hashText(linkedZh) : '';
 
       const item = { ...rest, domains, coreDomains, contentHash };
       if (contentHashEn) item.contentHashEn = contentHashEn;
       if (contentHashZh) item.contentHashZh = contentHashZh;
 
       index.push(item);
-      contents.set(r.slug, { hash: contentHash, json: JSON.stringify({ slug: r.slug, content }) });
-      if (enHtml) {
+      contents.set(r.slug, {
+        hash: contentHash,
+        html: linkedVi,
+        json: JSON.stringify({ slug: r.slug, content: linkedVi }),
+      });
+      if (linkedEn) {
         contentsEn.set(r.slug, {
           hash: contentHashEn,
-          json: JSON.stringify({ slug: r.slug, content: enHtml }),
+          html: linkedEn,
+          json: JSON.stringify({ slug: r.slug, content: linkedEn }),
         });
       }
-      if (zhHtml) {
+      if (linkedZh) {
         contentsZh.set(r.slug, {
           hash: contentHashZh,
-          json: JSON.stringify({ slug: r.slug, content: zhHtml }),
+          html: linkedZh,
+          json: JSON.stringify({ slug: r.slug, content: linkedZh }),
         });
       }
     }
@@ -106,10 +162,16 @@ export function resourceSplitPlugin() {
     // Dùng chung chỉ mục đã phân loại với scripts/lib/vite-page-data.mjs
     api: { loadData },
     configResolved(config) {
+      rootDir = config.root;
       sourceFile = path.resolve(config.root, 'src/data/resources.ts');
       classifierFile = path.resolve(config.root, 'src/utils/domainClassifier.ts');
+      linkerFile = path.resolve(config.root, 'src/data/build/internalLinkEngine.ts');
       enContentFile = path.resolve(config.root, 'src/data/resources-content.en.json');
       zhContentFile = path.resolve(config.root, 'src/data/resources-content.zh.json');
+      enMetaFile = path.resolve(config.root, 'src/data/resources.en.json');
+      zhMetaFile = path.resolve(config.root, 'src/data/resources.zh.json');
+      enGuidesFile = path.resolve(config.root, 'src/data/guides.en.json');
+      zhGuidesFile = path.resolve(config.root, 'src/data/guides.zh.json');
       // Bản dựng SSR (prerender-static-pages.mjs) không cần xuất file JSON
       isBuild = config.command === 'build' && !config.build.ssr;
     },

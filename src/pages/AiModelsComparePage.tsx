@@ -25,6 +25,7 @@ import {
   formatPrice,
 } from '../components/ai-models/AiModelComparePanel';
 import { KEEP_SCROLL_STATE } from '../components/ScrollManager';
+import { AiMarketCrossLinks } from '../components/InternalHubCrossLinks';
 import { useSEO } from '../utils/useSEO';
 import { SITE_ORIGIN, useTranslation } from '../core/i18n';
 
@@ -690,6 +691,8 @@ export const AiModelsComparePage: React.FC = () => {
         onClear={() => setSelectedIds([])}
         onAddPreset={setSelectedIds}
       />
+
+      <AiMarketCrossLinks />
 
       {/* Footer note */}
       <footer className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-[11px] sm:text-xs text-ink-500 flex items-center justify-between flex-wrap gap-2">

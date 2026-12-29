@@ -32,6 +32,7 @@ import {
   formatReleaseDate,
 } from '../components/ai-models/AiModelComparePanel';
 import { KEEP_SCROLL_STATE } from '../components/ScrollManager';
+import { AiMarketCrossLinks } from '../components/InternalHubCrossLinks';
 import { useSEO } from '../utils/useSEO';
 import { SITE_ORIGIN, useTranslation } from '../core/i18n';
 
@@ -1651,6 +1652,8 @@ export const AiModelsMarketPage: React.FC = () => {
           </div>
         </div>
       )}
+
+      <AiMarketCrossLinks />
 
       {/* Sticky Bottom Compare Bar */}
       {selectedModels.length > 0 && (
