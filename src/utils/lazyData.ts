@@ -5,7 +5,13 @@ import {
 } from '../core/i18n/localeDataService';
 import type { SupportedLanguage } from '../core/i18n/i18nService';
 import type { Resource } from '../types';
-import type { HomeData, TechCompanySearchEntry, TechCompanySummary } from '../types/pageData';
+import type {
+  GuideLinkData,
+  HomeData,
+  HubCrossLinksMap,
+  TechCompanySearchEntry,
+  TechCompanySummary,
+} from '../types/pageData';
 
 /** Gói dữ liệu tải một lần rồi giữ trong bộ nhớ; tải lỗi thì lần gọi sau thử lại. */
 interface LazyData<T> {
@@ -52,6 +58,18 @@ export const guideTools = byLang<Record<string, Resource>>({
   vi: () => import('virtual:vne-guide-tools/vi'),
   en: () => import('virtual:vne-guide-tools/en'),
   zh: () => import('virtual:vne-guide-tools/zh'),
+});
+
+export const guideLinks = byLang<Record<string, GuideLinkData>>({
+  vi: () => import('virtual:vne-guide-links/vi'),
+  en: () => import('virtual:vne-guide-links/en'),
+  zh: () => import('virtual:vne-guide-links/zh'),
+});
+
+export const hubLinks = byLang<HubCrossLinksMap>({
+  vi: () => import('virtual:vne-hub-links/vi'),
+  en: () => import('virtual:vne-hub-links/en'),
+  zh: () => import('virtual:vne-hub-links/zh'),
 });
 
 export const companyList = byLang<TechCompanySummary[]>({

@@ -3,10 +3,13 @@ import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft,
   BookOpen,
+  Building2,
   Calendar,
   CheckCircle2,
   ChevronRight,
   Clock,
+  Compass,
+  Cpu,
   Download,
   ExternalLink,
   GraduationCap,
@@ -22,9 +25,10 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { guides, resolveGuideTemplate } from '../data/guides';
-import { guideTools, requireData } from '../utils/lazyData';
+import { guideLinks, guideTools, requireData } from '../utils/lazyData';
 import { useSEO } from '../utils/useSEO';
 import { getProductCover } from '../utils/imageGenerator';
+import { InlineLinkedText } from '../components/InlineLinkedText';
 import { GuideCopyButton } from '../components/guides/GuideCopyButton';
 import { GuideSlideViewer } from '../components/guides/GuideSlideViewer';
 import { PromptStepCard } from '../components/guides/PromptStepCard';
@@ -80,12 +84,19 @@ export const GuideDetailPage: React.FC = () => {
     setShowSlides(false);
   }, [guide]);
 
-  const relatedTools = useMemo(() => {
-    if (!guide?.relatedResourceSlugs?.length) return [];
-    return guide.relatedResourceSlugs
-      .map((s) => requireData(guideTools, lang)[s])
-      .filter(Boolean);
+  const gLinks = useMemo(() => {
+    if (!guide) return undefined;
+    return requireData(guideLinks, lang)[guide.slug];
   }, [guide, lang]);
+
+  const relatedTools = useMemo(() => {
+    const slugs = gLinks?.relatedToolSlugs?.length
+      ? gLinks.relatedToolSlugs
+      : guide?.relatedResourceSlugs || [];
+    if (!slugs.length) return [];
+    const toolsMap = requireData(guideTools, lang);
+    return slugs.map((s) => toolsMap[s]).filter(Boolean);
+  }, [guide, gLinks, lang]);
 
   const coverUrl = guide
     ? getProductCover({
@@ -254,6 +265,7 @@ export const GuideDetailPage: React.FC = () => {
   const stepsToRender = guide.stepDetails || [];
   const totalSteps = stepsToRender.length || guide.steps.length;
   const progressPct = totalSteps > 0 ? Math.round((doneSteps.length / totalSteps) * 100) : 0;
+  const usedInlineHrefs = new Set<string>([`/huong-dan/${guide.slug}`]);
 
   const tocEntries = [
     ...(guide.goldenRules?.length
@@ -341,7 +353,12 @@ export const GuideDetailPage: React.FC = () => {
               {guide.title}
             </h1>
             <p className="text-sm sm:text-base text-ink-600 leading-relaxed max-w-4xl">
-              {guide.excerpt}
+              <InlineLinkedText
+                text={guide.excerpt}
+                links={gLinks?.inlineLinks}
+                usedHrefs={usedInlineHrefs}
+                maxInBlock={2}
+              />
             </p>
           </div>
 
@@ -351,7 +368,12 @@ export const GuideDetailPage: React.FC = () => {
               <strong className="text-ink-900">
                 {tx({ vi: 'Điều kiện chuẩn bị:', en: 'Prerequisites:', zh: '准备条件:' })}
               </strong>{' '}
-              {guide.prerequisites}
+              <InlineLinkedText
+                text={guide.prerequisites}
+                links={gLinks?.inlineLinks}
+                usedHrefs={usedInlineHrefs}
+                maxInBlock={1}
+              />
             </div>
           </div>
 
@@ -639,6 +661,8 @@ export const GuideDetailPage: React.FC = () => {
                       classroomMode={classroomMode}
                       mssv={mssv}
                       projectPrefix={guide.projectPrefix}
+                      inlineLinks={gLinks?.inlineLinks}
+                      usedInlineHrefs={usedInlineHrefs}
                     />
                   );
                 })}
@@ -655,7 +679,14 @@ export const GuideDetailPage: React.FC = () => {
                     </span>
                     <div>
                       <h3 className="text-base font-bold text-ink-900">{st.title}</h3>
-                      <p className="mt-1 text-sm text-ink-600 leading-relaxed">{st.description}</p>
+                      <p className="mt-1 text-sm text-ink-600 leading-relaxed">
+                        <InlineLinkedText
+                          text={st.description}
+                          links={gLinks?.inlineLinks}
+                          usedHrefs={usedInlineHrefs}
+                          maxInBlock={1}
+                        />
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -826,7 +857,14 @@ export const GuideDetailPage: React.FC = () => {
                       {guide.glossary.map((g) => (
                         <tr key={g.term}>
                           <td className="p-3 font-mono font-bold text-brand-700">{g.term}</td>
-                          <td className="p-3 text-ink-700">{g.meaning}</td>
+                          <td className="p-3 text-ink-700">
+                            <InlineLinkedText
+                              text={g.meaning}
+                              links={gLinks?.inlineLinks}
+                              usedHrefs={usedInlineHrefs}
+                              maxInBlock={1}
+                            />
+                          </td>
                           <td className="p-3 text-ink-500 whitespace-nowrap">{g.step}</td>
                         </tr>
                       ))}
@@ -863,6 +901,159 @@ export const GuideDetailPage: React.FC = () => {
             {guide.downloads && guide.downloads.length > 0 && (
               <GuideDownloadsSection items={guide.downloads} />
             )}
+
+            {gLinks &&
+              (gLinks.relatedGuides.length > 0 ||
+                gLinks.categories.length > 0 ||
+                gLinks.domains.length > 0 ||
+                gLinks.relatedCompanies.length > 0 ||
+                gLinks.aiMarketLink) && (
+                <section
+                  id="lo-trinh-lien-quan"
+                  className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-soft space-y-5 no-print"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Compass className="w-5 h-5 text-brand-600" />
+                      <h2 className="text-base sm:text-lg font-extrabold text-ink-900">
+                        {tx({
+                          vi: 'Lộ trình Thực hành Tiếp theo & Hệ sinh thái Liên quan',
+                          en: 'Next Practice Guides & Related Ecosystem',
+                          zh: '进阶实战路线与关联工具企业生态',
+                        })}
+                      </h2>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {gLinks.categories.map((cat) => (
+                        <Link
+                          key={cat.slug}
+                          to={cat.href}
+                          className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-ink-700 hover:text-brand-700 text-[11px] font-bold transition-colors"
+                        >
+                          {cat.name}
+                        </Link>
+                      ))}
+                      {gLinks.domains.map((dom) => (
+                        <Link
+                          key={dom.slug}
+                          to={dom.href}
+                          className="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] font-bold transition-colors"
+                        >
+                          {dom.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {gLinks.relatedGuides.length > 0 && (
+                    <div className="space-y-2.5">
+                      <p className="text-xs font-bold text-ink-700">
+                        {tx({
+                          vi: 'Các bài hướng dẫn tiếp theo trên cùng lộ trình',
+                          en: 'Recommended Next & Peer Practice Guides',
+                          zh: '同路线进阶与平行实战教程',
+                        })}
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {gLinks.relatedGuides.map((rg) => (
+                          <Link
+                            key={rg.slug}
+                            to={`/huong-dan/${rg.slug}`}
+                            className="p-3.5 rounded-xl bg-slate-50 hover:bg-brand-50/50 border border-slate-200 hover:border-brand-400 transition-colors space-y-1"
+                          >
+                            <p className="text-xs sm:text-sm font-bold text-ink-900 line-clamp-1">
+                              {rg.title}
+                            </p>
+                            <p className="text-[11px] text-ink-500 line-clamp-2">{rg.excerpt}</p>
+                            <p className="text-[10px] font-semibold text-brand-700 pt-0.5">
+                              {rg.readTime}
+                            </p>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {(gLinks.aiMarketLink || gLinks.relatedCompanies.length > 0) && (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+                      {gLinks.aiMarketLink && (
+                        <div className="p-3.5 rounded-xl bg-gradient-to-br from-slate-900 to-brand-900 text-white space-y-2">
+                          <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-300">
+                            <Cpu className="w-4 h-4" />
+                            <span>
+                              {tx({
+                                vi: 'Thị trường & Bảng so sánh Model AI',
+                                en: 'AI Model Market & Spec Comparison',
+                                zh: 'AI 模型市场与实时参数对比',
+                              })}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-slate-200 leading-relaxed">
+                            {tx({
+                              vi: 'Đối chiếu thông số context, điểm lập trình và giá token realtime của hơn 480 model AI trước khi cấu hình workflow.',
+                              en: 'Compare context windows, coding scores, and live token pricing across 480+ AI models before configuring your workflow.',
+                              zh: '在配置工作流前实时对比 480+ 款 AI 模型的上下文窗口、编程评分与 Token 价格。',
+                            })}
+                          </p>
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            <Link
+                              to="/thi-truong-ai"
+                              className="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold transition-colors"
+                            >
+                              {tx({ vi: 'Xem bảng Model AI →', en: 'Browse AI Models →', zh: '浏览模型市场 →' })}
+                            </Link>
+                            <Link
+                              to="/thi-truong-ai/so-sanh"
+                              className="px-2.5 py-1 rounded-lg bg-brand-500 hover:bg-brand-400 text-[11px] font-bold transition-colors"
+                            >
+                              {tx({ vi: 'So sánh 4 Model →', en: 'Compare 4 Models →', zh: '对比 4 款模型 →' })}
+                            </Link>
+                          </div>
+                        </div>
+                      )}
+
+                      {gLinks.relatedCompanies.length > 0 && (
+                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-ink-800 flex items-center gap-1.5">
+                              <Building2 className="w-3.5 h-3.5 text-indigo-600" />
+                              <span>
+                                {tx({
+                                  vi: 'Doanh nghiệp CNTT cùng lĩnh vực ứng dụng',
+                                  en: 'Vietnam Tech Companies in This Domain',
+                                  zh: '同应用领域越南科技企业',
+                                })}
+                              </span>
+                            </span>
+                            <Link
+                              to="/san-cong-ty"
+                              className="text-[11px] font-bold text-brand-600 hover:underline shrink-0"
+                            >
+                              {tx({ vi: 'Sàn công ty →', en: 'Tech Hub →', zh: '企业目录 →' })}
+                            </Link>
+                          </div>
+                          <div className="space-y-1.5">
+                            {gLinks.relatedCompanies.map((comp) => (
+                              <Link
+                                key={comp.slug}
+                                to={`/san-cong-ty/${comp.slug}`}
+                                className="block p-2 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 transition-colors"
+                              >
+                                <p className="text-xs font-bold text-ink-900 line-clamp-1">
+                                  {comp.name}
+                                </p>
+                                <p className="text-[11px] text-ink-500 line-clamp-1">
+                                  {comp.tagline}
+                                </p>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </section>
+              )}
 
             <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />

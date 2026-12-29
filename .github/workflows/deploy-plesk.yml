@@ -52,7 +52,10 @@ jobs:
       - name: 5b. Verify trilingual data integrity
         run: npm run test:trilingual
 
-      - name: 5c. Test build on Apache with a real browser
+      - name: 5c. Verify internal link graph & purity
+        run: npm run test:links
+
+      - name: 5d. Test build on Apache with a real browser
         run: npm run test:web
 
       - name: 6. Prepare Payload Info & Routing

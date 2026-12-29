@@ -16,7 +16,7 @@ import { GuideDetailPage } from '../pages/GuideDetailPage';
 import { GuidesPage } from '../pages/GuidesPage';
 import { AiModelsMarketPage } from '../pages/AiModelsMarketPage';
 import { AiModelsComparePage } from '../pages/AiModelsComparePage';
-import { guideTools } from '../utils/lazyData';
+import { guideLinks, guideTools, hubLinks } from '../utils/lazyData';
 import { ssrSeo, type SEOProps } from '../utils/useSEO';
 
 export const routes = [
@@ -30,7 +30,12 @@ export const routes = [
 
 export async function prepare(lang: SupportedLanguage): Promise<void> {
   setLanguage(lang);
-  await Promise.all([ensureGuidesLocaleLoaded(lang), guideTools.load(lang)]);
+  await Promise.all([
+    ensureGuidesLocaleLoaded(lang),
+    guideTools.load(lang),
+    guideLinks.load(lang),
+    hubLinks.load(lang),
+  ]);
 }
 
 /** Gọi prepare(lang) trước. */

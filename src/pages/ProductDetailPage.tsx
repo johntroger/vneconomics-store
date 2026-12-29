@@ -12,7 +12,10 @@ import {
   ShieldCheck,
   RotateCcw,
   Bookmark,
+  Building2,
+  Cpu,
   Heart,
+  Layers,
   Store,
   MessageCircle,
 } from 'lucide-react';
@@ -51,6 +54,9 @@ export const ProductDetailPage: React.FC = () => {
   const product = data?.resource ?? inMemory;
   const relatedProducts = data?.related ?? [];
   const relatedGuides = data?.guides ?? [];
+  const relatedDomains = data?.domains ?? [];
+  const relatedCompanies = data?.relatedCompanies ?? [];
+  const aiMarketLink = Boolean(data?.aiMarketLink);
 
   const categoryObj = useMemo(() => {
     if (!product) return null;
@@ -657,10 +663,42 @@ export const ProductDetailPage: React.FC = () => {
                   {tx({ vi: 'Danh Mục', en: 'Category', zh: '所属分类' })}
                 </span>
                 <span className="col-span-9 text-brand-600 font-medium">
-                  {brandName} › {tx({ vi: 'Sàn Công Cụ', en: 'Tool Mall', zh: '工具商城' })} ›{' '}
-                  {categoryObj?.name || product.category}
+                  <Link to="/" className="hover:underline">
+                    {brandName}
+                  </Link>{' '}
+                  ›{' '}
+                  <Link to="/tai-nguyen" className="hover:underline">
+                    {tx({ vi: 'Sàn Công Cụ', en: 'Tool Mall', zh: '工具商城' })}
+                  </Link>{' '}
+                  ›{' '}
+                  {categoryObj ? (
+                    <Link to={`/danh-muc/${categoryObj.slug}`} className="hover:underline">
+                      {categoryObj.name}
+                    </Link>
+                  ) : (
+                    product.category
+                  )}
                 </span>
               </div>
+              {relatedDomains.length > 0 && (
+                <div className="grid grid-cols-12 py-1 items-center">
+                  <span className="col-span-3 text-ink-400">
+                    {tx({ vi: 'Lĩnh vực ứng dụng', en: 'Industry Domains', zh: '适用行业领域' })}
+                  </span>
+                  <span className="col-span-9 flex flex-wrap gap-1.5">
+                    {relatedDomains.map((dom) => (
+                      <Link
+                        key={dom.slug}
+                        to={dom.href}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 font-semibold transition-colors"
+                      >
+                        <Layers className="w-3 h-3" />
+                        <span>{dom.name}</span>
+                      </Link>
+                    ))}
+                  </span>
+                </div>
+              )}
               <div className="grid grid-cols-12 py-1">
                 <span className="col-span-3 text-ink-400">
                   {tx({ vi: 'Tình trạng kho', en: 'Status', zh: '获取状态' })}
@@ -762,9 +800,9 @@ export const ProductDetailPage: React.FC = () => {
                   <Bookmark className="w-4 h-4 text-brand-600" />
                   <span>
                     {tx({
-                      vi: 'Bài hướng dẫn thực hành từng bước có dùng công cụ này',
-                      en: 'Step-by-step practice guides featuring this tool',
-                      zh: '包含此工具的分步实战教程',
+                      vi: 'Bài hướng dẫn thực hành liên quan trên VibeLab',
+                      en: 'Related step-by-step practice guides on VibeLab',
+                      zh: 'VibeLab 关联分步实战教程',
                     })}
                   </span>
                 </div>
@@ -802,6 +840,103 @@ export const ProductDetailPage: React.FC = () => {
           </div>
         </div>
 
+        {(aiMarketLink || relatedCompanies.length > 0) && (
+          <section className="bg-white rounded-xl shadow-soft border border-slate-200 p-5 sm:p-6 space-y-4">
+            <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-ink-900 border-l-4 border-brand-600 pl-3">
+              {tx({
+                vi: 'HỆ SINH THÁI DOANH NGHIỆP & MODEL AI LIÊN QUAN',
+                en: 'RELATED TECH COMPANIES & AI MODEL ECOSYSTEM',
+                zh: '关联科技企业与 AI 模型生态',
+              })}
+            </h2>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              {aiMarketLink && (
+                <div
+                  className={`${
+                    relatedCompanies.length > 0 ? 'lg:col-span-5' : 'lg:col-span-12'
+                  } p-4 rounded-xl bg-gradient-to-br from-slate-900 to-brand-900 text-white flex flex-col justify-between gap-3`}
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-300">
+                      <Cpu className="w-4 h-4" />
+                      <span>
+                        {tx({
+                          vi: 'Thị trường & So sánh Model AI Realtime',
+                          en: 'Realtime AI Model Market & Comparison',
+                          zh: '实时 AI 模型市场与参数对比',
+                        })}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-200 leading-relaxed">
+                      {tx({
+                        vi: 'Tra cứu context window, điểm benchmark và chi phí token của hơn 480 model AI mở & thương mại tương thích với công cụ này.',
+                        en: 'Inspect context windows, benchmark scores, and live token pricing for 480+ open and commercial AI models compatible with this tool.',
+                        zh: '查询与此工具兼容的 480+ 款开源及商用 AI 模型的上下文长度、基准评分与实时价格。',
+                      })}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Link
+                      to="/thi-truong-ai"
+                      className="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition-colors"
+                    >
+                      {tx({ vi: 'Bảng xếp hạng Model AI →', en: 'AI Model Leaderboard →', zh: '查看 AI 模型榜 →' })}
+                    </Link>
+                    <Link
+                      to="/thi-truong-ai/so-sanh"
+                      className="px-3 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-400 text-xs font-bold transition-colors"
+                    >
+                      {tx({ vi: 'So sánh trực tiếp →', en: 'Compare Models →', zh: '直接对比模型 →' })}
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {relatedCompanies.length > 0 && (
+                <div
+                  className={`${
+                    aiMarketLink ? 'lg:col-span-7' : 'lg:col-span-12'
+                  } space-y-2.5`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-ink-800 flex items-center gap-1.5">
+                      <Building2 className="w-4 h-4 text-indigo-600" />
+                      <span>
+                        {tx({
+                          vi: 'Doanh nghiệp công nghệ Việt Nam cùng mảng kỹ thuật',
+                          en: 'Vietnam Tech Companies in Matching Engineering Domains',
+                          zh: '同技术领域的越南科技企业',
+                        })}
+                      </span>
+                    </span>
+                    <Link
+                      to="/san-cong-ty"
+                      className="text-xs font-bold text-brand-600 hover:underline shrink-0"
+                    >
+                      {tx({ vi: 'Xem Sàn Công Ty ›', en: 'Tech Hub ›', zh: '企业目录 ›' })}
+                    </Link>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    {relatedCompanies.map((comp) => (
+                      <Link
+                        key={comp.slug}
+                        to={`/san-cong-ty/${comp.slug}`}
+                        className="p-3 rounded-xl bg-slate-50 hover:bg-indigo-50/60 border border-slate-200 hover:border-indigo-300 transition-colors space-y-1"
+                      >
+                        <p className="text-xs font-bold text-ink-900 line-clamp-1">{comp.name}</p>
+                        <p className="text-[10px] font-semibold text-indigo-700 line-clamp-1">
+                          {comp.category}
+                        </p>
+                        <p className="text-[11px] text-ink-500 line-clamp-2">{comp.tagline}</p>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         <DeferredReviewSection productSlug={product.slug} productTitle={product.title} />
 
         {relatedProducts.length > 0 && (
@@ -809,9 +944,9 @@ export const ProductDetailPage: React.FC = () => {
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-bold uppercase tracking-wider text-ink-800">
                 {tx({
-                  vi: 'CÔNG CỤ CÙNG CHUYÊN MỤC',
-                  en: 'SIMILAR TOOLS IN THIS CATEGORY',
-                  zh: '同分类相关工具推荐',
+                  vi: 'CÔNG CỤ TƯƠNG ĐỒNG & THAY THẾ GỢI Ý',
+                  en: 'RELATED & ALTERNATIVE OPEN-SOURCE TOOLS',
+                  zh: '相似与替代开源工具推荐',
                 })}
               </h3>
               <Link

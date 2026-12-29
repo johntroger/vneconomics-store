@@ -1,13 +1,15 @@
 // Vite plugin: chia dữ liệu thành gói nhỏ theo trang để trình duyệt chỉ tải phần trang đó cần.
-// Phần tính toán nằm ở src/data/build/pageData.ts; plugin này chỉ phát kết quả ra:
+// Phần tính toán nằm ở src/data/build/pageData.ts + internalLinkEngine.ts; plugin này chỉ phát kết quả ra:
 //
 //   virtual:vne-stats               số công cụ, số hướng dẫn, phiên bản dữ liệu
 //   virtual:vne-home/<lang>         dữ liệu trang chủ
-//   virtual:vne-guide-tools/<lang>  công cụ được nhắc trong các bài hướng dẫn
+//   virtual:vne-guide-tools/<lang>  công cụ được nhắc hoặc khớp tự động trong các bài hướng dẫn
+//   virtual:vne-guide-links/<lang>  đồ thị liên kết nội bộ đa chiều cho từng bài hướng dẫn
+//   virtual:vne-hub-links/<lang>    liên kết chéo cho CategoryPage, DomainPage, AiModelsMarketPage
 //   virtual:vne-companies/<lang>    danh sách công ty (thẻ + bộ lọc)
 //   virtual:vne-company-search      chuỗi tìm kiếm công ty, cả 3 ngôn ngữ
-//   /data/tool/<lang>/<slug>.json      một trang công cụ
-//   /data/company/<lang>/<slug>.json   một trang công ty
+//   /data/tool/<lang>/<slug>.json      một trang công cụ (kèm đồ thị liên kết cân bằng bậc vào)
+//   /data/company/<lang>/<slug>.json   một trang công ty (kèm đồ thị liên kết + inline links)
 //
 // Tên file JSON không gắn mã băm: tab đang mở từ trước lần deploy vẫn tải được.
 // Trình duyệt thêm ?v=<phiên bản> để không dùng nhầm bản cũ trong cache.
@@ -51,15 +53,18 @@ export function pageDataPlugin(loadResources) {
     const readJson = (p) => JSON.parse(fs.readFileSync(path.resolve(root, p), 'utf8'));
     const builder = await importBuilder(path.resolve(root, 'src/data/build/pageData.ts'));
     const { index } = await loadResources();
+    const enMetaForGraph = readJson('src/data/resources.en.json');
     const modules = new Map();
     const files = new Map();
 
     for (const lang of LANGS) {
-      const meta = lang === 'vi' ? {} : readJson(`src/data/resources.${lang}.json`);
+      const meta = lang === 'vi' ? {} : lang === 'en' ? enMetaForGraph : readJson(`src/data/resources.${lang}.json`);
       const guideTr = lang === 'vi' ? {} : readJson(`src/data/guides.${lang}.json`);
-      const d = builder.buildPageData(index, lang, meta, guideTr);
+      const d = builder.buildPageData(index, lang, meta, guideTr, enMetaForGraph);
       modules.set(`home/${lang}`, d.home);
       modules.set(`guide-tools/${lang}`, d.guideTools);
+      modules.set(`guide-links/${lang}`, d.guideLinks);
+      modules.set(`hub-links/${lang}`, d.hubLinks);
       modules.set(`companies/${lang}`, d.companies);
       for (const [slug, page] of Object.entries(d.toolPages)) {
         files.set(`data/tool/${lang}/${slug}.json`, JSON.stringify(page));

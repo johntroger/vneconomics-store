@@ -9,6 +9,7 @@ import { UseCaseChips } from '../components/catalog/UseCaseChips';
 import { SmartPagination } from '../components/catalog/SmartPagination';
 import { ProductListRow } from '../components/catalog/ProductListRow';
 import { CompareDrawer } from '../components/catalog/CompareDrawer';
+import { DomainCrossLinks } from '../components/InternalHubCrossLinks';
 import { useResourceCatalog } from '../hooks/useResourceCatalog';
 import { useSEO } from '../utils/useSEO';
 import { Resource } from '../types';
@@ -505,6 +506,8 @@ export const DomainPage: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            <DomainCrossLinks domainKey={domain.key} />
           </main>
         </div>
       </div>

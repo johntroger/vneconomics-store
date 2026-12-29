@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadCatalogData } from './lib/catalog-data.mjs';
+import { loadInternalLinkRuntime } from './lib/internal-link-build.mjs';
 import {
   SITE,
   OUT,
@@ -49,15 +50,17 @@ function currencyCode(lang) {
 function navBar(lang) {
   const h = langHref('/', lang);
   const c = langHref('/tai-nguyen', lang);
+  const tc = langHref('/san-cong-ty', lang);
+  const ai = langHref('/thi-truong-ai', lang);
   const g = langHref('/huong-dan', lang);
   const cr = langHref('/tieu-chi', lang);
   if (lang === 'en') {
-    return `<nav aria-label="Navigation"><a href="${h}">Home</a> · <a href="${c}">Digital Tool Mall</a> · <a href="${g}">Guides</a> · <a href="${cr}">Editorial Criteria</a></nav>`;
+    return `<nav aria-label="Navigation"><a href="${h}">Home</a> · <a href="${c}">Digital Tool Mall</a> · <a href="${tc}">Vietnam Tech Hub</a> · <a href="${ai}">AI Model Market</a> · <a href="${g}">Guides</a> · <a href="${cr}">Editorial Criteria</a></nav>`;
   }
   if (lang === 'zh') {
-    return `<nav aria-label="页面导航"><a href="${h}">首页</a> · <a href="${c}">数字工具商城</a> · <a href="${g}">实战指南</a> · <a href="${cr}">编辑标准</a></nav>`;
+    return `<nav aria-label="页面导航"><a href="${h}">首页</a> · <a href="${c}">数字工具商城</a> · <a href="${tc}">越南科技企业</a> · <a href="${ai}">AI 模型市场</a> · <a href="${g}">实战指南</a> · <a href="${cr}">编辑标准</a></nav>`;
   }
-  return `<nav aria-label="Điều hướng"><a href="${h}">Trang chủ</a> · <a href="${c}">Sàn công cụ số</a> · <a href="${g}">Hướng dẫn</a> · <a href="${cr}">Tiêu chí biên tập</a></nav>`;
+  return `<nav aria-label="Điều hướng"><a href="${h}">Trang chủ</a> · <a href="${c}">Sàn công cụ số</a> · <a href="${tc}">Sàn công ty CNTT</a> · <a href="${ai}">Thị trường Model AI</a> · <a href="${g}">Hướng dẫn</a> · <a href="${cr}">Tiêu chí biên tập</a></nav>`;
 }
 
 async function main() {
@@ -77,6 +80,9 @@ async function main() {
   const zhMeta = readOptionalJson(path.resolve('src/data/resources.zh.json'));
   const enContent = readOptionalJson(path.resolve('src/data/resources-content.en.json'));
   const zhContent = readOptionalJson(path.resolve('src/data/resources-content.zh.json'));
+  const enGuideTr = readOptionalJson(path.resolve('src/data/guides.en.json'));
+  const zhGuideTr = readOptionalJson(path.resolve('src/data/guides.zh.json'));
+  const rt = await loadInternalLinkRuntime();
 
   const needByVi = new Map(
     Object.values(NEED_TRANSLATIONS).map((x) => [x.name.vi.toLowerCase(), x.name])
@@ -127,7 +133,9 @@ async function main() {
   fs.rmSync(OUT, { recursive: true, force: true });
   const catSlug = new Map(categories.map((c) => [c.name.toLowerCase(), c.slug]));
   const latest = resources.reduce((m, r) => (r.observed_at > m ? r.observed_at : m), '');
-  const domainsOf = new Map(resources.map((r) => [r.id, classifyResourceDomains(r).domains]));
+  const classifiedMap = new Map(resources.map((r) => [r.id, classifyResourceDomains(r)]));
+  const domainsOf = new Map(resources.map((r) => [r.id, classifiedMap.get(r.id).domains]));
+  const classifiedResources = resources.map((r) => ({ ...r, ...classifiedMap.get(r.id) }));
 
   let count = 0;
 
@@ -147,6 +155,18 @@ async function main() {
 
     const localizedList = resources.map((r) => locRes(r, lang));
     const byStars = [...localizedList].sort((a, b) => (b.stars || 0) - (a.stars || 0));
+    const langMeta = lang === 'vi' ? {} : lang === 'en' ? enMeta : zhMeta;
+    const langGuideTr = lang === 'vi' ? {} : lang === 'en' ? enGuideTr : zhGuideTr;
+    const lexicon = rt.buildEntityLexicon({
+      lang,
+      resources: classifiedResources,
+      meta: langMeta,
+      categories,
+      companies: rt.techCompanies,
+      guides: rt.guides,
+      guideTr: langGuideTr,
+    });
+    const pageData = rt.buildPageData(classifiedResources, lang, langMeta, langGuideTr, enMeta);
 
     const toolLink = (r) => {
       const starsSuffix = r.stars
@@ -358,7 +378,59 @@ ${groups
       const catName = locCatName(r.category, lang);
       const needName = locNeed(r.need, lang);
       const licLabel = shortLicense(r.license, lang);
-      const related = byStars.filter((x) => x.category === r.category && x.id !== r.id).slice(0, 8);
+      const tp = pageData.toolPages[r.slug];
+      const related = tp?.related || byStars.filter((x) => x.category === r.category && x.id !== r.id).slice(0, 5);
+      const relGuides = tp?.guides || [];
+      const relDomains = tp?.domains || [];
+      const relCompanies = tp?.relatedCompanies || [];
+      const aiMarketLink = Boolean(tp?.aiMarketLink);
+      const linkedContentHtml = rt.injectContextualLinksHtml(r.content || '', {
+        selfCanonicalPath: baseRoute,
+        lang,
+        lexicon,
+      }).html;
+
+      const domLinksHtml = relDomains.length
+        ? `<li>${lang === 'en' ? 'Industry Domains' : lang === 'zh' ? '适用行业领域' : 'Lĩnh vực ứng dụng'}: ${relDomains
+            .map((d) => `<a href="${langHref(d.href, lang)}">${esc(d.name)}</a>`)
+            .join(', ')}</li>`
+        : '';
+      const guideLinksHtml = relGuides.length
+        ? `<section><h2>${
+            lang === 'en'
+              ? 'Related Practice Guides'
+              : lang === 'zh'
+                ? '关联分步实战指南'
+                : 'Bài hướng dẫn thực hành liên quan'
+          }</h2><ul>${relGuides
+            .map((g) => `<li><a href="${langHref(`/huong-dan/${g.slug}`, lang)}">${esc(g.title)}</a></li>`)
+            .join('')}</ul></section>`
+        : '';
+      const companyLinksHtml = relCompanies.length
+        ? `<section><h2>${
+            lang === 'en'
+              ? 'Vietnam Tech Companies in This Domain'
+              : lang === 'zh'
+                ? '同技术领域越南科技企业'
+                : 'Doanh nghiệp công nghệ Việt Nam cùng mảng kỹ thuật'
+          }</h2><ul>${relCompanies
+            .map(
+              (c) =>
+                `<li><a href="${langHref(`/san-cong-ty/${c.slug}`, lang)}">${esc(c.name)}</a> — ${esc(c.tagline)}</li>`
+            )
+            .join('')}</ul></section>`
+        : '';
+      const aiBridgeHtml = aiMarketLink
+        ? `<p><a href="${langHref('/thi-truong-ai', lang)}">${
+            lang === 'en'
+              ? 'AI Model Market & Leaderboard'
+              : lang === 'zh'
+                ? 'AI 模型市场与排行榜'
+                : 'Thị trường & Bảng xếp hạng Model AI'
+          }</a> · <a href="${langHref('/thi-truong-ai/so-sanh', lang)}">${
+            lang === 'en' ? 'Compare AI Models' : lang === 'zh' ? 'AI 模型参数对比' : 'So sánh thông số Model AI'
+          }</a></p>`
+        : '';
 
       const faq =
         lang === 'en'
@@ -385,32 +457,41 @@ ${groups
 <p><a href="/en/">Home</a> › <a href="/en/tai-nguyen">Tool Mall</a> › <a href="${catHref}">${esc(catName)}</a></p>
 <h1>${esc(r.title)}</h1>
 <p>${esc(r.excerpt)}</p>
-<ul><li>Use Case: ${esc(needName)}</li><li>License: ${esc(licLabel)}</li>${r.stars ? `<li>${formatStars(r.stars)} GitHub stars (verified ${formatDate(r.observed_at, lang)})</li>` : ''}<li>Source: <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source_url)}</a></li></ul>
+<ul><li>Use Case: ${esc(needName)}</li>${domLinksHtml}<li>License: ${esc(licLabel)}</li>${r.stars ? `<li>${formatStars(r.stars)} GitHub stars (verified ${formatDate(r.observed_at, lang)})</li>` : ''}<li>Source: <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source_url)}</a></li></ul>
 ${r.requirements ? `<p><strong>Requirements:</strong> ${esc(r.requirements)}</p>` : ''}
-<section>${r.content || ''}</section>
+<section>${linkedContentHtml}</section>
+${guideLinksHtml}
 <section><h2>Frequently Asked Questions</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>
-${related.length ? `<section><h2>Similar Tools in Category</h2><ul>${related.map(toolLink).join('')}</ul></section>` : ''}
+${aiBridgeHtml}
+${companyLinksHtml}
+${related.length ? `<section><h2>Related & Alternative Open-Source Tools</h2><ul>${related.map(toolLink).join('')}</ul></section>` : ''}
 </article></main>`
           : lang === 'zh'
           ? `${nav}<main><article>
 <p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="${catHref}">${esc(catName)}</a></p>
 <h1>${esc(r.title)}</h1>
 <p>${esc(r.excerpt)}</p>
-<ul><li>适用场景: ${esc(needName)}</li><li>许可证: ${esc(licLabel)}</li>${r.stars ? `<li>${formatStars(r.stars)} GitHub 星标（核验于 ${formatDate(r.observed_at, lang)}）</li>` : ''}<li>官方源码: <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source_url)}</a></li></ul>
+<ul><li>适用场景: ${esc(needName)}</li>${domLinksHtml}<li>许可证: ${esc(licLabel)}</li>${r.stars ? `<li>${formatStars(r.stars)} GitHub 星标（核验于 ${formatDate(r.observed_at, lang)}）</li>` : ''}<li>官方源码: <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source_url)}</a></li></ul>
 ${r.requirements ? `<p><strong>运行与安装条件:</strong> ${esc(r.requirements)}</p>` : ''}
-<section>${r.content || ''}</section>
+<section>${linkedContentHtml}</section>
+${guideLinksHtml}
 <section><h2>常见问题解答</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>
-${related.length ? `<section><h2>同分类相关工具</h2><ul>${related.map(toolLink).join('')}</ul></section>` : ''}
+${aiBridgeHtml}
+${companyLinksHtml}
+${related.length ? `<section><h2>相似与替代开源工具推荐</h2><ul>${related.map(toolLink).join('')}</ul></section>` : ''}
 </article></main>`
           : `${nav}<main><article>
 <p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a> › <a href="${catHref}">${esc(catName)}</a></p>
 <h1>${esc(r.title)}</h1>
 <p>${esc(r.excerpt)}</p>
-<ul><li>Nhu cầu: ${esc(needName)}</li><li>Giấy phép: ${esc(licLabel)}</li>${r.stars ? `<li>${formatStars(r.stars)} sao GitHub (đối chiếu ${formatDate(r.observed_at, lang)})</li>` : ''}<li>Mã nguồn: <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source_url)}</a></li></ul>
+<ul><li>Nhu cầu: ${esc(needName)}</li>${domLinksHtml}<li>Giấy phép: ${esc(licLabel)}</li>${r.stars ? `<li>${formatStars(r.stars)} sao GitHub (đối chiếu ${formatDate(r.observed_at, lang)})</li>` : ''}<li>Mã nguồn: <a href="${esc(r.source_url)}" rel="noopener">${esc(r.source_url)}</a></li></ul>
 ${r.requirements ? `<p><strong>Điều kiện cài đặt:</strong> ${esc(r.requirements)}</p>` : ''}
-<section>${r.content || ''}</section>
+<section>${linkedContentHtml}</section>
+${guideLinksHtml}
 <section><h2>Câu hỏi thường gặp</h2>${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}</section>
-${related.length ? `<section><h2>Công cụ cùng danh mục</h2><ul>${related.map(toolLink).join('')}</ul></section>` : ''}
+${aiBridgeHtml}
+${companyLinksHtml}
+${related.length ? `<section><h2>Công cụ tương đồng & thay thế gợi ý</h2><ul>${related.map(toolLink).join('')}</ul></section>` : ''}
 </article></main>`;
 
       const pageTitle =
@@ -479,13 +560,29 @@ ${related.length ? `<section><h2>Công cụ cùng danh mục</h2><ul>${related.m
       const baseRoute = `/danh-muc/${c.slug}`;
       const url = langCanonical(baseRoute, lang);
       const mod = items.reduce((m, r) => (r.observed_at > m ? r.observed_at : m), '');
+      const ch = pageData.hubLinks.categories[c.slug];
+      const catCrossHtml = ch
+        ? `<section>${
+            ch.domains.length
+              ? `<p>${ch.domains.map((d) => `<a href="${langHref(d.href, lang)}">${esc(d.name)}</a>`).join(' · ')}</p>`
+              : ''
+          }${
+            ch.siblingCategories.length
+              ? `<p>${ch.siblingCategories.map((sc) => `<a href="${langHref(sc.href, lang)}">${esc(sc.name)}</a>`).join(' · ')}</p>`
+              : ''
+          }${
+            ch.guides.length
+              ? `<ul>${ch.guides.map((g) => `<li><a href="${langHref(`/huong-dan/${g.slug}`, lang)}">${esc(g.title)}</a></li>`).join('')}</ul>`
+              : ''
+          }</section>`
+        : '';
 
       const body =
         lang === 'en'
-          ? `${nav}<main><p><a href="/en/">Home</a> › <a href="/en/tai-nguyen">Tool Mall</a></p><h1>${esc(c.name)}</h1><p>${esc(c.description)}</p><p>${items.length} curated tools sorted by GitHub stars.</p><ul>${items.map(toolLink).join('')}</ul></main>`
+          ? `${nav}<main><p><a href="/en/">Home</a> › <a href="/en/tai-nguyen">Tool Mall</a></p><h1>${esc(c.name)}</h1><p>${esc(c.description)}</p><p>${items.length} curated tools sorted by GitHub stars.</p><ul>${items.map(toolLink).join('')}</ul>${catCrossHtml}</main>`
           : lang === 'zh'
-          ? `${nav}<main><p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a></p><h1>${esc(c.name)}</h1><p>${esc(c.description)}</p><p>共收录 ${items.length} 款精选工具，按 GitHub 星标数排序。</p><ul>${items.map(toolLink).join('')}</ul></main>`
-          : `${nav}<main><p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a></p><h1>${esc(c.name)}</h1><p>${esc(c.description)}</p><p>${items.length} công cụ tuyển chọn, sắp xếp theo số sao GitHub.</p><ul>${items.map(toolLink).join('')}</ul></main>`;
+          ? `${nav}<main><p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a></p><h1>${esc(c.name)}</h1><p>${esc(c.description)}</p><p>共收录 ${items.length} 款精选工具，按 GitHub 星标数排序。</p><ul>${items.map(toolLink).join('')}</ul>${catCrossHtml}</main>`
+          : `${nav}<main><p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a></p><h1>${esc(c.name)}</h1><p>${esc(c.description)}</p><p>${items.length} công cụ tuyển chọn, sắp xếp theo số sao GitHub.</p><ul>${items.map(toolLink).join('')}</ul>${catCrossHtml}</main>`;
 
       const title =
         lang === 'en'
@@ -548,13 +645,29 @@ ${related.length ? `<section><h2>Công cụ cùng danh mục</h2><ul>${related.m
       const baseRoute = `/linh-vuc/${d.slug}`;
       const url = langCanonical(baseRoute, lang);
       const mod = items.reduce((m, r) => (r.observed_at > m ? r.observed_at : m), '');
+      const dh = pageData.hubLinks.domains[rawDom.key];
+      const domCrossHtml = dh
+        ? `<section><p><a href="${langHref(dh.companyHubHref, lang)}">${esc(dh.companyHubLabel)}</a></p>${
+            dh.categories.length
+              ? `<p>${dh.categories.map((sc) => `<a href="${langHref(sc.href, lang)}">${esc(sc.name)}</a>`).join(' · ')}</p>`
+              : ''
+          }${
+            dh.siblingDomains.length
+              ? `<p>${dh.siblingDomains.map((sd) => `<a href="${langHref(sd.href, lang)}">${esc(sd.name)}</a>`).join(' · ')}</p>`
+              : ''
+          }${
+            dh.guides.length
+              ? `<ul>${dh.guides.map((g) => `<li><a href="${langHref(`/huong-dan/${g.slug}`, lang)}">${esc(g.title)}</a></li>`).join('')}</ul>`
+              : ''
+          }</section>`
+        : '';
 
       const body =
         lang === 'en'
-          ? `${nav}<main><p><a href="/en/">Home</a> › <a href="/en/tai-nguyen">Tool Mall</a></p><h1>Open-Source Tools for ${esc(d.name)}</h1><p>${esc(d.description)}</p><p>${items.length} curated tools.</p><ul>${items.map(toolLink).join('')}</ul></main>`
+          ? `${nav}<main><p><a href="/en/">Home</a> › <a href="/en/tai-nguyen">Tool Mall</a></p><h1>Open-Source Tools for ${esc(d.name)}</h1><p>${esc(d.description)}</p><p>${items.length} curated tools.</p><ul>${items.map(toolLink).join('')}</ul>${domCrossHtml}</main>`
           : lang === 'zh'
-          ? `${nav}<main><p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a></p><h1>${esc(d.name)} 开源工具精选</h1><p>${esc(d.description)}</p><p>共收录 ${items.length} 款适用工具。</p><ul>${items.map(toolLink).join('')}</ul></main>`
-          : `${nav}<main><p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a></p><h1>Công cụ mã nguồn mở cho ${esc(d.name)}</h1><p>${esc(d.description)}</p><p>${items.length} công cụ phù hợp.</p><ul>${items.map(toolLink).join('')}</ul></main>`;
+          ? `${nav}<main><p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a></p><h1>${esc(d.name)} 开源工具精选</h1><p>${esc(d.description)}</p><p>共收录 ${items.length} 款适用工具。</p><ul>${items.map(toolLink).join('')}</ul>${domCrossHtml}</main>`
+          : `${nav}<main><p><a href="/">Trang chủ</a> › <a href="/tai-nguyen">Sàn công cụ</a></p><h1>Công cụ mã nguồn mở cho ${esc(d.name)}</h1><p>${esc(d.description)}</p><p>${items.length} công cụ phù hợp.</p><ul>${items.map(toolLink).join('')}</ul>${domCrossHtml}</main>`;
 
       const title =
         lang === 'en'

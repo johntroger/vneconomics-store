@@ -13,14 +13,17 @@ import {
   Sparkles,
   Tag,
   Briefcase,
+  BookOpen,
   ShieldCheck,
   ChevronRight,
   Cpu,
   TrendingUp,
+  Wrench,
 } from 'lucide-react';
 import { TECH_COMPANY_COUNT } from '../data/tech-companies/summary';
 import { companyPages, usePageData } from '../utils/pageData';
 import { PageLoadError } from '../components/PageLoadError';
+import { InlineLinkedText } from '../components/InlineLinkedText';
 import {
   TechCompanyCard,
   TechCompanyLogo,
@@ -182,6 +185,11 @@ export const TechCompanyDetailPage: React.FC = () => {
   }
 
   const localizedCities = company.cities.map((c) => formatTechCity(c, lang));
+  const usedInlineHrefs = new Set<string>([`/san-cong-ty/${company.slug}`]);
+  const relatedTools = data?.relatedTools ?? [];
+  const relatedGuides = data?.relatedGuides ?? [];
+  const domainHub = data?.domainHub;
+  const aiMarketLink = Boolean(data?.aiMarketLink);
 
   return (
     <div className="bg-surface-100 min-h-screen pb-16 text-ink-900">
@@ -303,7 +311,14 @@ export const TechCompanyDetailPage: React.FC = () => {
                   })}
                 </span>
               </h2>
-              <p className="text-sm text-ink-700 leading-relaxed">{description}</p>
+              <p className="text-sm text-ink-700 leading-relaxed">
+                <InlineLinkedText
+                  text={description}
+                  links={data?.inlineLinks}
+                  usedHrefs={usedInlineHrefs}
+                  maxInBlock={3}
+                />
+              </p>
             </section>
 
             {/* Core Solutions */}
@@ -390,8 +405,95 @@ export const TechCompanyDetailPage: React.FC = () => {
                   })}
                 </span>
               </h2>
-              <p className="text-sm text-ink-700 leading-relaxed">{careerOpportunity}</p>
+              <p className="text-sm text-ink-700 leading-relaxed">
+                <InlineLinkedText
+                  text={careerOpportunity}
+                  links={data?.inlineLinks}
+                  usedHrefs={usedInlineHrefs}
+                  maxInBlock={2}
+                />
+              </p>
             </section>
+
+            {/* Cross-Silo Open-Source Tools & Practice Guides */}
+            {(relatedTools.length > 0 || relatedGuides.length > 0 || domainHub || aiMarketLink) && (
+              <section className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-soft space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 className="text-base sm:text-lg font-extrabold text-ink-900 flex items-center gap-2">
+                    <Wrench className="w-5 h-5 text-brand-600" />
+                    <span>
+                      {tx({
+                        vi: 'Công cụ Mã nguồn mở & Cẩm nang Thực hành Cùng Lĩnh vực',
+                        en: 'Related Open-Source Tools & Hands-on Practice Guides',
+                        zh: '同技术领域开源工具与实战指南推荐',
+                      })}
+                    </span>
+                  </h2>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {domainHub && (
+                      <Link
+                        to={domainHub.href}
+                        className="px-2.5 py-1 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[11px] font-bold transition-colors"
+                      >
+                        {domainHub.name}
+                      </Link>
+                    )}
+                    {aiMarketLink && (
+                      <Link
+                        to="/thi-truong-ai"
+                        className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-brand-700 text-white text-[11px] font-bold transition-colors"
+                      >
+                        {tx({ vi: 'Thị trường Model AI →', en: 'AI Model Market →', zh: 'AI 模型市场 →' })}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+
+                {relatedTools.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {relatedTools.map((tool) => (
+                      <Link
+                        key={tool.slug}
+                        to={`/san-pham/${tool.slug}`}
+                        className="p-3 rounded-xl bg-slate-50 hover:bg-brand-50/50 border border-slate-200 hover:border-brand-400 transition-colors space-y-1"
+                      >
+                        <p className="text-xs font-bold text-ink-900 line-clamp-1">
+                          {tool.title.split(/[:：]/)[0].trim()}
+                        </p>
+                        <p className="text-[11px] text-ink-500 line-clamp-2">{tool.excerpt}</p>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                {relatedGuides.length > 0 && (
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    <p className="text-xs font-bold text-ink-700 flex items-center gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5 text-brand-600" />
+                      <span>
+                        {tx({
+                          vi: 'Bài thực hành kỹ năng liên quan trên VibeLab',
+                          en: 'Hands-on Skill Guides on VibeLab',
+                          zh: 'VibeLab 关联技能实操教程',
+                        })}
+                      </span>
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {relatedGuides.map((g) => (
+                        <Link
+                          key={g.slug}
+                          to={`/huong-dan/${g.slug}`}
+                          className="p-3 rounded-xl bg-brand-50/40 hover:bg-brand-50 border border-brand-200/70 hover:border-brand-400 transition-colors space-y-0.5"
+                        >
+                          <p className="text-xs font-bold text-ink-900 line-clamp-1">{g.title}</p>
+                          <p className="text-[11px] text-ink-500 line-clamp-1">{g.readTime}</p>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
 
             {/* Community Reviews */}
             <DeferredReviewSection

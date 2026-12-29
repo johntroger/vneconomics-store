@@ -14,8 +14,10 @@ import { lazyPage } from './utils/lazyPage';
 import {
   companyList,
   companySearch,
+  guideLinks,
   guideTools,
   homeData,
+  hubLinks,
   resourceIndex,
   useLazyData,
 } from './utils/lazyData';
@@ -43,12 +45,16 @@ const HomePage = lazyPage(() => import('./pages/HomePage'), 'HomePage', () =>
   homeData.load(getLanguage())
 );
 const CatalogPage = lazyPage(() => import('./pages/CatalogPage'), 'CatalogPage', toolIndex);
-const CategoryPage = lazyPage(() => import('./pages/CategoryPage'), 'CategoryPage', toolIndex);
-const DomainPage = lazyPage(() => import('./pages/DomainPage'), 'DomainPage', toolIndex);
+const CategoryPage = lazyPage(() => import('./pages/CategoryPage'), 'CategoryPage', () =>
+  Promise.all([toolIndex(), hubLinks.load(getLanguage())])
+);
+const DomainPage = lazyPage(() => import('./pages/DomainPage'), 'DomainPage', () =>
+  Promise.all([toolIndex(), hubLinks.load(getLanguage())])
+);
 const ProductDetailPage = lazyPage(() => import('./pages/ProductDetailPage'), 'ProductDetailPage');
 const GuidesPage = lazyPage(() => import('./pages/GuidesPage'), 'GuidesPage', guideLocale);
 const GuideDetailPage = lazyPage(() => import('./pages/GuideDetailPage'), 'GuideDetailPage', () =>
-  Promise.all([guideLocale(), guideTools.load(getLanguage())])
+  Promise.all([guideLocale(), guideTools.load(getLanguage()), guideLinks.load(getLanguage())])
 );
 const CriteriaPage = lazyPage(() => import('./pages/CriteriaPage'), 'CriteriaPage');
 const FounderPage = lazyPage(() => import('./pages/FounderPage'), 'FounderPage');
@@ -63,11 +69,13 @@ const TechCompanyDetailPage = lazyPage(
 );
 const AiModelsMarketPage = lazyPage(
   () => import('./pages/AiModelsMarketPage'),
-  'AiModelsMarketPage'
+  'AiModelsMarketPage',
+  () => hubLinks.load(getLanguage())
 );
 const AiModelsComparePage = lazyPage(
   () => import('./pages/AiModelsComparePage'),
-  'AiModelsComparePage'
+  'AiModelsComparePage',
+  () => hubLinks.load(getLanguage())
 );
 
 /** Tải trước mã và dữ liệu của trang đang mở, gọi trong main.tsx trước lần render đầu. */

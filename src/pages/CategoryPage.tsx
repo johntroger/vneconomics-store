@@ -9,6 +9,7 @@ import { UseCaseChips } from '../components/catalog/UseCaseChips';
 import { SmartPagination } from '../components/catalog/SmartPagination';
 import { ProductListRow } from '../components/catalog/ProductListRow';
 import { CompareDrawer } from '../components/catalog/CompareDrawer';
+import { CategoryCrossLinks } from '../components/InternalHubCrossLinks';
 import { useResourceCatalog } from '../hooks/useResourceCatalog';
 import { useSEO } from '../utils/useSEO';
 import { Resource } from '../types';
@@ -490,6 +491,8 @@ export const CategoryPage: React.FC = () => {
                 </span>
               </div>
             </div>
+
+            <CategoryCrossLinks categorySlug={category.slug} />
           </main>
         </div>
       </div>
