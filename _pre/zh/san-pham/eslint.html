@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ESLint — 标准 JavaScript/TypeScript 静态代码分析工具 (Linter)：功能摘要、安装条件与开源协议 | VibeLab Viet</title>
+    <meta name="description" content="现代 JS/TS 项目不可或缺的代码质量检查工具，可帮助早期发现逻辑 Bug、多余变量、违反 React Hooks 规范的问题，并自动规范化代码。" />
+    <link rel="canonical" href="https://store.vneconomics.com/zh/san-pham/eslint" />
+    <link rel="alternate" hreflang="vi" href="https://store.vneconomics.com/san-pham/eslint" />
+    <link rel="alternate" hreflang="en" href="https://store.vneconomics.com/en/san-pham/eslint" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://store.vneconomics.com/zh/san-pham/eslint" />
+    <link rel="alternate" hreflang="x-default" href="https://store.vneconomics.com/san-pham/eslint" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://store.vneconomics.com/zh/san-pham/eslint" />
+    <meta property="og:title" content="ESLint — 标准 JavaScript/TypeScript 静态代码分析工具 (Linter)：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta property="og:description" content="现代 JS/TS 项目不可或缺的代码质量检查工具，可帮助早期发现逻辑 Bug、多余变量、违反 React Hooks 规范的问题，并自动规范化代码。" />
+    <meta property="og:site_name" content="VibeLab Viet" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content="https://store.vneconomics.com/logo.png" />
+    <meta property="article:modified_time" content="2026-11-03" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="ESLint — 标准 JavaScript/TypeScript 静态代码分析工具 (Linter)：功能摘要、安装条件与开源协议 | VibeLab Viet" />
+    <meta name="twitter:description" content="现代 JS/TS 项目不可或缺的代码质量检查工具，可帮助早期发现逻辑 Bug、多余变量、违反 React Hooks 规范的问题，并自动规范化代码。" />
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ESLint — 标准 JavaScript/TypeScript 静态代码分析工具 (Linter)","description":"现代 JS/TS 项目不可或缺的代码质量检查工具，可帮助早期发现逻辑 Bug、多余变量、违反 React Hooks 规范的问题，并自动规范化代码。","inLanguage":"zh-CN","url":"https://store.vneconomics.com/zh/san-pham/eslint","applicationCategory":"Coding Agent 与项目开发","operatingSystem":"Node.js 18.18+ (兼容 ESLint Flat Config \u003ccode>eslint.config.js\u003c/code>)","license":"MIT","sameAs":"https://github.com/eslint/eslint","dateModified":"2026-11-03","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"author":{"@type":"Organization","name":"eslint","url":"https://github.com/eslint/eslint"}}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://store.vneconomics.com/zh/"},{"@type":"ListItem","position":2,"name":"Coding Agent 与项目开发","item":"https://store.vneconomics.com/zh/danh-muc/coding-agent-va-cach-lam-du-an"},{"@type":"ListItem","position":3,"name":"ESLint — 标准 JavaScript/TypeScript 静态代码分析工具 (Linter)","item":"https://store.vneconomics.com/zh/san-pham/eslint"}]}</script>
+    <script data-dynamic-seo="true" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ESLint — 标准 JavaScript/TypeScript 静态代码分析工具 (Linter) 主要用于什么？","acceptedAnswer":{"@type":"Answer","text":"现代 JS/TS 项目不可或缺的代码质量检查工具，可帮助早期发现逻辑 Bug、多余变量、违反 React Hooks 规范的问题，并自动规范化代码。 主要适用场景：使用 Coding Agent。"}},{"@type":"Question","name":"安装前提条件与运行环境要求是什么？","acceptedAnswer":{"@type":"Answer","text":"Node.js 18.18+ (兼容 ESLint Flat Config \u003ccode>eslint.config.js\u003c/code>)"}},{"@type":"Question","name":"开源许可证与费用情况如何？","acceptedAnswer":{"@type":"Answer","text":"MIT"}}]}</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <meta name="theme-color" content="#165DFF" />
+
+    <!-- Open Graph / Facebook -->
+
+    <!-- Twitter Cards -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VibeLab Viet — 精选开源数字工具与 AI 实战图书馆';
+          return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VibeLab Viet — Curated Open-Source & AI Digital Tool Library';
+        }
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-H6KT7TDC9P', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-H6KT7TDC9P';
+        document.head.appendChild(ga);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-B7e1Nx4D.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-Dstd1-xt.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-BKoogvJd.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-CRWGVIFM.css">
+  </head>
+  <body class="bg-surface-100 text-ink-900 font-sans antialiased min-h-screen selection:bg-brand-500 selection:text-white">
+    <div id="root"><nav aria-label="页面导航"><a href="/zh/">首页</a> · <a href="/zh/tai-nguyen">数字工具商城</a> · <a href="/zh/san-cong-ty">越南科技企业</a> · <a href="/zh/thi-truong-ai">AI 模型市场</a> · <a href="/zh/huong-dan">实战指南</a> · <a href="/zh/tieu-chi">编辑标准</a></nav><main><article>
+<p><a href="/zh/">首页</a> › <a href="/zh/tai-nguyen">工具商城</a> › <a href="/zh/danh-muc/coding-agent-va-cach-lam-du-an">Coding Agent 与项目开发</a></p>
+<h1>ESLint — 标准 JavaScript/TypeScript 静态代码分析工具 (Linter)</h1>
+<p>现代 JS/TS 项目不可或缺的代码质量检查工具，可帮助早期发现逻辑 Bug、多余变量、违反 React Hooks 规范的问题，并自动规范化代码。</p>
+<ul><li>适用场景: 使用 Coding Agent</li><li>适用行业领域: <a href="/zh/linh-vuc/du-lieu-phan-tich">数据分析与 BI</a>, <a href="/zh/linh-vuc/lap-trinh-ai-it">软件开发、AI 与 IT 基础设施</a></li><li>许可证: MIT</li><li>27.6k GitHub 星标（核验于 2026年11月3日）</li><li>官方源码: <a href="https://github.com/eslint/eslint" rel="noopener">https://github.com/eslint/eslint</a></li></ul>
+<p><strong>运行与安装条件:</strong> Node.js 18.18+ (兼容 ESLint Flat Config &lt;code&gt;eslint.config.js&lt;/code&gt;)</p>
+<section><p><strong>快速摘要：</strong>ESLint 是 JavaScript 和 <a href="/zh/san-pham/typescript" data-internal-link="true" class="text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 hover:decoration-brand-600 font-medium">TypeScript</a> 生态系统中的标准静态代码分析工具（Static Analysis Linter），可帮助在编写代码时或在运行 CI 时自动检查潜在错误、危险的代码模式和编程规范。</p>
+<h3>1. 实际问题与解决方案</h3>
+<p>JavaScript 是一种灵活的语言，但在编写代码时很容易漏掉许多微妙的错误，例如使用未声明的变量、在 Promise 上忘记 <code>await</code>、在 <code>useEffect</code> 中缺少依赖项或微小的安全漏洞——特别是当快速工作或使用 AI 批量生成代码时。ESLint 通过分析抽象语法树（AST）来即时给出错误波浪线提示，并通过 <code>--fix</code> 参数自动修复大部分违规问题。</p>
+<h3>2. 核心亮点与优势</h3>
+<ul>
+  <li><strong>现代 Flat Config 架构（ESLint v9+）：</strong>将配置统一在一个清晰的 <code>eslint.config.mjs/js</code> 文件中，取代了以往大量相互重叠的 <code>.eslintrc</code> 文件。</li>
+  <li><strong>庞大的插件生态系统：</strong>与 TypeScript（<code>typescript-eslint</code>）、React Hooks、<a href="/zh/san-pham/nextjs" data-internal-link="true" class="text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-800 hover:decoration-brand-600 font-medium">Next.js</a>、无障碍功能（<code>jsx-a11y</code>）、安全以及 JSON/Markdown/CSS 格式化深度集成。</li>
+  <li><strong>AI 编码助手的质量控制关卡：</strong>作为快速衡量指标，帮助编码助手在生成代码后自动运行 <code>npm run lint</code> 以发现并修复错误。</li>
+</ul>
+<h3>3. 适合哪些人群使用？</h3>
+<ul>
+  <li>使用 JavaScript、TypeScript、React、Vue、Node.js 的所有前端/后端开发人员。</li>
+  <li>通过 Git pre-commit hook 和 GitHub Actions 建立统一代码质量标准的工程团队。</li>
+</ul>
+<h3>4. 代码库与快速开始</h3>
+<p>在 Node.js 项目中初始化标准的 ESLint 配置，访问 <a href="https://github.com/eslint/eslint" target="_blank" rel="noopener noreferrer">eslint/eslint</a>：</p>
+<pre><code>npm init @eslint/config@latest
+npx eslint .</code></pre></section>
+<section><h2>关联分步实战指南</h2><ul><li><a href="/zh/huong-dan/antigravity-functional-trial">Moc Studio 与 Antigravity IDE：输出测试、修改与恢复</a></li><li><a href="/zh/huong-dan/claude-functional-trial">Moc Studio 与 Claude Code：尝试修改标题与恢复</a></li><li><a href="/zh/huong-dan/cua-hang-online-voi-antigravity-2">使用 Antigravity 2.0 搭建在线店铺：从 Prompt 到真实链接</a></li></ul></section>
+<section><h2>常见问题解答</h2><h3>ESLint — 标准 JavaScript/TypeScript 静态代码分析工具 (Linter) 主要用于什么？</h3><p>现代 JS/TS 项目不可或缺的代码质量检查工具，可帮助早期发现逻辑 Bug、多余变量、违反 React Hooks 规范的问题，并自动规范化代码。 主要适用场景：使用 Coding Agent。</p><h3>安装前提条件与运行环境要求是什么？</h3><p>Node.js 18.18+ (兼容 ESLint Flat Config &lt;code&gt;eslint.config.js&lt;/code&gt;)</p><h3>开源许可证与费用情况如何？</h3><p>MIT</p></section>
+<p><a href="/zh/thi-truong-ai">AI 模型市场与排行榜</a> · <a href="/zh/thi-truong-ai/so-sanh">AI 模型参数对比</a></p>
+<section><h2>同技术领域越南科技企业</h2><ul><li><a href="/zh/san-cong-ty/cmc-corporation">CMC Corporation</a> — 越南领先的上市科技与电信集团</li><li><a href="/zh/san-cong-ty/cmc-ts">CMC Technology &amp; Solution</a> — CMC 集团旗下系统集成、数字化转型与网络安全核心公司</li><li><a href="/zh/san-cong-ty/tech-horizon">Tech Horizon</a> — 专注企业网络、网络安全与数据中心解决方案的增值分销商</li></ul></section>
+<section><h2>相似与替代开源工具推荐</h2><ul><li><a href="/zh/san-pham/crystal">Crystal — 语法简洁如 Ruby、可编译为机器码的编程语言</a> <small>(20.5k GitHub 星标)</small></li><li><a href="/zh/san-pham/express">Express.js: 史上最快、极简且最流行的 Node.js Web 框架</a> <small>(69.6k GitHub 星标)</small></li><li><a href="/zh/san-pham/dotnet-runtime">dotnet/runtime — .NET 生态系统的跨平台核心源码</a> <small>(18.4k GitHub 星标)</small></li><li><a href="/zh/san-pham/dart-sdk">Dart SDK — 驱动 Flutter 的多平台编译强类型编程语言</a> <small>(11.3k GitHub 星标)</small></li><li><a href="/zh/san-pham/sveltekit">SvelteKit: 无需虚拟 DOM 的超快新一代 Web 应用框架</a> <small>(20.9k GitHub 星标)</small></li></ul></section>
+</article></main></div>
+  </body>
+</html>
